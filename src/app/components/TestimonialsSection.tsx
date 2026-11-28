@@ -155,11 +155,29 @@ const LENS_FILTERS: { label: string; value: LensFilter }[] = [
 ];
 
 export default function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isInView, setIsInView] = useState(false);
   const [lensFilter, setLensFilter] = useState<LensFilter>('All');
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartXRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const visibleTestimonials = useMemo(() => {
     if (lensFilter === 'All') return testimonials;
@@ -200,9 +218,9 @@ export default function TestimonialsSection() {
     }
   };
 
-  // Auto-advance every 7s, paused on hover
+  // Auto-advance every 7s, paused on hover or when offscreen
   useEffect(() => {
-    if (isPaused || visibleTestimonials.length <= 1) {
+    if (!isInView || isPaused || visibleTestimonials.length <= 1) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       return;
     }
@@ -212,7 +230,7 @@ export default function TestimonialsSection() {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [isPaused, visibleTestimonials.length]);
+  }, [isInView, isPaused, visibleTestimonials.length]);
 
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -222,6 +240,7 @@ export default function TestimonialsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       className="py-16 sm:py-24 border-t border-white/[0.04] relative overflow-hidden bg-section-testimonials scroll-mt-24 sm:scroll-mt-28 content-auto"
       onMouseEnter={() => setIsPaused(true)}

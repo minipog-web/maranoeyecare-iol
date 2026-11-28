@@ -1,23 +1,38 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import Icon from '@/components/ui/AppIcon';
 import HeroLensQuiz from '@/app/components/HeroLensQuiz';
-import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 import type { LensResult } from '@/lib/lens-quiz-data';
 import { trackEvent } from '@/lib/gtag';
 import { smoothScrollToElement } from '@/lib/ui';
+
+const HeroConsultationForm = dynamic(() => import('@/app/components/HeroConsultationForm'), {
+  loading: () => (
+    <div className="min-h-[360px] flex flex-col items-center justify-center text-center py-10">
+      <div className="w-8 h-8 rounded-full border-2 border-primary/25 border-t-primary animate-spin mb-3" />
+      <p className="text-xs font-semibold text-slate-300">Loading Consultation Form...</p>
+    </div>
+  ),
+});
+
+const preloadHeroConsultationForm = () => {
+  void import('@/app/components/HeroConsultationForm');
+};
 
 type HeroTab = 'quiz' | 'booking';
 
 export default function HeroInteractiveCard() {
   const [activeTab, setActiveTab] = useState<HeroTab>('quiz');
+  const [hasOpenedBooking, setHasOpenedBooking] = useState(false);
   const [matchedLensKey, setMatchedLensKey] = useState<string | null>(null);
   const [matchedAnswers, setMatchedAnswers] = useState<string[]>([]);
   const [quizSummaryNote, setQuizSummaryNote] = useState<string>('');
 
   const switchTab = useCallback((tab: HeroTab, source: string) => {
     setActiveTab(tab);
+    if (tab === 'booking') setHasOpenedBooking(true);
     trackEvent({
       action: 'hero_card_tab_switch',
       category: 'Engagement',
@@ -28,11 +43,13 @@ export default function HeroInteractiveCard() {
   useEffect(() => {
     if (window.location.hash === '#booking') {
       setActiveTab('booking');
+      setHasOpenedBooking(true);
     }
 
     const handleHashChange = () => {
       if (window.location.hash === '#booking') {
         setActiveTab('booking');
+        setHasOpenedBooking(true);
       } else if (window.location.hash === '#hero-quiz' || window.location.hash === '#lens-quiz') {
         setActiveTab('quiz');
       }
@@ -43,6 +60,7 @@ export default function HeroInteractiveCard() {
       if (lensKey) {
         setMatchedLensKey(lensKey);
         setActiveTab('booking');
+        setHasOpenedBooking(true);
       }
     };
 
@@ -50,13 +68,17 @@ export default function HeroInteractiveCard() {
       const tab = (e as CustomEvent).detail as HeroTab;
       if (tab === 'quiz' || tab === 'booking') {
         setActiveTab(tab);
+        if (tab === 'booking') setHasOpenedBooking(true);
       }
     };
+
+    const idlePreloadId = window.setTimeout(preloadHeroConsultationForm, 2000);
 
     window.addEventListener('hashchange', handleHashChange);
     window.addEventListener('select-lens', handleSelectLens);
     window.addEventListener('hero-switch-tab', handleOpenTab);
     return () => {
+      window.clearTimeout(idlePreloadId);
       window.removeEventListener('hashchange', handleHashChange);
       window.removeEventListener('select-lens', handleSelectLens);
       window.removeEventListener('hero-switch-tab', handleOpenTab);
@@ -68,6 +90,7 @@ export default function HeroInteractiveCard() {
     setMatchedAnswers(answers);
     setQuizSummaryNote(`Hero Quiz Match: ${lens.name} (${answers.join(' → ')})`);
     setActiveTab('booking');
+    setHasOpenedBooking(true);
     requestAnimationFrame(() => {
       const bookingCard = document.getElementById('booking');
       const header =
@@ -139,6 +162,8 @@ export default function HeroInteractiveCard() {
               id="tab-hero-booking"
               aria-selected={activeTab === 'booking'}
               aria-controls="panel-hero-booking"
+              onMouseEnter={preloadHeroConsultationForm}
+              onFocus={preloadHeroConsultationForm}
               onClick={() => switchTab('booking', 'tab_click')}
               className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-200 min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'booking'
@@ -177,12 +202,14 @@ export default function HeroInteractiveCard() {
             aria-labelledby="tab-hero-booking"
             className={activeTab === 'booking' ? 'block' : 'hidden'}
           >
-            <HeroConsultationForm
-              embedded
-              externalLensKey={matchedLensKey}
-              externalQuizNote={quizSummaryNote}
-              matchedAnswers={matchedAnswers}
-            />
+            {(activeTab === 'booking' || hasOpenedBooking) && (
+              <HeroConsultationForm
+                embedded
+                externalLensKey={matchedLensKey}
+                externalQuizNote={quizSummaryNote}
+                matchedAnswers={matchedAnswers}
+              />
+            )}
           </div>
         </div>
       </div>

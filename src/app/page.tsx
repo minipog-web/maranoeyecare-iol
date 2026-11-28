@@ -205,47 +205,25 @@ export default function HomePage() {
         <Header />
         <HeroSection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <TrustSection />
-        </div>
-        <div className="optimize-offscreen">
-          <CertificationLogos />
-        </div>
-        <div className="optimize-offscreen">
-          <TestimonialsSection />
-        </div>
+        <TrustSection />
+        <CertificationLogos />
+        <TestimonialsSection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <CataractEducationTeaserSection />
-        </div>
+        <CataractEducationTeaserSection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <InteractiveMediaHubSection />
-        </div>
+        <InteractiveMediaHubSection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <LensarAllySection />
-        </div>
+        <LensarAllySection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <RecoveryTimelineSection />
-        </div>
+        <RecoveryTimelineSection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <CandidacySection />
-        </div>
+        <CandidacySection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <InsuranceCostSection />
-        </div>
+        <InsuranceCostSection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <FAQSection />
-        </div>
+        <FAQSection />
         <hr className="section-divider" />
-        <div className="optimize-offscreen">
-          <BookingSection sectionId="bottom-booking" />
-        </div>
+        <BookingSection sectionId="bottom-booking" />
         <StickyCTABar />
         <Footer />
       </main>

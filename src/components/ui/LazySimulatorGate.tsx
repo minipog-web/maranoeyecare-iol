@@ -48,36 +48,30 @@ export default function LazySimulatorGate({
   useEffect(() => {
     if (isActivated || !loadOnScroll) return;
 
-    let observer: IntersectionObserver | null = null;
-    // Allow above-the-fold & preceding dynamic sections to settle before observing
-    // so below-the-fold WebGL chunks never false-trigger on initial page paint.
-    const timerId = window.setTimeout(() => {
-      const el = containerRef.current;
-      if (!el) return;
+    const el = containerRef.current;
+    if (!el) return;
 
-      if (typeof IntersectionObserver === 'undefined') {
-        setIsActivated(true);
-        onActivateRef.current?.('scroll');
-        return;
-      }
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsActivated(true);
+      onActivateRef.current?.('scroll');
+      return;
+    }
 
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            setIsActivated(true);
-            onActivateRef.current?.('scroll');
-            observer?.disconnect();
-          }
-        },
-        { rootMargin, threshold: 0.05 }
-      );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsActivated(true);
+          onActivateRef.current?.('scroll');
+          observer.disconnect();
+        }
+      },
+      { rootMargin, threshold: 0.05 }
+    );
 
-      observer.observe(el);
-    }, 180);
+    observer.observe(el);
 
     return () => {
-      window.clearTimeout(timerId);
-      observer?.disconnect();
+      observer.disconnect();
     };
   }, [isActivated, loadOnScroll, rootMargin]);
 

@@ -428,7 +428,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         {/* Google Consent Mode v2 & Google Tag Manager */}
-        <Script id="google-consent-mode" strategy="beforeInteractive">
+        <Script id="google-consent-mode" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
@@ -450,9 +450,9 @@ gtag('consent', 'default', {
         {/* Google tag (gtag.js) - GA4 & Google Ads with Enhanced Conversions */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="gtag-init" strategy="afterInteractive">
+        <Script id="gtag-init" strategy="lazyOnload">
           {`window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
 window.gtag('js', new Date());
@@ -475,7 +475,7 @@ window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', { allow_enhanced_conversions
         {/* End Google tag (gtag.js) */}
 
         {/* Google Tag Manager */}
-        <Script id="gtm-script" strategy="afterInteractive">
+        <Script id="gtm-script" strategy="lazyOnload">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -503,12 +503,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         {/* End Google Tag Manager (noscript) */}
 
-        {/* Subtle Tactile Film-Grain Overlay Layer (desktop-only to prevent mobile GPU compositing churn) */}
-        <div
-          className="hidden md:block film-grain-overlay pointer-events-none fixed inset-0 z-50 opacity-[0.025] select-none"
-          aria-hidden="true"
-        />
-
         <AnalyticsTracker />
         <HashScrollHandler />
         {children}
@@ -516,7 +510,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <Script
           id="callrail-swap"
           src="https://cdn.callrail.com/companies/570973368/3348eb3c5c72e54f1c23/12/swap.js"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       </body>
     </html>

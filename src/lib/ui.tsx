@@ -316,8 +316,8 @@ export function smoothScrollToElement(targetId: string, customOffset?: number) {
     scrollToTarget();
   }
 
-  // Re-align after lazy sections or intermediate `content-visibility: auto` sections expand
-  [380, 850].forEach((delay) => {
+  // Re-align only when switching hero tabs or activating a lazy-loaded simulator
+  if (triggersTabSwitch || triggersLazyMount) {
     const id = window.setTimeout(() => {
       if (cancelled) return;
       const targetTop = computeTargetScrollTop();
@@ -327,9 +327,9 @@ export function smoothScrollToElement(targetId: string, customOffset?: number) {
           behavior,
         });
       }
-    }, delay);
+    }, 380);
     timerIds.push(id);
-  });
+  }
 
   const cleanupId = window.setTimeout(() => {
     cleanupListeners();

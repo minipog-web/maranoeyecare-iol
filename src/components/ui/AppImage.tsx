@@ -30,45 +30,36 @@ const AppImage = memo(function AppImage({
   transparent = false,
   ...props
 }: AppImageProps) {
-  const [imageSrc, setImageSrc] = useState(src);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const effectiveSrc = failedSrc === src ? fallbackSrc : src;
 
   const isExternalUrl = useMemo(
-    () => typeof imageSrc === 'string' && imageSrc.startsWith('http'),
-    [imageSrc]
+    () => typeof effectiveSrc === 'string' && effectiveSrc.startsWith('http'),
+    [effectiveSrc]
   );
   const resolvedUnoptimized = unoptimized || isExternalUrl;
 
   const handleError = useCallback(() => {
-    if (!hasError && imageSrc !== fallbackSrc) {
-      setImageSrc(fallbackSrc);
-      setHasError(true);
+    if (failedSrc !== src && src !== fallbackSrc) {
+      setFailedSrc(src);
     }
-    setIsLoading(false);
-  }, [hasError, imageSrc, fallbackSrc]);
-
-  const handleLoad = useCallback(() => {
-    setIsLoading(false);
-    setHasError(false);
-  }, []);
+  }, [failedSrc, src, fallbackSrc]);
 
   const imageClassName = useMemo(() => {
     const classes = [className];
-    if (isLoading && !transparent) classes.push('bg-[#11141d]/80 animate-pulse');
+    if (!transparent) classes.push('bg-[#11141d]/40');
     if (onClick) classes.push('cursor-pointer hover:opacity-90 transition-opacity duration-200');
     return classes.filter(Boolean).join(' ');
-  }, [className, isLoading, onClick, transparent]);
+  }, [className, onClick, transparent]);
 
   const imageProps = useMemo(() => {
     const baseProps: Omit<ImageProps, 'alt'> = {
-      src: imageSrc,
+      src: effectiveSrc,
       className: imageClassName,
       quality,
       placeholder,
       unoptimized: resolvedUnoptimized,
       onError: handleError,
-      onLoad: handleLoad,
       onClick,
     };
 
@@ -84,7 +75,7 @@ const AppImage = memo(function AppImage({
 
     return baseProps;
   }, [
-    imageSrc,
+    effectiveSrc,
     imageClassName,
     quality,
     placeholder,
@@ -93,7 +84,6 @@ const AppImage = memo(function AppImage({
     priority,
     loading,
     handleError,
-    handleLoad,
     onClick,
   ]);
 
@@ -105,7 +95,7 @@ const AppImage = memo(function AppImage({
           {...imageProps}
           fill
           sizes={sizes || '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'}
-          style={{ objectFit: 'cover' }}
+          style={{ objectFit: className.includes('object-contain') ? 'contain' : 'cover' }}
           {...props}
         />
       </div>

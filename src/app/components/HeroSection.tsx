@@ -205,15 +205,16 @@ export default function HeroSection({
               </a>
             </div>
 
-            {/* Executive Surgeon Portrait Strip + Direct Concierge Call Pill */}
-            <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-white/[0.08] w-full max-w-2xl">
-              <div className="flex items-center gap-3">
+            {/* Executive Surgeon Portrait Strip + Direct Surgical Concierge Call Plaque */}
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-start xl:items-center gap-3.5 sm:gap-4 pt-3.5 border-t border-white/[0.08] w-full max-w-2xl">
+              <div className="flex items-center gap-3 shrink-0">
                 <div className="flex -space-x-2.5 shrink-0">
                   <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-primary/80 shadow-[0_0_16px_rgba(197,160,89,0.3)] bg-slate-900">
                     <AppImage
                       src="/assets/images/Marano-1777328574709.jpg"
                       alt="Dr. Matthew Marano Jr., MD"
                       fill
+                      priority
                       sizes="44px"
                       className="object-cover object-top"
                     />
@@ -223,6 +224,7 @@ export default function HeroSection({
                       src="/assets/images/Raouf.jpg"
                       alt="Dr. Sherief Raouf, MD"
                       fill
+                      priority
                       sizes="44px"
                       className="object-cover object-top"
                     />
@@ -230,26 +232,67 @@ export default function HeroSection({
                 </div>
                 <div className="text-xs leading-snug">
                   <p className="font-bold text-white">Dr. Marano &amp; Dr. Raouf</p>
-                  <p className="text-slate-300/90">10-Min Bladeless LENSAR® Laser</p>
+                  <p className="text-slate-300/95">10-Min Bladeless LENSAR® Laser</p>
                 </div>
               </div>
 
-              <span className="hidden sm:block h-8 w-[1px] bg-white/10" aria-hidden="true" />
+              <span
+                className="hidden sm:block lg:hidden xl:block h-9 w-[1px] bg-gradient-to-b from-transparent via-primary/35 to-transparent shrink-0"
+                aria-hidden="true"
+              />
 
               <a
                 href="tel:9733220100"
                 suppressHydrationWarning
-                onClick={() => trackPhoneClick('Hero Secondary Call', '(973) 322-0100')}
-                className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-full bg-white/[0.05] hover:bg-primary/15 border border-primary/40 hover:border-primary/70 text-slate-100 hover:text-white font-semibold text-sm transition-all active:scale-[0.98] min-h-[46px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                aria-label="Call Marano Eye Care Surgical Concierge at (973) 322-0100"
+                onClick={(e) => {
+                  const rawHref = e.currentTarget.getAttribute('href') || 'tel:9733220100';
+                  const dialed = rawHref.replace(/^tel:/i, '').trim() || '(973) 322-0100';
+                  trackPhoneClick(
+                    'Hero Secondary Call',
+                    dialed === '9733220100' ? '(973) 322-0100' : dialed
+                  );
+                }}
+                className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-3 pl-2 pr-4 py-2 rounded-full bg-gradient-to-b from-[#171c2b]/95 via-[#101420]/95 to-[#0a0d15] hover:from-[#1d2437] hover:via-[#141a29] hover:to-[#0d111c] border border-white/[0.13] border-t-primary/50 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,243,214,0.22),inset_0_-1px_0_rgba(0,0,0,0.6),0_10px_26px_-6px_rgba(0,0,0,0.68)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.38),0_14px_32px_-6px_rgba(0,0,0,0.82),0_0_26px_rgba(197,160,89,0.2)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] min-h-[52px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
               >
-                <span className="w-7 h-7 rounded-full bg-primary/20 border border-primary/45 flex items-center justify-center shrink-0">
-                  <Icon name="PhoneIcon" size={13} className="text-primary" />
+                {/* Specular champagne top catchlight */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 inset-x-5 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/60 to-transparent"
+                />
+
+                <span className="flex items-center gap-3 min-w-0">
+                  {/* Sculpted Bronze-to-Gold Medallion */}
+                  <span className="relative flex items-center justify-center w-9 h-9 rounded-full shrink-0 bg-gradient-to-b from-[#262015] via-[#181510] to-[#0f0d0a] border border-primary/55 shadow-[inset_0_1px_0_rgba(255,238,195,0.32),0_3px_10px_rgba(0,0,0,0.55)] group-hover:from-[#f6dc99] group-hover:via-primary group-hover:to-[#ad7d24] group-hover:border-[#ffe8b3] group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_0_16px_rgba(197,160,89,0.45)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    <Icon
+                      name="PhoneIcon"
+                      variant="solid"
+                      size={15}
+                      className="text-[#F6E6C4] group-hover:text-[#070910] transition-colors duration-300"
+                    />
+                  </span>
+
+                  {/* Two-Tier Executive Concierge Lockup */}
+                  <span className="flex flex-col items-start text-left leading-none min-w-0">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5E4C3] mb-1">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Surgical Concierge</span>
+                    </span>
+                    <strong className="text-sm sm:text-[15px] font-bold tracking-[0.025em] tabular-nums text-white group-hover:text-[#FFF8E7] transition-colors">
+                      <span suppressHydrationWarning>(973) 322-0100</span>
+                    </strong>
+                  </span>
                 </span>
-                <span>
-                  <span className="text-slate-300 font-medium mr-1">Call Desk:</span>
-                  <strong className="text-white tracking-wide">
-                    <span suppressHydrationWarning>(973) 322-0100</span>
-                  </strong>
+
+                {/* Subtle Directional Action Cue */}
+                <span
+                  aria-hidden="true"
+                  className="flex items-center justify-center pl-1 text-primary/80 group-hover:text-[#F6E6C4] group-hover:translate-x-0.5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] shrink-0"
+                >
+                  <Icon name="ChevronRightIcon" size={14} />
                 </span>
               </a>
             </div>

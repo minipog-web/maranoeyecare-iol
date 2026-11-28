@@ -1,14 +1,175 @@
 'use client';
 
 import React from 'react';
-import * as HeroIcons from '@heroicons/react/24/outline';
-import * as HeroIconsSolid from '@heroicons/react/24/solid';
-import { QuestionMarkCircleIcon } from '@heroicons/react/24/outline';
+import {
+  AcademicCapIcon,
+  AdjustmentsHorizontalIcon,
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowPathIcon,
+  ArrowRightIcon,
+  BanknotesIcon,
+  Bars3Icon,
+  BeakerIcon,
+  BoltIcon,
+  BookOpenIcon,
+  BriefcaseIcon,
+  BuildingOfficeIcon,
+  CalendarDaysIcon,
+  ChatBubbleBottomCenterTextIcon,
+  ChatBubbleLeftRightIcon,
+  CheckBadgeIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  ClipboardDocumentCheckIcon,
+  ClipboardDocumentListIcon,
+  ClockIcon,
+  ComputerDesktopIcon,
+  CreditCardIcon,
+  CursorArrowRaysIcon,
+  DevicePhoneMobileIcon,
+  DocumentCheckIcon,
+  DocumentTextIcon,
+  ExclamationCircleIcon,
+  ExclamationTriangleIcon,
+  EyeDropperIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  HandRaisedIcon,
+  HeartIcon,
+  HomeIcon,
+  InformationCircleIcon,
+  LockClosedIcon,
+  MagnifyingGlassIcon,
+  MapPinIcon,
+  MoonIcon,
+  PauseIcon,
+  PhoneIcon,
+  PlayIcon,
+  PlusCircleIcon,
+  QuestionMarkCircleIcon,
+  ScaleIcon,
+  ShieldCheckIcon,
+  ShieldExclamationIcon,
+  SparklesIcon,
+  StarIcon,
+  SunIcon,
+  TagIcon,
+  TrophyIcon,
+  UserCircleIcon,
+  UserGroupIcon,
+  UserIcon,
+  XCircleIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline';
+import {
+  AcademicCapIcon as AcademicCapSolid,
+  CheckBadgeIcon as CheckBadgeSolid,
+  CheckCircleIcon as CheckCircleSolid,
+  ExclamationTriangleIcon as ExclamationTriangleSolid,
+  InformationCircleIcon as InformationCircleSolid,
+  MoonIcon as MoonSolid,
+  PhoneIcon as PhoneSolid,
+  PlayIcon as PlaySolid,
+  ShieldCheckIcon as ShieldCheckSolid,
+  SparklesIcon as SparklesSolid,
+  StarIcon as StarSolid,
+  SunIcon as SunSolid,
+  UserIcon as UserSolid,
+} from '@heroicons/react/24/solid';
+
+type IconComponentType = React.ComponentType<React.SVGProps<SVGSVGElement>>;
+
+const OUTLINE_ICONS: Record<string, IconComponentType> = {
+  AcademicCapIcon,
+  AdjustmentsHorizontalIcon,
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowPathIcon,
+  ArrowRightIcon,
+  BanknotesIcon,
+  Bars3Icon,
+  BeakerIcon,
+  BoltIcon,
+  BookOpenIcon,
+  BriefcaseIcon,
+  BuildingOfficeIcon,
+  CalendarDaysIcon,
+  ChatBubbleBottomCenterTextIcon,
+  ChatBubbleLeftRightIcon,
+  CheckBadgeIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  ClipboardDocumentCheckIcon,
+  ClipboardDocumentListIcon,
+  ClockIcon,
+  ComputerDesktopIcon,
+  CreditCardIcon,
+  CursorArrowRaysIcon,
+  DevicePhoneMobileIcon,
+  DocumentCheckIcon,
+  DocumentTextIcon,
+  ExclamationCircleIcon,
+  ExclamationTriangleIcon,
+  EyeDropperIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  HandRaisedIcon,
+  HeartIcon,
+  HomeIcon,
+  InformationCircleIcon,
+  LockClosedIcon,
+  MagnifyingGlassIcon,
+  MapPinIcon,
+  MoonIcon,
+  PauseIcon,
+  PhoneIcon,
+  PlayIcon,
+  PlusCircleIcon,
+  QuestionMarkCircleIcon,
+  ScaleIcon,
+  ShieldCheckIcon,
+  ShieldExclamationIcon,
+  SparklesIcon,
+  StarIcon,
+  SunIcon,
+  TagIcon,
+  TrophyIcon,
+  UserCircleIcon,
+  UserGroupIcon,
+  UserIcon,
+  XCircleIcon,
+  XMarkIcon,
+};
+
+const SOLID_ICONS: Record<string, IconComponentType> = {
+  AcademicCapIcon: AcademicCapSolid,
+  CheckBadgeIcon: CheckBadgeSolid,
+  CheckCircleIcon: CheckCircleSolid,
+  ExclamationTriangleIcon: ExclamationTriangleSolid,
+  InformationCircleIcon: InformationCircleSolid,
+  MoonIcon: MoonSolid,
+  PhoneIcon: PhoneSolid,
+  PlayIcon: PlaySolid,
+  ShieldCheckIcon: ShieldCheckSolid,
+  SparklesIcon: SparklesSolid,
+  StarIcon: StarSolid,
+  SunIcon: SunSolid,
+  UserIcon: UserSolid,
+};
 
 type IconVariant = 'outline' | 'solid';
 
 interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'onClick'> {
-  name: string; // Changed to string to accept dynamic values
+  name: string;
   variant?: IconVariant;
   size?: number;
   className?: string;
@@ -50,10 +211,8 @@ function Icon({
     );
   }
 
-  const iconSet = variant === 'solid' ? HeroIconsSolid : HeroIcons;
-  const IconComponent = iconSet[name as keyof typeof iconSet] as React.ComponentType<
-    React.SVGProps<SVGSVGElement>
-  >;
+  const IconComponent =
+    (variant === 'solid' ? SOLID_ICONS[name] : undefined) || OUTLINE_ICONS[name];
 
   if (!IconComponent) {
     return (

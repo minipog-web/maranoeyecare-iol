@@ -356,7 +356,7 @@ export default function CataractEducationClient() {
         {/* 3D Anatomical Time-Lapse Viewer */}
         <div className="max-w-5xl mx-auto mb-10">
           <LazySimulatorGate
-            rootMargin="120px"
+            rootMargin="400px"
             forceActivate={force3DActivate}
             placeholder={<Cataract3DPreviewPlaceholder variant="full" />}
             render={() => (

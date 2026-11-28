@@ -261,7 +261,7 @@ export default function InteractiveMediaHubSection() {
         {/* Lazy-Loaded Interactive Day & Night Vision Simulator */}
         <div className="rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0a0c13]">
           <LazySimulatorGate
-            rootMargin="120px"
+            rootMargin="500px"
             forceActivate={forceSimulatorActivate}
             placeholder={<VisionSimulatorPreviewPlaceholder />}
             render={() => <LensVisionComparisonSection />}

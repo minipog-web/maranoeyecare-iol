@@ -17,6 +17,10 @@ const CataractLandingHook3D = dynamic(
   }
 );
 
+const preloadCataract3D = () => {
+  void import('@/components/cataract-3d/CataractLandingHook3D');
+};
+
 const STAGE_PILLS = [
   { idx: 0, code: '01', label: 'Clear Lens' },
   { idx: 1, code: '02', label: 'Early Glare' },
@@ -87,7 +91,12 @@ export default function CataractEducationTeaserSection() {
                   </p>
 
                   {/* Interactive 5-Stage Synced Control Pills */}
-                  <div ref={stagePillsRef} className="mt-5">
+                  <div
+                    ref={stagePillsRef}
+                    onMouseEnter={preloadCataract3D}
+                    onTouchStart={preloadCataract3D}
+                    className="mt-5"
+                  >
                     <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-300 mb-2">
                       Tap Any Stage to Inspect the 3D Eye Model:
                     </p>
@@ -173,12 +182,15 @@ export default function CataractEducationTeaserSection() {
                 </div>
               </div>
 
-              {/* Right Column: Deferred Lazy-Loaded 3D Anatomical Cataract Simulator */}
+              {/* Right Column: Deferred Click-Activated 3D Anatomical Cataract Simulator */}
               <div
                 ref={viewerColRef}
+                onMouseEnter={preloadCataract3D}
+                onTouchStart={preloadCataract3D}
                 className="lg:col-span-6 w-full min-h-[360px] sm:min-h-[360px] lg:min-h-[385px]"
               >
                 <LazySimulatorGate
+                  loadOnScroll={false}
                   rootMargin="120px"
                   forceActivate={userRequested3D}
                   placeholder={<Cataract3DPreviewPlaceholder variant="teaser" />}

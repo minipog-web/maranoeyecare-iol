@@ -598,11 +598,9 @@ h3 .font-display strong {
   transition-timing-function: var(--ease-spring);
 }
 
-/* Rendering performance containment for off-screen sections */
+/* Static layout stability (content-visibility: auto removed to prevent mid-scroll height jumps) */
 .content-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 800px;
-  contain-intrinsic-size: auto 800px;
+  contain: layout style;
 }
 
 /* ── Card glows ── */
@@ -1572,9 +1570,7 @@ textarea:focus {
 }
 
 .optimize-offscreen {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
-  contain-intrinsic-size: auto 700px;
+  contain: layout style;
 }
 
 /* ── Luxury Editorial & Anti-AI Aesthetic Enhancements ── */
@@ -1811,30 +1807,7 @@ textarea:focus {
   opacity: 1;
 }
 
-/* 7. Performance: Content-Visibility for Below-The-Fold Sections */
-#cataract-education,
-#comparison,
-#lenses,
-#lensar-ally,
-#recovery,
-#trust,
-#candidacy,
-#testimonials,
-#faq,
-#financing,
-#bottom-booking,
-#locations {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
-  contain-intrinsic-size: auto 700px;
-}
-
-html.force-scroll-layout .optimize-offscreen,
-html.force-scroll-layout .content-auto,
-html.force-scroll-layout section,
-html.force-scroll-layout [id] {
-  content-visibility: visible !important;
-}
+/* 7. Scroll Layout Stability (content-visibility: auto removed to avoid mid-scroll height jumps) */
 
 /* ─────────────────────────────────────────────────────────────
    CHIC ENHANCEMENTS (Nov 2026) - Glassmorphism & Premium Motion
