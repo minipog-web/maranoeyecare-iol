@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/assets/images/vivity_hero.jpg`,
         `${baseUrl}/assets/images/Marano-1777328574709.jpg`,
         `${baseUrl}/assets/images/Raouf.jpg`,
-        `${baseUrl}/assets/images/lensar_ally_screen.jpg`,
+        `${baseUrl}/assets/images/lensar_ally_system.png`,
       ],
     },
     {
@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
-      images: [`${baseUrl}/assets/images/lensar_ally_screen.jpg`],
+      images: [`${baseUrl}/assets/images/vivity_hero.jpg`],
     },
   ];
 }

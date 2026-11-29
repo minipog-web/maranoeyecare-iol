@@ -4,7 +4,12 @@ import React, { useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import styles from './BookingSection.module.css';
 import { trackConsultationBooking, trackPhoneClick } from '@/lib/gtag';
-import { getTrackingParams } from '@/lib/tracking-params';
+import {
+  getNjOfficeStatus,
+  getOfficeContext,
+  getTrackingParams,
+  type NjOfficeStatus,
+} from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
 import { smoothScrollToElement } from '@/lib/ui';
 
@@ -125,18 +130,28 @@ export default function BookingSection({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [quizResult, setQuizResult] = useState<string | null>(preselectedLens || null);
   const [activeOfficeTab, setActiveOfficeTab] = useState(0);
+  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
+    isOpen: true,
+    badgeText: 'Same-Day Callback',
+  });
+  const [officePhone, setOfficePhone] = useState({
+    display: '(973) 322-0100',
+    href: 'tel:9733220100',
+  });
 
   React.useEffect(() => {
-    // Auto-select office if URL has ?loc=livingston|denville|newark from Google Ads
+    // Auto-select office from ?loc= or persisted TrackingParams
     if (typeof window !== 'undefined') {
-      const locParam = new URLSearchParams(window.location.search).get('loc')?.toLowerCase() || '';
-      if (locParam.includes('denville')) {
+      const officeCtx = getOfficeContext();
+      setOfficeStatus(getNjOfficeStatus());
+      setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
+      if (officeCtx.city === 'Denville') {
         setForm((prev) => ({ ...prev, location: locations[1] }));
         setActiveOfficeTab(1);
-      } else if (locParam.includes('newark')) {
+      } else if (officeCtx.city === 'Newark') {
         setForm((prev) => ({ ...prev, location: locations[2] }));
         setActiveOfficeTab(2);
-      } else if (locParam.includes('livingston')) {
+      } else if (officeCtx.city === 'Livingston') {
         setForm((prev) => ({ ...prev, location: locations[0] }));
         setActiveOfficeTab(0);
       }
@@ -315,16 +330,50 @@ export default function BookingSection({
       if (tracking.landing_page) formData.append('landingPage', tracking.landing_page);
       if (tracking.referrer) formData.append('referrer', tracking.referrer);
 
-      const response = await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        signal: controller.signal,
-        body: formData.toString(),
-      });
+      const jsonPayload = {
+        firstName: trimmedForm.firstName,
+        lastName: trimmedForm.lastName,
+        email: trimmedForm.email,
+        phone: trimmedForm.phone,
+        preferredContact: trimmedForm.preferredContact || 'phone',
+        location: trimmedForm.location,
+        lens: trimmedForm.lens || 'Not specified',
+        quizResult: quizResult ? String(quizResult) : undefined,
+        message: trimmedForm.message || undefined,
+        gclid: tracking.gclid,
+        wbraid: tracking.wbraid,
+        gbraid: tracking.gbraid,
+        utmSource: tracking.utm_source,
+        utmMedium: tracking.utm_medium,
+        utmCampaign: tracking.utm_campaign,
+        utmTerm: tracking.utm_term,
+        utmContent: tracking.utm_content,
+        landingPage: tracking.landing_page,
+        referrer: tracking.referrer,
+      };
+
+      const [netlifyRes, apiRes] = await Promise.allSettled([
+        fetch('/__forms.html', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          signal: controller.signal,
+          body: formData.toString(),
+        }),
+        fetch('/api/book-consultation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(jsonPayload),
+        }),
+      ]);
 
       clearTimeout(timeoutId);
 
-      if (response.ok) {
+      const anyOk =
+        (netlifyRes.status === 'fulfilled' && netlifyRes.value.ok) ||
+        (apiRes.status === 'fulfilled' && apiRes.value.ok);
+
+      if (anyOk) {
         setSubmitted(true);
         requestAnimationFrame(() => {
           const sectionEl = document.getElementById(sectionId);
@@ -344,7 +393,7 @@ export default function BookingSection({
         });
       } else {
         setErrorMessage(
-          'We encountered an issue submitting your request. Please review your entries or call us directly at (973) 322-0100.'
+          `We encountered an issue submitting your request. Please review your entries or call us directly at ${officePhone.display}.`
         );
       }
     } catch (error: unknown) {
@@ -353,8 +402,8 @@ export default function BookingSection({
       console.error('Submission error:', error);
       setErrorMessage(
         isAbort
-          ? 'The request timed out. Please check your connection or call us directly at (973) 322-0100.'
-          : 'A network connection issue occurred. Please check your connection or call us directly at (973) 322-0100.'
+          ? `The request timed out. Please check your connection or call us directly at ${officePhone.display}.`
+          : `A network connection issue occurred. Please check your connection or call us directly at ${officePhone.display}.`
       );
     } finally {
       setLoading(false);
@@ -628,6 +677,7 @@ export default function BookingSection({
                     <p className="text-xs text-white/70 mt-1">{offices[activeOfficeTab].address}</p>
                   </div>
                   <a
+                    key={offices[activeOfficeTab].city}
                     href={`tel:${offices[activeOfficeTab].phone.replace(/[^\d]/g, '')}`}
                     suppressHydrationWarning
                     onClick={() =>
@@ -695,19 +745,27 @@ export default function BookingSection({
                   {`You're All Set!`}
                 </h3>
                 <p className="text-muted-foreground leading-relaxed max-w-sm">
-                  {`We have received your request. Our patient care coordinator will call you back the same business day to confirm your preferred office location and time, and answer any initial questions.`}
+                  We have received your request. Our patient care coordinator will call you back{' '}
+                  {officeStatus.isOpen
+                    ? 'the same business day'
+                    : 'first thing next business morning'}{' '}
+                  to confirm your preferred office location and time, and answer any initial
+                  questions.
                 </p>
                 <p className="text-sm text-primary/90 mt-3 font-medium italic max-w-sm">
                   {`Most patients say their only regret is not doing this sooner.`}
                 </p>
                 <a
-                  href="tel:9733220100"
+                  key={`confirm-${officePhone.href}`}
+                  href={officePhone.href}
                   suppressHydrationWarning
-                  onClick={() => trackPhoneClick('Booking Confirmation Screen', '(973) 322-0100')}
+                  onClick={() =>
+                    trackPhoneClick('Booking Confirmation Screen', officePhone.display)
+                  }
                   className="text-sm text-primary mt-6 font-semibold hover:underline touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   Need immediate assistance? Call{' '}
-                  <span suppressHydrationWarning>(973) 322-0100</span>
+                  <span suppressHydrationWarning>{officePhone.display}</span>
                 </a>
               </div>
             ) : (
@@ -734,8 +792,10 @@ export default function BookingSection({
                         </div>
                       </div>
                       <a
-                        href="tel:9733220100"
-                        onClick={() => trackPhoneClick('Booking Error Banner', '(973) 322-0100')}
+                        key={`err-${officePhone.href}`}
+                        href={officePhone.href}
+                        suppressHydrationWarning
+                        onClick={() => trackPhoneClick('Booking Error Banner', officePhone.display)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-xs font-bold text-red-200 border border-red-500/30 shrink-0 whitespace-nowrap transition-colors touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:outline-none"
                       >
                         <Icon name="PhoneIcon" size={13} />
@@ -749,9 +809,19 @@ export default function BookingSection({
                     >
                       Request Your Cataract Evaluation
                     </h3>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-full whitespace-nowrap shrink-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Same-Day Callback
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap shrink-0 border ${
+                        officeStatus.isOpen
+                          ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25'
+                          : 'text-[#F5E4C3] bg-primary/15 border-primary/35'
+                      }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          officeStatus.isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-primary'
+                        }`}
+                      />
+                      {officeStatus.badgeText}
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
@@ -1001,11 +1071,12 @@ export default function BookingSection({
                       className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3"
                     >
                       {[
-                        { label: 'Livingston', sub: 'Essex County', value: locations[0] },
-                        { label: 'Denville', sub: 'Morris County', value: locations[1] },
-                        { label: 'Newark', sub: 'Essex County', value: locations[2] },
+                        { label: 'Livingston', sub: 'Essex County', value: locations[0], idx: 0 },
+                        { label: 'Denville', sub: 'Morris County', value: locations[1], idx: 1 },
+                        { label: 'Newark', sub: 'Essex County', value: locations[2], idx: 2 },
                       ].map((loc) => {
                         const isSelected = form.location === loc.value;
+                        const matchedOffice = offices[loc.idx];
                         return (
                           <button
                             key={loc.value}
@@ -1014,6 +1085,12 @@ export default function BookingSection({
                             aria-checked={isSelected}
                             onClick={() => {
                               setForm((prev) => ({ ...prev, location: loc.value }));
+                              if (matchedOffice) {
+                                setOfficePhone({
+                                  display: matchedOffice.phone,
+                                  href: `tel:${matchedOffice.phone.replace(/[^\d]/g, '')}`,
+                                });
+                              }
                               if (errors.location) {
                                 setErrors((prev) => ({ ...prev, location: '' }));
                               }
@@ -1232,14 +1309,17 @@ export default function BookingSection({
                       Prefer to schedule by phone right now?
                     </span>
                     <a
-                      href="tel:9733220100"
+                      key={`form-direct-${officePhone.href}`}
+                      href={officePhone.href}
                       suppressHydrationWarning
-                      onClick={() => trackPhoneClick('Booking Form Direct Call', '(973) 322-0100')}
+                      onClick={() =>
+                        trackPhoneClick('Booking Form Direct Call', officePhone.display)
+                      }
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-colors min-h-[44px] whitespace-nowrap touch-manipulation"
                     >
                       <Icon name="PhoneIcon" size={14} className="shrink-0" />
                       <span>
-                        Call <span suppressHydrationWarning>(973) 322-0100</span>
+                        Call <span suppressHydrationWarning>{officePhone.display}</span>
                       </span>
                     </a>
                   </div>

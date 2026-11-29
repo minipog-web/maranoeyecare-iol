@@ -26,11 +26,16 @@ function buildConsultationEmailHtml(s: ConsultationBooking): string {
     gbraid: s.gbraid ? escapeHtml(s.gbraid) : undefined,
     utmSource: s.utmSource ? escapeHtml(s.utmSource) : undefined,
     utmCampaign: s.utmCampaign ? escapeHtml(s.utmCampaign) : undefined,
+    utmTerm: s.utmTerm ? escapeHtml(s.utmTerm) : undefined,
+    utmContent: s.utmContent ? escapeHtml(s.utmContent) : undefined,
+    landingPage: s.landingPage ? escapeHtml(s.landingPage) : undefined,
   };
 
+  const fullNameDisplay = [safe.firstName, safe.lastName].filter(Boolean).join(' ');
+
   const patientRows = `
-    <p style="margin:4px 0;"><strong>Name:</strong> ${safe.firstName} ${safe.lastName}</p>
-    <p style="margin:4px 0;"><strong>Email:</strong> ${safe.email}</p>
+    <p style="margin:4px 0;"><strong>Name:</strong> ${fullNameDisplay}</p>
+    <p style="margin:4px 0;"><strong>Email:</strong> ${safe.email || 'Not provided (Phone/Text callback requested)'}</p>
     <p style="margin:4px 0;"><strong>Phone:</strong> ${safe.phone}</p>
     <p style="margin:4px 0;"><strong>Preferred Contact Method:</strong> ${safe.preferredContact || 'Not specified'}</p>
     <p style="margin:4px 0;"><strong>Preferred Location:</strong> ${safe.location}</p>
@@ -47,6 +52,9 @@ function buildConsultationEmailHtml(s: ConsultationBooking): string {
     <p style="margin:4px 0;"><strong>Google Click ID (GCLID):</strong> ${safe.gclid || safe.wbraid || safe.gbraid || 'Direct / Organic (None)'}</p>
     ${safe.utmSource ? `<p style="margin:4px 0;"><strong>UTM Source:</strong> ${safe.utmSource}</p>` : ''}
     ${safe.utmCampaign ? `<p style="margin:4px 0;"><strong>UTM Campaign:</strong> ${safe.utmCampaign}</p>` : ''}
+    ${safe.utmTerm ? `<p style="margin:4px 0;"><strong>Search Keyword (utm_term):</strong> ${safe.utmTerm}</p>` : ''}
+    ${safe.utmContent ? `<p style="margin:4px 0;"><strong>Ad Group / Content:</strong> ${safe.utmContent}</p>` : ''}
+    ${safe.landingPage ? `<p style="margin:4px 0;"><strong>Landing Page:</strong> ${safe.landingPage}</p>` : ''}
   `;
 
   return `
@@ -122,7 +130,7 @@ export async function sendNotificationEmail(payload: {
         { email: 'staff@mec1.net', name: 'Marano Eye Care Staff' },
         { email: 'adam.pogash@mec1.net', name: 'Adam Pogash' },
       ],
-      replyTo: payload.replyTo,
+      ...(payload.replyTo ? { replyTo: payload.replyTo } : {}),
       subject: payload.subject,
       htmlContent: payload.htmlContent,
     }),
@@ -141,11 +149,12 @@ export async function sendNotificationEmail(payload: {
 
 export async function sendConsultationNotification(booking: ConsultationBooking) {
   const htmlContent = buildConsultationEmailHtml(booking);
-  const fullName = `${booking.firstName.trim()} ${booking.lastName.trim()}`;
+  const fullName = [booking.firstName.trim(), booking.lastName.trim()].filter(Boolean).join(' ');
+  const trimmedEmail = booking.email ? booking.email.trim() : '';
   return sendNotificationEmail({
     subject: `New Consultation Request: ${fullName}`,
     htmlContent,
-    replyTo: { email: booking.email.trim(), name: fullName },
+    replyTo: trimmedEmail ? { email: trimmedEmail, name: fullName } : undefined,
   });
 }
 

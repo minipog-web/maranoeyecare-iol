@@ -204,134 +204,63 @@ export default function LensarAllySection() {
             </div>
           </div>
 
-          {/* Right: Premium clinical preview */}
+          {/* Right: Authentic LENSAR ALLY Hardware Showcase Vitrine */}
           <div className="lg:col-span-5 relative flex justify-center">
-            <div className="relative w-full max-w-[400px] aspect-square rounded-3xl border border-white/[0.08] bg-[#13151b] p-3 overflow-hidden shadow-2xl">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/[0.05] bg-black/60 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
-                <AppImage
-                  src="/assets/images/lensar_ally_screen.jpg"
-                  alt="LENSAR ALLY advanced 3D biometric eye scan and laser calibration interface"
-                  fill
-                  className="object-cover opacity-90 transition-all duration-700 hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 100vw, 360px"
+            <div className="relative w-full max-w-[430px] rounded-[36px] p-2.5 bg-gradient-to-b from-white/[0.1] via-primary/[0.12] to-white/[0.03] border border-white/[0.12] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)] group">
+              <div className="relative aspect-[4/5] sm:aspect-square w-full rounded-[28px] overflow-hidden bg-gradient-to-b from-[#151b29] via-[#0e121d] to-[#080a10] border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,244,218,0.16)]">
+                {/* Specular top catchlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/55 to-transparent z-20"
                 />
 
-                {/* Biometric Laser-Guided Scanning Overlay */}
-                <div className="absolute inset-0 z-10 pointer-events-none select-none">
-                  {/* Rotating Outer Target Ticks */}
-                  <svg
-                    className="absolute inset-0 w-full h-full text-primary/30 animate-biometric-rotate"
-                    viewBox="0 0 100 100"
-                  >
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="44"
-                      stroke="currentColor"
-                      strokeWidth="0.5"
-                      strokeDasharray="2 12"
-                      fill="none"
-                    />
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="32"
-                      stroke="currentColor"
-                      strokeWidth="0.5"
-                      strokeDasharray="1 8"
-                      fill="none"
-                    />
-                  </svg>
+                {/* Soft studio radial illumination behind transparent ALLY console */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 50% 44%, rgba(226,232,240,0.16) 0%, rgba(197,160,89,0.09) 42%, transparent 72%)',
+                  }}
+                />
 
-                  {/* Pulsing Capture Reticle */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-40 h-40 sm:w-48 sm:h-48 animate-biometric-pulse">
-                      <svg className="w-full h-full text-primary/60" viewBox="0 0 100 100">
-                        {/* Corner crop marks */}
-                        <path
-                          d="M 10 30 L 10 10 L 30 10"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1"
-                        />
-                        <path
-                          d="M 70 10 L 90 10 L 90 30"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1"
-                        />
-                        <path
-                          d="M 10 70 L 10 90 L 30 90"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1"
-                        />
-                        <path
-                          d="M 70 90 L 90 90 L 90 70"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1"
-                        />
-                        {/* Inner target crosshair */}
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="8"
-                          stroke="currentColor"
-                          strokeWidth="0.75"
-                          fill="none"
-                          strokeDasharray="2 2"
-                        />
-                        <line
-                          x1="50"
-                          y1="25"
-                          x2="50"
-                          y2="40"
-                          stroke="currentColor"
-                          strokeWidth="0.75"
-                        />
-                        <line
-                          x1="50"
-                          y1="60"
-                          x2="50"
-                          y2="75"
-                          stroke="currentColor"
-                          strokeWidth="0.75"
-                        />
-                        <line
-                          x1="25"
-                          y1="50"
-                          x2="40"
-                          y2="50"
-                          stroke="currentColor"
-                          strokeWidth="0.75"
-                        />
-                        <line
-                          x1="60"
-                          y1="50"
-                          x2="75"
-                          y2="50"
-                          stroke="currentColor"
-                          strokeWidth="0.75"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Horizontal Scan Line Sweep */}
-                  <div className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/80 to-transparent shadow-[0_0_10px_var(--primary)] animate-biometric-scan" />
-
-                  {/* Subtle Tech Coordinates Overlay */}
-                  <div className="absolute bottom-3 left-3 font-mono text-[8px] text-primary/70 tracking-wider">
-                    SYS.ACTIVE // TRK: 509.2
-                  </div>
-                  <div className="absolute top-3 right-3 font-mono text-[8px] text-primary/70 tracking-wider">
-                    CAL.LOCK: OK
-                  </div>
+                {/* Top Clinical Hardware Status Pill */}
+                <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#090c14]/90 border border-primary/35 shadow-lg">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#F5E4C3]">
+                    FDA-Cleared Robotic FLACS
+                  </span>
                 </div>
 
-                {/* Subtle inner glass highlight */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] via-transparent to-transparent pointer-events-none" />
+                {/* Official LENSAR ALLY System Studio Cutout */}
+                <AppImage
+                  src="/assets/images/lensar_ally_system.png"
+                  alt="LENSAR ALLY Adaptive Cataract Treatment System robotic femtosecond laser console"
+                  fill
+                  transparent
+                  sizes="(max-width: 640px) 88vw, 400px"
+                  className="object-contain p-5 pt-14 pb-20 sm:p-7 sm:pt-14 sm:pb-20 relative z-10 drop-shadow-[0_22px_36px_rgba(0,0,0,0.75)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                />
+
+                {/* Bottom Architectural Hardware Plaque */}
+                <div className="absolute inset-x-3.5 bottom-3.5 z-20 rounded-2xl bg-[#090c14]/92 border border-white/[0.1] px-4 py-3 shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-[13px] font-bold text-white truncate">
+                        LENSAR ALLY® Adaptive Laser System
+                      </p>
+                      <p className="text-[11px] text-slate-300 truncate mt-0.5">
+                        Dual-Pulse Femtosecond · Ridgedale Surgery Center, NJ
+                      </p>
+                    </div>
+                    <span className="w-7 h-7 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center shrink-0">
+                      <Icon name="ShieldCheckIcon" size={14} className="text-primary" />
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

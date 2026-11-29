@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 import { resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 export default function StickyCTABar() {
@@ -12,8 +13,17 @@ export default function StickyCTABar() {
   const desktopPhoneLinkRef = useRef<HTMLAnchorElement>(null);
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [office, setOffice] = useState<OfficeContext>({
+    city: null,
+    phoneDisplay: '(973) 322-0100',
+    phoneHref: 'tel:9733220100',
+    conciergeLabel: 'Surgical Concierge',
+    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    isPaid: false,
+  });
 
   useEffect(() => {
+    setOffice(getOfficeContext());
     const observedElements = new Set<Element>();
     const intersectingElements = new Set<Element>();
     let isAtBookingOrFooter = false;
@@ -211,17 +221,17 @@ export default function StickyCTABar() {
             {/* Explicit Mobile Call CTA */}
             <a
               ref={phoneLinkRef}
-              href="tel:9733220100"
+              href={office.phoneHref}
               suppressHydrationWarning
               tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
               className="flex-1 flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2.5 min-h-[48px] rounded-full border-2 border-primary bg-[#161a24] text-white hover:bg-[#1f2533] text-xs xs:text-sm font-bold text-center leading-tight transition-all active:scale-[0.98] touch-manipulation shadow-[0_2px_12px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              aria-label="Call Marano Eye Care (973) 322-0100"
+              aria-label={`Call Marano Eye Care ${office.phoneDisplay}`}
             >
               <Icon name="PhoneIcon" size={16} className="text-primary shrink-0" />
               <span>Call Now</span>
               <span className="sr-only" suppressHydrationWarning>
-                (973) 322-0100
+                {office.phoneDisplay}
               </span>
             </a>
 
@@ -282,7 +292,8 @@ export default function StickyCTABar() {
                 <span className="text-primary">$0 Toric Astigmatism Upgrade</span>
               </p>
               <p className="text-xs text-muted-foreground truncate">
-                4.9★ (650+ NJ Reviews) · Livingston, Denville &amp; Newark · Medicare Accepted
+                4.9★ (650+ NJ Reviews) · {office.heroLocationText.replace(', NJ', '')} · Medicare
+                Accepted
               </p>
             </div>
           </div>
@@ -290,13 +301,13 @@ export default function StickyCTABar() {
           <div className="flex items-center gap-2.5 shrink-0">
             <a
               ref={desktopPhoneLinkRef}
-              href="tel:9733220100"
+              href={office.phoneHref}
               suppressHydrationWarning
               onClick={handlePhoneClick}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-primary/40 bg-white/[0.04] hover:bg-primary/15 hover:border-primary text-white text-sm font-bold transition-all whitespace-nowrap min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
-              <span suppressHydrationWarning>(973) 322-0100</span>
+              <span suppressHydrationWarning>{office.phoneDisplay}</span>
             </a>
 
             <a

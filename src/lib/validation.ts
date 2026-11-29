@@ -28,13 +28,14 @@ export interface QuizRecommendation {
 
 export interface ValidateBookingOptions {
   requireEmail?: boolean;
+  requireLastName?: boolean;
 }
 
 export function validateConsultationBooking(
   data: Partial<ConsultationBooking>,
   options: ValidateBookingOptions = {}
 ): Record<string, string> {
-  const { requireEmail = true } = options;
+  const { requireEmail = true, requireLastName = true } = options;
   const errors: Record<string, string> = {};
 
   const firstName = (data.firstName || '').trim();
@@ -48,7 +49,9 @@ export function validateConsultationBooking(
 
   const lastName = (data.lastName || '').trim();
   if (!lastName) {
-    errors.lastName = 'Please enter your last name.';
+    if (requireLastName) {
+      errors.lastName = 'Please enter your last name.';
+    }
   } else if (lastName.length > 50) {
     errors.lastName = 'Last name must be 50 characters or fewer.';
   } else if (!/^[\p{L}\s'-]+$/u.test(lastName)) {

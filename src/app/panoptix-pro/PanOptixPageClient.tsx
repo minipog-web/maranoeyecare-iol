@@ -6,6 +6,7 @@ import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import VivityPureSeeCallout from '@/components/VivityPureSeeCallout';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
+import SubpageHeroConversionStrip from '@/components/SubpageHeroConversionStrip';
 import { trackEvent } from '@/lib/gtag';
 import { handleSpotlightMouseMove, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
@@ -351,6 +352,8 @@ export default function PanOptixPageClient() {
                   </div>
                 </a>
               </div>
+
+              <SubpageHeroConversionStrip lensName="PanOptix Pro" />
             </div>
 
             {/* Right Column: Double-Bezel Hardware Showcase */}

@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 import { resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 const lensGuideLinks = [
@@ -34,7 +35,27 @@ const lensGuideLinks = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [office, setOffice] = useState<OfficeContext>({
+    city: null,
+    phoneDisplay: '(973) 322-0100',
+    phoneHref: 'tel:9733220100',
+    conciergeLabel: 'Surgical Concierge',
+    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    isPaid: false,
+  });
   const pathname = usePathname();
+
+  useEffect(() => {
+    const nextOffice = getOfficeContext();
+    setOffice(nextOffice);
+    if (nextOffice.phoneHref !== 'tel:9733220100' && window.CallTrk?.swap) {
+      try {
+        window.CallTrk.swap();
+      } catch {
+        // Ignore swap errors
+      }
+    }
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -123,8 +144,13 @@ export default function Header() {
     }
   };
 
-  const handlePhoneClick = (source: string) => {
-    trackPhoneClick(`Header Call: ${source}`, '(973) 322-0100');
+  const handlePhoneClick = (source: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    const rawHref = e.currentTarget.getAttribute('href') || office.phoneHref;
+    const dialed = rawHref.replace(/^tel:/i, '').trim() || office.phoneDisplay;
+    trackPhoneClick(
+      `Header Call: ${source}`,
+      dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
+    );
   };
 
   const handleBookingClick = (e: React.MouseEvent<HTMLAnchorElement>, source: string) => {
@@ -264,10 +290,11 @@ export default function Header() {
         {/* CTA: Always visible CallRail phone + Book Evaluation pill */}
         <div className="hidden sm:flex items-center gap-2.5 lg:gap-3 xl:gap-4 shrink-0">
           <a
-            href="tel:9733220100"
+            key={office.phoneHref}
+            href={office.phoneHref}
             suppressHydrationWarning
-            onClick={() => handlePhoneClick('desktop')}
-            aria-label="Call Marano Eye Care at (973) 322-0100"
+            onClick={(e) => handlePhoneClick('desktop', e)}
+            aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
             className="group flex items-center gap-2 text-sm xl:text-base font-bold text-foreground hover:text-primary transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0 border border-primary/30 group-hover:bg-primary/25 group-hover:border-primary/50 transition-all duration-300">
@@ -277,7 +304,7 @@ export default function Header() {
               className="inline font-bold text-white text-xs sm:text-sm xl:text-base tracking-wide"
               suppressHydrationWarning
             >
-              (973) 322-0100
+              {office.phoneDisplay}
             </span>
           </a>
 
@@ -295,14 +322,15 @@ export default function Header() {
         {/* Mobile Quick-Call + Hamburger */}
         <div className="flex lg:hidden items-center gap-1.5 shrink-0">
           <a
-            href="tel:9733220100"
+            key={`mobile-header-${office.phoneHref}`}
+            href={office.phoneHref}
             suppressHydrationWarning
-            onClick={() => handlePhoneClick('mobile-header')}
-            aria-label="Call Marano Eye Care (973) 322-0100"
+            onClick={(e) => handlePhoneClick('mobile-header', e)}
+            aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
             className="sm:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 xs:px-3 rounded-full border border-primary/50 bg-primary/15 text-primary text-[11px] xs:text-xs font-bold tracking-wide whitespace-nowrap active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <Icon name="PhoneIcon" size={14} className="text-primary shrink-0" />
-            <span suppressHydrationWarning>(973) 322-0100</span>
+            <span suppressHydrationWarning>{office.phoneDisplay}</span>
           </a>
 
           <button
@@ -393,16 +421,17 @@ export default function Header() {
 
             <div className="flex flex-col gap-2.5 pt-0.5 safe-area-pb">
               <a
-                href="tel:9733220100"
+                key={`mobile-drawer-${office.phoneHref}`}
+                href={office.phoneHref}
                 suppressHydrationWarning
-                onClick={() => handlePhoneClick('mobile')}
+                onClick={(e) => handlePhoneClick('mobile', e)}
                 className="group flex items-center justify-center gap-2.5 min-h-[48px] text-sm font-bold tracking-wide text-white py-3 border border-primary/40 bg-white/[0.04] rounded-full hover:bg-white/10 transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
                 <div className="w-7 h-7 rounded-full bg-primary/15 flex items-center justify-center border border-primary/35">
                   <Icon name="PhoneIcon" size={13} className="text-primary" />
                 </div>
                 <span>
-                  Call Desk: <span suppressHydrationWarning>(973) 322-0100</span>
+                  Call Desk: <span suppressHydrationWarning>{office.phoneDisplay}</span>
                 </span>
               </a>
 

@@ -16,6 +16,27 @@ interface HeroLensQuizProps {
   onLockInLens: (lens: LensResult, answers: string[]) => void;
 }
 
+const STUDIO_LENS_SHOWCASE = [
+  {
+    name: 'Vivity®',
+    tag: 'EDOF · Low Halo',
+    src: '/assets/images/vivity_iol_real.jpg',
+    alt: 'Clareon Vivity extended depth of focus lens',
+  },
+  {
+    name: 'PanOptix® Pro',
+    tag: 'Full Trifocal',
+    src: '/assets/images/panoptix_iol_real.jpg',
+    alt: 'Clareon PanOptix Pro trifocal lens',
+  },
+  {
+    name: 'PureSee™',
+    tag: 'Pure Refractive',
+    src: '/assets/images/puresee_iol_real.jpg',
+    alt: 'TECNIS PureSee refractive EDOF lens',
+  },
+];
+
 export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
   const [currentId, setCurrentId] = useState<string>('q1');
   const [history, setHistory] = useState<string[]>([]);
@@ -118,12 +139,12 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         {/* Matched Lens Visual Card */}
         <div className="rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-primary/40 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <div className="flex items-center gap-3.5 mb-3">
-            <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-primary/45 shrink-0 bg-slate-950 shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+            <div className="relative w-[68px] h-[68px] rounded-2xl overflow-hidden border border-primary/50 shrink-0 bg-slate-950 shadow-[0_8px_24px_rgba(0,0,0,0.55),0_0_20px_rgba(197,160,89,0.16)]">
               <AppImage
                 src={result.src}
                 alt={result.alt}
                 fill
-                sizes="64px"
+                sizes="68px"
                 className="object-cover"
               />
             </div>
@@ -191,14 +212,19 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
             });
             onLockInLens(result, answers);
           }}
-          className="w-full flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#E5C585] via-primary to-[#C9A052] text-[#050608] rounded-xl text-sm sm:text-base font-extrabold text-center leading-snug whitespace-normal hover:brightness-105 transition-all hover:scale-[1.01] active:scale-[0.99] min-h-[52px] touch-manipulation shadow-[0_10px_30px_rgba(197,160,89,0.4),inset_0_1px_0_rgba(255,255,255,0.45)] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+          className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
         >
-          <span>Lock In My {result.name} Evaluation</span>
-          <Icon
-            name="ArrowRightIcon"
-            size={17}
-            className="shrink-0 transition-transform group-hover:translate-x-1"
-          />
+          <span className="text-left">Lock In My {result.name} Evaluation</span>
+          <span
+            className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <Icon
+              name="ArrowRightIcon"
+              size={17}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </span>
         </button>
 
         <div className="flex items-center justify-between text-xs pt-0.5">
@@ -219,6 +245,40 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
 
   return (
     <div>
+      {/* 3-Lens Studio Macro Triptych on Step 1 */}
+      {history.length === 0 && (
+        <div
+          className="grid grid-cols-3 gap-2 mb-4 p-2 rounded-2xl bg-[#080b13]/90 border border-white/[0.07]"
+          aria-label="Featured FDA-approved intraocular lenses"
+        >
+          {STUDIO_LENS_SHOWCASE.map((lens) => (
+            <div
+              key={lens.name}
+              className="flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-2 p-1.5 rounded-xl bg-white/[0.025] border border-white/[0.05] text-center sm:text-left min-w-0"
+            >
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-primary/40 shadow-[0_0_14px_rgba(197,160,89,0.18)] shrink-0 bg-slate-950">
+                <AppImage
+                  src={lens.src}
+                  alt={lens.alt}
+                  fill
+                  priority
+                  sizes="40px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-white leading-tight truncate">
+                  {lens.name}
+                </p>
+                <p className="text-[9.5px] sm:text-[10px] text-[#F5E4C3]/90 font-medium leading-tight mt-0.5 truncate">
+                  {lens.tag}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Header + Step Progress */}
       <div className="flex items-center justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2">
@@ -265,7 +325,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
             key={option.shortLabel}
             type="button"
             onClick={() => handleSelect(option)}
-            className="relative w-full text-left px-3.5 py-3 rounded-2xl bg-gradient-to-b from-[#1d2436] to-[#171d2c] hover:from-[#232b40] hover:to-[#1b2234] border border-white/[0.13] hover:border-primary/65 transition-all duration-200 group flex items-center gap-3.5 min-h-[58px] touch-manipulation hover:-translate-y-[1px] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_16px_rgba(0,0,0,0.32)] hover:shadow-[inset_0_1px_0_rgba(255,240,205,0.16),0_10px_24px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none overflow-hidden"
+            className="relative w-full text-left px-3.5 py-3 rounded-2xl bg-gradient-to-b from-[#1b2235] to-[#131827] hover:from-[#222b42] hover:to-[#171e30] border border-white/[0.11] hover:border-primary/60 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group flex items-center gap-3.5 min-h-[58px] touch-manipulation hover:-translate-y-[1px] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_16px_rgba(0,0,0,0.32)] hover:shadow-[inset_0_1px_0_rgba(255,240,205,0.16),0_10px_24px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none overflow-hidden"
           >
             {/* Left gold accent bar on hover */}
             <span
@@ -273,7 +333,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
               aria-hidden="true"
             />
             <span
-              className="w-10 h-10 rounded-xl bg-[#101420] border border-primary/30 group-hover:border-primary/65 flex items-center justify-center shrink-0 transition-colors shadow-[inset_0_1px_0_rgba(255,240,200,0.12)]"
+              className="w-10 h-10 rounded-xl bg-[#0e121d] border border-primary/35 group-hover:border-primary/70 flex items-center justify-center shrink-0 transition-colors shadow-[inset_0_1px_0_rgba(255,240,200,0.14)]"
               aria-hidden="true"
             >
               <Icon
@@ -293,13 +353,13 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
               )}
             </span>
             <span
-              className="w-7 h-7 rounded-full bg-white/[0.04] group-hover:bg-primary/15 border border-white/[0.08] group-hover:border-primary/45 flex items-center justify-center shrink-0 transition-all"
+              className="w-7 h-7 rounded-full bg-white/[0.04] group-hover:bg-primary border border-white/[0.1] group-hover:border-primary text-slate-300 group-hover:text-[#050608] flex items-center justify-center shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               aria-hidden="true"
             >
               <Icon
                 name="ChevronRightIcon"
                 size={14}
-                className="text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all"
+                className="group-hover:translate-x-0.5 transition-transform"
               />
             </span>
           </button>

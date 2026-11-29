@@ -13,6 +13,20 @@ function AnalyticsNavigationObserver() {
   // Capture Google Ads Click IDs and UTM params, and track page views
   useEffect(() => {
     captureTrackingParams();
+
+    // Eagerly load CallRail swap.js on paid clicks instead of waiting for lazyOnload
+    if (
+      typeof window !== 'undefined' &&
+      /(?:gclid|wbraid|gbraid|utm_medium=cpc)/i.test(window.location.search) &&
+      !window.CallTrk &&
+      !document.querySelector('script[src*="cdn.callrail.com"]')
+    ) {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.callrail.com/companies/570973368/3348eb3c5c72e54f1c23/12/swap.js';
+      s.async = true;
+      document.body.appendChild(s);
+    }
+
     const searchString = searchParams?.toString();
     const url = searchString ? `${pathname}?${searchString}` : pathname;
 

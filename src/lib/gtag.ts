@@ -43,6 +43,7 @@ declare global {
       params?: Record<string, unknown>
     ) => void;
     dataLayer?: object[];
+    __lastMecTransactionId?: string;
     CallRail?: unknown;
     CallTrk?: {
       swap?: (element?: HTMLElement) => void;
@@ -268,20 +269,27 @@ export const trackPhoneClick = (source: string, phoneNumber?: string) => {
     },
   });
 
-  // Fire primary Google Ads Phone Call conversion action (AW-17962563730/VQnXCPyTnI4dEJLxm_VC)
-  trackAdsConversion(GOOGLE_ADS_CONVERSIONS.PHONE_CALL, 200, 'USD', transactionId);
+  // Fire Google Ads Phone Call conversion only on mobile/touch dialer devices so desktop misclicks do not skew Smart Bidding
+  const isDialerDevice =
+    typeof window !== 'undefined' &&
+    (window.innerWidth < 1024 ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      navigator.maxTouchPoints > 1);
 
-  // Also send phone_click event to primary Google Ads tag (AW-17962563730) for event-based rules
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag('event', CONVERSION_EVENTS.PHONE_CLICK, {
-      send_to: GOOGLE_ADS_PRIMARY_ID,
-      event_category: 'Conversion',
-      event_label: source,
-      value: 200,
-      currency: 'USD',
-      transaction_id: transactionId,
-      ...(phoneNumber ? { phone_number: phoneNumber } : {}),
-    });
+  if (isDialerDevice) {
+    trackAdsConversion(GOOGLE_ADS_CONVERSIONS.PHONE_CALL, 200, 'USD', transactionId);
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', CONVERSION_EVENTS.PHONE_CLICK, {
+        send_to: GOOGLE_ADS_PRIMARY_ID,
+        event_category: 'Conversion',
+        event_label: source,
+        value: 200,
+        currency: 'USD',
+        transaction_id: transactionId,
+        ...(phoneNumber ? { phone_number: phoneNumber } : {}),
+      });
+    }
   }
 };
 
@@ -299,6 +307,7 @@ export const trackConsultationBooking = (
 
   // Clean GTM dataLayer event for consultation_form_submit triggers & Google Ads tags
   if (typeof window !== 'undefined') {
+    window.__lastMecTransactionId = transactionId;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: CONVERSION_EVENTS.CONSULTATION_FORM_SUBMIT,
@@ -326,7 +335,6 @@ export const trackConsultationBooking = (
     },
   });
   trackAdsConversion(GOOGLE_ADS_CONVERSIONS.BOOK_APPOINTMENT, 500, 'USD', transactionId);
-  trackAdsConversion(GOOGLE_ADS_CONVERSIONS.BOOK_APPOINTMENT_SECONDARY, 500, 'USD', transactionId);
 };
 
 export const trackLeadStep1 = (
@@ -383,6 +391,12 @@ export const trackQuizComplete = (lensName: string, lensKey: string) => {
       recommended_lens_name: lensName,
     },
   });
+  trackAdsConversion(
+    GOOGLE_ADS_CONVERSIONS.LEAD_FORM,
+    150,
+    'USD',
+    `mec_quiz_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+  );
 };
 
 export const trackSimulatorInteraction = (lensKey: string, lighting: string, distance: string) => {

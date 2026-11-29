@@ -4,14 +4,34 @@ import React, { useState, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import styles from './BookingSection.module.css';
 import { trackConsultationBooking, trackPhoneClick } from '@/lib/gtag';
-import { getTrackingParams } from '@/lib/tracking-params';
+import {
+  getNjOfficeStatus,
+  getOfficeContext,
+  getTrackingParams,
+  type NjOfficeStatus,
+} from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
 import { smoothScrollToElement } from '@/lib/ui';
 
 const OFFICES = [
-  { label: 'Livingston', value: 'Livingston Office (200 South Orange Ave)' },
-  { label: 'Denville', value: 'Denville Office (16 Pocono Rd)' },
-  { label: 'Newark', value: 'Newark Office (306 Martin Luther King Blvd)' },
+  {
+    label: 'Livingston',
+    value: 'Livingston Office (200 South Orange Ave)',
+    phoneDisplay: '(973) 322-0100',
+    phoneHref: 'tel:9733220100',
+  },
+  {
+    label: 'Denville',
+    value: 'Denville Office (16 Pocono Rd)',
+    phoneDisplay: '(973) 625-7970',
+    phoneHref: 'tel:9736257970',
+  },
+  {
+    label: 'Newark',
+    value: 'Newark Office (306 Martin Luther King Blvd)',
+    phoneDisplay: '(973) 877-5534',
+    phoneHref: 'tel:9738775534',
+  },
 ];
 
 const CONTACT_METHODS = [
@@ -28,8 +48,7 @@ const LENS_KEY_TO_LABEL: Record<string, string> = {
 };
 
 interface FormState {
-  firstName: string;
-  lastName: string;
+  fullName: string;
   phone: string;
   preferredContact: string;
   location: string;
@@ -44,6 +63,17 @@ interface HeroConsultationFormProps {
   matchedAnswers?: string[];
 }
 
+function splitFullName(fullName: string): { firstName: string; lastName: string } {
+  const cleaned = fullName.trim().replace(/\s+/g, ' ');
+  if (!cleaned) return { firstName: '', lastName: '' };
+  const spaceIdx = cleaned.indexOf(' ');
+  if (spaceIdx === -1) return { firstName: cleaned, lastName: '' };
+  return {
+    firstName: cleaned.slice(0, spaceIdx),
+    lastName: cleaned.slice(spaceIdx + 1),
+  };
+}
+
 export default function HeroConsultationForm({
   embedded = false,
   externalLensKey = null,
@@ -51,13 +81,20 @@ export default function HeroConsultationForm({
   matchedAnswers = [],
 }: HeroConsultationFormProps) {
   const [form, setForm] = useState<FormState>({
-    firstName: '',
-    lastName: '',
+    fullName: '',
     phone: '',
     preferredContact: 'phone',
     location: OFFICES[0].value,
     lens: '',
     message: '',
+  });
+  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
+    isOpen: true,
+    badgeText: 'Same-Day Callback',
+  });
+  const [officePhone, setOfficePhone] = useState({
+    display: '(973) 322-0100',
+    href: 'tel:9733220100',
   });
   const [showNotes, setShowNotes] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -67,11 +104,16 @@ export default function HeroConsultationForm({
   const [quizResult, setQuizResult] = useState<string | null>(null);
 
   useEffect(() => {
-    const locParam = new URLSearchParams(window.location.search).get('loc')?.toLowerCase() || '';
-    if (locParam.includes('denville')) {
+    const officeCtx = getOfficeContext();
+    setOfficeStatus(getNjOfficeStatus());
+    setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
+
+    if (officeCtx.city === 'Denville') {
       setForm((prev) => ({ ...prev, location: OFFICES[1].value }));
-    } else if (locParam.includes('newark')) {
+    } else if (officeCtx.city === 'Newark') {
       setForm((prev) => ({ ...prev, location: OFFICES[2].value }));
+    } else if (officeCtx.city === 'Livingston') {
+      setForm((prev) => ({ ...prev, location: OFFICES[0].value }));
     }
 
     const handleSelectLens = (e: Event) => {
@@ -124,15 +166,31 @@ export default function HeroConsultationForm({
     e.preventDefault();
     if (loading) return;
 
+    const { firstName, lastName } = splitFullName(form.fullName);
     const validationErrors = validateConsultationBooking(
-      { ...form, email: '' },
-      { requireEmail: false }
+      {
+        firstName,
+        lastName,
+        phone: form.phone,
+        preferredContact: form.preferredContact,
+        location: form.location,
+        lens: form.lens,
+        message: form.message,
+        email: '',
+      },
+      { requireEmail: false, requireLastName: false }
     );
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      const firstErrorField = ['firstName', 'lastName', 'phone', 'location'].find(
-        (key) => validationErrors[key]
-      );
+
+    const mappedErrors: Record<string, string> = { ...validationErrors };
+    if (validationErrors.firstName || validationErrors.lastName) {
+      mappedErrors.fullName = 'Please enter your full name.';
+      delete mappedErrors.firstName;
+      delete mappedErrors.lastName;
+    }
+
+    if (Object.keys(mappedErrors).length > 0) {
+      setErrors(mappedErrors);
+      const firstErrorField = ['fullName', 'phone', 'location'].find((key) => mappedErrors[key]);
       if (firstErrorField) {
         const targetId =
           firstErrorField === 'location' ? 'hero-office-label' : `hero-${firstErrorField}`;
@@ -149,12 +207,14 @@ export default function HeroConsultationForm({
     setErrorMessage(null);
 
     const trimmed = {
-      firstName: form.firstName.trim(),
-      lastName: form.lastName.trim(),
+      fullName: form.fullName.trim().replace(/\s+/g, ' '),
+      firstName,
+      lastName,
       phone: form.phone.trim(),
       message: form.message.trim(),
     };
     const tracking = getTrackingParams();
+    const combinedMessage = [externalQuizNote, trimmed.message].filter(Boolean).join(' | ');
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
@@ -162,7 +222,7 @@ export default function HeroConsultationForm({
       const formData = new URLSearchParams();
       formData.append('form-name', 'consultation');
       formData.append('bot-field', '');
-      formData.append('name', `${trimmed.firstName} ${trimmed.lastName}`.trim());
+      formData.append('name', trimmed.fullName);
       formData.append('firstName', trimmed.firstName);
       formData.append('lastName', trimmed.lastName);
       formData.append('email', '');
@@ -171,7 +231,6 @@ export default function HeroConsultationForm({
       formData.append('location', form.location);
       formData.append('lens', form.lens || 'Not specified');
       if (quizResult) formData.append('quizResult', quizResult);
-      const combinedMessage = [externalQuizNote, trimmed.message].filter(Boolean).join(' | ');
       if (combinedMessage) formData.append('message', combinedMessage);
       if (tracking.gclid) formData.append('gclid', tracking.gclid);
       if (tracking.wbraid) formData.append('wbraid', tracking.wbraid);
@@ -184,15 +243,49 @@ export default function HeroConsultationForm({
       if (tracking.landing_page) formData.append('landingPage', tracking.landing_page);
       if (tracking.referrer) formData.append('referrer', tracking.referrer);
 
-      const response = await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        signal: controller.signal,
-        body: formData.toString(),
-      });
+      const jsonPayload = {
+        firstName: trimmed.firstName,
+        lastName: trimmed.lastName,
+        email: '',
+        phone: trimmed.phone,
+        preferredContact: form.preferredContact || 'phone',
+        location: form.location,
+        lens: form.lens || 'Not specified',
+        quizResult: quizResult || undefined,
+        message: combinedMessage || undefined,
+        gclid: tracking.gclid,
+        wbraid: tracking.wbraid,
+        gbraid: tracking.gbraid,
+        utmSource: tracking.utm_source,
+        utmMedium: tracking.utm_medium,
+        utmCampaign: tracking.utm_campaign,
+        utmTerm: tracking.utm_term,
+        utmContent: tracking.utm_content,
+        landingPage: tracking.landing_page,
+        referrer: tracking.referrer,
+      };
+
+      const [netlifyRes, apiRes] = await Promise.allSettled([
+        fetch('/__forms.html', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          signal: controller.signal,
+          body: formData.toString(),
+        }),
+        fetch('/api/book-consultation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(jsonPayload),
+        }),
+      ]);
       clearTimeout(timeoutId);
 
-      if (response.ok) {
+      const anyOk =
+        (netlifyRes.status === 'fulfilled' && netlifyRes.value.ok) ||
+        (apiRes.status === 'fulfilled' && apiRes.value.ok);
+
+      if (anyOk) {
         setSubmitted(true);
         requestAnimationFrame(() => {
           const bookingCard = document.getElementById('booking');
@@ -211,12 +304,14 @@ export default function HeroConsultationForm({
         });
       } else {
         setErrorMessage(
-          'Unable to submit right now. Please try again or call (973) 322-0100 directly.'
+          `Unable to submit right now. Please try again or call ${officePhone.display} directly.`
         );
       }
     } catch {
       clearTimeout(timeoutId);
-      setErrorMessage('Connection issue. Please try again or call (973) 322-0100 directly.');
+      setErrorMessage(
+        `Connection issue. Please try again or call ${officePhone.display} directly.`
+      );
     } finally {
       setLoading(false);
     }
@@ -242,17 +337,21 @@ export default function HeroConsultationForm({
             Evaluation Request Received!
           </h2>
           <p className="text-sm text-slate-200/90 leading-relaxed max-w-sm">
-            Our NJ patient care coordinator will reach out the same business day to confirm your
+            Our NJ patient care coordinator will reach out{' '}
+            {officeStatus.isOpen ? 'shortly' : 'first thing next business morning'} to confirm your
             visit with Dr. Marano or Dr. Raouf.
           </p>
           <a
-            href="tel:9733220100"
+            key={officePhone.href}
+            href={officePhone.href}
             suppressHydrationWarning
-            onClick={() => trackPhoneClick('Hero Form Confirmation Call', '(973) 322-0100')}
+            onClick={() => trackPhoneClick('Hero Form Confirmation Call', officePhone.display)}
             className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline min-h-[44px] px-3 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           >
             <Icon name="PhoneIcon" size={15} />
-            <span>Need immediate help? Call (973) 322-0100</span>
+            <span>
+              Need immediate help? Call <span suppressHydrationWarning>{officePhone.display}</span>
+            </span>
           </a>
         </div>
       ) : (
@@ -266,9 +365,19 @@ export default function HeroConsultationForm({
                 Meet 1-on-1 with Dr. Marano or Dr. Raouf · Medicare Accepted
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Same-Day Callback
+            <span
+              className={`inline-flex items-center gap-1.5 text-[10.5px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 border ${
+                officeStatus.isOpen
+                  ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30'
+                  : 'text-[#F5E4C3] bg-primary/15 border-primary/35'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  officeStatus.isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-primary'
+                }`}
+              />
+              {officeStatus.badgeText}
             </span>
           </div>
 
@@ -326,58 +435,31 @@ export default function HeroConsultationForm({
               </label>
             </p>
 
-            {/* First & Last Name */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label htmlFor="hero-firstName" className={labelClass}>
-                  First Name *
-                </label>
-                <input
-                  id="hero-firstName"
-                  name="firstName"
-                  type="text"
-                  autoComplete="given-name"
-                  autoCapitalize="words"
-                  enterKeyHint="next"
-                  value={form.firstName}
-                  onChange={handleChange}
-                  placeholder="Jane"
-                  maxLength={50}
-                  required
-                  aria-invalid={errors.firstName ? 'true' : 'false'}
-                  className={`${inputClass} ${errors.firstName ? 'border-red-500/60' : ''}`}
-                />
-                {errors.firstName && (
-                  <p role="alert" className="text-red-400 text-[11px] mt-1">
-                    {errors.firstName}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label htmlFor="hero-lastName" className={labelClass}>
-                  Last Name *
-                </label>
-                <input
-                  id="hero-lastName"
-                  name="lastName"
-                  type="text"
-                  autoComplete="family-name"
-                  autoCapitalize="words"
-                  enterKeyHint="next"
-                  value={form.lastName}
-                  onChange={handleChange}
-                  placeholder="Smith"
-                  maxLength={50}
-                  required
-                  aria-invalid={errors.lastName ? 'true' : 'false'}
-                  className={`${inputClass} ${errors.lastName ? 'border-red-500/60' : ''}`}
-                />
-                {errors.lastName && (
-                  <p role="alert" className="text-red-400 text-[11px] mt-1">
-                    {errors.lastName}
-                  </p>
-                )}
-              </div>
+            {/* Full Name (Single Low-Friction Input) */}
+            <div>
+              <label htmlFor="hero-fullName" className={labelClass}>
+                Full Name *
+              </label>
+              <input
+                id="hero-fullName"
+                name="fullName"
+                type="text"
+                autoComplete="name"
+                autoCapitalize="words"
+                enterKeyHint="next"
+                value={form.fullName}
+                onChange={handleChange}
+                placeholder="Jane Smith"
+                maxLength={100}
+                required
+                aria-invalid={errors.fullName ? 'true' : 'false'}
+                className={`${inputClass} ${errors.fullName ? 'border-red-500/60' : ''}`}
+              />
+              {errors.fullName && (
+                <p role="alert" className="text-red-400 text-[11px] mt-1">
+                  {errors.fullName}
+                </p>
+              )}
             </div>
 
             {/* Phone + Best Way to Reach You */}
@@ -427,7 +509,7 @@ export default function HeroConsultationForm({
                         onClick={() => setForm((prev) => ({ ...prev, preferredContact: m.value }))}
                         className={`min-h-[44px] rounded-xl border text-xs font-bold transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                           checked
-                            ? 'bg-primary/20 border-primary text-white shadow-[0_0_12px_rgba(197,160,89,0.25)]'
+                            ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
                             : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'
                         }`}
                       >
@@ -459,11 +541,12 @@ export default function HeroConsultationForm({
                       aria-checked={selected}
                       onClick={() => {
                         setForm((prev) => ({ ...prev, location: office.value }));
+                        setOfficePhone({ display: office.phoneDisplay, href: office.phoneHref });
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}
                       className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                         selected
-                          ? 'bg-primary/20 border-primary text-white shadow-[0_0_14px_rgba(197,160,89,0.25)]'
+                          ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
                           : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'
                       }`}
                     >
@@ -514,17 +597,22 @@ export default function HeroConsultationForm({
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 bg-primary text-[#000000] rounded-xl text-sm sm:text-base font-extrabold text-center leading-snug whitespace-normal hover:bg-accent transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 min-h-[52px] touch-manipulation shadow-[0_8px_28px_rgba(197,160,89,0.35)] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal disabled:opacity-60 touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
             >
-              <span>
+              <span className="text-left">
                 {loading ? 'Submitting Request...' : 'Request My 1-on-1 Surgeon Evaluation'}
               </span>
               {!loading && (
-                <Icon
-                  name="ArrowRightIcon"
-                  size={17}
-                  className="shrink-0 transition-transform group-hover:translate-x-1"
-                />
+                <span
+                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <Icon
+                    name="ArrowRightIcon"
+                    size={17}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
               )}
             </button>
 
@@ -532,6 +620,23 @@ export default function HeroConsultationForm({
               Written Medicare &amp; insurance check included · Zero sales pressure · HIPAA
               Protected
             </p>
+            <div className="text-center pt-0.5">
+              <a
+                key={officePhone.href}
+                href={officePhone.href}
+                suppressHydrationWarning
+                onClick={() => trackPhoneClick('Hero Form Direct Call', officePhone.display)}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs font-semibold text-primary hover:text-accent hover:underline transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <Icon name="PhoneIcon" size={13} className="shrink-0" />
+                <span>
+                  Prefer to speak now? Call{' '}
+                  <span suppressHydrationWarning className="tabular-nums">
+                    {officePhone.display}
+                  </span>
+                </span>
+              </a>
+            </div>
           </form>
         </>
       )}

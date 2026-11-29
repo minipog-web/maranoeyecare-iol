@@ -6,7 +6,7 @@ import Icon from '@/components/ui/AppIcon';
 import HeroLensQuiz from '@/app/components/HeroLensQuiz';
 import type { LensResult } from '@/lib/lens-quiz-data';
 import { trackEvent } from '@/lib/gtag';
-import { smoothScrollToElement } from '@/lib/ui';
+import { handleSpotlightMouseMove, smoothScrollToElement } from '@/lib/ui';
 
 const HeroConsultationForm = dynamic(() => import('@/app/components/HeroConsultationForm'), {
   loading: () => (
@@ -42,12 +42,14 @@ export default function HeroInteractiveCard() {
 
   useEffect(() => {
     if (window.location.hash === '#booking') {
+      preloadHeroConsultationForm();
       setActiveTab('booking');
       setHasOpenedBooking(true);
     }
 
     const handleHashChange = () => {
       if (window.location.hash === '#booking') {
+        preloadHeroConsultationForm();
         setActiveTab('booking');
         setHasOpenedBooking(true);
       } else if (window.location.hash === '#hero-quiz' || window.location.hash === '#lens-quiz') {
@@ -105,35 +107,50 @@ export default function HeroInteractiveCard() {
 
   return (
     <div id="hero-quiz" className="relative scroll-mt-20">
-      {/* Restrained Perimeter Studio Backlight for Clean Figure-Ground Separation */}
+      {/* Whisper-Soft Radial Key-Light (GPU-safe across desktop & mobile, zero filter:blur) */}
       <div
-        className="absolute -inset-3 rounded-[2.25rem] opacity-60 blur-2xl pointer-events-none"
+        className="absolute -inset-6 pointer-events-none"
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 45%, rgba(197,160,89,0.16) 0%, rgba(148,163,184,0.06) 55%, transparent 78%)',
+            'radial-gradient(ellipse at 50% 48%, rgba(197, 160, 89, 0.15) 0%, rgba(197, 160, 89, 0.04) 48%, transparent 74%)',
         }}
       />
 
       {/* Precision Double-Bezel (Doppelrand) Architectural Frame */}
-      <div className="relative rounded-[30px] p-[5px] bg-gradient-to-b from-white/[0.11] via-primary/[0.14] to-white/[0.04] border border-white/[0.12] shadow-[0_28px_70px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(0,0,0,0.5)]">
+      <div className="relative hero-doppel-frame">
         <div
           id="booking"
-          className="relative rounded-[25px] p-4 sm:p-6 scroll-mt-20 sm:scroll-mt-24 bg-gradient-to-b from-[#171d2c] via-[#121724] to-[#0e121d] border border-primary/30 shadow-[inset_0_1px_0_rgba(255,244,218,0.18)]"
+          onMouseMove={handleSpotlightMouseMove}
+          className="relative hero-doppel-core pointer-sheen-card p-4 sm:p-6 scroll-mt-20 sm:scroll-mt-24 overflow-hidden"
         >
           <span id="lens-quiz" className="sr-only top-0 left-0" aria-hidden="true" />
 
-          {/* Subtle Specular Top Catchlight */}
+          {/* Specular Top Catchlight */}
           <div
-            className="absolute top-0 inset-x-12 h-[1px] bg-gradient-to-r from-transparent via-[#F5E4C3]/75 to-transparent pointer-events-none"
+            className="absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/80 to-transparent pointer-events-none z-10"
             aria-hidden="true"
           />
+
+          {/* Micro-Instrument Atelier Header */}
+          <div className="relative z-10 flex items-center justify-between gap-2 mb-3 px-0.5">
+            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#F6E6C4]">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>Interactive Optical Concierge</span>
+            </span>
+            <span className="text-[10.5px] font-semibold text-slate-300 whitespace-nowrap">
+              Livingston · Denville · Newark
+            </span>
+          </div>
 
           {/* Dual-Tab Precision Instrument Switcher */}
           <div
             role="tablist"
             aria-label="Choose between 60-second lens quiz or direct consultation request"
-            className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#090c14] border border-white/[0.08] shadow-inner mb-5"
+            className="relative z-10 grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#070910] border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)] mb-4"
           >
             <button
               type="button"
@@ -142,9 +159,9 @@ export default function HeroInteractiveCard() {
               aria-selected={activeTab === 'quiz'}
               aria-controls="panel-hero-quiz"
               onClick={() => switchTab('quiz', 'tab_click')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-200 min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'quiz'
-                  ? 'bg-gradient-to-b from-[#232b40] to-[#181e2e] text-white border border-primary/50 shadow-[0_4px_14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,240,205,0.2)]'
+                  ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
             >
@@ -165,9 +182,9 @@ export default function HeroInteractiveCard() {
               onMouseEnter={preloadHeroConsultationForm}
               onFocus={preloadHeroConsultationForm}
               onClick={() => switchTab('booking', 'tab_click')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-200 min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'booking'
-                  ? 'bg-gradient-to-b from-[#232b40] to-[#181e2e] text-white border border-primary/50 shadow-[0_4px_14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,240,205,0.2)]'
+                  ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
               }`}
             >
@@ -191,7 +208,7 @@ export default function HeroInteractiveCard() {
             id="panel-hero-quiz"
             role="tabpanel"
             aria-labelledby="tab-hero-quiz"
-            className={activeTab === 'quiz' ? 'block' : 'hidden'}
+            className={`relative z-10 ${activeTab === 'quiz' ? 'block' : 'hidden'}`}
           >
             <HeroLensQuiz onLockInLens={handleLockInLens} />
           </div>
@@ -200,7 +217,7 @@ export default function HeroInteractiveCard() {
             id="panel-hero-booking"
             role="tabpanel"
             aria-labelledby="tab-hero-booking"
-            className={activeTab === 'booking' ? 'block' : 'hidden'}
+            className={`relative z-10 ${activeTab === 'booking' ? 'block' : 'hidden'}`}
           >
             {(activeTab === 'booking' || hasOpenedBooking) && (
               <HeroConsultationForm

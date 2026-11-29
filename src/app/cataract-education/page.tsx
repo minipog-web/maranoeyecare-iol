@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     siteName: 'Marano Eye Care',
     images: [
       {
-        url: '/assets/images/lensar_ally_screen.jpg',
+        url: '/assets/images/vivity_hero.jpg',
         width: 1200,
         height: 630,
-        alt: 'High-definition 3D biometric cataract analysis and IOL alignment',
+        alt: '5 Stages of Cataracts & Permanent Acrylic IOL Replacement at Marano Eye Care NJ',
       },
     ],
     locale: 'en_US',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: '5 Stages of Cataracts & Permanent IOLs | Marano Eye Care NJ',
     description:
       'Interactive 5-stage cataract progression guide and permanent acrylic IOL science from Marano Eye Care NJ.',
-    images: ['/assets/images/lensar_ally_screen.jpg'],
+    images: ['/assets/images/vivity_hero.jpg'],
   },
 };
 

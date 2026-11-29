@@ -54,8 +54,11 @@ export async function POST(req: NextRequest) {
       referrer: typeof body.referrer === 'string' ? body.referrer.trim() : undefined,
     };
 
-    // Domain validation
-    const errors = validateConsultationBooking(bookingData);
+    // Domain validation (allow 2-field hero leads without email or separate lastName)
+    const errors = validateConsultationBooking(bookingData, {
+      requireEmail: false,
+      requireLastName: false,
+    });
     if (Object.keys(errors).length > 0) {
       return NextResponse.json(
         {
