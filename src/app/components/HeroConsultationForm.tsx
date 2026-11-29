@@ -125,14 +125,32 @@ export default function HeroConsultationForm({
       }
     };
 
+    let preselectedFromStorage = false;
     try {
       const stored = sessionStorage.getItem('preselect-lens');
       if (stored && LENS_KEY_TO_LABEL[stored]) {
         setForm((prev) => ({ ...prev, lens: LENS_KEY_TO_LABEL[stored] }));
         setQuizResult(stored);
+        preselectedFromStorage = true;
       }
     } catch {
       // ignore storage errors
+    }
+
+    // If arriving from a Google Ads keyword (utm_term), preselect the matching lens
+    if (!preselectedFromStorage) {
+      const params = new URLSearchParams(window.location.search);
+      const utmTerm = (params.get('utm_term') || params.get('keyword') || '').toLowerCase();
+      const matchedKey = utmTerm.includes('vivity')
+        ? 'vivity'
+        : utmTerm.includes('panoptix')
+          ? 'panoptix'
+          : utmTerm.includes('puresee')
+            ? 'puresee'
+            : null;
+      if (matchedKey && LENS_KEY_TO_LABEL[matchedKey]) {
+        setForm((prev) => (prev.lens ? prev : { ...prev, lens: LENS_KEY_TO_LABEL[matchedKey] }));
+      }
     }
 
     window.addEventListener('select-lens', handleSelectLens);

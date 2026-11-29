@@ -161,12 +161,6 @@ export const trackEvent = ({
         ...customParams,
       });
     } else if (action === CONVERSION_EVENTS.LENS_QUIZ_COMPLETE || action === 'quiz_complete') {
-      window.gtag('event', 'qualify_lead', {
-        lead_score: 95,
-        recommended_lens: label,
-        send_to: GA_MEASUREMENT_ID,
-        ...customParams,
-      });
       window.gtag('event', 'select_content', {
         content_type: 'lens_quiz_recommendation',
         item_id: label,
@@ -183,12 +177,6 @@ export const trackEvent = ({
       window.gtag('event', 'select_content', {
         content_type: 'vision_simulator',
         item_id: label,
-        send_to: GA_MEASUREMENT_ID,
-        ...customParams,
-      });
-    } else if (action === CONVERSION_EVENTS.SCROLL_DEPTH) {
-      window.gtag('event', 'scroll', {
-        percent_scrolled: value,
         send_to: GA_MEASUREMENT_ID,
         ...customParams,
       });
@@ -277,19 +265,8 @@ export const trackPhoneClick = (source: string, phoneNumber?: string) => {
       navigator.maxTouchPoints > 1);
 
   if (isDialerDevice) {
+    // Keep PHONE_CALL as Secondary in Google Ads UI while CallRail is Primary
     trackAdsConversion(GOOGLE_ADS_CONVERSIONS.PHONE_CALL, 200, 'USD', transactionId);
-
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', CONVERSION_EVENTS.PHONE_CLICK, {
-        send_to: GOOGLE_ADS_PRIMARY_ID,
-        event_category: 'Conversion',
-        event_label: source,
-        value: 200,
-        currency: 'USD',
-        transaction_id: transactionId,
-        ...(phoneNumber ? { phone_number: phoneNumber } : {}),
-      });
-    }
   }
 };
 

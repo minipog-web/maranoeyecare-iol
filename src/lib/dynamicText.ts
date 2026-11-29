@@ -28,20 +28,6 @@ interface KeywordMapping {
 
 const KEYWORD_MAPS: KeywordMapping[] = [
   {
-    pattern: /cataract/i,
-    content: {
-      badgeText: 'Cataract Surgery Specialists • Livingston, Denville & Newark',
-      heroTitleLine1: 'Modern Cataract Care.',
-      heroTitleLine2: 'Lifetime Visual Freedom.',
-      heroDesc:
-        'Cataract surgery is a single, permanent choice to reclaim your active lifestyle. Rather than accepting standard lenses, discover the freedom of advanced premium lenses designed to restore clear, multi-distance vision.',
-      bookingHeadline: 'Schedule Your Cataract Consultation',
-      bookingUrgencyTitle: 'Cataracts only progress',
-      bookingUrgencyText:
-        'and never improve on their own. Delaying surgery makes procedures more complex and prolongs recovery.',
-    },
-  },
-  {
     pattern: /vivity/i,
     content: {
       badgeText: 'Vivity IOL Specialists • Livingston, Denville & Newark',
@@ -112,6 +98,20 @@ const KEYWORD_MAPS: KeywordMapping[] = [
       bookingUrgencyTitle: 'Experience Matters',
       bookingUrgencyText:
         "Schedule with NJ's leading premium IOL surgeons. Consultations are highly personalized and comprehensive.",
+    },
+  },
+  {
+    pattern: /cataract/i,
+    content: {
+      badgeText: 'Cataract Surgery Specialists • Livingston, Denville & Newark',
+      heroTitleLine1: 'Modern Cataract Care.',
+      heroTitleLine2: 'Lifetime Visual Freedom.',
+      heroDesc:
+        'Cataract surgery is a single, permanent choice to reclaim your active lifestyle. Rather than accepting standard lenses, discover the freedom of advanced premium lenses designed to restore clear, multi-distance vision.',
+      bookingHeadline: 'Schedule Your Cataract Consultation',
+      bookingUrgencyTitle: 'Cataracts only progress',
+      bookingUrgencyText:
+        'and never improve on their own. Delaying surgery makes procedures more complex and prolongs recovery.',
     },
   },
 ];

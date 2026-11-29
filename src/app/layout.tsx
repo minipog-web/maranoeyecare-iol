@@ -469,8 +469,14 @@ window.gtag('config', '${GA_MEASUREMENT_ID}', {
   cookie_prefix: 'mec_iol',
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
 });
-window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', { allow_enhanced_conversions: true });
-window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', { allow_enhanced_conversions: true });`}
+window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
+  allow_enhanced_conversions: true,
+  send_page_view: false
+});
+window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', {
+  allow_enhanced_conversions: true,
+  send_page_view: false
+});`}
         </Script>
         {/* End Google tag (gtag.js) */}
 
