@@ -33,14 +33,14 @@ const comparisonMetrics: ComparisonMetric[] = [
   },
   {
     title: 'Near Vision (Reading Books, Menus, Smartwatches)',
-    panoptix: 'Dedicated 20/20 Focal Peak at 40 cm (High Independence) [1]',
+    panoptix: 'Dedicated 20/20 Peak at Natural Reading Distance (16 in / 40 cm) [1]',
     vivity: 'Functional Near (~20/32–20/40); readers for fine print',
     puresee: 'Functional Near (~20/32–20/40); readers for fine print',
   },
   {
     title: 'Intermediate Clarity (Computer Screens & Dashboards)',
-    panoptix: 'Dedicated 20/20 Focal Peak at 60 cm (Natural arm’s length) [1]',
-    vivity: '20/20 – 20/25 Continuous Extended Focus (66 cm corridor) [2]',
+    panoptix: 'Dedicated 20/20 Peak at Arm’s-Length Screen Distance (24 in / 60 cm) [1]',
+    vivity: '20/20 – 20/25 Continuous Arm’s-Length Focus (26 in / 66 cm) [2]',
     puresee: '20/20 – 20/25 Continuous Extended Focus [3]',
   },
   {
@@ -80,7 +80,7 @@ const faqs = [
   {
     question: 'What makes Clareon PanOptix Pro unique among trifocal lenses?',
     answer:
-      'Unlike older European trifocals that positioned intermediate vision at 80 cm (which required patients to stretch their arms too far to see laptop screens), Clareon PanOptix Pro was specifically engineered with an intermediate focal distance of 60 cm. This precisely matches natural American arm’s-length working habits for computers, car dashboards, and tablets, while maintaining a dedicated 40 cm near reading peak and crisp 20/20 distance acuity [1].',
+      'Unlike older European trifocals set for a far 32-inch (80 cm) reach—forcing patients to lean back from laptop screens—Clareon PanOptix Pro is tuned for natural arm’s-length screen distance (24 inches / 60 cm). That puts laptops, tablets, and car dashboards effortlessly in focus, paired with a dedicated natural reading point (16 inches / 40 cm) and crisp 20/20 distance vision [1].',
   },
   {
     question: 'Will I be able to read books and smartphones without glasses?',
@@ -95,12 +95,12 @@ const faqs = [
   {
     question: 'Is there a Toric option for PanOptix Pro to correct astigmatism?',
     answer:
-      'Yes. The Clareon PanOptix Toric IOL corrects pre-existing corneal astigmatism at the exact same moment your cataract is removed. Dr. Matthew Marano Jr. and Dr. Sherief Raouf use the 3D high-resolution LENSAR ALLY femtosecond laser system to align the Toric axis with sub-micron accuracy. At Marano Eye Care, Toric astigmatism correction is included on all premium lenses at no extra upgrade charge.',
+      'Yes. The Clareon PanOptix Toric IOL corrects pre-existing corneal astigmatism at the exact same moment your cataract is removed. Dr. Matthew Marano Jr. and Dr. Sherief Raouf use the 3D high-resolution LENSAR ALLY® laser system to align the Toric axis with sub-micron accuracy. At Marano Eye Care, Toric astigmatism correction is included on all premium lenses at no extra upgrade charge.',
   },
   {
     question: 'How does Clareon PanOptix Pro compare to Clareon Vivity?',
     answer:
-      'PanOptix Pro is a diffractive trifocal lens that delivers maximum near reading freedom (20/20 at 40 cm) with a brief neuroadaptation period. Clareon Vivity is a non-diffractive extended depth of focus (EDOF) lens that delivers exceptional intermediate computer vision and monofocal-like night driving safety with fewer night halos, but may require lightweight reading glasses for prolonged small book reading.',
+      'PanOptix Pro is a diffractive trifocal lens that delivers maximum near reading freedom (20/20 at natural reading distance, 16 inches / 40 cm) with a brief neuroadaptation period. Clareon Vivity is a non-diffractive extended depth of focus (EDOF) lens that delivers exceptional intermediate computer vision and monofocal-like night driving safety with fewer night halos, but may require lightweight reading glasses for prolonged small book reading.',
   },
   {
     question: 'How does cataract surgery work with PanOptix Pro, and is the result permanent?',
@@ -237,8 +237,9 @@ export default function PanOptixPageClient() {
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl font-light">
                 Engineered for maximum spectacle independence. Launched in the US in May 2025, the
                 Clareon PanOptix Pro uses proprietary ENLIGHTEN® NXT optical design to deliver 94%
-                light utilization and continuous high-definition vision from 40 cm reading to 60 cm
-                intermediate computer screens and distant horizons.
+                light utilization and seamless, high-definition clarity from natural reading
+                distance (16 inches / 40 cm) to arm’s-length computer screens (24 inches / 60 cm)
+                and distant horizons.
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
@@ -266,10 +267,10 @@ export default function PanOptixPageClient() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">
-                        40 cm Dedicated Near Peak
+                        Natural Reading Peak
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        Paperback books, phones &amp; menus
+                        Crisp 16 in (40 cm) books, phones &amp; menus
                       </p>
                     </div>
                   </div>
@@ -301,7 +302,7 @@ export default function PanOptixPageClient() {
                         Toric Astigmatism Included
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        No additional upgrade fee at MEC
+                        Included at no extra fee at Marano Eye Care
                       </p>
                     </div>
                   </div>
@@ -336,7 +337,7 @@ export default function PanOptixPageClient() {
                   }}
                   className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Schedule PanOptix Consultation</span>
+                  <span>Reserve Your Consultation</span>
                   <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
                     <Icon name="ArrowRightIcon" size={14} className="text-black" />
                   </div>
@@ -401,7 +402,7 @@ export default function PanOptixPageClient() {
             </h2>
             <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
               {renderFootnoteText(
-                'While purely refractive lenses like TECNIS PureSee transmit ~100% of light by avoiding diffractive rings, the original AcrySof/Clareon PanOptix delivered 88% light utilization (12% scatter). Launched in the US in May 2025, Alcon’s proprietary ENLIGHTEN® NXT optical system delivers 94% light utilization with just 6% light scatter—50% less scatter than the original PanOptix—while distributing sharp focus seamlessly across distance, intermediate, and dedicated 40 cm near vision [5].'
+                'While purely refractive lenses like TECNIS PureSee transmit ~100% of light by avoiding diffractive rings, the original AcrySof/Clareon PanOptix delivered 88% light utilization (12% scatter). Launched in the US in May 2025, Alcon’s proprietary ENLIGHTEN® NXT optical system delivers 94% light utilization with just 6% light scatter—50% less scatter than the original PanOptix—while distributing sharp focus seamlessly across distance, arm’s-length screens (24 inches / 60 cm), and natural reading distance (16 inches / 40 cm) [5].'
               )}
             </p>
           </div>
@@ -419,11 +420,11 @@ export default function PanOptixPageClient() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground mb-3">
-                    1. 60 cm Ergonomic Intermediate Peak
+                    1. Arm’s-Length Screen Focus (24 in / 60 cm)
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed font-light">
                     {renderFootnoteText(
-                      'Unlike older European trifocals tuned for 80 cm, PanOptix places intermediate focus at 60 cm (24 inches), the exact natural arm’s-length distance for computer monitors, tablets, and car instrument panels [1].'
+                      'Unlike older trifocals set for an awkward 32-inch (80 cm) reach, PanOptix Pro places intermediate focus at natural arm’s-length screen distance (24 inches / 60 cm)—ideal for computer monitors, tablets, and car instrument panels [1].'
                     )}
                   </p>
                 </div>
@@ -445,11 +446,11 @@ export default function PanOptixPageClient() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground mb-3">
-                    2. 40 cm High-Definition Near Vision
+                    2. Natural Reading Focus (16 in / 40 cm)
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed font-light">
                     {renderFootnoteText(
-                      'A dedicated 40 cm near focal point delivers crisp 20/20 to 20/25 vision for fine book print, smartwatches, text messages, and menus without reading glasses [1].'
+                      'A dedicated focal point at natural reading distance (16 inches / 40 cm) delivers crisp 20/20 to 20/25 vision for paperback books, smartwatches, text messages, and menus without reading glasses [1].'
                     )}
                   </p>
                 </div>
@@ -515,7 +516,7 @@ export default function PanOptixPageClient() {
               <div
                 role="tablist"
                 aria-label="Visual acuity by distance"
-                className="grid grid-cols-3 sm:flex items-stretch sm:items-center justify-center gap-1 sm:gap-2 mb-8 sm:mb-10 p-1.5 rounded-2xl sm:rounded-full bg-black/60 border border-white/10 max-w-xl mx-auto"
+                className="grid grid-cols-3 md:flex items-stretch md:items-center justify-center gap-1 md:gap-2 mb-8 sm:mb-10 p-1.5 rounded-2xl md:rounded-full bg-black/60 border border-white/10 max-w-2xl mx-auto"
               >
                 <button
                   type="button"
@@ -529,14 +530,14 @@ export default function PanOptixPageClient() {
                       label: 'near',
                     });
                   }}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'near'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Near</span>
-                  <span className="hidden sm:inline">1. Near (40 cm)</span>
+                  <span className="md:hidden">Reading</span>
+                  <span className="hidden md:inline">1. Reading (16&quot; / 40 cm)</span>
                 </button>
                 <button
                   type="button"
@@ -550,14 +551,14 @@ export default function PanOptixPageClient() {
                       label: 'intermediate',
                     });
                   }}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'intermediate'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Screens</span>
-                  <span className="hidden sm:inline">2. Intermediate (60 cm)</span>
+                  <span className="md:hidden">Screens</span>
+                  <span className="hidden md:inline">2. Screens (24&quot; / 60 cm)</span>
                 </button>
                 <button
                   type="button"
@@ -571,14 +572,14 @@ export default function PanOptixPageClient() {
                       label: 'distance',
                     });
                   }}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'distance'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Distance</span>
-                  <span className="hidden sm:inline">3. Distance (6m+)</span>
+                  <span className="md:hidden">Distance</span>
+                  <span className="hidden md:inline">3. Distance (20 ft+)</span>
                 </button>
               </div>
 
@@ -587,14 +588,14 @@ export default function PanOptixPageClient() {
                 <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono font-bold uppercase tracking-wider mb-4">
-                      Visual Acuity: 20/20 at 40 cm
+                      20/20 at Natural Reading Distance (16 in / 40 cm)
                     </div>
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Near Vision: Novels, Smartphones &amp; Menus
                     </h3>
                     <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
                       {renderFootnoteText(
-                        'PanOptix Pro provides a dedicated focal peak at 40 cm (16 inches). Over 85–90% of patients report never needing reading glasses for paperback books, restaurant menus, medication labels, or texting on smart devices [1].'
+                        'PanOptix Pro provides a dedicated focal peak at natural reading distance (16 inches / 40 cm). Over 85–90% of patients report never needing reading glasses for paperback books, restaurant menus, medication labels, or texting on smart devices [1].'
                       )}
                     </p>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-foreground/90 font-medium">
@@ -616,7 +617,7 @@ export default function PanOptixPageClient() {
                       className="object-cover"
                     />
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-primary border border-white/10">
-                      Near: 20/20 Reading at 40 cm
+                      Reading: 20/20 (16 in / 40 cm)
                     </div>
                   </div>
                 </div>
@@ -626,14 +627,14 @@ export default function PanOptixPageClient() {
                 <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/30 text-[#a78bfa] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-                      Visual Acuity: 20/20 at 60 cm
+                      20/20 at Arm’s-Length Distance (24 in / 60 cm)
                     </div>
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Intermediate: Laptop Screens &amp; Car Dashboards
                     </h3>
                     <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
                       {renderFootnoteText(
-                        'The 60 cm intermediate focal peak was specifically designed for natural desk work. Work on laptop displays, desktop monitors, and view GPS navigation and car speedometers with zero eye strain [1].'
+                        'Tuned for natural arm’s-length screen distance (24 inches / 60 cm), PanOptix Pro lets you work comfortably on laptops and desktop monitors and read GPS maps and car speedometers without eye strain [1].'
                       )}
                     </p>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-foreground/90 font-medium">
@@ -663,7 +664,7 @@ export default function PanOptixPageClient() {
                       className="object-cover"
                     />
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#a78bfa] border border-white/10">
-                      Intermediate: 20/20 at 60 cm
+                      Screens: 20/20 (24 in / 60 cm)
                     </div>
                   </div>
                 </div>
@@ -760,9 +761,11 @@ export default function PanOptixPageClient() {
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
-                  <div className="flex justify-between py-1">
+                  <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Near Reading Focus:</span>
-                    <span className="font-bold text-emerald-400 font-mono">20/20 at 40 cm</span>
+                    <span className="font-bold text-emerald-400 font-mono text-right">
+                      20/20 (16&quot; / 40 cm)
+                    </span>
                   </div>
                   <div className="flex justify-between gap-3 py-1">
                     <span className="text-muted-foreground shrink-0">Spectacle Freedom:</span>
@@ -825,8 +828,9 @@ export default function PanOptixPageClient() {
                     Latest Refractive Extended Depth
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
-                    Best for patients seeking J&amp;J’s latest, most cutting-edge purely refractive
-                    EDOF optic with zero FDA contrast sensitivity warning and high optical clarity.
+                    Best for patients seeking Johnson &amp; Johnson’s next-generation purely
+                    refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA
+                    contrast loss warning) and crisp night clarity.
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
@@ -837,7 +841,7 @@ export default function PanOptixPageClient() {
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
                     <span className="font-bold text-[#38bdf8] font-mono">
-                      {renderFootnoteText('Zero warning [3]')}
+                      {renderFootnoteText('No FDA warning [3]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -1086,16 +1090,18 @@ export default function PanOptixPageClient() {
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed mb-8 font-light max-w-xl">
                 {renderFootnoteText(
-                  'Over 60% of cataract patients have corneal astigmatism that blurs light focus. Dr. Marano and Dr. Raouf combine the Clareon PanOptix Toric IOL with the LENSAR ALLY Femtosecond Laser system to create sub-micron arcuate cuts and position the lens precisely along your eye’s steep axis [1].'
+                  'Corneal astigmatism blurs incoming light focus and softens visual detail if left uncorrected. Dr. Marano and Dr. Raouf combine the Clareon PanOptix Toric IOL with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and position the lens precisely along your eye’s steep axis [1].'
                 )}
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-[#8b5cf6]/30 to-transparent border border-[#8b5cf6]/30 shadow-lg mb-4 max-w-xl">
                 <div className="p-4 rounded-[calc(1rem-2px)] bg-[#0a0c12] flex items-center gap-3.5">
                   <Icon name="SparklesIcon" size={24} className="text-[#a78bfa] shrink-0" />
                   <p className="text-sm font-medium text-white">
-                    <strong className="text-[#a78bfa] font-bold">Toric Policy:</strong> At Marano
-                    Eye Care, custom Toric astigmatism correction is included with all premium
-                    lenses at no extra upgrade fee.
+                    <strong className="text-[#a78bfa] font-bold">
+                      Included Astigmatism Correction:
+                    </strong>{' '}
+                    Because over 60% of cataract patients have astigmatism, we include custom Toric
+                    lens technology with every premium IOL at no additional upgrade fee.
                   </p>
                 </div>
               </div>
@@ -1155,8 +1161,8 @@ export default function PanOptixPageClient() {
               Frequently Asked Questions About PanOptix Pro
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-light">
-              Clear clinical guidance from Board-Certified Surgeons Dr. Matthew Marano Jr., MD &amp;
-              Dr. Sherief Raouf, MD.
+              Clear clinical guidance from Board-Certified Surgeons Matthew Marano Jr., MD &amp;
+              Sherief Raouf, MD.
             </p>
           </div>
 

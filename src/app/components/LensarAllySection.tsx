@@ -87,15 +87,15 @@ export default function LensarAllySection() {
               LENSAR ALLY<sup>®</sup>
             </span>
             <span className="block font-semibold text-gradient-primary pb-1.5 sm:pb-2.5">
-              Adaptive Laser Cataract System
+              Adaptive Cataract Treatment System
             </span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Traditional cataract surgery relies on handheld blades. LENSAR ALLY® replaces manual
             incisions with 3D Augmented Reality imaging and sub-micron femtosecond laser precision.{' '}
             <strong>
-              Dr. Marano and Dr. Raouf use the LENSAR® laser on every premium lens procedure to lock
-              your optic into exact focal center.
+              Dr. Marano and Dr. Raouf use the LENSAR ALLY® system on every premium lens procedure
+              to lock your optic into exact focal center.
             </strong>
           </p>
         </div>
@@ -238,7 +238,7 @@ export default function LensarAllySection() {
                 {/* Official LENSAR ALLY System Studio Cutout */}
                 <AppImage
                   src="/assets/images/lensar_ally_system.png"
-                  alt="LENSAR ALLY Adaptive Cataract Treatment System robotic femtosecond laser console"
+                  alt="LENSAR ALLY® Adaptive Cataract Treatment System robotic femtosecond laser console"
                   fill
                   transparent
                   sizes="(max-width: 640px) 88vw, 400px"
@@ -250,7 +250,7 @@ export default function LensarAllySection() {
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-xs sm:text-[13px] font-bold text-white truncate">
-                        LENSAR ALLY® Adaptive Laser System
+                        LENSAR ALLY® Femtosecond Laser
                       </p>
                       <p className="text-[11px] text-slate-300 truncate mt-0.5">
                         Dual-Pulse Femtosecond · Ridgedale Surgery Center, NJ

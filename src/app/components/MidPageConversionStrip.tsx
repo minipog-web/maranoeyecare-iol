@@ -23,7 +23,7 @@ const CONTENT = {
     headline: 'Get a Clear Written Cost Breakdown Before You Decide',
     subtext:
       'Our coordinators verify your Medicare or commercial benefits and walk you through $0-down 0% APR financing options in a quick 5-minute call.',
-    primaryLabel: 'Request Free Benefit Check',
+    primaryLabel: 'Verify Insurance Benefits',
     trackingSource: 'Mid-Page Strip (Pricing)',
   },
 } as const;

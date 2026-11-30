@@ -85,7 +85,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Prior corneal issues & astigmatism',
     quote:
-      'Because of past corneal issues, I was nervous cataract surgery might leave me with visual distortion. Knowing Dr. Raouf completed a Cornea and Refractive fellowship made a huge difference, and he mapped everything with the LENSAR laser before recommending the newly approved PureSee lens. Four months out, street signs are crisp, colors have real depth, and night driving feels effortless.',
+      'Because of past corneal issues, I was nervous cataract surgery might leave me with visual distortion. Knowing Dr. Raouf completed a Cornea and Refractive fellowship made a huge difference, and he mapped everything with the LENSAR ALLY® laser before recommending the newly approved PureSee lens. Four months out, street signs are crisp, colors have real depth, and night driving feels effortless.',
     name: 'Marcus L.',
     location: 'Montclair, NJ',
     surgeon: 'Dr. Sherief Raouf',
@@ -494,12 +494,12 @@ export default function TestimonialsSection() {
               />
 
               <div className="relative z-10 flex flex-col md:flex-row items-start gap-6 md:gap-10">
-                {/* Speaker Portrait: Founder Dr. Matthew Marano Jr., MD */}
+                {/* Speaker Portrait: Founder Matthew Marano Jr., MD */}
                 <div className="relative shrink-0">
                   <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-primary/50 shadow-[0_0_20px_rgba(197,160,89,0.25)]">
                     <AppImage
                       src="/assets/images/marano_thumbnail.png"
-                      alt="Dr. Matthew Marano Jr., MD - Practice Founder"
+                      alt="Matthew Marano Jr., MD - Practice Founder"
                       fill
                       className="object-cover"
                       sizes="(max-width: 640px) 64px, 80px"
@@ -518,7 +518,7 @@ export default function TestimonialsSection() {
                     whether that means driving comfortably at night or seeing their loved ones
                     without hunting for glasses, is what makes this work so special. If I were
                     choosing a lens for my own family, I would pair the Clareon Vivity or PureSee
-                    with the precision 3D LENSAR ALLY laser. But no single lens fits every life.
+                    with the precision 3D LENSAR ALLY® laser. But no single lens fits every life.
                     That is why Dr. Raouf and I sit down with every patient to understand your daily
                     routines, hobbies, and visual demands first. Your eyes, and how you live, guide
                     the decision.&rdquo;
@@ -527,9 +527,7 @@ export default function TestimonialsSection() {
                   <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-white/[0.08]">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-sm font-bold text-foreground">
-                          Dr. Matthew Marano Jr., MD
-                        </p>
+                        <p className="text-sm font-bold text-foreground">Matthew Marano Jr., MD</p>
                         <span className="text-[10px] font-semibold text-primary uppercase tracking-wider bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20 shrink-0">
                           Founder
                         </span>
@@ -546,7 +544,7 @@ export default function TestimonialsSection() {
                       <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-primary/30 shrink-0 mt-0.5">
                         <AppImage
                           src="/assets/images/Raouf.jpg"
-                          alt="Dr. Sherief Raouf, MD"
+                          alt="Sherief Raouf, MD"
                           fill
                           className="object-cover object-top"
                           sizes="40px"
@@ -554,7 +552,7 @@ export default function TestimonialsSection() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-sm font-bold text-foreground">Dr. Sherief Raouf, MD</p>
+                          <p className="text-sm font-bold text-foreground">Sherief Raouf, MD</p>
                           <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider bg-white/5 px-2 py-0.5 rounded-full border border-white/10 shrink-0">
                             Surgical Partner
                           </span>

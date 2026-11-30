@@ -417,7 +417,7 @@ export default function CataractFormationSection() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-primary uppercase tracking-wider mb-1">
-                    Dr. Matthew Marano Jr., MD | Clinical Perspective
+                    Matthew Marano Jr., MD | Clinical Perspective
                   </p>
                   <p className="text-xs sm:text-sm text-foreground/90 italic leading-relaxed">
                     &ldquo;{activeStage.doctorNote}&rdquo;
@@ -658,7 +658,7 @@ export default function CataractFormationSection() {
                 How Our Surgeons Perform Your Cataract Replacement
               </h4>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl leading-relaxed">
-                Using gentle numbing eye drops (zero needles) and the precision 3D LENSAR ALLY
+                Using gentle numbing eye drops (zero needles) and the precision 3D LENSAR ALLY®
                 laser, Dr. Marano and Dr. Raouf gently remove the cloudy cataractous lens in
                 approximately 10–15 minutes and place your customized clear acrylic lens. Most
                 patients see clearly within 24 to 48 hours.

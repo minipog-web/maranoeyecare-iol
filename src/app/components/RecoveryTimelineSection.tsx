@@ -50,7 +50,7 @@ export default function RecoveryTimelineSection() {
       timeframe: '1–2 Weeks Prior',
       icon: 'DocumentTextIcon',
       description:
-        'High-resolution 3D biometry maps your eye’s unique anatomy, calculating the exact replacement power to program into the LENSAR laser system.',
+        'High-resolution 3D biometry maps your eye’s unique anatomy, calculating the exact replacement power to program into the LENSAR ALLY® system.',
       color: '#00A3FF',
       rgb: '0, 163, 255',
     },

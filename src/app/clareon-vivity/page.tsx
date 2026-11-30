@@ -139,7 +139,7 @@ const vivitySchemas = [
         name: 'Can Vivity correct my astigmatism?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. The Clareon Vivity Toric II IOL corrects corneal astigmatism with exact rotational stability, aligned via 3D LENSAR ALLY laser mapping. At Marano Eye Care, custom Toric astigmatism correction is included on all premium lenses at no extra upgrade fee.',
+          text: 'Yes. The Clareon Vivity Toric II IOL corrects corneal astigmatism with exact rotational stability, aligned via 3D LENSAR ALLY® Femtosecond Laser mapping. At Marano Eye Care, custom Toric astigmatism correction is included on all premium lenses at no extra upgrade fee.',
         },
       },
       {
@@ -190,8 +190,8 @@ export default function ClareonVivityPage() {
           <BookingSection
             preselectedLens="vivity"
             bookingHeadline="Schedule Your Clareon® Vivity® Consultation"
-            bookingUrgencyTitle="Precision LENSAR Ally Laser Cataract Surgery"
-            bookingUrgencyText="Personalized 3D corneal biometry with Dr. Matthew Marano Jr., MD & Dr. Sherief Raouf, MD. All premium lenses include custom Toric astigmatism correction at no extra fee."
+            bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
+            bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
           />
         </div>
 

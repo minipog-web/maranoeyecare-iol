@@ -39,7 +39,7 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'SparklesIcon',
     answer:
-      'The lens you choose permanently replaces your cloudy natural lens. Standard lenses still require reading glasses for phones and computers, whereas premium lenses deliver continuous multi-distance focus—bundled with 3D mapping, LENSAR laser precision, and interest-free CareCredit or HSA/FSA options.',
+      'The lens you choose permanently replaces your cloudy natural lens. Standard lenses still require reading glasses for phones and computers, whereas premium lenses deliver continuous multi-distance focus—bundled with 3D mapping, LENSAR ALLY® laser precision, and interest-free CareCredit or HSA/FSA options.',
     takeaway:
       'A permanent, once-in-a-lifetime investment in continuous multi-distance vision without reading glasses.',
   },
@@ -79,7 +79,7 @@ const allFAQs: FAQItem[] = [
     category: 'Surgeons & Facilities',
     icon: 'UserGroupIcon',
     answer:
-      'Yes. Dr. Matthew Marano Jr., MD and Dr. Sherief Raouf, MD personally perform every cataract surgery. You will meet directly with your surgeon during your consultation, and they will personally perform your procedure and oversee your post-operative care.',
+      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf personally perform every cataract surgery. You will meet directly with your surgeon during your consultation, and they will personally perform your procedure and oversee your post-operative care.',
     takeaway:
       '100% direct surgeon care: your surgeon examines your eyes, maps your cornea, and performs your operation.',
   },
@@ -89,7 +89,7 @@ const allFAQs: FAQItem[] = [
     category: 'Surgeons & Facilities',
     icon: 'BuildingOfficeIcon',
     answer:
-      'Our outpatient cataract microsurgeries are performed at the accredited, state-of-the-art Ridgedale Surgery Center in Cedar Knolls, NJ, utilizing the LENSAR ALLY femtosecond laser system. All preliminary consultations, 3D corneal biometry measurements, and post-operative follow-up appointments take place at your preferred local Marano Eye Care office in Livingston, Denville, or Newark.',
+      'Our outpatient cataract microsurgeries are performed at the accredited, state-of-the-art Ridgedale Surgery Center in Cedar Knolls, NJ, utilizing the LENSAR ALLY® Femtosecond Laser. All preliminary consultations, 3D corneal biometry measurements, and post-operative follow-up appointments take place at your preferred local Marano Eye Care office in Livingston, Denville, or Newark.',
     takeaway:
       'Surgery at the accredited Ridgedale Surgery Center; consults and post-ops at your local Marano office.',
   },
@@ -159,9 +159,9 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'AdjustmentsHorizontalIcon',
     answer:
-      'Toric optics correct corneal astigmatism during surgery. Unlike most clinics that charge extra, Marano Eye Care includes Toric correction on all premium lenses (Clareon Vivity, PanOptix Pro, TECNIS PureSee) at no additional upgrade fee. (Standard monofocal toric lenses still carry an added cost over non-toric monofocals.)',
+      'Because over 60% of cataract patients have corneal astigmatism, we include custom Toric lens technology with every premium IOL (Clareon Vivity, PanOptix Pro, and TECNIS PureSee) at no additional upgrade fee. (For patients selecting a single-focus lens, standard monofocal Toric optics carry an added cost over non-toric monofocals.)',
     takeaway:
-      'Toric astigmatism correction is bundled into all premium lenses at no additional upgrade fee.',
+      'Included Astigmatism Correction: custom Toric lens technology is included with every premium IOL at no additional upgrade fee.',
   },
 ];
 
@@ -577,7 +577,7 @@ export default function FAQSection() {
                     trackEvent({
                       action: 'faq_final_cta_click',
                       category: 'Conversion',
-                      label: 'Request My Free Evaluation',
+                      label: 'Request My Evaluation',
                     });
                   }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-all sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)]"

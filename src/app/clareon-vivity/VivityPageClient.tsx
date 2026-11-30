@@ -41,26 +41,26 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Intermediate Clarity (Computer, Dashboard, Cooking)',
     vivity: '20/20 – 20/25 Continuous Extended Focus (Arm’s length) [2]',
-    panoptix: '20/20 Dedicated Focal Peak at 60 cm [1]',
+    panoptix: 'Dedicated 20/20 Peak at Arm’s-Length Screen Distance (24 in / 60 cm) [1]',
     puresee: '20/20 – 20/25 Continuous Extended Focus [3]',
   },
   {
     title: 'Near Vision (Smartphones, Menus, Books)',
     vivity: 'Functional Near (~20/32–20/40); readers for small fine print',
-    panoptix: 'High Spectacle Independence (~20/20–20/25) at 40 cm [1]',
+    panoptix: 'High Glasses Freedom (~20/20–20/25) at Natural Reading Distance (16 in / 40 cm) [1]',
     puresee: 'Functional Near (~20/32–20/40); readers for small fine print',
   },
   {
     title: 'Night Glare & Halos Profile',
     vivity: 'Monofocal-like (<2% severe halos in FDA trials) [2]',
-    panoptix: 'Noticeable diffractive rings/halos around headlights [1]',
+    panoptix: 'Mild diffractive rings/halos during neuroadaptation [1]',
     puresee: 'Monofocal-like dysphotopsia profile [3]',
   },
   {
     title: 'Contrast Sensitivity in Low Light',
     vivity: 'Statistically comparable to standard monofocal control [2]',
     panoptix: 'Slight reduction due to diffractive energy splitting',
-    puresee: 'No clinical FDA contrast sensitivity warning [3]',
+    puresee: 'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
   },
   {
     title: 'Neuroadaptation Speed',
@@ -95,12 +95,12 @@ const faqs = [
   {
     question: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
     answer:
-      'PanOptix Pro is a diffractive trifocal lens with three distinct focal points, offering higher complete spectacle freedom for very close reading, but with a slight possibility of mild nighttime halos around headlights. Vivity uses non-diffractive wavefront shaping, giving you seamless distance and intermediate vision with virtually zero night glare or halos, matching the safety profile of a standard single-focus lens.',
+      'PanOptix Pro is a diffractive trifocal lens with three distinct focal points, offering higher complete spectacle freedom for very close reading, but with a slight possibility of mild nighttime halos around headlights. Vivity uses non-diffractive wavefront shaping, giving you seamless distance and intermediate vision with minimal night glare (<2% severe halos in FDA trials), matching the safety profile of a standard single-focus lens.',
   },
   {
     question: 'Can Vivity correct my astigmatism?',
     answer:
-      'Yes. The Clareon Vivity Toric II IOL corrects corneal astigmatism with exact rotational stability. At Marano Eye Care, our surgeons pair the Vivity Toric II with high-resolution 3D LENSAR ALLY laser mapping to align your lens with precise degree accuracy.',
+      'Yes. The Clareon Vivity Toric II IOL corrects corneal astigmatism with exact rotational stability. At Marano Eye Care, our surgeons pair the Vivity Toric II with high-resolution 3D LENSAR ALLY® laser mapping to align your lens with precise degree accuracy.',
   },
   {
     question: 'Is Clareon Vivity covered by Medicare or private medical insurance?',
@@ -293,7 +293,7 @@ export default function VivityPageClient() {
                         Toric Astigmatism Included
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        No additional upgrade fee at MEC
+                        Included at no extra fee at Marano Eye Care
                       </p>
                     </div>
                   </div>
@@ -344,7 +344,7 @@ export default function VivityPageClient() {
                   }}
                   className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Schedule Vivity Consultation</span>
+                  <span>Reserve Your Consultation</span>
                   <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
                     <Icon name="ArrowRightIcon" size={14} className="text-black" />
                   </div>
@@ -431,7 +431,7 @@ export default function VivityPageClient() {
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed font-light">
                     {renderFootnoteText(
-                      'A microscopic 1-micrometer smooth plateau on the center of the lens gently stretches light. This creates a continuous channel of clear vision without splitting light into glare-inducing rings [2].'
+                      'A microscopic surface contour gently stretches incoming light into one continuous range of focus—bridging distance and arm’s-length vision without splitting light into harsh rings [2].'
                     )}
                   </p>
                 </div>
@@ -457,7 +457,7 @@ export default function VivityPageClient() {
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed font-light">
                     {renderFootnoteText(
-                      'A second smooth surface curvature transition advances light forward to extend your sharp vision into the intermediate (66 cm) computer, dashboard, and cooking range without compromising distance vision [2].'
+                      'A second smooth curvature transition gently extends sharp focus across arm’s-length computer, dashboard, and kitchen distances (26 inches / 66 cm)—without sacrificing crisp distance vision [2].'
                     )}
                   </p>
                 </div>
@@ -524,49 +524,49 @@ export default function VivityPageClient() {
               <div
                 role="tablist"
                 aria-label="Visual acuity by distance"
-                className="grid grid-cols-3 sm:flex items-stretch sm:items-center justify-center gap-1 sm:gap-2 mb-8 sm:mb-10 p-1.5 rounded-2xl sm:rounded-full bg-black/60 border border-white/10 max-w-xl mx-auto"
+                className="grid grid-cols-3 md:flex items-stretch md:items-center justify-center gap-1 md:gap-2 mb-8 sm:mb-10 p-1.5 rounded-2xl md:rounded-full bg-black/60 border border-white/10 max-w-2xl mx-auto"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'distance'}
                   onClick={() => handleSimulatorTabClick('distance')}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'distance'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Distance</span>
-                  <span className="hidden sm:inline">1. Distance (6m+)</span>
+                  <span className="md:hidden">Distance</span>
+                  <span className="hidden md:inline">1. Distance (20 ft+)</span>
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'intermediate'}
                   onClick={() => handleSimulatorTabClick('intermediate')}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'intermediate'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Screens</span>
-                  <span className="hidden sm:inline">2. Intermediate (66 cm)</span>
+                  <span className="md:hidden">Screens</span>
+                  <span className="hidden md:inline">2. Screens (26&quot; / 66 cm)</span>
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'near'}
                   onClick={() => handleSimulatorTabClick('near')}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'near'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Near</span>
-                  <span className="hidden sm:inline">3. Near (40 cm)</span>
+                  <span className="md:hidden">Reading</span>
+                  <span className="hidden md:inline">3. Reading (16&quot; / 40 cm)</span>
                 </button>
               </div>
 
@@ -792,13 +792,17 @@ export default function VivityPageClient() {
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
-                  <div className="flex justify-between py-1">
+                  <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
-                    <span className="font-bold text-amber-400 font-mono">Noticeable rings</span>
+                    <span className="font-bold text-amber-400 font-mono text-right">
+                      Mild rings (adapts)
+                    </span>
                   </div>
-                  <div className="flex justify-between py-1">
+                  <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Near Reading Focus:</span>
-                    <span className="font-bold text-[#a78bfa] font-mono">20/20 at 40 cm</span>
+                    <span className="font-bold text-[#a78bfa] font-mono text-right">
+                      20/20 (16&quot; / 40 cm)
+                    </span>
                   </div>
                   <div className="flex justify-between gap-3 py-1">
                     <span className="text-muted-foreground shrink-0">Spectacle Freedom:</span>
@@ -822,8 +826,9 @@ export default function VivityPageClient() {
                     Latest Refractive Extended Depth
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
-                    Best for patients seeking J&amp;J’s latest, most cutting-edge purely refractive
-                    EDOF optic with zero FDA contrast sensitivity warning and high optical clarity.
+                    Best for patients seeking Johnson &amp; Johnson’s next-generation purely
+                    refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA
+                    contrast loss warning) and crisp night clarity.
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
@@ -834,7 +839,7 @@ export default function VivityPageClient() {
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
                     <span className="font-bold text-[#38bdf8] font-mono">
-                      {renderFootnoteText('Zero warning [3]')}
+                      {renderFootnoteText('No FDA warning [3]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -1088,16 +1093,18 @@ export default function VivityPageClient() {
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed mb-8 font-light max-w-xl">
                 {renderFootnoteText(
-                  'Over 60% of cataract patients have corneal astigmatism that distorts light rays. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric IOL with the LENSAR ALLY Femtosecond Laser system to create sub-micron arcuate incisions and align the lens precisely to your eye’s steep axis [2].'
+                  'Corneal astigmatism scatters incoming light and softens even the finest optic if left unaddressed. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric IOL with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens along your eye’s exact steep axis [2].'
                 )}
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-primary/30 to-transparent border border-primary/30 shadow-lg mb-4 max-w-xl">
                 <div className="p-4 rounded-[calc(1rem-2px)] bg-[#0a0c12] flex items-center gap-3.5">
                   <Icon name="SparklesIcon" size={24} className="text-primary shrink-0" />
                   <p className="text-sm font-medium text-white">
-                    <strong className="text-primary font-bold">Toric Policy:</strong> At Marano Eye
-                    Care, custom Toric astigmatism correction is included with all premium lenses at
-                    no extra upgrade fee.
+                    <strong className="text-primary font-bold">
+                      Included Astigmatism Correction:
+                    </strong>{' '}
+                    Because over 60% of cataract patients have astigmatism, we include custom Toric
+                    lens technology with every premium IOL at no additional upgrade fee.
                   </p>
                 </div>
               </div>
@@ -1157,8 +1164,8 @@ export default function VivityPageClient() {
               Frequently Asked Questions About Clareon Vivity
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-light">
-              Clear, transparent clinical guidance from Board-Certified Surgeons Dr. Matthew Marano
-              Jr., MD &amp; Dr. Sherief Raouf, MD.
+              Clear, transparent clinical guidance from Board-Certified Surgeons Matthew Marano Jr.,
+              MD &amp; Sherief Raouf, MD.
             </p>
           </div>
 

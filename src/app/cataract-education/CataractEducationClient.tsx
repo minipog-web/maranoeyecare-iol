@@ -337,10 +337,10 @@ export default function CataractEducationClient() {
               </div>
               <div>
                 <p className="text-xs font-bold text-white uppercase tracking-wider">
-                  3D LENSAR Laser
+                  LENSAR ALLY® Laser
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                  Sub-micron customized alignment
+                  Femtosecond 3D corneal alignment
                 </p>
               </div>
             </div>

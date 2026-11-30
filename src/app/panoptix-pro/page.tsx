@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Clareon PanOptix Pro Trifocal IOL NJ | Marano Eye Care',
     description:
-      'Explore the Clareon® PanOptix® Pro trifocal lens with Dr. Matthew Marano Jr., MD & Dr. Sherief Raouf, MD. 94% light utilization across 40cm near, 60cm intermediate & distance.',
+      'Explore the Clareon® PanOptix® Pro trifocal lens with Matthew Marano Jr., MD & Sherief Raouf, MD. 94% light utilization for reading (16 in / 40 cm), screens (24 in / 60 cm) & distance.',
     url: 'https://premium-iol.maranoeye.com/panoptix-pro',
     siteName: 'Marano Eye Care',
     images: [
@@ -76,7 +76,7 @@ const panoptixSchemas = [
       name: 'Clareon PanOptix Pro Trifocal IOL',
       manufacturer: 'Alcon',
       description:
-        'Trifocal intraocular lens utilizing proprietary ENLIGHTEN NXT optical technology delivering 94% light utilization and dedicated focal peaks at near (40 cm), intermediate (60 cm), and distance for high spectacle independence.',
+        'Trifocal intraocular lens utilizing proprietary ENLIGHTEN NXT optical technology delivering 94% light utilization and dedicated focal peaks at natural reading distance (16 in / 40 cm), arm’s-length screen distance (24 in / 60 cm), and far distance for high spectacle independence.',
     },
   },
   {
@@ -107,7 +107,7 @@ const panoptixSchemas = [
         name: 'What makes Clareon PanOptix Pro unique among trifocal lenses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Unlike older European trifocals positioned at 80 cm, Clareon PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original 88% PanOptix) with a dedicated 60 cm intermediate focal point matching natural arm’s-length computer and dashboard distance, alongside 40 cm near reading and 20/20 distance acuity.',
+          text: 'Unlike older European trifocals set for a 32-inch (80 cm) reach, Clareon PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original 88% PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), alongside natural reading distance (16 in / 40 cm) and 20/20 distance acuity.',
         },
       },
       {
@@ -131,7 +131,7 @@ const panoptixSchemas = [
         name: 'Is there a Toric option for PanOptix Pro to correct astigmatism?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. The Clareon PanOptix Toric IOL corrects corneal astigmatism during cataract removal using 3D LENSAR ALLY femtosecond laser alignment. At Marano Eye Care, Toric astigmatism correction is included on all premium lenses at no extra upgrade charge.',
+          text: 'Yes. The Clareon PanOptix Toric IOL corrects corneal astigmatism during cataract removal using 3D LENSAR ALLY® Femtosecond Laser alignment. At Marano Eye Care, Toric astigmatism correction is included on all premium lenses at no extra upgrade charge.',
         },
       },
       {
@@ -139,7 +139,7 @@ const panoptixSchemas = [
         name: 'How does Clareon PanOptix Pro compare to Clareon Vivity?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'PanOptix Pro is a diffractive trifocal lens delivering maximum near reading freedom (20/20 at 40 cm) with a brief neuroadaptation period. Clareon Vivity is a non-diffractive EDOF lens delivering seamless distance-to-computer clarity and monofocal-like night driving safety, using occasional low-power readers for tiny print.',
+          text: 'PanOptix Pro is a diffractive trifocal lens delivering maximum near reading freedom (20/20 at natural reading distance, 16 in / 40 cm) with a brief neuroadaptation period. Clareon Vivity is a non-diffractive EDOF lens delivering seamless distance-to-computer clarity and monofocal-like night driving safety, using occasional low-power readers for tiny print.',
         },
       },
       {
@@ -190,8 +190,8 @@ export default function ClareonPanOptixPage() {
           <BookingSection
             preselectedLens="panoptix"
             bookingHeadline="Schedule Your Clareon® PanOptix® Pro Consultation"
-            bookingUrgencyTitle="Precision LENSAR ALLY Laser Cataract Surgery"
-            bookingUrgencyText="Personalized 3D corneal biometry with Dr. Matthew Marano Jr., MD & Dr. Sherief Raouf, MD. All premium lenses include custom Toric astigmatism correction at no extra fee."
+            bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
+            bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
           />
         </div>
 

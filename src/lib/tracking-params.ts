@@ -172,7 +172,7 @@ export function getOfficeContext(): OfficeContext {
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
     conciergeLabel: 'Surgical Concierge',
-    heroLocationText: isPaid ? 'Livingston & Denville, NJ' : 'Livingston, Denville & Newark, NJ',
+    heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid,
   };
 }

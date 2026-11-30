@@ -81,14 +81,14 @@ export default function TrustSection() {
             Surgeons
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-foreground font-normal max-w-3xl mx-auto leading-relaxed">
-            Dr. Matthew Marano Jr., MD and Dr. Sherief Raouf, MD personally perform every
-            evaluation, 3D corneal scan, and surgery—never delegating to optometrists or fellows.
-            Four decades of New Jersey microsurgical experience, backed by corneal fellowship
-            training and LENSAR® laser precision.
+            Matthew Marano Jr., MD and Sherief Raouf, MD personally perform every evaluation, 3D
+            corneal scan, and surgery—never delegating to optometrists or fellows. Four decades of
+            New Jersey microsurgical experience, backed by corneal fellowship training and LENSAR
+            ALLY® laser precision.
           </p>
         </div>
 
-        {/* ── Surgeon 1: Dr. Matthew Marano Jr., MD ── */}
+        {/* ── Surgeon 1: Matthew Marano Jr., MD ── */}
         <div className="mb-20 sm:mb-28">
           <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-20 items-center">
             {/* Left: Photo */}
@@ -99,7 +99,7 @@ export default function TrustSection() {
               >
                 <AppImage
                   src="/assets/images/Marano-1777328574709.jpg"
-                  alt="Dr. Matthew Marano Jr., MD - Board-Certified Ophthalmologist"
+                  alt="Matthew Marano Jr., MD - Board-Certified Ophthalmologist"
                   fill
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-103 z-10"
                   sizes="(max-width: 640px) 80vw, (max-width: 768px) 60vw, 400px"
@@ -152,7 +152,7 @@ export default function TrustSection() {
                   <span className="min-w-0 break-words">40,000+ Successful Eye Surgeries</span>
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-foreground">
-                  Dr. Matthew Marano Jr., MD
+                  Matthew Marano Jr., MD
                 </h3>
                 <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                   Dr. Marano has spent over three decades helping patients achieve lasting freedom
@@ -259,7 +259,7 @@ export default function TrustSection() {
           </div>
         </div>
 
-        {/* ── Surgeon 2: Dr. Sherief Raouf, MD ── */}
+        {/* ── Surgeon 2: Sherief Raouf, MD ── */}
         <div>
           <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-20 items-center">
             {/* Left: Photo */}
@@ -270,7 +270,7 @@ export default function TrustSection() {
               >
                 <AppImage
                   src="/assets/images/Raouf.jpg"
-                  alt="Dr. Sherief Raouf, MD - Board-Certified Ophthalmologist & Cornea Specialist"
+                  alt="Sherief Raouf, MD - Board-Certified Ophthalmologist & Cornea Specialist"
                   fill
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-103 z-10"
                   sizes="(max-width: 640px) 80vw, (max-width: 768px) 60vw, 400px"
@@ -327,7 +327,7 @@ export default function TrustSection() {
                   </span>
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-foreground">
-                  Dr. Sherief Raouf, MD
+                  Sherief Raouf, MD
                 </h3>
                 <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                   Dr. Sherief Raouf is a board-certified ophthalmologist and subspecialty

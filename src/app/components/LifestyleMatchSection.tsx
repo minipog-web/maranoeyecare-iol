@@ -39,7 +39,7 @@ const profiles = [
     ],
     recommendation: 'PanOptix Pro',
     reason:
-      'Advanced trifocal optics focus light at near (40 cm), intermediate (60 cm), and far distances, enabling 91.6% of patients in meta-analysis studies to go through their day completely glasses-free.',
+      'Advanced trifocal optics focus light at natural reading distance (16 inches / 40 cm), arm’s-length screen distance (24 inches / 60 cm), and far horizons, enabling 91.6% of patients in meta-analysis studies to go through their day completely glasses-free.',
     image: '/assets/images/profile_conservative_candidate.jpg',
     imageAlt: 'Avid reader enjoying fine book print comfortably outdoors without glasses',
     stat: '99.2% of PanOptix patients would choose the same lens again [5]',
@@ -60,7 +60,7 @@ const profiles = [
       'Refractive zonal optics eliminate dysphotopsia (halos/glare) entirely, delivering continuous clarity from distance through intermediate and functional near vision.',
     image: '/assets/images/day_driving_pro.jpg',
     imageAlt: 'Night driver experiencing crisp high-contrast highway visibility',
-    stat: 'First FDA-approved EDOF with zero contrast sensitivity warning [3]',
+    stat: 'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
   },
 ];
 

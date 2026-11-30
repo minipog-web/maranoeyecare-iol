@@ -9,7 +9,7 @@ import LensComparisonMatrix from '@/app/components/LensComparisonMatrix';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import { VisionSimulatorPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
-import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
+import { smoothScrollToElement } from '@/lib/ui';
 
 const LensVisionComparisonSection = dynamic(
   () => import('@/app/components/LensVisionComparisonSection'),
@@ -24,16 +24,36 @@ const LENS_CARDS = [
     key: 'vivity',
     name: 'Clareon® Vivity®',
     shortName: 'Vivity®',
+    category: 'Non-Diffractive Extended Depth of Focus (EDOF)',
     href: '/clareon-vivity',
-    badge: 'Most Popular · Non-Diffractive EDOF',
+    ctaLabel: 'Explore Clareon® Vivity®',
+    badge: 'MOST POPULAR FOR NIGHT DRIVERS',
     image: '/assets/images/vivity_hero.jpg',
     alt: 'Clareon Vivity extended depth of focus intraocular lens',
+    tagline: 'Seamless distance and arm’s-length clarity—with monofocal-like night vision.',
     summary:
-      'Smooth, continuous vision from highway distance to your dashboard and computer—with a night glare profile like a standard lens.',
+      'Engineered without light-splitting rings, Clareon® Vivity® gently stretches incoming light into one continuous range of focus. You move effortlessly from the road ahead to your dashboard, computer, and dinner table—with minimal risk of night halos or glare.',
     benefits: [
-      'Crisp night driving with minimal halos or glare [2]',
-      'Effortless computer, cooking & dashboard focus',
-      'Toric astigmatism correction included at no extra fee',
+      {
+        label: 'Best For:',
+        text: 'Active adults, avid golfers, and frequent night drivers who prioritize crisp contrast and natural night clarity over reading fine print unaided.',
+      },
+      {
+        label: 'Distance & Intermediate:',
+        text: 'Sharp, uninterrupted clarity from far away to arm’s length (~24 inches).',
+      },
+      {
+        label: 'Near Vision:',
+        text: 'Comfortable for large text and phone notifications; light reading glasses for fine print or dim menus.',
+      },
+      {
+        label: 'Night Driving:',
+        text: 'Monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
+      },
+      {
+        label: 'Astigmatism:',
+        text: 'Custom Toric correction included at no additional fee.',
+      },
     ],
     range: { distance: 100, intermediate: 100, near: 65 },
     accentBorder: 'border-primary/45',
@@ -43,16 +63,36 @@ const LENS_CARDS = [
     key: 'panoptix',
     name: 'Clareon® PanOptix® Pro',
     shortName: 'PanOptix® Pro',
+    category: 'Next-Generation Trifocal IOL',
     href: '/panoptix-pro',
-    badge: 'Full-Range Trifocal',
+    ctaLabel: 'Explore PanOptix® Pro',
+    badge: 'MAXIMUM FREEDOM FROM GLASSES',
     image: '/assets/images/panoptix_hero.jpg',
     alt: 'Clareon PanOptix Pro trifocal intraocular lens',
+    tagline: 'True full-range independence—from the horizon to the finest print.',
     summary:
-      'Engineered for maximum freedom from glasses—read texts, restaurant menus, laptops, and distant street signs with one lens.',
+      'Designed for patients who want to leave reading glasses behind, PanOptix® Pro channels light efficiently across distance, intermediate, and dedicated reading zones. Its next-generation optical design reduces light scatter by half compared to earlier trifocals, delivering vibrant color and sharp focus at every distance.',
     benefits: [
-      'Sharp near (40 cm), intermediate & distance vision [1]',
-      '99.2% of patients say they would choose it again [5]',
-      'Next-gen 94% light utilization for vivid clarity [5]',
+      {
+        label: 'Best For:',
+        text: 'Readers, travelers, and detail-oriented patients whose top priority is complete independence from glasses—day and night.',
+      },
+      {
+        label: 'Distance & Intermediate:',
+        text: 'Crisp, high-contrast vision for driving, screens, and social settings.',
+      },
+      {
+        label: 'Near Vision:',
+        text: 'Dedicated reading focus at a natural ~16 inches for books, labels, and smartphones.',
+      },
+      {
+        label: 'Night Driving:',
+        text: 'Mild halos around headlights are possible during early neuroadaptation, softening naturally over the first few months.',
+      },
+      {
+        label: 'Astigmatism:',
+        text: 'Custom Toric correction included at no additional fee.',
+      },
     ],
     range: { distance: 100, intermediate: 100, near: 100 },
     accentBorder: 'border-purple-400/40',
@@ -62,16 +102,36 @@ const LENS_CARDS = [
     key: 'puresee',
     name: 'TECNIS PureSee™',
     shortName: 'PureSee™',
+    category: 'Purely Refractive EDOF IOL',
     href: '/tecnis-puresee',
-    badge: 'Latest Refractive EDOF',
+    ctaLabel: 'Explore TECNIS PureSee™',
+    badge: 'NEXT-GENERATION REFRACTIVE EDOF',
     image: '/assets/images/puresee_hero.jpg',
     alt: 'TECNIS PureSee purely refractive EDOF intraocular lens',
+    tagline: 'Uncompromised contrast and natural optics—built for low-light precision.',
     summary:
-      'Purely refractive optics with zero diffractive rings and zero contrast sensitivity warning—built for crisp night highways and digital work.',
+      'Johnson & Johnson’s next-generation purely refractive lens uses a smooth, continuous surface profile rather than diffractive steps. The result is crisp, high-contrast vision across distance and intermediate tasks—with no FDA contrast-loss warning and a remarkably natural visual feel in dim environments.',
     benefits: [
-      'Monofocal-like night contrast & zero halo rings [3]',
-      'Continuous distance, intermediate & functional near',
-      'Latest FDA-approved purely refractive EDOF design [3]',
+      {
+        label: 'Best For:',
+        text: 'Patients who value razor-sharp contrast in low light, spend hours on digital screens, and want a smooth, ring-free transition into extended focus.',
+      },
+      {
+        label: 'Distance & Intermediate:',
+        text: 'Exceptional sharpness and contrast from driving distance to computer screens (~24 inches).',
+      },
+      {
+        label: 'Near Vision:',
+        text: 'Functional everyday near vision for phones and tablets; light readers for small print.',
+      },
+      {
+        label: 'Night Driving:',
+        text: 'Monofocal-like night performance with minimal glare and zero diffractive rings.',
+      },
+      {
+        label: 'Astigmatism:',
+        text: 'Custom Toric correction included at no additional fee.',
+      },
     ],
     range: { distance: 100, intermediate: 100, near: 78 },
     accentBorder: 'border-sky-400/40',
@@ -174,10 +234,16 @@ export default function InteractiveMediaHubSection() {
                 </div>
 
                 <div className="p-5 sm:p-6">
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mb-2 tracking-tight">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mb-1 tracking-tight">
                     {lens.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4 lg:min-h-[68px]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.11em] text-primary mb-2.5">
+                    {lens.category}
+                  </p>
+                  <p className="text-xs sm:text-sm font-medium text-white leading-snug mb-2.5 lg:min-h-[40px]">
+                    {lens.tagline}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4 lg:min-h-[112px]">
                     {lens.summary}
                   </p>
 
@@ -213,14 +279,16 @@ export default function InteractiveMediaHubSection() {
                     ))}
                   </div>
 
-                  <ul className="space-y-2 mb-5">
+                  <ul className="space-y-2.5 mb-5">
                     {lens.benefits.map((b) => (
                       <li
-                        key={b}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-slate-200"
+                        key={b.label}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-slate-200 leading-relaxed"
                       >
                         <Icon name="CheckIcon" size={15} className="text-primary shrink-0 mt-0.5" />
-                        <span>{renderFootnoteText(b)}</span>
+                        <span>
+                          <strong className="font-semibold text-white">{b.label}</strong> {b.text}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -247,12 +315,29 @@ export default function InteractiveMediaHubSection() {
                   }
                   className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-slate-200 hover:text-primary whitespace-nowrap transition-colors touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
-                  <span>{lens.shortName} Clinical Guide &amp; Specs</span>
+                  <span>{lens.ctaLabel}</span>
                   <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* The Marano Eye Care Standard — Included Toric Callout */}
+        <div className="mb-10 sm:mb-12 rounded-2xl bg-gradient-to-r from-[#131724] via-[#0c0f18] to-[#131724] border border-primary/40 px-5 py-4 sm:px-6 sm:py-5 shadow-[0_14px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,244,218,0.08)] flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+          <span className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
+            <Icon name="ShieldCheckIcon" size={18} className="text-primary" />
+          </span>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-0.5">
+              The Marano Eye Care Standard
+            </p>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <strong className="font-semibold text-white">Included Astigmatism Correction:</strong>{' '}
+              Because over 60% of cataract patients have astigmatism, we include custom Toric lens
+              technology with every premium IOL at no additional upgrade fee.
+            </p>
+          </div>
         </div>
 
         {/* Scannable 4-Lens Side-by-Side Comparison Matrix */}

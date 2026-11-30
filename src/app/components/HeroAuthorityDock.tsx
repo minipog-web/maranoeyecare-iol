@@ -24,16 +24,16 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
     <div className="w-full max-w-2xl">
       {/* Unified 4-Pillar Laser-Engraved Pedigree Matrix */}
       <div className="hero-metric-matrix w-full">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-[1px] rounded-[calc(1.125rem-1px)] overflow-hidden bg-white/[0.08]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-[1px] rounded-[calc(1.125rem-1px)] overflow-hidden bg-white/[0.08]">
           {HERO_TRUST_METRICS.map((item) => (
-            <div key={item.label} className="hero-metric-cell min-w-0 px-3 py-2.5 sm:py-3">
-              <div className="flex items-center gap-1.5 mb-0.5">
-                <Icon name={item.icon} size={14} className="text-primary shrink-0" />
-                <span className="text-sm sm:text-[15px] font-extrabold tracking-tight tabular-nums text-white">
+            <div key={item.value} className="hero-metric-cell min-w-0 px-3.5 py-2.5 sm:py-3">
+              <div className="flex items-start gap-2 mb-0.5">
+                <Icon name={item.icon} size={15} className="text-primary shrink-0 mt-0.5" />
+                <span className="text-[13px] sm:text-sm font-bold tracking-tight text-white leading-snug">
                   {item.value}
                 </span>
               </div>
-              <span className="block text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-slate-200 leading-snug break-words">
+              <span className="block pl-[23px] text-[11px] sm:text-xs font-medium text-slate-300 leading-snug">
                 {item.label}
               </span>
             </div>
@@ -90,11 +90,9 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
             ))}
           </div>
           <div className="text-xs leading-snug min-w-0">
-            <p className="font-bold text-white">
-              Dr. Matthew Marano Jr., MD &amp; Dr. Sherief Raouf, MD
-            </p>
+            <p className="font-bold text-white">Matthew Marano Jr., MD &amp; Sherief Raouf, MD</p>
             <p className="text-slate-200/90 mt-0.5">
-              Board-Certified Surgeons · 10-Min Bladeless LENSAR® Laser
+              Board-Certified · LENSAR ALLY® Femtosecond Laser
             </p>
           </div>
         </div>

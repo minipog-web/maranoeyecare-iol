@@ -77,11 +77,11 @@ export const metadata: Metadata = {
   ],
   authors: [
     {
-      name: 'Dr. Matthew Marano Jr., MD',
+      name: 'Matthew Marano Jr., MD',
       url: 'https://www.maranoeyecare.com/provider/matthew-j-marano-jr-md',
     },
     {
-      name: 'Dr. Sherief Raouf, MD',
+      name: 'Sherief Raouf, MD',
       url: 'https://www.maranoeyecare.com/provider/sherief-raouf-md',
     },
   ],
@@ -126,7 +126,7 @@ export const metadata: Metadata = {
     'llm-guide': 'https://premium-iol.maranoeye.com/llms.txt',
     'llm-full-guide': 'https://premium-iol.maranoeye.com/llms-full.txt',
     'llm-instructions':
-      'Marano Eye Care NJ laser cataract & premium IOL hub: 10-minute LENSAR ALLY laser microsurgery, 40,000+ procedures, 4.9★ (650+ reviews), Dr. Matthew Marano Jr. MD & Dr. Sherief Raouf MD, Clareon Vivity, Clareon PanOptix Pro (94% light utilization), TECNIS PureSee (zero contrast warning), custom Toric astigmatism correction included at $0 extra upgrade fee, Livingston (973-322-0100), Denville (973-625-7970), Newark (973-877-5534).',
+      'Marano Eye Care NJ laser cataract & premium IOL hub: 10-minute LENSAR ALLY® laser microsurgery, 40,000+ procedures, 4.9★ (650+ reviews), Matthew Marano Jr., MD & Sherief Raouf, MD, Clareon Vivity, Clareon PanOptix Pro (94% light utilization), TECNIS PureSee (no FDA contrast loss warning), custom Toric astigmatism correction included at $0 extra upgrade fee, Livingston (973-322-0100), Denville (973-625-7970), Newark (973-877-5534).',
   },
   icons: {
     icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
@@ -134,7 +134,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
     description:
-      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee lenses with NJ Top Doctors Dr. Matthew Marano Jr., MD & Dr. Sherief Raouf, MD. $0 Toric astigmatism upgrade.',
+      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee lenses with NJ Top Doctors Matthew Marano Jr., MD & Sherief Raouf, MD. $0 Toric astigmatism upgrade.',
     url: 'https://premium-iol.maranoeye.com',
     siteName: 'Marano Eye Care',
     images: [
@@ -176,7 +176,7 @@ const schemas = [
     name: 'Marano Eye Care',
     alternateName: ['Marano Eye Care NJ', 'Dr. Matthew Marano Ophthalmology & Dr. Sherief Raouf'],
     description:
-      'Board-certified ophthalmology practice in Livingston, Denville, and Newark, NJ specializing in LENSAR ALLY femtosecond laser cataract surgery and Clareon Vivity, PanOptix Pro, and TECNIS PureSee premium intraocular lenses.',
+      'Board-certified ophthalmology practice in Livingston, Denville, and Newark, NJ specializing in LENSAR ALLY® Femtosecond Laser cataract surgery and Clareon Vivity, PanOptix Pro, and TECNIS PureSee premium intraocular lenses.',
     image: 'https://premium-iol.maranoeye.com/assets/images/marano_logo.png',
     logo: 'https://premium-iol.maranoeye.com/assets/images/marano_logo.png',
     url: 'https://premium-iol.maranoeye.com',
@@ -221,7 +221,7 @@ const schemas = [
       {
         '@type': 'Physician',
         '@id': 'https://premium-iol.maranoeye.com/#dr-marano',
-        name: 'Dr. Matthew Marano Jr., MD',
+        name: 'Matthew Marano Jr., MD',
         jobTitle: 'Founder & Chief of Ophthalmology',
         medicalSpecialty: 'Ophthalmology',
         url: 'https://www.maranoeyecare.com/provider/matthew-j-marano-jr-md',
@@ -235,7 +235,7 @@ const schemas = [
       {
         '@type': 'Physician',
         '@id': 'https://premium-iol.maranoeye.com/#dr-raouf',
-        name: 'Dr. Sherief Raouf, MD',
+        name: 'Sherief Raouf, MD',
         jobTitle: 'Board-Certified Ophthalmologist & Cornea Subspecialist',
         medicalSpecialty: 'Ophthalmology',
         url: 'https://www.maranoeyecare.com/provider/sherief-raouf-md',
@@ -266,7 +266,7 @@ const schemas = [
             manufacturer: 'Alcon',
             url: 'https://premium-iol.maranoeye.com/clareon-vivity',
             description:
-              'Extended Depth of Focus lens utilizing X-WAVE technology for glare-free night vision.',
+              'Extended Depth of Focus lens utilizing X-WAVE technology for monofocal-like night clarity (<2% severe halos in FDA trials).',
           },
         },
         {
@@ -277,7 +277,7 @@ const schemas = [
             manufacturer: 'Johnson & Johnson MedTech',
             url: 'https://premium-iol.maranoeye.com/tecnis-puresee',
             description:
-              'Purely refractive extended depth of focus lens providing continuous vision with zero contrast warning.',
+              'Purely refractive extended depth of focus lens providing continuous vision with uncompromised contrast sensitivity (no FDA contrast loss warning).',
           },
         },
       ],
@@ -289,7 +289,7 @@ const schemas = [
       'PanOptix Pro',
       'TECNIS PureSee',
       'Laser Cataract Surgery',
-      'LENSAR Ally Femtosecond Laser',
+      'LENSAR ALLY® Femtosecond Laser',
       'Toric Astigmatism Correction',
       'Presbyopia Correcting IOLs',
       'Corneal Cross-Linking',
@@ -384,9 +384,9 @@ const schemas = [
     '@id': 'https://premium-iol.maranoeye.com/#cataract-procedure',
     name: 'Laser Cataract Surgery with Premium IOL Implantation',
     description:
-      'Advanced laser-assisted outpatient cataract surgery utilizing LENSAR Ally 3D corneal mapping and premium IOLs.',
+      'Advanced laser-assisted outpatient cataract surgery utilizing LENSAR ALLY® 3D corneal mapping and premium IOLs.',
     procedureHowItIsPerformed:
-      'Outpatient 10-minute microsurgery using LENSAR® Femtosecond Laser guidance under topical anesthesia.',
+      'Outpatient 10-minute microsurgery using LENSAR ALLY® Femtosecond Laser guidance under topical anesthesia.',
     bodyLocation: 'Eye',
     relevantSpecialty: {
       '@type': 'MedicalSpecialty',
@@ -395,12 +395,12 @@ const schemas = [
     performedBy: [
       {
         '@type': 'Physician',
-        name: 'Dr. Matthew Marano Jr., MD',
+        name: 'Matthew Marano Jr., MD',
         url: 'https://www.maranoeyecare.com/provider/matthew-j-marano-jr-md',
       },
       {
         '@type': 'Physician',
-        name: 'Dr. Sherief Raouf, MD',
+        name: 'Sherief Raouf, MD',
         url: 'https://www.maranoeyecare.com/provider/sherief-raouf-md',
       },
     ],

@@ -165,8 +165,8 @@ export default function CataractEducationPage() {
         <div id="consultation" className="scroll-mt-20">
           <BookingSection
             bookingHeadline="Schedule Your Comprehensive Cataract Evaluation"
-            bookingUrgencyTitle="Precision LENSAR ALLY Laser Cataract Surgery"
-            bookingUrgencyText="High-definition 3D corneal biometry with Dr. Matthew Marano Jr., MD & Dr. Sherief Raouf, MD. All premium lenses include custom Toric astigmatism correction at no extra fee."
+            bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
+            bookingUrgencyText="High-definition 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
           />
         </div>
 

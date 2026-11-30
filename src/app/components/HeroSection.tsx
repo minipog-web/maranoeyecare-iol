@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Icon from '@/components/ui/AppIcon';
 import HeroAuthorityDock from '@/app/components/HeroAuthorityDock';
 import HeroInteractiveCard from '@/app/components/HeroInteractiveCard';
 import HeroMobileDock from '@/app/components/HeroMobileDock';
@@ -66,34 +65,29 @@ export default function HeroSection({
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)]" />
                   </span>
                   <span className="text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#F6E6C4] whitespace-nowrap">
-                    Laser Cataract &amp; Premium IOLs
+                    MARANO EYE CARE · LIVINGSTON &amp; DENVILLE, NJ
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200/95 tracking-wide">
-                  <Icon name="MapPinIcon" size={13} className="text-primary shrink-0" />
-                  <span>{office.heroLocationText}</span>
-                </span>
               </div>
             )}
 
             <h1 className="font-display text-[2.2rem] xs:text-[2.45rem] sm:text-5xl lg:text-[3.35rem] xl:text-[3.95rem] 2xl:text-[4.2rem] font-medium leading-[1.05] tracking-display-tight text-white mb-4 sm:mb-5 max-w-2xl">
-              <span className="block">{heroTitleLine1 || 'One Surgery.'}</span>
+              <span className="block">{heroTitleLine1 || 'One Surgery. One Decision.'}</span>
               <span className="block hero-display-gold font-semibold mt-1.5 pb-1">
-                {heroTitleLine2 || 'A Lifetime of Visual Freedom.'}
+                {heroTitleLine2 || 'A Lifetime of Effortless Vision.'}
               </span>
             </h1>
 
             <p className="text-[15.5px] sm:text-lg xl:text-[1.125rem] text-slate-200 max-w-xl leading-[1.65] mb-6 font-normal">
               {heroDesc || (
                 <>
-                  Your natural lens is replaced only once. Upgrade cloudy cataracts to{' '}
-                  <span className="text-white font-medium">Clareon® Vivity®</span>,{' '}
-                  <span className="text-white font-medium">PanOptix® Pro</span>, or{' '}
-                  <span className="text-white font-medium">TECNIS PureSee™</span>—with custom{' '}
-                  <span className="text-[#F6E6C4] font-semibold underline decoration-primary/45 decoration-1 underline-offset-4">
-                    Toric astigmatism correction included at $0 extra fee
-                  </span>
-                  .
+                  Cataract surgery is a once-in-a-lifetime opportunity to restore—and elevate—how
+                  you see the world. Using{' '}
+                  <span className="text-white font-medium">LENSAR ALLY®</span> laser precision and
+                  the world&apos;s most advanced intraocular lenses,{' '}
+                  <span className="text-white font-medium">Matthew Marano Jr., MD</span> and{' '}
+                  <span className="text-white font-medium">Sherief Raouf, MD</span> tailor your
+                  vision to the way you actually live.
                 </>
               )}
             </p>

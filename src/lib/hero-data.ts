@@ -1,8 +1,24 @@
 export const HERO_TRUST_METRICS = [
-  { icon: 'TrophyIcon', value: '15×', label: 'NJ Top Doctor' },
-  { icon: 'CheckBadgeIcon', value: '40,000+', label: 'Surgeries' },
-  { icon: 'StarIcon', value: '4.9★', label: '650+ Reviews' },
-  { icon: 'ShieldCheckIcon', value: 'Medicare', label: '& Major Plans' },
+  {
+    icon: 'CpuChipIcon',
+    value: 'LENSAR ALLY® Laser Precision',
+    label: 'Custom, blade-free mapping',
+  },
+  {
+    icon: 'CheckBadgeIcon',
+    value: 'Toric Astigmatism Included',
+    label: 'No extra upgrade fee at Marano Eye Care',
+  },
+  {
+    icon: 'TrophyIcon',
+    value: '35+ Years of Surgical Excellence',
+    label: 'Board-certified Northern NJ specialists',
+  },
+  {
+    icon: 'SparklesIcon',
+    value: 'Lifetime Clarity',
+    label: 'Engineered to never cloud or require replacement',
+  },
 ] as const;
 
 export const HERO_TRANSPARENCY_ROWS = [
@@ -29,6 +45,6 @@ export const HERO_TRANSPARENCY_ROWS = [
 ] as const;
 
 export const HERO_SURGEONS = [
-  { src: '/assets/images/Marano-1777328574709.jpg', alt: 'Dr. Matthew Marano Jr., MD' },
-  { src: '/assets/images/Raouf.jpg', alt: 'Dr. Sherief Raouf, MD' },
+  { src: '/assets/images/Marano-1777328574709.jpg', alt: 'Matthew Marano Jr., MD' },
+  { src: '/assets/images/Raouf.jpg', alt: 'Sherief Raouf, MD' },
 ] as const;

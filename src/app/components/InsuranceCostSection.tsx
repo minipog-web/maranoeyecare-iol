@@ -48,7 +48,7 @@ const costPillars: CostPillar[] = [
     highlights: [
       'Continuous multi-distance clarity (distance, intermediate & near)',
       'Toric astigmatism correction included at no additional charge',
-      'LENSAR ALLY 3D femtosecond laser biometry & arcuate incisions',
+      'LENSAR ALLY® 3D femtosecond laser biometry & micro-precise arcuate incisions',
       'Medical-grade acrylic polymer that never clouds, ages, or requires replacement',
       'Designed to permanently reduce or eliminate daily reading glasses',
     ],

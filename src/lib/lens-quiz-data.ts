@@ -61,11 +61,11 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
     key: 'puresee',
     name: 'TECNIS PureSee™',
     formLabel: 'TECNIS PureSee (Refractive EDOF)',
-    tagline: 'Purely Refractive EDOF · Zero contrast sensitivity warning',
+    tagline: 'Purely Refractive EDOF · Uncompromised contrast (no FDA warning)',
     highlights: [
       'Pristine distance, intermediate & functional near',
       'Zero diffractive rings for monofocal-like night clarity',
-      'Latest J&J MedTech refractive EDOF design',
+      'Johnson & Johnson’s next-generation purely refractive EDOF lens',
     ],
     badge: 'Latest Refractive EDOF',
     src: '/assets/images/puresee_iol_real.jpg',
@@ -111,8 +111,8 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
         next: 'q_active_routine',
       },
       {
-        label: 'Pristine night driving clarity with zero halos or contrast loss',
-        shortLabel: 'Pristine night driving with zero halos',
+        label: 'Monofocal-like night driving clarity with minimal glare',
+        shortLabel: 'Monofocal-like night driving clarity',
         sublabel: 'Maximum clarity for dark highways & commutes',
         icon: 'MoonIcon',
         next: 'q_night_priority',
@@ -162,7 +162,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
         next: 'result:panoptix',
       },
       {
-        label: 'I prefer pristine dark-highway clarity with zero halo distraction',
+        label: 'I prefer monofocal-like dark-highway clarity with minimal glare',
         shortLabel: 'Pristine dark-highway clarity',
         sublabel: 'TECNIS PureSee delivers monofocal-like night vision',
         icon: 'SparklesIcon',
@@ -186,7 +186,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
       {
         label: 'Frequent night driving, dark commutes & multi-monitor work',
         shortLabel: 'Night commutes & multi-monitor work',
-        sublabel: 'TECNIS PureSee refractive optics with zero contrast loss',
+        sublabel: 'TECNIS PureSee refractive optics with uncompromised contrast',
         icon: 'ComputerDesktopIcon',
         next: 'result:puresee',
       },
@@ -206,7 +206,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
     subtext: 'Both Vivity and PureSee avoid traditional multifocal rings.',
     options: [
       {
-        label: 'Purely refractive optics with zero contrast sensitivity warning',
+        label: 'Uncompromised contrast sensitivity (no FDA contrast loss warning)',
         shortLabel: 'Pure refractive optics & max contrast',
         sublabel: 'TECNIS PureSee — newest FDA-approved refractive EDOF',
         icon: 'BeakerIcon',

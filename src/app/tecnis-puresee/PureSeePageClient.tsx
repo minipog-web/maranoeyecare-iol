@@ -35,7 +35,7 @@ const comparisonMetrics: ComparisonMetric[] = [
   },
   {
     title: 'FDA Contrast Sensitivity Status',
-    puresee: 'Zero FDA contrast sensitivity deficit warning [3]',
+    puresee: 'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
     vivity: 'Statistically comparable to standard monofocal control [2]',
     panoptix: 'Slight reduction due to diffractive energy splitting [1]',
   },
@@ -48,20 +48,20 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Intermediate Clarity (Computer, Dashboard, Cooking)',
     puresee: '20/20 – 20/25 Continuous Extended Focus (Arm’s length) [3]',
-    vivity: '20/20 – 20/25 Continuous Extended Focus (66 cm corridor) [2]',
-    panoptix: 'Dedicated 20/20 Focal Peak at 60 cm [1]',
+    vivity: '20/20 – 20/25 Continuous Arm’s-Length Focus (26 in / 66 cm) [2]',
+    panoptix: 'Dedicated 20/20 Peak at Arm’s-Length Screen Distance (24 in / 60 cm) [1]',
   },
   {
     title: 'Near Vision (Smartphones, Menus, Books)',
     puresee: 'Functional Near (~20/32–20/40); readers for small fine print',
     vivity: 'Functional Near (~20/32–20/40); readers for small fine print',
-    panoptix: 'High Spectacle Independence (20/20 at 40 cm) [1]',
+    panoptix: 'High Glasses Freedom (20/20) at Natural Reading Distance (16 in / 40 cm) [1]',
   },
   {
     title: 'Night Glare & Halos Profile',
     puresee: 'Monofocal-like dysphotopsia profile (Zero concentric rings) [3]',
     vivity: 'Monofocal-like (<2% severe halos in FDA trials) [2]',
-    panoptix: 'Noticeable diffractive rings around oncoming headlights [1]',
+    panoptix: 'Mild diffractive rings around oncoming headlights [1]',
   },
   {
     title: 'Material & Chromatic Aberration',
@@ -220,7 +220,7 @@ export default function PureSeePageClient() {
               <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#00a3ff]/15 border border-[#38bdf8]/35 text-[#bae6fd] text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.22em] mb-6 shadow-[0_0_20px_rgba(0,163,255,0.2)] max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse shrink-0" />
                 <span className="min-w-0 break-words">
-                  Latest &amp; Most Cutting-Edge EDOF Technology
+                  Next-Generation Purely Refractive EDOF · FDA Approved
                 </span>
               </div>
 
@@ -236,11 +236,11 @@ export default function PureSeePageClient() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl font-light">
-                The latest, most cutting-edge purely refractive extended depth of focus (EDOF) lens
-                from Johnson &amp; Johnson MedTech, engineered with zero clinical contrast
-                sensitivity warning. PureSee utilizes breakthrough continuous surface refraction to
-                deliver seamless distance, intermediate, and functional near vision without
-                diffractive rings.
+                Johnson &amp; Johnson’s next-generation purely refractive extended depth of focus
+                (EDOF) lens, engineered for uncompromised contrast sensitivity with no FDA contrast
+                loss warning. PureSee shapes light across a smooth, continuous surface—delivering
+                effortless clarity from open highways to computer screens and everyday near tasks
+                without diffractive glare rings.
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
@@ -252,10 +252,10 @@ export default function PureSeePageClient() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">
-                        Zero Contrast Warning
+                        Uncompromised Contrast
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        {renderFootnoteText('First FDA EDOF with 0 warning [3]')}
+                        {renderFootnoteText('No FDA contrast loss warning [3]')}
                       </p>
                     </div>
                   </div>
@@ -284,10 +284,10 @@ export default function PureSeePageClient() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">
-                        Abbe Number 55
+                        Rich Color &amp; Edge Clarity
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        Lowest chromatic aberration [3]
+                        {renderFootnoteText('Abbe 55 low-dispersion optic [3]')}
                       </p>
                     </div>
                   </div>
@@ -303,7 +303,7 @@ export default function PureSeePageClient() {
                         Toric Astigmatism Included
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        No additional upgrade fee at MEC
+                        Included at no extra fee at Marano Eye Care
                       </p>
                     </div>
                   </div>
@@ -338,7 +338,7 @@ export default function PureSeePageClient() {
                   }}
                   className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Schedule PureSee Consultation</span>
+                  <span>Reserve Your Consultation</span>
                   <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
                     <Icon name="ArrowRightIcon" size={14} className="text-black" />
                   </div>
@@ -376,7 +376,7 @@ export default function PureSeePageClient() {
                     Pure Refractive Zonal Optics
                   </div>
                   <div className="absolute bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 backdrop-blur-xl text-[10px] font-mono font-medium text-white/90 tracking-widest uppercase shadow-lg">
-                    360° PCO Square Barrier
+                    360° Clarity Edge Design
                   </div>
                 </div>
               </div>
@@ -517,7 +517,7 @@ export default function PureSeePageClient() {
               <div
                 role="tablist"
                 aria-label="Visual acuity by distance"
-                className="grid grid-cols-3 sm:flex items-stretch sm:items-center justify-center gap-1 sm:gap-2 mb-8 sm:mb-10 p-1.5 rounded-2xl sm:rounded-full bg-black/60 border border-white/10 max-w-xl mx-auto"
+                className="grid grid-cols-3 md:flex items-stretch md:items-center justify-center gap-1 md:gap-2 mb-8 sm:mb-10 p-1.5 rounded-2xl md:rounded-full bg-black/60 border border-white/10 max-w-2xl mx-auto"
               >
                 <button
                   type="button"
@@ -531,14 +531,14 @@ export default function PureSeePageClient() {
                       label: 'distance',
                     });
                   }}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
                     selectedDistanceTab === 'distance'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Distance</span>
-                  <span className="hidden sm:inline">1. Distance (6m+)</span>
+                  <span className="md:hidden">Distance</span>
+                  <span className="hidden md:inline">1. Distance (20 ft+)</span>
                 </button>
                 <button
                   type="button"
@@ -552,14 +552,14 @@ export default function PureSeePageClient() {
                       label: 'intermediate',
                     });
                   }}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
                     selectedDistanceTab === 'intermediate'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Screens</span>
-                  <span className="hidden sm:inline">2. Intermediate (66 cm)</span>
+                  <span className="md:hidden">Screens</span>
+                  <span className="hidden md:inline">2. Screens (26&quot; / 66 cm)</span>
                 </button>
                 <button
                   type="button"
@@ -573,14 +573,14 @@ export default function PureSeePageClient() {
                       label: 'near',
                     });
                   }}
-                  className={`sm:flex-1 min-h-[48px] py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide sm:tracking-wider transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
                     selectedDistanceTab === 'near'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="sm:hidden">Near</span>
-                  <span className="hidden sm:inline">3. Near (Functional)</span>
+                  <span className="md:hidden">Reading</span>
+                  <span className="hidden md:inline">3. Reading (Functional)</span>
                 </button>
               </div>
 
@@ -758,9 +758,9 @@ export default function PureSeePageClient() {
                     Latest Refractive Extended Depth
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
-                    The latest, most cutting-edge refractive EDOF lens, best for patients seeking
-                    maximum low-light contrast sensitivity, zero diffractive rings, and high optical
-                    clarity for screens and driving.
+                    Johnson &amp; Johnson’s next-generation purely refractive EDOF lens—ideal for
+                    patients who prize uncompromised dim-light contrast, zero diffractive rings, and
+                    effortless clarity from dashboards to dark highways.
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
@@ -771,7 +771,7 @@ export default function PureSeePageClient() {
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
                     <span className="font-bold text-[#38bdf8] font-mono">
-                      {renderFootnoteText('Zero FDA warning [3]')}
+                      {renderFootnoteText('No FDA warning [3]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -834,13 +834,17 @@ export default function PureSeePageClient() {
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
-                  <div className="flex justify-between py-1">
+                  <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
-                    <span className="font-bold text-amber-400 font-mono">Noticeable rings</span>
+                    <span className="font-bold text-amber-400 font-mono text-right">
+                      Mild rings (adapts)
+                    </span>
                   </div>
-                  <div className="flex justify-between py-1">
+                  <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Near Reading Focus:</span>
-                    <span className="font-bold text-emerald-400 font-mono">20/20 at 40 cm</span>
+                    <span className="font-bold text-emerald-400 font-mono text-right">
+                      20/20 (16&quot; / 40 cm)
+                    </span>
                   </div>
                   <div className="flex justify-between gap-3 py-1">
                     <span className="text-muted-foreground shrink-0">Spectacle Freedom:</span>
@@ -1087,16 +1091,18 @@ export default function PureSeePageClient() {
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed mb-8 font-light max-w-xl">
                 {renderFootnoteText(
-                  'Over 60% of cataract patients have corneal astigmatism. Dr. Marano and Dr. Raouf pair the TECNIS PureSee Toric II lens with the LENSAR ALLY Femtosecond Laser system to create sub-micron arcuate incisions and align the lens with exact-degree rotational accuracy [3].'
+                  'Corneal astigmatism distorts incoming light and diminishes low-light sharpness when left unaddressed. Dr. Marano and Dr. Raouf pair the TECNIS PureSee Toric II lens with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens with exact-degree rotational accuracy [3].'
                 )}
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-[#00a3ff]/30 to-transparent border border-[#00a3ff]/30 shadow-lg mb-4 max-w-xl">
                 <div className="p-4 rounded-[calc(1rem-2px)] bg-[#0a0c12] flex items-center gap-3.5">
                   <Icon name="SparklesIcon" size={24} className="text-[#38bdf8] shrink-0" />
                   <p className="text-sm font-medium text-white">
-                    <strong className="text-[#38bdf8] font-bold">Toric Policy:</strong> At Marano
-                    Eye Care, custom Toric astigmatism correction is included with all premium
-                    lenses at no extra upgrade fee.
+                    <strong className="text-[#38bdf8] font-bold">
+                      Included Astigmatism Correction:
+                    </strong>{' '}
+                    Because over 60% of cataract patients have astigmatism, we include custom Toric
+                    lens technology with every premium IOL at no additional upgrade fee.
                   </p>
                 </div>
               </div>
@@ -1156,8 +1162,8 @@ export default function PureSeePageClient() {
               Frequently Asked Questions About TECNIS PureSee
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-light">
-              Clear clinical guidance from Board-Certified Surgeons Dr. Matthew Marano Jr., MD &amp;
-              Dr. Sherief Raouf, MD.
+              Clear clinical guidance from Board-Certified Surgeons Matthew Marano Jr., MD &amp;
+              Sherief Raouf, MD.
             </p>
           </div>
 

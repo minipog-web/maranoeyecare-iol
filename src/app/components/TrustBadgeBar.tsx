@@ -22,7 +22,7 @@ const variants: Record<string, Badge[]> = {
   clinical: [
     { icon: 'CheckCircleIcon', text: '99.2% Would Choose Again (FDA) [5]' },
     { icon: 'BeakerIcon', text: 'Biometry-Guided Lens Selection' },
-    { icon: 'BoltIcon', text: 'LENSAR® Femto Laser on Every Premium IOL' },
+    { icon: 'BoltIcon', text: 'LENSAR ALLY® Laser on Every Premium IOL' },
   ],
   safety: [
     { icon: 'LockClosedIcon', text: 'HIPAA-Protected Information' },

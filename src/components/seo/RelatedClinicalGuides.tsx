@@ -28,7 +28,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Full-Range Trifocal',
     title: 'Clareon® PanOptix® Pro Guide',
     summary:
-      'ENLIGHTEN® NXT 94% light utilization for near reading (40 cm), computer (60 cm), and distance freedom.',
+      'ENLIGHTEN® NXT 94% light utilization for natural reading (16 in / 40 cm), arm’s-length screens (24 in / 60 cm), and distance freedom.',
     href: '/panoptix-pro',
     accentClass: 'border-purple-400/35 hover:border-purple-400/70 text-purple-300',
   },
@@ -37,7 +37,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Pure Refractive EDOF',
     title: 'TECNIS PureSee™ Clinical Guide',
     summary:
-      'Zero diffractive rings and zero FDA contrast sensitivity warning—engineered for dark highways & screens.',
+      'Purely refractive EDOF optics with uncompromised contrast sensitivity (no FDA contrast loss warning)—engineered for dark highways & screens.',
     href: '/tecnis-puresee',
     accentClass: 'border-amber-300/35 hover:border-amber-300/70 text-amber-200',
   },

@@ -357,7 +357,7 @@ export default function LensTechnologyDeepDiveSection() {
 
                     {/* Explanatory Annotations inside Diagram with Pointer Lines */}
                     <text x="160" y="235" fill="#10B981" fontSize="13" fontWeight="bold">
-                      NEAR (40cm)
+                      READING (16&quot; / 40 cm)
                     </text>
                     <line
                       x1="205"
@@ -370,7 +370,7 @@ export default function LensTechnologyDeepDiveSection() {
                     />
 
                     <text x="250" y="95" fill="#EC4899" fontSize="13" fontWeight="bold">
-                      INTERMEDIATE (60cm)
+                      SCREENS (24&quot; / 60 cm)
                     </text>
                     <line
                       x1="300"
@@ -770,9 +770,9 @@ export default function LensTechnologyDeepDiveSection() {
               </span>
               <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-light">
                 {activeTab === 'panoptix'
-                  ? 'Incoming light is split by concentric micro-ridges, creating sharp focus points at 40cm, 60cm, and distance.'
+                  ? 'Incoming light is gently distributed across three focal points for natural reading distance (16 inches / 40 cm), arm’s-length screen distance (24 inches / 60 cm), and far horizons.'
                   : activeTab === 'vivity'
-                    ? 'The central transition element alters the wavefront phase, stretching light into a single continuous tube of focus.'
+                    ? 'A microscopic surface contour gently stretches incoming light into one continuous range of focus—bridging distance and arm’s-length vision without splitting light into harsh rings.'
                     : 'A purely refractive aspheric design continuously modulates optical power with zero diffractive rings, preserving 100% natural contrast.'}
               </p>
             </div>
@@ -865,8 +865,9 @@ export default function LensTechnologyDeepDiveSection() {
                     </sup>
                     . Utilizing ENLIGHTEN® NXT optical technology (launched in the US in May 2025),
                     it delivers 94% light utilization with just 6% light scatter—50% less scatter
-                    than the original 88% PanOptix platform—to provide sharp vision at reading
-                    distance (40cm), arm&apos;s length (60cm), and far away.
+                    than the original 88% PanOptix platform—to provide sharp vision at natural
+                    reading distance (16 inches / 40 cm), arm&apos;s-length screen distance (24
+                    inches / 60 cm), and far away.
                   </>
                 ) : activeTab === 'vivity' ? (
                   <>
@@ -876,9 +877,9 @@ export default function LensTechnologyDeepDiveSection() {
                         [2]
                       </a>
                     </sup>
-                    . It uses a microscopic 1-micron transition element to bend and stretch incoming
-                    light rays into an elongated focus tube, delivering continuous intermediate and
-                    distance vision with the glare-free contrast of a standard monofocal.
+                    . A microscopic surface contour gently stretches incoming light into one
+                    continuous range of focus—bridging distance and arm&apos;s-length vision with
+                    monofocal-like night clarity (&lt;2% severe halos in FDA trials).
                   </>
                 ) : (
                   <>
@@ -929,7 +930,7 @@ export default function LensTechnologyDeepDiveSection() {
                   </div>
                   <div className="bg-white/[0.02] border border-white/[0.05] p-3 rounded-xl">
                     <span className="text-muted-foreground block mb-1">Night Driving</span>
-                    <span className="font-semibold text-emerald-400">Glare-Free</span>
+                    <span className="font-semibold text-emerald-400">Monofocal-Like</span>
                   </div>
                 </div>
               ) : (
@@ -979,7 +980,7 @@ export default function LensTechnologyDeepDiveSection() {
                 {activeTab === 'panoptix'
                   ? 'Spectacle Independence'
                   : activeTab === 'vivity'
-                    ? 'Monofocal-Like Contrast'
+                    ? 'Monofocal-Like Night Clarity'
                     : 'Zero Diffractive Rings'}
               </h4>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -991,12 +992,12 @@ export default function LensTechnologyDeepDiveSection() {
                 ) : activeTab === 'vivity' ? (
                   <>
                     Ideal for night driving, stargazing, and patients seeking a smooth visual range
-                    with zero glare risk.
+                    with minimal glare risk (&lt;2% severe halos in FDA trials).
                   </>
                 ) : (
                   <>
                     Engineered for seamless computer and functional near vision with 100% natural
-                    contrast and zero glare warnings{' '}
+                    contrast and monofocal-like night clarity{' '}
                     <sup className="text-[10px] ml-0.5">
                       <a href="#footnote-3" className="text-primary hover:underline font-mono">
                         [3]
@@ -1023,7 +1024,7 @@ export default function LensTechnologyDeepDiveSection() {
                 </h4>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-light">
                   At Marano Eye Care, we don&apos;t just implant these lenses. We program their
-                  sub-micron coordinates into the LENSAR laser system, ensuring perfect optical
+                  sub-micron coordinates into the LENSAR ALLY® system, ensuring perfect optical
                   center alignment to maximize their high-tech design.
                 </p>
               </div>

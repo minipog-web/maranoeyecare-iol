@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
     description:
-      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee IOLs at Marano Eye Care. Bladeless LENSAR laser precision, $0 Toric upgrade & 40,000+ NJ procedures.',
+      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee IOLs at Marano Eye Care. Bladeless LENSAR ALLY® laser precision, $0 Toric upgrade & 40,000+ NJ procedures.',
     url: 'https://premium-iol.maranoeye.com',
     siteName: 'Marano Eye Care',
     images: [
@@ -64,7 +64,7 @@ const homeSchemas = [
     url: 'https://premium-iol.maranoeye.com',
     name: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
     description:
-      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee lenses in Livingston, Denville & Newark, NJ with board-certified surgeons Dr. Matthew Marano Jr., MD & Dr. Sherief Raouf, MD.',
+      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee lenses in Livingston, Denville & Newark, NJ with board-certified surgeons Matthew Marano Jr., MD & Sherief Raouf, MD.',
     isPartOf: {
       '@id': 'https://premium-iol.maranoeye.com/#website',
     },
@@ -85,7 +85,7 @@ const homeSchemas = [
         name: 'Cataract',
         possibleTreatment: {
           '@type': 'MedicalProcedure',
-          name: 'LENSAR ALLY Laser Cataract Surgery with Premium IOL Implantation',
+          name: 'LENSAR ALLY® Laser Cataract Surgery with Premium IOL Implantation',
         },
       },
       {
@@ -113,7 +113,7 @@ const homeSchemas = [
       {
         '@type': 'Physician',
         '@id': 'https://premium-iol.maranoeye.com/#dr-marano',
-        name: 'Dr. Matthew Marano Jr., MD',
+        name: 'Matthew Marano Jr., MD',
         jobTitle: 'Founder & Chief of Ophthalmology',
         medicalSpecialty: 'Ophthalmology',
         almaMater: 'New Jersey Medical School',
@@ -139,7 +139,7 @@ const homeSchemas = [
       {
         '@type': 'Physician',
         '@id': 'https://premium-iol.maranoeye.com/#dr-raouf',
-        name: 'Dr. Sherief Raouf, MD',
+        name: 'Sherief Raouf, MD',
         jobTitle: 'Board-Certified Ophthalmologist & Cornea Subspecialist',
         medicalSpecialty: ['Ophthalmology', 'Corneal and External Diseases', 'Refractive Surgery'],
         almaMater: 'Renaissance School of Medicine at Stony Brook University',

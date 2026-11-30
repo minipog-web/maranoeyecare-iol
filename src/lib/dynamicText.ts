@@ -10,11 +10,11 @@ export interface DynamicContent {
 }
 
 export const DEFAULT_CONTENT: DynamicContent = {
-  badgeText: 'Premium IOL Specialists • Livingston, Denville & Newark',
+  badgeText: 'MARANO EYE CARE · LIVINGSTON & DENVILLE, NJ',
   heroTitleLine1: 'One Surgery. One Decision.',
-  heroTitleLine2: 'A Lifetime of Visual Freedom',
+  heroTitleLine2: 'A Lifetime of Effortless Vision.',
   heroDesc:
-    'Cataract surgery is a once-in-a-lifetime opportunity to restore your vision. Rather than accepting standard lenses that require reading glasses every day, discover the freedom of advanced lenses designed to restore complete, multi-distance clarity.',
+    "Cataract surgery is a once-in-a-lifetime opportunity to restore—and elevate—how you see the world. Using LENSAR ALLY® laser precision and the world's most advanced intraocular lenses, Matthew Marano Jr., MD and Sherief Raouf, MD tailor your vision to the way you actually live.",
   bookingHeadline: 'Reclaim Clear Vision',
   bookingUrgencyTitle: 'Cataracts only progress',
   bookingUrgencyText:
@@ -64,7 +64,7 @@ const KEYWORD_MAPS: KeywordMapping[] = [
       heroTitleLine1: 'TECNIS PureSee IOL.',
       heroTitleLine2: 'Pure Refractive EDOF Depth.',
       heroDesc:
-        'Experience continuous vision with zero contrast compromise. The TECNIS PureSee is the first FDA-approved purely refractive EDOF IOL delivering seamless clarity from distance to intermediate and functional near, with a night glare profile identical to a standard monofocal lens.',
+        'Experience continuous vision with uncompromised contrast sensitivity. Johnson & Johnson’s next-generation purely refractive EDOF lens delivers seamless clarity from distance to arm’s-length screens and functional near, with monofocal-like night clarity.',
       bookingHeadline: 'Discuss PureSee With Our Surgeons',
       bookingUrgencyTitle: 'Pure Refractive EDOF Technology',
       bookingUrgencyText:

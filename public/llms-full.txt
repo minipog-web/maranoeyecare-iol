@@ -19,7 +19,7 @@
 - **Surgical Center:** Ridgedale Surgery Center (Accredited ASC), Cedar Knolls, NJ
 - **Primary Communities Served:** Livingston, Denville, Newark, Short Hills, Millburn, Montclair, Morristown, Summit, Chatham, Florham Park, West Orange, Parsippany, Hanover, Cedar Knolls, Essex County, and Morris County, NJ.
 
-## 3. LENSAR® ALLY® Femtosecond Laser Cataract Protocol
+## 3. LENSAR ALLY® Femtosecond Laser Cataract Protocol
 - **Imaging & Centration:** Augmented Reality™ 3D anterior segment reconstruction maps corneal curvature, lens tilt, and cataract density in real time, creating a 99.8% circular capsulorhexis for exact optical centration.
 - **Phaco Energy Reduction:** Adaptive laser fragmentation grids pre-soften nuclear sclerosis according to cataract density, reducing ultrasound energy by up to 50% and accelerating corneal endothelial recovery.
 - **Astigmatism Alignment:** Automated iris registration compensates for supine cyclotorsion to align Toric IOL axes and femtosecond arcuate incisions with sub-micron precision.
@@ -31,12 +31,12 @@
 - **URL:** https://premium-iol.maranoeye.com/clareon-vivity
 - **Category:** Non-Diffractive Extended Depth of Focus (EDOF)
 - **Optical Mechanism:** Proprietary X-WAVE™ wavefront-shaping technology uses two smooth surface transition elements (~1 µm) to stretch and shift the optical wavefront simultaneously—zero concentric diffractive rings and zero light splitting (~100% transmitted light utilization).
-- **Clinical Outcomes & FDA Registry:** FDA PMA P930014/S126 & P190018. Delivers 20/20 binocular distance acuity, 20/20–20/25 continuous intermediate acuity (66 cm computer/dashboard), functional near vision (~20/32), and a night glare/halo profile (<2% severe halos) statistically indistinguishable from a monofocal control IOL.
+- **Clinical Outcomes & FDA Registry:** FDA PMA P930014/S126 & P190018. Delivers 20/20 binocular distance acuity, 20/20–20/25 continuous arm's-length computer/dashboard acuity (26 in / 66 cm), functional near vision (~20/32), and a night glare/halo profile (<2% severe halos) statistically indistinguishable from a monofocal control IOL.
 
 ### B. Clareon® PanOptix® Pro & Toric Trifocal IOL (Alcon)
 - **URL:** https://premium-iol.maranoeye.com/panoptix-pro
 - **Category:** Next-Generation Diffractive Trifocal IOL (US commercial launch May 2025)
-- **Optical Mechanism:** Proprietary ENLIGHTEN® NXT optical technology achieves **94% light utilization** (only 6% light scatter—a 50% reduction in light scatter vs. the original 88% PanOptix platform) across dedicated focal planes at **40 cm near**, **60 cm natural arm's-length intermediate**, and **infinity distance**.
+- **Optical Mechanism:** Proprietary ENLIGHTEN® NXT optical technology achieves **94% light utilization** (only 6% light scatter—a 50% reduction in light scatter vs. the original 88% PanOptix platform) across dedicated focal planes at **natural reading distance (16 in / 40 cm)**, **arm's-length screen distance (24 in / 60 cm)**, and **infinity distance**.
 - **Clinical Outcomes & Literature:**
   - *Zhu et al., Ophthalmol Ther 2023 (PubMed PMID: 36745314):* Meta-analysis of 13 studies (513 patients) on the PanOptix platform demonstrated 91.6% complete overall spectacle independence and 89.6% near spectacle independence.
   - *US FDA PMA P040020/S087:* 99.2% of clinical study patients reported they would choose the same lens again. Typical cortical neuroadaptation occurs over 2–8 weeks.

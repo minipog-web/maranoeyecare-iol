@@ -116,7 +116,7 @@ const lenses = [
     manufacturer: 'J&J MedTech',
     type: 'Latest Refractive EDOF',
     tagline:
-      'The latest purely refractive EDOF lens—crisp night vision with zero contrast-loss warning.',
+      'Johnson & Johnson’s next-generation purely refractive EDOF lens—uncompromised contrast sensitivity (no FDA contrast loss warning).',
     color: '#00A3FF',
     featured: false,
     badge: 'Latest EDOF',
@@ -146,12 +146,12 @@ const lenses = [
     ],
     highlights: [
       'Purely refractive optics with zero diffractive rings',
-      'First FDA-approved EDOF with zero contrast warning [3]',
-      'Continuous vision from distance to functional near (~16 in)',
+      'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
+      'Continuous vision to natural reading range (~16 in / 40 cm)',
       'Monofocal-like night vision & glare safety profile',
     ],
     bestFor:
-      'Patients who want continuous intermediate and functional near vision with the glare-free night clarity and contrast of a monofocal lens.',
+      'Patients who want continuous arm’s-length and functional near vision with the monofocal-like night clarity and contrast of a standard lens.',
     blur: {
       day: { distance: 0, intermediate: 0, near: 0 },
       night: { distance: 0, intermediate: 0, near: 0.8 },
@@ -326,7 +326,7 @@ const visionDescriptions: Record<string, Record<Distance, string>> = {
   },
   vivity: {
     distance:
-      'Superb distance vision. Excellent for driving, golf, and outdoor active lifestyles without glare or halos.',
+      'Superb distance vision for driving, golf, and active outdoor living with minimal glare (<2% severe halos in FDA trials).',
     intermediate:
       'Seamless intermediate vision. Effortless computer work, cooking, and viewing dashboard indicators.',
     near: 'Functional near vision. Easily check text messages and read menus, but reading glasses may be needed for long reading sessions.',
@@ -336,7 +336,7 @@ const visionDescriptions: Record<string, Record<Distance, string>> = {
       'Excellent distance vision. Sharp, clear view for driving, movies, and everyday outdoor activities.',
     intermediate:
       'Exceptional intermediate focus. Perfect for computer screen distances, dashboard dials, and store shelves.',
-    near: 'Full reading independence. Excellent near vision down to 40cm. Read books, text messages, and menus without reading glasses.',
+    near: 'Full reading independence with crisp focus at natural reading distance (16 inches / 40 cm). Read books, text messages, and menus without reading glasses.',
   },
 };
 
@@ -344,7 +344,7 @@ const nightVisionDescriptions: Record<string, string> = {
   monofocal:
     'Pristine night driving. Standard single-focus lens with no added glare, halos, or starbursts around headlights.',
   puresee:
-    'Crisp, glare-free night driving. Purely refractive optics maintain monofocal-level contrast with zero diffractive rings or added halos.',
+    'Crisp, monofocal-like night driving. Purely refractive optics preserve natural contrast with zero diffractive rings.',
   vivity:
     'Very low glare and minimal halos around headlights. Extremely safe and comfortable night driving.',
   panoptix:
@@ -1494,20 +1494,17 @@ export default function LensVisionComparisonSection() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[60px] pointer-events-none" />
           <div className="space-y-4 max-w-full w-full">
             <h4 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-foreground text-center">
-              Have Astigmatism? All{' '}
-              <span className="text-primary font-bold">Premium Lenses Include Toric Upgrades</span>{' '}
-              at <span className="text-primary font-bold">No Extra Charge</span>
+              Included Astigmatism Correction:{' '}
+              <span className="text-primary font-bold">Custom Toric Lens Technology</span> at{' '}
+              <span className="text-primary font-bold">No Extra Upgrade Fee</span>
             </h4>
             <p className="text-base sm:text-lg text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
-              <strong>Toric lenses</strong> are specially engineered to correct astigmatism, which
-              is the irregular curvature of your cornea. Without a Toric lens, astigmatism remains
-              uncorrected after surgery, meaning you will still need glasses for crisp distance
-              vision. At Marano Eye Care, we believe clear sight shouldn&apos;t come with hidden
-              add-on fees: Clareon Vivity, PanOptix Pro, and TECNIS PureSee are all provided in
-              Toric versions at no additional cost beyond the standard premium upgrade. (Please note
-              that while toric upgrades for premium lenses have no additional upgrade fee, a
-              standard monofocal toric lens is more expensive than a standard non-toric monofocal
-              lens).
+              Because over 60% of cataract patients have corneal astigmatism, clear vision
+              shouldn&apos;t come with surprise add-on charges. While most practices bill extra for
+              astigmatism-correcting optics, Marano Eye Care includes custom Toric lens technology
+              with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ IOL at no additional
+              upgrade fee. (For patients selecting a single-focus lens, Toric monofocal optics carry
+              a separate fee over standard Medicare-covered monofocals.)
             </p>
           </div>
         </div>

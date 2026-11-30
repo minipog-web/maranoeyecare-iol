@@ -106,7 +106,7 @@ export default function CandidacySection() {
                 },
                 {
                   title: 'Macular Degeneration / Retinal Scars',
-                  desc: 'Limits contrast sensitivity; monofocal or TECNIS PureSee (zero contrast warning) is safer.',
+                  desc: 'Limits contrast sensitivity; a standard monofocal or TECNIS PureSee (no FDA contrast loss warning) is safer.',
                 },
                 {
                   title: 'Advanced or Uncontrolled Glaucoma',

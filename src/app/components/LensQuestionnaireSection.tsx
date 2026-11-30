@@ -91,15 +91,14 @@ const LENSES: Record<string, LensResult> = {
   puresee: {
     key: 'puresee',
     name: 'TECNIS PureSee',
-    tagline:
-      'Latest & Most Cutting-Edge Refractive EDOF: Continuous focus with zero contrast warning',
+    tagline: 'Next-Generation Refractive EDOF: Continuous focus with uncompromised contrast',
     description:
-      'The TECNIS PureSee is the latest, most cutting-edge purely refractive Extended Depth of Focus (EDOF) IOL from Johnson & Johnson MedTech. Its advanced refractive zonal optics deliver continuous clarity from distance through intermediate to functional near vision, with zero diffractive rings, zero contrast sensitivity warnings, and a night glare profile identical to a standard monofocal lens.',
+      'TECNIS PureSee is Johnson & Johnson’s next-generation purely refractive Extended Depth of Focus (EDOF) lens. Its smooth refractive surface delivers continuous clarity from distance through arm’s-length screens to functional near vision, with zero diffractive rings, uncompromised contrast sensitivity (no FDA contrast loss warning), and monofocal-like night clarity.',
     highlights: [
       'Pristine distance & intermediate clarity',
-      'Functional near vision down to 40 cm',
+      'Functional near vision to natural reading distance (16 in / 40 cm)',
       'Purely refractive optics with zero diffractive rings',
-      'First FDA-approved EDOF with zero contrast warning',
+      'Uncompromised Contrast Sensitivity (no FDA contrast loss warning)',
       'Monofocal-like night vision & dysphotopsia profile',
     ],
     color: 'text-[var(--lens-color)]',
@@ -108,7 +107,7 @@ const LENSES: Record<string, LensResult> = {
     badge: 'Latest EDOF',
     badgeColor: 'bg-[var(--lens-color)] text-white',
     src: '/assets/images/puresee_iol_real.jpg',
-    alt: 'TECNIS PureSee IOL, the latest and most cutting-edge purely refractive extended depth of focus intraocular lens',
+    alt: 'TECNIS PureSee next-generation purely refractive extended depth of focus intraocular lens',
     cta: 'Schedule Now',
   },
   monofocal: {
@@ -154,7 +153,7 @@ const QUESTIONS: Record<string, Question> = {
         next: 'q_active_routine',
       },
       {
-        label: 'Pristine night driving clarity with zero halos or contrast loss',
+        label: 'Monofocal-like night driving clarity with minimal glare and full contrast',
         sublabel: 'Maximum visual purity for dark highways and night commutes',
         icon: '🌙',
         next: 'q_night_priority',
@@ -174,7 +173,8 @@ const QUESTIONS: Record<string, Question> = {
     options: [
       {
         label: 'Essential — I want to be completely glasses-free throughout my day',
-        sublabel: 'Full trifocal range across near (40 cm), intermediate, and distance',
+        sublabel:
+          'Full trifocal range across natural reading (16 in / 40 cm), arm’s-length screens, and distance',
         icon: '📱',
         next: 'result:panoptix',
       },
@@ -201,7 +201,7 @@ const QUESTIONS: Record<string, Question> = {
       },
       {
         label: 'I cannot tolerate halos at night — I prefer pristine dark-highway clarity',
-        sublabel: 'TECNIS PureSee delivers zero contrast loss and monofocal-like night vision',
+        sublabel: 'TECNIS PureSee delivers uncompromised contrast and monofocal-like night clarity',
         icon: '✨',
         next: 'result:puresee',
       },
@@ -221,7 +221,7 @@ const QUESTIONS: Record<string, Question> = {
       {
         label: 'Frequent night driving, dark highway commutes, and multi-monitor digital work',
         sublabel:
-          'TECNIS PureSee provides cutting-edge refractive optics with zero contrast warning',
+          'TECNIS PureSee provides next-generation refractive optics with uncompromised contrast',
         icon: '🛣️',
         next: 'result:puresee',
       },
@@ -240,7 +240,7 @@ const QUESTIONS: Record<string, Question> = {
       'Both Clareon Vivity and TECNIS PureSee eliminate traditional multifocal glare, through different optical designs.',
     options: [
       {
-        label: 'Cutting-edge purely refractive optics with zero contrast sensitivity warning',
+        label: 'Next-generation purely refractive optics with uncompromised contrast sensitivity',
         sublabel:
           'TECNIS PureSee: newest FDA-approved refractive EDOF with monofocal-level night contrast',
         icon: '🔬',
@@ -696,7 +696,7 @@ export default function LensQuestionnaireSection() {
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
                     Enter your first name, phone number, and preferred NJ office to immediately
-                    reveal your recommended IOL and schedule your complimentary review with Dr.
+                    reveal your recommended IOL and schedule your 1-on-1 consultation with Dr.
                     Marano or Dr. Raouf.
                   </p>
                 </div>

@@ -37,7 +37,7 @@ export class CataractEyeScene {
   private isDisposed = false;
   private isPaused = false;
 
-  // Master Sagittal Clipping Plane: Cuts foreground Z > 0, keeping Z <= 0.
+  // Master Sagittal Clipping Plane: Clips foreground Z > 0, keeping Z <= 0.
   // This leaves the crystalline lens, cornea, iris, retina, and optic nerve 100% UNBLOCKED
   // and directly facing the viewer in full anatomical profile!
   private clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.0);
@@ -469,7 +469,7 @@ export class CataractEyeScene {
    * Crystalline Lens (biconvex, equatorial R = 0.65, thickness 0.46) at X = -0.95.
    * Ciliary Body and radial Zonules of Zinn at X = -1.02.
    * Retina cup lining posterior wall from X = -0.65 to +1.56.
-   * Master Sagittal Clipping Plane cleanly cuts away foreground Z > 0, exposing
+   * Master Sagittal Clipping Plane cleanly clips away foreground Z > 0, exposing
    * every interior organ with ZERO occlusion directly to the viewer's eyes!
    */
   private buildAnatomicalEye() {

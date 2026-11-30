@@ -104,7 +104,7 @@ const ROWS: MatrixRow[] = [
     label: 'Night Driving & Halos',
     sublabel: 'Headlights & dark highways',
     values: {
-      vivity: { text: 'Minimal · Monofocal-Like', tone: 'emerald' },
+      vivity: { text: 'Monofocal-Like Night Clarity', tone: 'emerald' },
       panoptix: { text: 'Mild Halos (Neuroadapts)', tone: 'gold' },
       puresee: { text: 'Zero Rings · Max Contrast', tone: 'sky' },
       monofocal: { text: 'Minimal Glare', tone: 'emerald' },
