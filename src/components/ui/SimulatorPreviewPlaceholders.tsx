@@ -17,6 +17,7 @@ export function Cataract3DPreviewPlaceholder({
   isLoading = false,
 }: Cataract3DPreviewPlaceholderProps) {
   const isFull = variant === 'full';
+  const glowId = React.useId();
 
   return (
     <div
@@ -33,13 +34,13 @@ export function Cataract3DPreviewPlaceholder({
         className="w-48 sm:w-64 h-auto opacity-80 pointer-events-none select-none mb-3"
       >
         <defs>
-          <radialGradient id="lensCoreGlow" cx="50%" cy="50%" r="50%">
+          <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#c5a059" stopOpacity="0.45" />
             <stop offset="60%" stopColor="#38bdf8" stopOpacity="0.16" />
             <stop offset="100%" stopColor="#090d16" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="160" cy="100" r="88" fill="url(#lensCoreGlow)" />
+        <circle cx="160" cy="100" r="88" fill={`url(#${glowId})`} />
         <circle
           cx="160"
           cy="100"

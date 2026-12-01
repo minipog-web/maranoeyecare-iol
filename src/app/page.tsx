@@ -5,6 +5,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
+import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
+
+export const revalidate = 86400;
 
 // Below-the-fold sections code-split dynamically to minimize initial mobile JS bundle and optimize LCP/FCP
 const TrustSection = dynamic(() => import('@/app/components/TrustSection'));
@@ -23,38 +26,41 @@ const InsuranceCostSection = dynamic(() => import('@/app/components/InsuranceCos
 const FAQSection = dynamic(() => import('@/app/components/FAQSection'));
 const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
-export const metadata: Metadata = {
-  title: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
-  description:
-    'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee lenses in Livingston, Denville & Newark, NJ. 40,000+ surgeries, 4.9★ (650+ reviews) & $0 Toric upgrade.',
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const reviews = await fetchGoogleReviewsSummary();
+
+  return {
     title: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
-    description:
-      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee IOLs at Marano Eye Care. Bladeless LENSAR ALLY® laser precision, $0 Toric upgrade & 40,000+ NJ procedures.',
-    url: 'https://premium-iol.maranoeye.com',
-    siteName: 'Marano Eye Care',
-    images: [
-      {
-        url: '/assets/images/vivity_hero.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Premium Cataract Lens Options at Marano Eye Care NJ',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
-    description:
-      'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee IOLs in Livingston, Denville & Newark, NJ. 40,000+ surgeries & $0 Toric upgrade.',
-    images: ['/assets/images/vivity_hero.jpg'],
-  },
-};
+    description: `Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee lenses in Livingston, Denville & Newark, NJ. 40,000+ surgeries, ${reviews.ratingFormatted}★ (${reviews.displayCount} reviews) & $0 Toric upgrade.`,
+    alternates: {
+      canonical: '/',
+    },
+    openGraph: {
+      title: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
+      description:
+        'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee IOLs at Marano Eye Care. Bladeless LENSAR ALLY® laser precision, $0 Toric upgrade & 40,000+ NJ procedures.',
+      url: 'https://premium-iol.maranoeye.com',
+      siteName: 'Marano Eye Care',
+      images: [
+        {
+          url: '/assets/images/vivity_hero.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'Premium Cataract Lens Options at Marano Eye Care NJ',
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Laser Cataract Surgery & Premium IOLs NJ | Marano Eye Care',
+      description:
+        'Compare Clareon Vivity, PanOptix Pro & TECNIS PureSee IOLs in Livingston, Denville & Newark, NJ. 40,000+ surgeries & $0 Toric upgrade.',
+      images: ['/assets/images/vivity_hero.jpg'],
+    },
+  };
+}
 
 const homeSchemas = [
   {
@@ -190,7 +196,9 @@ const homeSchemas = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const reviews = await fetchGoogleReviewsSummary();
+
   return (
     <>
       {homeSchemas.map((schema, index) => (
@@ -201,32 +209,34 @@ export default function HomePage() {
         />
       ))}
 
-      <main className="min-h-screen bg-background overflow-x-hidden">
+      <div className="min-h-screen bg-background">
         <Header />
-        <HeroSection />
-        <hr className="section-divider" />
-        <TrustSection />
-        <CertificationLogos />
-        <TestimonialsSection />
-        <hr className="section-divider" />
-        <CataractEducationTeaserSection />
-        <hr className="section-divider" />
-        <InteractiveMediaHubSection />
-        <hr className="section-divider" />
-        <LensarAllySection />
-        <hr className="section-divider" />
-        <RecoveryTimelineSection />
-        <hr className="section-divider" />
-        <CandidacySection />
-        <hr className="section-divider" />
-        <InsuranceCostSection />
-        <hr className="section-divider" />
-        <FAQSection />
-        <hr className="section-divider" />
-        <BookingSection sectionId="bottom-booking" />
-        <StickyCTABar />
+        <main id="main-content" className="overflow-x-clip">
+          <HeroSection initialReviews={reviews} />
+          <hr className="section-divider" aria-hidden="true" />
+          <TrustSection />
+          <CertificationLogos />
+          <TestimonialsSection initialReviews={reviews} />
+          <hr className="section-divider" aria-hidden="true" />
+          <CataractEducationTeaserSection />
+          <hr className="section-divider" aria-hidden="true" />
+          <InteractiveMediaHubSection />
+          <hr className="section-divider" aria-hidden="true" />
+          <LensarAllySection />
+          <hr className="section-divider" aria-hidden="true" />
+          <RecoveryTimelineSection />
+          <hr className="section-divider" aria-hidden="true" />
+          <CandidacySection />
+          <hr className="section-divider" aria-hidden="true" />
+          <InsuranceCostSection />
+          <hr className="section-divider" aria-hidden="true" />
+          <FAQSection />
+          <hr className="section-divider" aria-hidden="true" />
+          <BookingSection sectionId="bottom-booking" />
+        </main>
+        <StickyCTABar initialReviews={reviews} />
         <Footer />
-      </main>
+      </div>
     </>
   );
 }

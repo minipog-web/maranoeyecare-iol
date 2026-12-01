@@ -102,8 +102,15 @@ export default function LensarAllySection() {
 
         {/* Dynamic perspective selector */}
         <div className="flex justify-center mb-8 sm:mb-14">
-          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] backdrop-blur-md gap-1">
+          <div
+            role="tablist"
+            aria-label="LENSAR ALLY perspective"
+            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] backdrop-blur-md gap-1"
+          >
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'patient'}
               onClick={() => handleTabChange('patient')}
               className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'patient'
@@ -122,6 +129,9 @@ export default function LensarAllySection() {
               <span>Patient Experience</span>
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'surgeon'}
               onClick={() => handleTabChange('surgeon')}
               className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'surgeon'

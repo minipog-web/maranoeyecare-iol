@@ -24,7 +24,7 @@ export default function VivityPureSeeCallout() {
               How Our Surgeons Choose Between Vivity and PureSee
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-light">
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal">
             Because both are non-diffractive EDOF lenses, their headline acuity and night-glare
             metrics look nearly identical on paper. During your consultation, Dr. Marano and Dr.
             Raouf weigh subtle optical and clinical differences tailored to your eyes:
@@ -34,7 +34,7 @@ export default function VivityPureSeeCallout() {
               <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8] mb-2">
                 TECNIS PureSee™
               </div>
-              <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-light">
+              <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-normal">
                 {renderFootnoteText(
                   'Built on an Abbe 55 low-dispersion acrylic material with a posterior continuous refractive design, and is the first FDA-approved EDOF lens without a clinical contrast-sensitivity warning—ideal when maximizing chromatic clarity and dim-light contrast is top priority [3].'
                 )}
@@ -44,7 +44,7 @@ export default function VivityPureSeeCallout() {
               <div className="text-xs font-mono font-bold uppercase tracking-wider text-primary mb-2">
                 Clareon® Vivity®
               </div>
-              <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-light">
+              <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-normal">
                 {renderFootnoteText(
                   'Supported by a 6-year real-world US clinical track record on Alcon’s glistening-free Clareon® platform, offering deeply established surgical predictability and long-term US outcome data [2].'
                 )}

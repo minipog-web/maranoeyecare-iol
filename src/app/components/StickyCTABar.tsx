@@ -3,11 +3,19 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
+import { GoogleGIcon } from '@/app/components/GoogleReviewPill';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import type { GoogleReviewsSummary } from '@/lib/google-reviews';
+import { useGoogleReviews } from '@/lib/use-google-reviews';
 import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 import { resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
-export default function StickyCTABar() {
+export default function StickyCTABar({
+  initialReviews,
+}: {
+  initialReviews?: GoogleReviewsSummary;
+} = {}) {
+  const reviews = useGoogleReviews(initialReviews);
   const router = useRouter();
   const phoneLinkRef = useRef<HTMLAnchorElement>(null);
   const desktopPhoneLinkRef = useRef<HTMLAnchorElement>(null);
@@ -291,9 +299,28 @@ export default function StickyCTABar() {
                 One-Time Cataract Lens Window ·{' '}
                 <span className="text-primary">$0 Toric Astigmatism Upgrade</span>
               </p>
-              <p className="text-xs text-muted-foreground truncate">
-                4.9★ (650+ NJ Reviews) · {office.heroLocationText.replace(', NJ', '')} · Medicare
-                Accepted
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300 truncate tabular-nums">
+                <GoogleGIcon className="w-3 h-3 shrink-0" />
+                <strong className="font-bold text-white">{reviews.ratingFormatted}</strong>
+                <Icon
+                  name="StarIcon"
+                  variant="solid"
+                  size={11}
+                  className="text-primary shrink-0 -ml-0.5 -mt-[1px]"
+                />
+                <span className="text-slate-200 font-medium">
+                  ({reviews.displayCount} Google Reviews)
+                </span>
+                <span className="hidden lg:inline text-white/25" aria-hidden="true">
+                  ·
+                </span>
+                <span className="hidden lg:inline truncate">
+                  {office.heroLocationText.replace(', NJ', '')}
+                </span>
+                <span className="text-white/25" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-slate-200">Medicare Accepted</span>
               </p>
             </div>
           </div>
@@ -303,6 +330,7 @@ export default function StickyCTABar() {
               ref={desktopPhoneLinkRef}
               href={office.phoneHref}
               suppressHydrationWarning
+              tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-primary/40 bg-white/[0.04] hover:bg-primary/15 hover:border-primary text-white text-sm font-bold transition-all whitespace-nowrap min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
@@ -312,6 +340,7 @@ export default function StickyCTABar() {
 
             <a
               href="#bottom-booking"
+              tabIndex={visible ? 0 : -1}
               onClick={handleBookClick}
               className="btn-premium-chic inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-bold hover:bg-accent transition-all whitespace-nowrap min-h-[44px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
@@ -324,6 +353,8 @@ export default function StickyCTABar() {
             </a>
 
             <button
+              type="button"
+              tabIndex={visible ? 0 : -1}
               onClick={() => {
                 setDismissed(true);
                 trackEvent({
@@ -332,7 +363,7 @@ export default function StickyCTABar() {
                   label: 'Dismiss Sticky Bar (Desktop)',
                 });
               }}
-              className="flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground/75 hover:text-white hover:bg-white/10 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full text-muted-foreground/75 hover:text-white hover:bg-white/10 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label="Dismiss consultation bar"
             >
               <Icon name="XMarkIcon" size={16} />

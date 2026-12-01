@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
-import { resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
+import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 const lensGuideLinks = [
   {
@@ -35,6 +35,8 @@ const lensGuideLinks = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const lensMenuTriggerRef = useRef<HTMLAnchorElement>(null);
   const [office, setOffice] = useState<OfficeContext>({
     city: null,
     phoneDisplay: '(973) 322-0100',
@@ -82,7 +84,10 @@ export default function Header() {
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
+      }
     };
     const handleResize = () => {
       if (window.innerWidth >= 1024) setMenuOpen(false);
@@ -106,7 +111,7 @@ export default function Header() {
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, label: string) => {
-    e.currentTarget.blur();
+    if (e.detail > 0) e.currentTarget.blur();
     trackEvent({
       action: 'header_nav_click',
       category: 'Engagement',
@@ -139,7 +144,7 @@ export default function Header() {
     } else if (href === pathname) {
       e.preventDefault();
       setMenuOpen(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
       window.history.pushState(null, '', pathname);
     }
   };
@@ -154,7 +159,7 @@ export default function Header() {
   };
 
   const handleBookingClick = (e: React.MouseEvent<HTMLAnchorElement>, source: string) => {
-    e.currentTarget.blur();
+    if (e.detail > 0) e.currentTarget.blur();
     setMenuOpen(false);
     trackEvent({
       action: 'header_booking_click',
@@ -195,7 +200,7 @@ export default function Header() {
               setMenuOpen(false);
               if (pathname === '/') {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
                 window.history.pushState(null, '', '/');
               }
             }}
@@ -224,11 +229,23 @@ export default function Header() {
 
             if (link.hasDropdown) {
               return (
-                <div key={link.href} className="relative group">
+                <div
+                  key={link.href}
+                  className="relative group"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      (document.activeElement as HTMLElement | null)?.blur?.();
+                      lensMenuTriggerRef.current?.focus();
+                    }
+                  }}
+                >
                   <Link
+                    ref={lensMenuTriggerRef}
                     href={link.href}
+                    aria-haspopup="true"
+                    aria-current={link.href === pathname ? 'page' : undefined}
                     onClick={(e) => handleNavClick(e, link.href, link.label)}
-                    className={`inline-flex items-center gap-1 px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                    className={`relative inline-flex items-center gap-1 px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                       isActive
                         ? 'text-primary bg-white/[0.08]'
                         : 'text-white hover:text-primary hover:bg-white/[0.08]'
@@ -249,8 +266,9 @@ export default function Header() {
                         <Link
                           key={sublink.href}
                           href={sublink.href}
+                          aria-current={pathname === sublink.href ? 'page' : undefined}
                           onClick={(e) => handleNavClick(e, sublink.href, sublink.label)}
-                          className={`block px-3 py-2.5 rounded-xl transition-colors ${
+                          className={`block px-3 py-2.5 rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                             pathname === sublink.href
                               ? 'bg-primary/15 text-primary'
                               : 'text-white hover:bg-white/[0.06] hover:text-primary'
@@ -274,8 +292,9 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={link.href === pathname ? 'page' : undefined}
                 onClick={(e) => handleNavClick(e, link.href, link.label)}
-                className={`px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                className={`relative px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                   isActive
                     ? 'text-primary bg-white/[0.08]'
                     : 'text-white hover:text-primary hover:bg-white/[0.08]'
@@ -295,7 +314,7 @@ export default function Header() {
             suppressHydrationWarning
             onClick={(e) => handlePhoneClick('desktop', e)}
             aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
-            className="group flex items-center gap-2 text-sm xl:text-base font-bold text-foreground hover:text-primary transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="group inline-flex items-center gap-2 min-h-[44px] px-1.5 text-sm xl:text-base font-bold text-foreground hover:text-primary transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0 border border-primary/30 group-hover:bg-primary/25 group-hover:border-primary/50 transition-all duration-300">
               <Icon name="PhoneIcon" size={15} className="text-primary" />
@@ -313,7 +332,7 @@ export default function Header() {
           <Link
             href="/#booking"
             onClick={(e) => handleBookingClick(e, 'desktop')}
-            className="btn-premium-primary rounded-full whitespace-nowrap text-xs sm:text-sm font-bold px-4 py-2.5 xl:px-6 xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0"
+            className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs sm:text-sm font-bold px-4 py-2.5 xl:px-6 xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0"
           >
             Book Evaluation
           </Link>
@@ -334,6 +353,7 @@ export default function Header() {
           </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
             className="flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 text-foreground touch-manipulation -mr-1 rounded-xl hover:bg-white/5 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -395,7 +415,7 @@ export default function Header() {
                       className={`min-h-[48px] flex items-center justify-between sm:flex-col sm:items-start sm:justify-center px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         pathname === lens.href
                           ? 'border-primary/60 bg-primary/15 text-primary'
-                          : 'border-white/12 bg-white/[0.04] text-white hover:border-primary/40 hover:text-primary'
+                          : 'border-white/[0.12] bg-white/[0.04] text-white hover:border-primary/40 hover:text-primary'
                       }`}
                       onClick={(e) => {
                         handleNavClick(e, lens.href, lens.label);

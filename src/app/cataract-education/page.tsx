@@ -1,11 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StickyCTABar from '@/app/components/StickyCTABar';
-import BookingSection from '@/app/components/BookingSection';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
+import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import CataractEducationClient from './CataractEducationClient';
+
+export const revalidate = 86400;
+
+const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
 export const metadata: Metadata = {
   title: '5 Stages of Cataracts & Permanent IOLs | Marano Eye Care NJ',
@@ -138,7 +143,9 @@ const cataractSchemas = [
   },
 ];
 
-export default function CataractEducationPage() {
+export default async function CataractEducationPage() {
+  const reviews = await fetchGoogleReviewsSummary();
+
   return (
     <>
       {cataractSchemas.map((schema, index) => (
@@ -149,30 +156,29 @@ export default function CataractEducationPage() {
         />
       ))}
 
-      <main
-        className="min-h-screen bg-background overflow-x-hidden text-foreground"
-        suppressHydrationWarning
-      >
+      <div className="min-h-screen bg-background text-foreground" suppressHydrationWarning>
         <Header />
 
-        {/* Client Interactive Body Content */}
-        <CataractEducationClient />
+        <main id="main-content" className="overflow-x-clip">
+          {/* Client Interactive Body Content */}
+          <CataractEducationClient />
 
-        {/* Hub-and-Spoke Internal Link Mesh */}
-        <RelatedClinicalGuides currentSlug="cataract-education" />
+          {/* Hub-and-Spoke Internal Link Mesh */}
+          <RelatedClinicalGuides currentSlug="cataract-education" />
 
-        {/* Dedicated Booking Section */}
-        <div id="consultation" className="scroll-mt-20">
-          <BookingSection
-            bookingHeadline="Schedule Your Comprehensive Cataract Evaluation"
-            bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
-            bookingUrgencyText="High-definition 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
-          />
-        </div>
+          {/* Dedicated Booking Section */}
+          <div id="consultation" className="scroll-mt-20">
+            <BookingSection
+              bookingHeadline="Schedule Your Comprehensive Cataract Evaluation"
+              bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
+              bookingUrgencyText="High-definition 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
+            />
+          </div>
+        </main>
 
-        <StickyCTABar />
+        <StickyCTABar initialReviews={reviews} />
         <Footer />
-      </main>
+      </div>
     </>
   );
 }

@@ -95,7 +95,14 @@ export default function CataractEducation3DViewer({
         setLandmarks(newLandmarks);
       },
     });
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scene.setPlaySpeed(0.1 * 1.0);
+    if (prefersReducedMotion) {
+      scene.setPlaying(false);
+      setIsPlaying(false);
+    }
     sceneRef.current = scene;
 
     const handleResize = () => {
@@ -612,7 +619,7 @@ export default function CataractEducation3DViewer({
             <button
               type="button"
               onClick={() => handleViewChange('crossSection')}
-              className={`min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`min-h-[44px] lg:min-h-[36px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 cameraView === 'crossSection'
                   ? 'bg-primary/25 border border-primary/50 text-primary shadow-[0_0_10px_rgba(197,160,89,0.25)]'
                   : 'text-slate-200 hover:text-white'
@@ -627,7 +634,7 @@ export default function CataractEducation3DViewer({
             <button
               type="button"
               onClick={() => handleViewChange('lensFocus')}
-              className={`min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`min-h-[44px] lg:min-h-[36px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 cameraView === 'lensFocus'
                   ? 'bg-primary/30 border border-primary/60 text-primary shadow-[0_0_12px_rgba(197,160,89,0.35)]'
                   : 'text-slate-200 hover:text-white'
@@ -642,7 +649,7 @@ export default function CataractEducation3DViewer({
             <button
               type="button"
               onClick={() => handleViewChange('anterior')}
-              className={`min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`min-h-[44px] lg:min-h-[36px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 cameraView === 'anterior'
                   ? 'bg-primary/25 border border-primary/50 text-primary shadow-[0_0_10px_rgba(197,160,89,0.25)]'
                   : 'text-slate-200 hover:text-white'
@@ -662,7 +669,7 @@ export default function CataractEducation3DViewer({
               onClick={() => setShowLabels(!showLabels)}
               title="Toggle Anatomical Labels"
               aria-label="Toggle Anatomical Labels"
-              className={`hidden md:inline-flex items-center min-h-[38px] px-3 py-2 rounded-xl border transition-all text-xs font-semibold backdrop-blur-md touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`hidden md:inline-flex items-center min-h-[44px] lg:min-h-[38px] px-3 py-2 rounded-xl border transition-all text-xs font-semibold backdrop-blur-md touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 showLabels
                   ? 'bg-primary/20 border-primary/50 text-primary'
                   : 'bg-black/50 border-white/10 text-muted-foreground hover:text-white'
@@ -677,7 +684,7 @@ export default function CataractEducation3DViewer({
               onClick={handleResetAngle}
               title="Reset 3D Angle"
               aria-label="Reset 3D Angle"
-              className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] p-2.5 rounded-xl bg-black/80 border border-white/15 hover:border-white/30 text-slate-200 hover:text-white transition-all md:backdrop-blur-md flex items-center justify-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="min-w-[44px] min-h-[44px] lg:min-w-[38px] lg:min-h-[38px] p-2.5 rounded-xl bg-black/80 border border-white/15 hover:border-white/30 text-slate-200 hover:text-white transition-all md:backdrop-blur-md flex items-center justify-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="ArrowPathIcon" size={15} />
             </button>
@@ -712,7 +719,7 @@ export default function CataractEducation3DViewer({
             <button
               type="button"
               onClick={handleSpeedCycle}
-              className="sm:hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/12 text-xs font-mono font-semibold text-slate-200 active:bg-white/10 transition-all shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="sm:hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/[0.12] text-xs font-mono font-semibold text-slate-200 active:bg-white/10 transition-all shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label={`Playback Speed ${playbackSpeed}x`}
             >
               {playbackSpeed}x Speed
@@ -745,7 +752,7 @@ export default function CataractEducation3DViewer({
           <button
             type="button"
             onClick={handleSpeedCycle}
-            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono font-semibold text-muted-foreground hover:text-white transition-all shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="hidden sm:inline-flex items-center justify-center min-h-[44px] lg:min-h-[40px] px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono font-semibold text-muted-foreground hover:text-white transition-all shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             title="Playback Speed"
             aria-label={`Playback Speed ${playbackSpeed}x`}
           >

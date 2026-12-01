@@ -860,7 +860,7 @@ export default function LensQuestionnaireSection() {
                 </div>
 
                 {/* Mimetic Desire framing */}
-                <div className="flex items-center gap-3 mb-4 px-4 py-3 rounded-xl bg-primary/6 border border-primary/15">
+                <div className="flex items-center gap-3 mb-4 px-4 py-3 rounded-xl bg-primary/[0.06] border border-primary/15">
                   <span className="text-lg shrink-0">👥</span>
                   <p className="text-xs text-primary/90 font-medium leading-snug">
                     <strong className="text-primary">

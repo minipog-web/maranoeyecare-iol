@@ -7,7 +7,7 @@ import AppIcon from '@/components/ui/AppIcon';
 import Image from 'next/image';
 import styles from './LensVisionComparisonSection.module.css';
 import { trackEvent } from '@/lib/gtag';
-import { smoothScrollToElement } from '@/lib/ui';
+import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const lenses = [
   {
@@ -692,7 +692,11 @@ export default function LensVisionComparisonSection() {
                     <span className="text-[10px] text-primary/80 font-bold uppercase tracking-[0.2em] mb-2.5 block text-center md:text-left">
                       Lighting Environment
                     </span>
-                    <div className="relative flex p-1 bg-black/40 border border-white/[0.06] rounded-2xl w-full">
+                    <div
+                      role="tablist"
+                      aria-label="Simulated lighting environment"
+                      className="relative flex p-1 bg-black/40 border border-white/[0.06] rounded-2xl w-full"
+                    >
                       {/* Sliding background */}
                       <div
                         className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -705,6 +709,8 @@ export default function LensVisionComparisonSection() {
                         <button
                           key={t}
                           type="button"
+                          role="tab"
+                          aria-selected={timeOfDay === t}
                           onClick={() => handleTimeOfDayChange(t)}
                           className={`relative z-10 flex-1 flex items-center justify-center gap-2 min-h-[48px] py-3 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                             timeOfDay === t
@@ -726,7 +732,7 @@ export default function LensVisionComparisonSection() {
                                 : 'text-slate-300'
                             }
                           />
-                          <span>{t === 'day' ? 'Daytime' : 'Night driving'}</span>
+                          <span>{t === 'day' ? 'Daytime' : 'Night Driving'}</span>
                         </button>
                       ))}
                     </div>
@@ -735,10 +741,14 @@ export default function LensVisionComparisonSection() {
                   {/* Column 2: Focus Distance */}
                   <div className="md:col-span-8 flex flex-col justify-center">
                     <span className="text-[10px] text-primary/80 font-bold uppercase tracking-[0.2em] mb-2.5 block text-center md:text-left">
-                      Simulated Focus distance
+                      Simulated Focus Distance
                     </span>
                     {timeOfDay === 'day' ? (
-                      <div className="relative p-1 bg-black/40 border border-white/[0.06] rounded-2xl w-full grid grid-cols-3 gap-1 shadow-inner">
+                      <div
+                        role="tablist"
+                        aria-label="Simulated focus distance"
+                        className="relative p-1 bg-black/40 border border-white/[0.06] rounded-2xl w-full grid grid-cols-3 gap-1 shadow-inner"
+                      >
                         {/* Sliding Highlight Track */}
                         <div data-active={activeDistance} className={styles.distanceHighlight} />
                         {(Object.keys(distanceLabels) as Distance[]).map((d) => {
@@ -747,6 +757,9 @@ export default function LensVisionComparisonSection() {
                           return (
                             <button
                               key={d}
+                              type="button"
+                              role="tab"
+                              aria-selected={isActive}
                               onClick={() => {
                                 setActiveDistance(d);
                                 trackEvent({
@@ -829,7 +842,11 @@ export default function LensVisionComparisonSection() {
                     Compare Premium Lens
                   </span>
                 </div>
-                <div className="flex p-1 bg-black/60 rounded-full border border-white/[0.08] gap-1 shadow-inner">
+                <div
+                  role="tablist"
+                  aria-label="Premium comparison lens selector"
+                  className="flex p-1 bg-black/60 rounded-full border border-white/[0.08] gap-1 shadow-inner"
+                >
                   {lenses
                     .filter((l) => l.id !== 'monofocal')
                     .map((lens) => {
@@ -837,9 +854,12 @@ export default function LensVisionComparisonSection() {
                       return (
                         <button
                           key={lens.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
                           onClick={() => selectPremiumLens(lens.id)}
                           data-lens={lens.id}
-                          className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none flex items-center gap-1.5 border ${
+                          className={`px-4 py-2 md:min-h-[44px] rounded-full text-xs font-bold transition-all duration-300 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none flex items-center gap-1.5 border ${
                             isActive
                               ? `scale-[1.02] ${styles.activePremiumBtn}`
                               : 'text-slate-200 hover:text-white border-transparent'
@@ -1011,13 +1031,19 @@ export default function LensVisionComparisonSection() {
                 <span className="text-[10px] text-primary/80 font-bold uppercase tracking-[0.2em] text-center">
                   Select Lens to Simulate
                 </span>
-                <div className="flex p-1 bg-black/60 rounded-2xl border border-white/[0.08] w-full min-h-[65px] gap-1 shadow-inner">
+                <div
+                  role="tablist"
+                  aria-label="Lens comparison selector"
+                  className="flex p-1 bg-black/60 rounded-2xl border border-white/[0.08] w-full min-h-[65px] gap-1 shadow-inner"
+                >
                   {lenses.map((lens) => {
                     const isActive = activeMobileLensId === lens.id;
                     return (
                       <button
                         key={lens.id}
                         type="button"
+                        role="tab"
+                        aria-selected={isActive}
                         onClick={() => selectMobileLens(lens.id)}
                         data-lens={lens.id}
                         className={`flex-1 min-w-0 flex flex-col items-center justify-center px-1.5 py-2.5 min-h-[58px] rounded-xl text-center transition-all duration-300 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none border ${
@@ -1197,8 +1223,8 @@ export default function LensVisionComparisonSection() {
                     data-lens={lens.id}
                     className={`group relative rounded-[32px] p-[2px] transition-spring flex flex-col h-full lg:hover:-translate-y-2 lg:cursor-pointer border overflow-hidden z-10 ${
                       isActive
-                        ? `bg-gradient-to-b from-white/12 to-white/0 border-transparent ${styles.specCard}`
-                        : 'bg-gradient-to-b from-white/8 to-white/0 border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.5)]'
+                        ? `bg-gradient-to-b from-white/[0.12] to-white/0 border-transparent ${styles.specCard}`
+                        : 'bg-gradient-to-b from-white/[0.08] to-white/0 border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.5)]'
                     }`}
                   >
                     {/* Dynamic Mouse Spotlight Glow */}
@@ -1264,38 +1290,7 @@ export default function LensVisionComparisonSection() {
                               size={16}
                               className={`mt-0.5 shrink-0 ${lens.twColor}`}
                             />
-                            <span>
-                              {(() => {
-                                const parts = h.split(/(\[\d+\])/);
-                                return parts.map((part, idx) => {
-                                  const match = part.match(/^\[(\d+)\]$/);
-                                  if (match) {
-                                    const num = match[1];
-                                    return (
-                                      <sup
-                                        key={idx}
-                                        className="text-xs font-bold inline-flex items-center"
-                                      >
-                                        <a
-                                          href={`#footnote-${num}`}
-                                          onClick={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
-                                            smoothScrollToElement(`footnote-${num}`);
-                                            window.history.pushState(null, '', `#footnote-${num}`);
-                                          }}
-                                          className="text-primary hover:underline px-1 py-0.5 touch-manipulation inline-block min-w-[24px] min-h-[24px] text-center"
-                                          aria-label={`View citation footnote ${num}`}
-                                        >
-                                          [{num}]
-                                        </a>
-                                      </sup>
-                                    );
-                                  }
-                                  return part;
-                                });
-                              })()}
-                            </span>
+                            <span>{renderFootnoteText(h)}</span>
                           </li>
                         ))}
                       </ul>

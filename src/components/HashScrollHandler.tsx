@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
+import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 const LAZY_HASHES = new Set([
   'lenses',
@@ -85,7 +85,7 @@ export default function HashScrollHandler() {
         }
         smoothScrollToElement(current);
       } else {
-        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, left: 0, behavior: getPreferredScrollBehavior() });
       }
     };
 

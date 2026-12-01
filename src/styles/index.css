@@ -17,6 +17,23 @@
   --border-bright: #292c3a;
   --input: #161820;
   --ring: #c5a059;
+  /* Space-delimited RGB tokens for Tailwind v3 <alpha-value> opacity modifiers */
+  --background-tw: 13 14 18;
+  --foreground-tw: 255 255 255;
+  --primary-tw: 197 160 89;
+  --primary-foreground-tw: 12 13 16;
+  --secondary-tw: 18 20 26;
+  --secondary-foreground-tw: 255 255 255;
+  --accent-tw: 226 194 138;
+  --accent-foreground-tw: 12 13 16;
+  --muted-tw: 22 24 32;
+  --muted-foreground-tw: 226 232 240;
+  --card-tw: 19 21 27;
+  --card-foreground-tw: 255 255 255;
+  --border-tw: 30 32 41;
+  --border-bright-tw: 41 44 58;
+  --input-tw: 22 24 32;
+  --ring-tw: 197 160 89;
   --font-dm-sans:
     var(--font-sans), 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-fraunces: var(--font-display), 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
@@ -39,25 +56,6 @@
   --glow-primary: rgba(197, 160, 89, 0.12);
   --glow-primary-strong: rgba(197, 160, 89, 0.24);
   --glow-accent: rgba(226, 194, 138, 0.08);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  [class*='spotlight'],
-  [class*='Spotlight'],
-  [class*='ambientGlow'],
-  [class*='ambient-glow'] {
-    opacity: 0 !important;
-    display: none !important;
-  }
 }
 
 * {
@@ -99,11 +97,6 @@ html {
   overflow-x: clip;
 }
 
-::selection {
-  background: rgba(197, 160, 89, 0.32);
-  color: #ffffff;
-}
-
 body {
   overflow-x: clip;
 }
@@ -130,11 +123,6 @@ p {
 
 .tracking-kicker-wide {
   letter-spacing: 0.26em;
-}
-
-::selection {
-  background: rgba(197, 160, 89, 0.28);
-  color: #ffffff;
 }
 
 .safe-area-pb {
@@ -1176,12 +1164,6 @@ button.bg-primary:hover span.rounded-full {
   background: var(--muted);
 }
 
-.glare-bar-fill {
-  width: var(--glare-width);
-  background: var(--glare-bg);
-  opacity: 0.85;
-}
-
 .scene-label {
   background: rgba(0, 0, 0, 0.6);
   color: rgba(255, 255, 255, 0.75);
@@ -1235,6 +1217,7 @@ button.bg-primary:hover span.rounded-full {
 
 .glare-bar-fill {
   width: var(--glare-width);
+  background: var(--glare-bg);
   opacity: 0.9;
 }
 .glare-bar-fill-vivity {
@@ -1303,9 +1286,9 @@ select:focus,
 textarea:focus {
   outline: none;
   box-shadow:
-    0 0 0 2px rgba(197, 160, 89, 0.25),
-    0 0 16px rgba(197, 160, 89, 0.1);
-  border-color: rgba(197, 160, 89, 0.5);
+    0 0 0 2px rgba(197, 160, 89, 0.55),
+    0 0 16px rgba(197, 160, 89, 0.14);
+  border-color: rgba(197, 160, 89, 0.75);
 }
 
 /* ─────────────────────────────────────────
@@ -1543,26 +1526,40 @@ textarea:focus {
 /* ── Accessibility: Reduced Motion Support ── */
 @media (prefers-reduced-motion: reduce) {
   *,
-  ::before,
-  ::after {
+  *::before,
+  *::after {
     animation-delay: -1ms !important;
-    animation-duration: 1ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     background-attachment: scroll !important;
     scroll-behavior: auto !important;
     transition-delay: 0s !important;
-    transition-duration: 0s !important;
+    transition-duration: 0.01ms !important;
   }
 
-  /* Disable specifically intensive pulsing/shimmer animations */
+  /* Disable continuous ambient, pulsing, floating & spinner animations */
   .animate-pulse-glow,
   .animate-pulse-glow-delayed,
   .animate-glow-pulse,
   .btn-shimmer::after,
   .animate-biometric-scan,
   .animate-biometric-pulse,
-  .animate-biometric-rotate {
+  .animate-biometric-rotate,
+  .hotspot-pulse,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin {
     animation: none !important;
+  }
+
+  [class*='spotlight'],
+  [class*='Spotlight'],
+  [class*='ambientGlow'],
+  [class*='ambient-glow'] {
+    opacity: 0 !important;
+    display: none !important;
   }
 }
 

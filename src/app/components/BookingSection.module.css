@@ -41,12 +41,13 @@
   box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.04);
 }
 
-.premiumInput:focus {
+.premiumInput:focus,
+.premiumInput:focus-visible {
   background-color: rgba(8, 9, 16, 0.95);
-  border-color: rgba(var(--primary-rgb), 0.65) !important;
+  border-color: rgba(var(--primary-rgb), 0.75) !important;
   box-shadow:
-    0 0 0 3px rgba(var(--primary-rgb), 0.15),
-    0 0 20px rgba(var(--primary-rgb), 0.1) !important;
+    0 0 0 2px rgba(var(--primary-rgb), 0.55),
+    0 0 20px rgba(var(--primary-rgb), 0.14) !important;
 }
 
 .premiumInput option {

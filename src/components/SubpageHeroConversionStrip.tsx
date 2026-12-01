@@ -21,7 +21,15 @@ export default function SubpageHeroConversionStrip({ lensName }: SubpageHeroConv
   });
 
   useEffect(() => {
-    setOffice(getOfficeContext());
+    const nextOffice = getOfficeContext();
+    setOffice(nextOffice);
+    if (nextOffice.phoneHref !== 'tel:9733220100' && window.CallTrk?.swap) {
+      try {
+        window.CallTrk.swap();
+      } catch {
+        // Ignore swap errors
+      }
+    }
   }, []);
 
   const handleCostJump = (e: React.MouseEvent<HTMLAnchorElement>) => {

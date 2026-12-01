@@ -104,7 +104,7 @@ const progressionStages: ProgressionStage[] = [
     id: 4,
     label: 'Brown & Opaque',
     badge: 'Stage 4 · Advanced Stage',
-    stageName: 'Advanced Brunenscent & Opaque Cataract',
+    stageName: 'Advanced Brunescent & Opaque Cataract',
     lensState: 'Dense / Mature Cataract',
     colorGrade: 'Dark Brown & Heavily Opaque',
     description:

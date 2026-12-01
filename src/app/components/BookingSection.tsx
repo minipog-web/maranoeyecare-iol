@@ -11,12 +11,12 @@ import {
   type NjOfficeStatus,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
-import { smoothScrollToElement } from '@/lib/ui';
+import { getPreferredScrollBehavior, smoothScrollToElement } from '@/lib/ui';
 
 const locations = [
   'Livingston Office (200 South Orange Ave)',
   'Denville Office (16 Pocono Rd)',
-  'Newark Office (306 Martin Luther King Blvd)',
+  'Newark Office (306 Martin L. King Blvd)',
 ];
 
 const offices = [
@@ -176,8 +176,8 @@ export default function BookingSection({
       if (stored) {
         handleSelectLens(new CustomEvent('select-lens', { detail: stored }));
       }
-    } catch (e) {
-      console.warn('Session storage read failed:', e);
+    } catch {
+      // Ignore restricted sessionStorage access
     }
 
     window.addEventListener('select-lens', handleSelectLens);
@@ -277,11 +277,10 @@ export default function BookingSection({
       ].find((key) => newErrors[key]);
       if (firstErrorField) {
         requestAnimationFrame(() => {
-          const targetId =
-            firstErrorField === 'location' ? 'location-group-label' : firstErrorField;
+          const targetId = firstErrorField === 'location' ? 'radio-loc-0' : firstErrorField;
           const el = document.getElementById(targetId);
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'center' });
             (el as HTMLElement).focus?.({ preventScroll: true });
           }
         });
@@ -399,7 +398,6 @@ export default function BookingSection({
     } catch (error: unknown) {
       clearTimeout(timeoutId);
       const isAbort = (error as Error)?.name === 'AbortError';
-      console.error('Submission error:', error);
       setErrorMessage(
         isAbort
           ? `The request timed out. Please check your connection or call us directly at ${officePhone.display}.`
@@ -632,13 +630,21 @@ export default function BookingSection({
               </div>
 
               {/* Bold Location tabs */}
-              <div className="grid grid-cols-3 gap-1 sm:gap-2 p-1.5 bg-black/60 border border-primary/25 rounded-2xl mb-3.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)]">
+              <div
+                role="tablist"
+                aria-label="Office locations"
+                className="grid grid-cols-3 gap-1 sm:gap-2 p-1.5 bg-black/60 border border-primary/25 rounded-2xl mb-3.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)]"
+              >
                 {offices.map((loc, idx) => {
                   const isActive = activeOfficeTab === idx;
                   return (
                     <button
                       key={loc.city}
+                      id={`office-tab-${idx}`}
                       type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls="active-office-panel"
                       onClick={() => setActiveOfficeTab(idx)}
                       className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm md:text-base text-center !rounded-xl transition-all duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         isActive
@@ -662,7 +668,12 @@ export default function BookingSection({
               </div>
 
               {/* Active Office Detail Card */}
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-primary/30 space-y-3 shadow-[0_8px_30px_rgba(0,0,0,0.4)] relative overflow-hidden">
+              <div
+                id="active-office-panel"
+                role="tabpanel"
+                aria-labelledby={`office-tab-${activeOfficeTab}`}
+                className="p-4 rounded-2xl bg-white/[0.03] border border-primary/30 space-y-3 shadow-[0_8px_30px_rgba(0,0,0,0.4)] relative overflow-hidden"
+              >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
@@ -737,7 +748,11 @@ export default function BookingSection({
             className={`order-1 lg:order-2 glass-card border border-border rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 ${styles.formCard}`}
           >
             {submitted ? (
-              <div className="flex flex-col items-center justify-center text-center py-12 sm:py-16">
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex flex-col items-center justify-center text-center py-12 sm:py-16"
+              >
                 <div className="w-20 h-20 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(197,160,89,0.25)]">
                   <Icon name="CheckCircleIcon" size={36} className="text-primary" />
                 </div>
@@ -762,10 +777,12 @@ export default function BookingSection({
                   onClick={() =>
                     trackPhoneClick('Booking Confirmation Screen', officePhone.display)
                   }
-                  className="text-sm text-primary mt-6 font-semibold hover:underline touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 text-sm text-primary mt-6 font-semibold hover:underline touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   Need immediate assistance? Call{' '}
-                  <span suppressHydrationWarning>{officePhone.display}</span>
+                  <span suppressHydrationWarning className="ml-1">
+                    {officePhone.display}
+                  </span>
                 </a>
               </div>
             ) : (
@@ -868,7 +885,10 @@ export default function BookingSection({
                           setTimeout(() => {
                             const lensEl = document.getElementById('lens');
                             if (lensEl) {
-                              lensEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                              lensEl.scrollIntoView({
+                                behavior: getPreferredScrollBehavior(),
+                                block: 'center',
+                              });
                               lensEl.focus({ preventScroll: true });
                             }
                           }, 60);
@@ -1079,10 +1099,41 @@ export default function BookingSection({
                         const matchedOffice = offices[loc.idx];
                         return (
                           <button
+                            id={`radio-loc-${loc.idx}`}
                             key={loc.value}
                             type="button"
                             role="radio"
                             aria-checked={isSelected}
+                            tabIndex={isSelected ? 0 : -1}
+                            onKeyDown={(e) => {
+                              if (
+                                e.key === 'ArrowRight' ||
+                                e.key === 'ArrowDown' ||
+                                e.key === 'ArrowLeft' ||
+                                e.key === 'ArrowUp'
+                              ) {
+                                e.preventDefault();
+                                const step =
+                                  e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+                                const nextIdx =
+                                  (loc.idx + step + locations.length) % locations.length;
+                                const nextVal = locations[nextIdx];
+                                const nextOffice = offices[nextIdx];
+                                setForm((prev) => ({ ...prev, location: nextVal }));
+                                if (nextOffice) {
+                                  setOfficePhone({
+                                    display: nextOffice.phone,
+                                    href: `tel:${nextOffice.phone.replace(/[^\d]/g, '')}`,
+                                  });
+                                }
+                                if (errors.location) {
+                                  setErrors((prev) => ({ ...prev, location: '' }));
+                                }
+                                requestAnimationFrame(() =>
+                                  document.getElementById(`radio-loc-${nextIdx}`)?.focus()
+                                );
+                              }
+                            }}
                             onClick={() => {
                               setForm((prev) => ({ ...prev, location: loc.value }));
                               if (matchedOffice) {
@@ -1161,6 +1212,7 @@ export default function BookingSection({
                       type="button"
                       onClick={() => setShowOptionalDetails((prev) => !prev)}
                       aria-expanded={showOptionalDetails}
+                      aria-controls="optional-booking-details"
                       className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:text-accent transition-colors py-2 min-h-[44px] touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                     >
                       <Icon
@@ -1176,7 +1228,10 @@ export default function BookingSection({
                     </button>
 
                     {showOptionalDetails && (
-                      <div className="mt-3 space-y-4 pt-3 border-t border-white/[0.08]">
+                      <div
+                        id="optional-booking-details"
+                        className="mt-3 space-y-4 pt-3 border-t border-white/[0.08]"
+                      >
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <label htmlFor="email" className={labelClass}>
@@ -1284,6 +1339,7 @@ export default function BookingSection({
                   <button
                     type="submit"
                     disabled={loading}
+                    aria-busy={loading}
                     className="w-full flex items-center justify-center gap-2.5 px-6 py-4 bg-primary text-[#000000] rounded-2xl text-base font-extrabold hover:bg-accent transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed min-h-[56px] touch-manipulation shadow-[0_6px_24px_rgba(197,160,89,0.32)] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                   >
                     {loading ? (
@@ -1315,7 +1371,7 @@ export default function BookingSection({
                       onClick={() =>
                         trackPhoneClick('Booking Form Direct Call', officePhone.display)
                       }
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-colors min-h-[44px] whitespace-nowrap touch-manipulation"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-colors min-h-[44px] whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                     >
                       <Icon name="PhoneIcon" size={14} className="shrink-0" />
                       <span>

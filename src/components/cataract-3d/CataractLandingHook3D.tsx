@@ -43,7 +43,14 @@ export default function CataractLandingHook3D({
         onStageChangeRef.current?.(stageIdx);
       },
     });
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scene.setPlaySpeed(0.11 * 1.0);
+    if (prefersReducedMotion) {
+      scene.setPlaying(false);
+      setIsPlaying(false);
+    }
     sceneRef.current = scene;
 
     const handleResize = () => {
@@ -219,7 +226,7 @@ export default function CataractLandingHook3D({
             <button
               type="button"
               onClick={handleSpeedCycle}
-              className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:h-7 px-2.5 sm:px-2 rounded-full flex items-center justify-center text-[11px] sm:text-[10px] font-mono font-bold text-white/90 hover:text-primary active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 lg:h-7 px-2.5 lg:px-2 rounded-full flex items-center justify-center text-[11px] lg:text-[10px] font-mono font-bold text-white/90 hover:text-primary active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               title={`Playback Speed: ${playbackSpeed}x (Click to cycle)`}
               aria-label={`Playback Speed ${playbackSpeed}x`}
             >
@@ -228,7 +235,7 @@ export default function CataractLandingHook3D({
             <button
               type="button"
               onClick={resetAngle}
-              className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-white/75 hover:text-white active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 lg:w-7 lg:h-7 rounded-full flex items-center justify-center text-white/75 hover:text-white active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               title="Reset Cross-Section View Angle"
               aria-label="Reset Cross-Section View Angle"
             >
@@ -237,7 +244,7 @@ export default function CataractLandingHook3D({
             <button
               type="button"
               onClick={togglePlay}
-              className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-white/90 hover:text-primary active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 lg:w-7 lg:h-7 rounded-full flex items-center justify-center text-white/90 hover:text-primary active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               title={isPlaying ? 'Pause Time-Lapse' : 'Play Time-Lapse'}
               aria-label={isPlaying ? 'Pause Time-Lapse' : 'Play Time-Lapse'}
             >
@@ -289,7 +296,7 @@ export default function CataractLandingHook3D({
                     label: 'Explore Full 3D Simulator',
                   });
                 }}
-                className="group/cta inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-primary text-[#000000] hover:bg-accent text-xs sm:text-[11px] font-bold tracking-wide transition-all shrink-0 active:scale-[0.98] shadow-md shadow-primary/20 whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="group/cta inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3.5 py-2 lg:py-1.5 rounded-xl bg-primary text-[#000000] hover:bg-accent text-xs sm:text-[11px] font-bold tracking-wide transition-all shrink-0 active:scale-[0.98] shadow-md shadow-primary/20 whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span>Full 3D Simulator</span>
                 <Icon

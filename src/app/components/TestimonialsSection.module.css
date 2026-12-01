@@ -30,9 +30,16 @@
   border: 1px solid rgba(56, 189, 248, 0.38);
 }
 
+/* Monofocal: WCAG AAA neutral slate on dark card */
+.lensMonofocal .lensBadge {
+  background-color: rgba(100, 116, 139, 0.18);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
 .carouselTrack {
   display: flex;
-  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 500ms var(--ease-spring);
   transform: translateX(calc(-1 * var(--carousel-offset, 0%)));
 }
 
@@ -75,6 +82,10 @@
 
 .spotlightPuresee {
   background: radial-gradient(ellipse at center, rgba(0, 163, 255, 0.6) 0%, transparent 70%);
+}
+
+.spotlightMonofocal {
+  background: radial-gradient(ellipse at center, rgba(100, 116, 139, 0.5) 0%, transparent 70%);
 }
 
 /* blur helpers */

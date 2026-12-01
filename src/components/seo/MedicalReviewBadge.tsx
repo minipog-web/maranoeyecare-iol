@@ -29,7 +29,7 @@ export default function MedicalReviewBadge({
           href="https://www.maranoeyecare.com/provider/matthew-j-marano-jr-md"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-white hover:text-primary underline decoration-primary/40 underline-offset-2 transition-colors"
+          className="font-semibold text-white hover:text-primary underline decoration-primary/40 underline-offset-2 transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           Matthew J. Marano Jr., MD
         </a>{' '}
@@ -38,7 +38,7 @@ export default function MedicalReviewBadge({
           href="https://www.maranoeyecare.com/provider/sherief-raouf-md"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-white hover:text-primary underline decoration-primary/40 underline-offset-2 transition-colors"
+          className="font-semibold text-white hover:text-primary underline decoration-primary/40 underline-offset-2 transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           Sherief Raouf, MD
         </a>

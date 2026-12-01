@@ -39,7 +39,7 @@ const GUIDES: GuideItem[] = [
     summary:
       'Purely refractive EDOF optics with uncompromised contrast sensitivity (no FDA contrast loss warning)—engineered for dark highways & screens.',
     href: '/tecnis-puresee',
-    accentClass: 'border-amber-300/35 hover:border-amber-300/70 text-amber-200',
+    accentClass: 'border-sky-400/35 hover:border-sky-400/70 text-sky-300',
   },
   {
     slug: 'cataract-education',

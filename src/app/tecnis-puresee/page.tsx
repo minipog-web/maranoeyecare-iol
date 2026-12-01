@@ -5,7 +5,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
+import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import PureSeePageClient from './PureSeePageClient';
+
+export const revalidate = 86400;
 
 const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
@@ -162,7 +165,9 @@ const pureseeSchemas = [
   },
 ];
 
-export default function TecnisPureSeePage() {
+export default async function TecnisPureSeePage() {
+  const reviews = await fetchGoogleReviewsSummary();
+
   return (
     <>
       {pureseeSchemas.map((schema, index) => (
@@ -173,31 +178,30 @@ export default function TecnisPureSeePage() {
         />
       ))}
 
-      <main
-        className="min-h-screen bg-background overflow-x-hidden text-foreground"
-        suppressHydrationWarning
-      >
+      <div className="min-h-screen bg-background text-foreground" suppressHydrationWarning>
         <Header />
 
-        {/* Client Interactive Body Content */}
-        <PureSeePageClient />
+        <main id="main-content" className="overflow-x-clip">
+          {/* Client Interactive Body Content */}
+          <PureSeePageClient />
 
-        {/* Hub-and-Spoke Internal Link Mesh */}
-        <RelatedClinicalGuides currentSlug="tecnis-puresee" />
+          {/* Hub-and-Spoke Internal Link Mesh */}
+          <RelatedClinicalGuides currentSlug="tecnis-puresee" />
 
-        {/* Dedicated Booking Section with PureSee Pre-Selected */}
-        <div id="consultation" className="scroll-mt-20">
-          <BookingSection
-            preselectedLens="puresee"
-            bookingHeadline="Schedule Your TECNIS PureSee™ Consultation"
-            bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
-            bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
-          />
-        </div>
+          {/* Dedicated Booking Section with PureSee Pre-Selected */}
+          <div id="consultation" className="scroll-mt-20">
+            <BookingSection
+              preselectedLens="puresee"
+              bookingHeadline="Schedule Your TECNIS PureSee™ Consultation"
+              bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
+              bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
+            />
+          </div>
+        </main>
 
-        <StickyCTABar />
+        <StickyCTABar initialReviews={reviews} />
         <Footer />
-      </main>
+      </div>
     </>
   );
 }

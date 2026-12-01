@@ -520,8 +520,10 @@ export default function PanOptixPageClient() {
               >
                 <button
                   type="button"
+                  id="panoptix-tab-near"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'near'}
+                  aria-controls="panoptix-panel-near"
                   onClick={() => {
                     setSelectedDistanceTab('near');
                     trackEvent({
@@ -541,8 +543,10 @@ export default function PanOptixPageClient() {
                 </button>
                 <button
                   type="button"
+                  id="panoptix-tab-intermediate"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'intermediate'}
+                  aria-controls="panoptix-panel-intermediate"
                   onClick={() => {
                     setSelectedDistanceTab('intermediate');
                     trackEvent({
@@ -562,8 +566,10 @@ export default function PanOptixPageClient() {
                 </button>
                 <button
                   type="button"
+                  id="panoptix-tab-distance"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'distance'}
+                  aria-controls="panoptix-panel-distance"
                   onClick={() => {
                     setSelectedDistanceTab('distance');
                     trackEvent({
@@ -585,7 +591,12 @@ export default function PanOptixPageClient() {
 
               {/* Active Distance Detail */}
               {selectedDistanceTab === 'near' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="panoptix-panel-near"
+                  role="tabpanel"
+                  aria-labelledby="panoptix-tab-near"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       20/20 at Natural Reading Distance (16 in / 40 cm)
@@ -624,7 +635,12 @@ export default function PanOptixPageClient() {
               )}
 
               {selectedDistanceTab === 'intermediate' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="panoptix-panel-intermediate"
+                  role="tabpanel"
+                  aria-labelledby="panoptix-tab-intermediate"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/30 text-[#a78bfa] text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       20/20 at Arm’s-Length Distance (24 in / 60 cm)
@@ -671,7 +687,12 @@ export default function PanOptixPageClient() {
               )}
 
               {selectedDistanceTab === 'distance' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="panoptix-panel-distance"
+                  role="tabpanel"
+                  aria-labelledby="panoptix-tab-distance"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: 20/20 Crisp
@@ -1153,7 +1174,7 @@ export default function PanOptixPageClient() {
       >
         <span id="faqs" className="sr-only top-0 left-0" aria-hidden="true" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14 sm:mb-18">
+          <div className="text-center mb-14 sm:mb-20">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#a78bfa] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Clinical Questions Answered
             </div>
@@ -1177,6 +1198,8 @@ export default function PanOptixPageClient() {
                   <div className="rounded-[calc(1.75rem-4px)] bg-[#090b10] overflow-hidden">
                     <button
                       type="button"
+                      id={`panoptix-faq-button-${index}`}
+                      aria-controls={`panoptix-faq-answer-${index}`}
                       onClick={() => handleFaqClick(index, faq.question)}
                       className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-[#8b5cf6] focus-visible:outline-none transition-colors"
                       aria-expanded={isOpen}
@@ -1196,6 +1219,9 @@ export default function PanOptixPageClient() {
                     </button>
 
                     <div
+                      id={`panoptix-faq-answer-${index}`}
+                      role="region"
+                      aria-labelledby={`panoptix-faq-button-${index}`}
                       className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}

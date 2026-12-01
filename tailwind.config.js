@@ -9,31 +9,34 @@ module.exports = {
     },
     extend: {
       colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
+        background: 'rgb(var(--background-tw) / <alpha-value>)',
+        foreground: 'rgb(var(--foreground-tw) / <alpha-value>)',
         primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
+          DEFAULT: 'rgb(var(--primary-tw) / <alpha-value>)',
+          foreground: 'rgb(var(--primary-foreground-tw) / <alpha-value>)',
         },
         secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
+          DEFAULT: 'rgb(var(--secondary-tw) / <alpha-value>)',
+          foreground: 'rgb(var(--secondary-foreground-tw) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
+          DEFAULT: 'rgb(var(--accent-tw) / <alpha-value>)',
+          foreground: 'rgb(var(--accent-foreground-tw) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
+          DEFAULT: 'rgb(var(--muted-tw) / <alpha-value>)',
+          foreground: 'rgb(var(--muted-foreground-tw) / <alpha-value>)',
         },
         card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
+          DEFAULT: 'rgb(var(--card-tw) / <alpha-value>)',
+          foreground: 'rgb(var(--card-foreground-tw) / <alpha-value>)',
         },
-        border: 'var(--border)',
-        input: 'var(--input)',
-        ring: 'var(--ring)',
+        border: {
+          DEFAULT: 'rgb(var(--border-tw) / <alpha-value>)',
+          bright: 'rgb(var(--border-bright-tw) / <alpha-value>)',
+        },
+        input: 'rgb(var(--input-tw) / <alpha-value>)',
+        ring: 'rgb(var(--ring-tw) / <alpha-value>)',
       },
       borderRadius: {
         lg: 'var(--radius)',

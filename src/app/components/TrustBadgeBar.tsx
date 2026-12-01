@@ -1,6 +1,7 @@
 'use client';
 
 import Icon from '@/components/ui/AppIcon';
+import { renderFootnoteText } from '@/lib/ui';
 
 type IconName = string;
 
@@ -47,28 +48,7 @@ export default function TrustBadgeBar({ variant = 'authority' }: TrustBadgeBarPr
             >
               <Icon name={badge.icon as 'TrophyIcon'} size={17} className="text-primary shrink-0" />
               <span className="font-semibold tracking-wide sm:tracking-wider sm:whitespace-nowrap">
-                {(() => {
-                  const parts = badge.text.split(/(\[\d+\])/);
-                  return parts.map((part, idx) => {
-                    const match = part.match(/^\[(\d+)\]$/);
-                    if (match) {
-                      const num = match[1];
-                      return (
-                        <sup key={idx} className="text-[10px] font-bold inline-flex items-center">
-                          <a
-                            href={`#footnote-${num}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-primary hover:underline px-0.5 py-0.5 touch-manipulation inline-block text-center"
-                            aria-label={`View citation footnote ${num}`}
-                          >
-                            [{num}]
-                          </a>
-                        </sup>
-                      );
-                    }
-                    return part;
-                  });
-                })()}
+                {renderFootnoteText(badge.text)}
               </span>
             </div>
           ))}

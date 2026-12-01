@@ -4,9 +4,12 @@ import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
+import { GoogleGIcon } from '@/app/components/GoogleReviewPill';
 import styles from './TestimonialsSection.module.css';
 import { handleSpotlightMouseMove, renderFootnoteText } from '@/lib/ui';
-import { trackEvent } from '@/lib/gtag';
+import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import type { GoogleReviewsSummary } from '@/lib/google-reviews';
+import { useGoogleReviews } from '@/lib/use-google-reviews';
 
 interface Testimonial {
   concern: string;
@@ -49,7 +52,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Night glare on Route 24',
     quote:
-      'Oncoming high beams on Route 24 used to blind me. Dr. Marano recommended the Vivity for its track record with night contrast, and the difference is night and day—no halos, and I can actually read my dash.',
+      'Oncoming high beams on Route 24 used to blind me. Dr. Marano recommended the Vivity for its track record with night contrast, and the difference is night and day—minimal headlight glare, and I can actually read my dash.',
     name: 'Robert D.',
     location: 'Livingston, NJ',
     surgeon: 'Dr. Matthew Marano Jr.',
@@ -154,7 +157,12 @@ const LENS_FILTERS: { label: string; value: LensFilter }[] = [
   { label: 'TECNIS PureSee™', value: 'TECNIS PureSee' },
 ];
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({
+  initialReviews,
+}: {
+  initialReviews?: GoogleReviewsSummary;
+} = {}) {
+  const reviews = useGoogleReviews(initialReviews);
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
   const [lensFilter, setLensFilter] = useState<LensFilter>('All');
@@ -245,6 +253,12 @@ export default function TestimonialsSection() {
       className="py-16 sm:py-24 border-t border-white/[0.04] relative overflow-hidden bg-section-testimonials scroll-mt-24 sm:scroll-mt-28 content-auto"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsPaused(false);
+        }
+      }}
     >
       {/* Warm lifestyle hearth optical bokeh texture */}
       <div className="absolute inset-0 texture-optical-bokeh opacity-60 pointer-events-none" />
@@ -265,17 +279,37 @@ export default function TestimonialsSection() {
             <span className="font-semibold text-gradient-primary">New Jersey Neighbors</span>
           </h2>
 
-          {/* Aggregate Clinical Social Proof Ribbon */}
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-200 mb-6">
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <Icon name="StarIcon" variant="solid" size={14} className="text-primary" />
-              <strong className="text-white">4.9★</strong> Across 650+ Verified NJ Reviews
+          {/* Aggregate Clinical Social Proof Capsule */}
+          <div className="mx-auto mb-7 sm:mb-8 w-fit max-w-full rounded-2xl sm:rounded-full bg-gradient-to-b from-[#141926]/95 to-[#0b0e17]/95 border border-primary/30 shadow-[inset_0_1px_0_rgba(255,240,200,0.18),0_12px_30px_-8px_rgba(0,0,0,0.6)] px-4 sm:px-5 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs sm:text-[13px] text-slate-200">
+            <span className="inline-flex flex-wrap items-center justify-center gap-2 tabular-nums">
+              <span className="w-5 h-5 rounded-full bg-white/[0.07] border border-white/[0.14] flex items-center justify-center shrink-0">
+                <GoogleGIcon className="w-3 h-3 shrink-0" />
+              </span>
+              <strong className="text-white font-extrabold tracking-tight">
+                {reviews.ratingFormatted}
+              </strong>
+              <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Icon
+                    key={i}
+                    name="StarIcon"
+                    variant="solid"
+                    size={12}
+                    className="text-primary shrink-0"
+                  />
+                ))}
+              </span>
+              <span>
+                Across <strong className="text-white font-semibold">{reviews.displayCount}</strong>{' '}
+                Verified Google Reviews
+              </span>
             </span>
-            <span className="hidden sm:inline text-white/20" aria-hidden="true">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <Icon name="CheckBadgeIcon" size={15} className="text-emerald-400" />
+            <span
+              className="w-full h-[1px] sm:w-[1px] sm:h-4 bg-white/[0.08] sm:bg-primary/25 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="inline-flex items-center gap-1.5 font-medium text-slate-200">
+              <Icon name="CheckBadgeIcon" size={15} className="text-emerald-400 shrink-0" />
               <span>{renderFootnoteText('99.2% Would Choose Their Lens Again [5]')}</span>
             </span>
           </div>
@@ -310,6 +344,7 @@ export default function TestimonialsSection() {
           <div className="relative max-w-3xl mx-auto px-0 sm:px-12">
             {/* Desktop floating arrows */}
             <button
+              type="button"
               onClick={handlePrev}
               className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 lg:-translate-x-4 w-11 h-11 rounded-full border border-border bg-card/60 backdrop-blur-sm items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 hover:scale-105 active:scale-95 transition-all cursor-pointer z-20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               aria-label="Previous testimonial"
@@ -317,6 +352,7 @@ export default function TestimonialsSection() {
               <Icon name="ChevronLeftIcon" size={20} />
             </button>
             <button
+              type="button"
               onClick={handleNext}
               className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 lg:translate-x-4 w-11 h-11 rounded-full border border-border bg-card/60 backdrop-blur-sm items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 hover:scale-105 active:scale-95 transition-all cursor-pointer z-20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               aria-label="Next testimonial"
@@ -332,10 +368,10 @@ export default function TestimonialsSection() {
             >
               <div ref={trackRef} className={styles.carouselTrack}>
                 {visibleTestimonials.map((t, idx) => (
-                  <div key={idx} className="w-full shrink-0 px-2">
+                  <div key={idx} aria-hidden={idx !== activeIndex} className="w-full shrink-0 px-2">
                     <div
                       onMouseMove={handleSpotlightMouseMove}
-                      className="group relative doppel-shell transition-spring cursor-pointer flex flex-col min-h-[320px]"
+                      className="group relative doppel-shell transition-spring flex flex-col min-h-[320px]"
                     >
                       <div className="w-full h-full flex flex-col bg-muted/90 rounded-[calc(2rem-6px)] p-6 sm:p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] relative overflow-hidden">
                         {/* Dynamic Mouse Spotlight Glow */}
@@ -345,7 +381,9 @@ export default function TestimonialsSection() {
                               ? styles.spotlightPanoptix
                               : t.lens.toLowerCase().includes('vivity')
                                 ? styles.spotlightVivity
-                                : styles.spotlightPuresee
+                                : t.lens.toLowerCase().includes('monofocal')
+                                  ? styles.spotlightMonofocal
+                                  : styles.spotlightPuresee
                           }`}
                         />
 
@@ -422,7 +460,9 @@ export default function TestimonialsSection() {
                                 ? styles.lensPanoptix
                                 : t.lens.toLowerCase().includes('vivity')
                                   ? styles.lensVivity
-                                  : styles.lensPuresee
+                                  : t.lens.toLowerCase().includes('monofocal')
+                                    ? styles.lensMonofocal
+                                    : styles.lensPuresee
                             }`}
                           >
                             <span className={styles.lensBadge}>{t?.lens}</span>
@@ -465,6 +505,7 @@ export default function TestimonialsSection() {
               {visibleTestimonials.map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => setActiveIndex(idx)}
                   className="w-11 h-11 flex items-center justify-center transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-full group"
                   aria-label={`Go to testimonial ${idx + 1}`}
@@ -590,14 +631,14 @@ export default function TestimonialsSection() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 {[
                   {
-                    city: 'Denville',
-                    phone: '(973) 625-7970',
-                    address: '16 Pocono Rd, Suite 301, Denville, NJ 07834',
-                  },
-                  {
                     city: 'Livingston',
                     phone: '(973) 322-0100',
                     address: '200 South Orange Ave, Suite 209, Livingston, NJ 07039',
+                  },
+                  {
+                    city: 'Denville',
+                    phone: '(973) 625-7970',
+                    address: '16 Pocono Rd, Suite 301, Denville, NJ 07834',
                   },
                   {
                     city: 'Newark',
@@ -609,6 +650,12 @@ export default function TestimonialsSection() {
                     key={loc.city}
                     href={`tel:${loc.phone.replace(/[()\s-]/g, '')}`}
                     suppressHydrationWarning
+                    onClick={(e) => {
+                      const dialed =
+                        e.currentTarget.getAttribute('href')?.replace(/^tel:/i, '').trim() ||
+                        loc.phone;
+                      trackPhoneClick(`Testimonials Location: ${loc.city}`, dialed);
+                    }}
                     onMouseMove={handleSpotlightMouseMove}
                     className="relative overflow-hidden flex items-center gap-4 bg-background/60 hover:bg-background/90 border border-white/10 hover:border-primary/40 rounded-2xl p-4 sm:p-5 transition-all duration-300 group/card touch-manipulation min-h-[72px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                   >

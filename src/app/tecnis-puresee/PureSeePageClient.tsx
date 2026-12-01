@@ -231,7 +231,7 @@ export default function PureSeePageClient() {
               <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal sm:font-medium text-foreground leading-[1.12] mb-6 tracking-tight">
                 TECNIS PureSee™:{' '}
                 <span className="font-semibold text-gradient-primary block mt-1">
-                  Continuous Vision. Zero Contrast Compromise
+                  Continuous Vision. Zero Contrast Compromise.
                 </span>
               </h1>
 
@@ -521,8 +521,10 @@ export default function PureSeePageClient() {
               >
                 <button
                   type="button"
+                  id="puresee-tab-distance"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'distance'}
+                  aria-controls="puresee-panel-distance"
                   onClick={() => {
                     setSelectedDistanceTab('distance');
                     trackEvent({
@@ -542,8 +544,10 @@ export default function PureSeePageClient() {
                 </button>
                 <button
                   type="button"
+                  id="puresee-tab-intermediate"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'intermediate'}
+                  aria-controls="puresee-panel-intermediate"
                   onClick={() => {
                     setSelectedDistanceTab('intermediate');
                     trackEvent({
@@ -563,8 +567,10 @@ export default function PureSeePageClient() {
                 </button>
                 <button
                   type="button"
+                  id="puresee-tab-near"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'near'}
+                  aria-controls="puresee-panel-near"
                   onClick={() => {
                     setSelectedDistanceTab('near');
                     trackEvent({
@@ -586,7 +592,12 @@ export default function PureSeePageClient() {
 
               {/* Active Distance Detail */}
               {selectedDistanceTab === 'distance' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="puresee-panel-distance"
+                  role="tabpanel"
+                  aria-labelledby="puresee-tab-distance"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/30 text-[#38bdf8] text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: 20/20 Crisp
@@ -633,7 +644,12 @@ export default function PureSeePageClient() {
               )}
 
               {selectedDistanceTab === 'intermediate' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="puresee-panel-intermediate"
+                  role="tabpanel"
+                  aria-labelledby="puresee-tab-intermediate"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: 20/20 to 20/25
@@ -672,7 +688,12 @@ export default function PureSeePageClient() {
               )}
 
               {selectedDistanceTab === 'near' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="puresee-panel-near"
+                  role="tabpanel"
+                  aria-labelledby="puresee-tab-near"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: ~20/32 to 20/40 (Functional Near)
@@ -712,7 +733,7 @@ export default function PureSeePageClient() {
                       fill
                       className="object-cover"
                     />
-                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-primary border border-white/10">
+                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-amber-400 border border-white/10">
                       Near: Smartphone &amp; Menus
                     </div>
                   </div>
@@ -1154,7 +1175,7 @@ export default function PureSeePageClient() {
       >
         <span id="faqs" className="sr-only top-0 left-0" aria-hidden="true" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14 sm:mb-18">
+          <div className="text-center mb-14 sm:mb-20">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#38bdf8] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Clinical Questions Answered
             </div>
@@ -1178,6 +1199,8 @@ export default function PureSeePageClient() {
                   <div className="rounded-[calc(1.75rem-4px)] bg-[#090b10] overflow-hidden">
                     <button
                       type="button"
+                      id={`puresee-faq-button-${index}`}
+                      aria-controls={`puresee-faq-answer-${index}`}
                       onClick={() => handleFaqClick(index, faq.question)}
                       className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none transition-colors"
                       aria-expanded={isOpen}
@@ -1197,6 +1220,9 @@ export default function PureSeePageClient() {
                     </button>
 
                     <div
+                      id={`puresee-faq-answer-${index}`}
+                      role="region"
+                      aria-labelledby={`puresee-faq-button-${index}`}
                       className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}

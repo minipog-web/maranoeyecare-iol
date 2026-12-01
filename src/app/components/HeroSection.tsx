@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import GoogleReviewPill from '@/app/components/GoogleReviewPill';
 import HeroAuthorityDock from '@/app/components/HeroAuthorityDock';
 import HeroInteractiveCard from '@/app/components/HeroInteractiveCard';
 import HeroMobileDock from '@/app/components/HeroMobileDock';
+import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 
 interface HeroSectionProps {
@@ -11,6 +13,7 @@ interface HeroSectionProps {
   heroTitleLine1?: string;
   heroTitleLine2?: string;
   heroDesc?: string;
+  initialReviews?: GoogleReviewsSummary;
 }
 
 export default function HeroSection({
@@ -18,6 +21,7 @@ export default function HeroSection({
   heroTitleLine1,
   heroTitleLine2,
   heroDesc,
+  initialReviews,
 }: HeroSectionProps) {
   const [office, setOffice] = useState<OfficeContext>({
     city: null,
@@ -51,21 +55,23 @@ export default function HeroSection({
           {/* Left Column: Editorial Headline, Mobile Conversion Dock & Surgeon Authority */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-7 flex flex-col items-start">
             {badgeText ? (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#151a28] to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] mb-4 sm:mb-5 max-w-full">
+              <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-gradient-to-r from-[#151a28] to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] mb-4 sm:mb-5 max-w-full">
                 <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)] shrink-0" />
                 <span className="min-w-0 break-words text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#F6E6C4] leading-snug">
                   {badgeText}
                 </span>
               </div>
             ) : (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-4 sm:mb-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#151a28] to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-4 sm:mb-5 max-w-full">
+                <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-gradient-to-r from-[#151a28] to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] max-w-full">
                   <span className="relative flex h-2 w-2 shrink-0">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)]" />
                   </span>
-                  <span className="text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#F6E6C4] whitespace-nowrap">
-                    MARANO EYE CARE · LIVINGSTON &amp; DENVILLE, NJ
+                  <span className="min-w-0 break-words sm:whitespace-nowrap text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#F6E6C4] leading-snug">
+                    {office.city === 'Newark'
+                      ? 'MARANO EYE CARE · NEWARK & ESSEX COUNTY, NJ'
+                      : 'MARANO EYE CARE · LIVINGSTON & DENVILLE, NJ'}
                   </span>
                 </div>
               </div>
@@ -99,6 +105,9 @@ export default function HeroSection({
           {/* Right Column: Optical Jewel-Box Interactive Lens Quiz & Consultation Card */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5">
             <HeroInteractiveCard />
+            <div className="mt-4 flex justify-center">
+              <GoogleReviewPill initialSummary={initialReviews} />
+            </div>
           </div>
         </div>
       </div>

@@ -5,7 +5,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
+import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import VivityPageClient from './VivityPageClient';
+
+export const revalidate = 86400;
 
 const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
@@ -162,7 +165,9 @@ const vivitySchemas = [
   },
 ];
 
-export default function ClareonVivityPage() {
+export default async function ClareonVivityPage() {
+  const reviews = await fetchGoogleReviewsSummary();
+
   return (
     <>
       {vivitySchemas.map((schema, index) => (
@@ -173,31 +178,30 @@ export default function ClareonVivityPage() {
         />
       ))}
 
-      <main
-        className="min-h-screen bg-background overflow-x-hidden text-foreground"
-        suppressHydrationWarning
-      >
+      <div className="min-h-screen bg-background text-foreground" suppressHydrationWarning>
         <Header />
 
-        {/* Client Interactive Body Content */}
-        <VivityPageClient />
+        <main id="main-content" className="overflow-x-clip">
+          {/* Client Interactive Body Content */}
+          <VivityPageClient />
 
-        {/* Hub-and-Spoke Internal Link Mesh */}
-        <RelatedClinicalGuides currentSlug="clareon-vivity" />
+          {/* Hub-and-Spoke Internal Link Mesh */}
+          <RelatedClinicalGuides currentSlug="clareon-vivity" />
 
-        {/* Dedicated Booking Section with Vivity Pre-Selected */}
-        <div id="consultation" className="scroll-mt-20">
-          <BookingSection
-            preselectedLens="vivity"
-            bookingHeadline="Schedule Your Clareon® Vivity® Consultation"
-            bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
-            bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
-          />
-        </div>
+          {/* Dedicated Booking Section with Vivity Pre-Selected */}
+          <div id="consultation" className="scroll-mt-20">
+            <BookingSection
+              preselectedLens="vivity"
+              bookingHeadline="Schedule Your Clareon® Vivity® Consultation"
+              bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
+              bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
+            />
+          </div>
+        </main>
 
-        <StickyCTABar />
+        <StickyCTABar initialReviews={reviews} />
         <Footer />
-      </main>
+      </div>
     </>
   );
 }

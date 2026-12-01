@@ -97,8 +97,7 @@ export function captureTrackingParams(): TrackingParams {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedParams));
 
     return mergedParams;
-  } catch (e) {
-    console.warn('Could not capture tracking parameters:', e);
+  } catch {
     return {};
   }
 }
@@ -111,8 +110,8 @@ export function getTrackingParams(): TrackingParams {
     if (stored) {
       return JSON.parse(stored);
     }
-  } catch (e) {
-    console.warn('Could not read tracking parameters:', e);
+  } catch {
+    // Ignore storage read restrictions
   }
 
   return captureTrackingParams();

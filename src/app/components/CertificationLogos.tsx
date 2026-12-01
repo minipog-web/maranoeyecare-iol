@@ -52,10 +52,6 @@ export default function CertificationLogos() {
                 </span>
                 Clinical Affiliations
               </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-primary/10 text-primary border border-primary/25 tracking-wide shadow-[0_0_12px_rgba(197,160,89,0.15)]">
-                <Icon name="TrophyIcon" size={11} className="text-primary shrink-0" />
-                15 Years in a Row
-              </span>
             </div>
             <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
               Recipient of NJ Top Doc awards for 15 consecutive years, backed by board-certified
@@ -68,15 +64,10 @@ export default function CertificationLogos() {
             {AFFILIATIONS.map((item, idx) => (
               <div
                 key={item.id}
-                className={`relative group text-left rounded-xl px-3 py-2.5 sm:px-3.5 sm:py-2.5 bg-gradient-to-b from-white/[0.05] via-[#0e1322]/90 to-[#0a0d18]/95 border border-white/[0.08] hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_-4px_rgba(197,160,89,0.22),0_2px_8px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 ${
+                className={`relative group text-left rounded-xl px-3 py-2.5 sm:px-3.5 sm:py-2.5 bg-gradient-to-b from-white/[0.05] via-[#0e1322]/90 to-[#0a0d18]/95 border border-white/[0.08] hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_-4px_rgba(197,160,89,0.22),0_2px_8px_rgba(0,0,0,0.5)] ${
                   idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                 }`}
               >
-                {/* Specular Light Sheen sweep */}
-                <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
-                  <div className="absolute -inset-full top-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/[0.12] to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out" />
-                </div>
-
                 {/* Badge Content */}
                 <div className="relative z-10 flex items-center gap-2.5 sm:gap-3">
                   {/* Medal Crest Icon */}
@@ -91,7 +82,7 @@ export default function CertificationLogos() {
                   {/* Text Details */}
                   <div className="min-w-0">
                     <div className="flex items-center gap-1">
-                      <p className="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-foreground group-hover:text-white transition-colors leading-none whitespace-nowrap">
+                      <p className="text-[11px] sm:text-xs font-extrabold tracking-wider text-foreground group-hover:text-white transition-colors leading-none whitespace-nowrap">
                         {item.name}
                       </p>
                       <Icon
@@ -100,7 +91,7 @@ export default function CertificationLogos() {
                         className="text-primary/70 group-hover:text-primary transition-colors shrink-0"
                       />
                     </div>
-                    <p className="text-[8px] sm:text-[8.5px] text-muted-foreground group-hover:text-primary/90 transition-colors uppercase tracking-widest mt-1 font-semibold whitespace-nowrap">
+                    <p className="text-[10px] sm:text-[10.5px] text-muted-foreground group-hover:text-primary/90 transition-colors uppercase tracking-wider mt-1 font-semibold whitespace-nowrap">
                       {item.badge}
                     </p>
                   </div>

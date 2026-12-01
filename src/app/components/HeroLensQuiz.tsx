@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
@@ -43,6 +43,15 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
   const [answers, setAnswers] = useState<string[]>([]);
   const [result, setResult] = useState<LensResult | null>(null);
   const [calculating, setCalculating] = useState(false);
+  const calcTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const questionHeadingRef = useRef<HTMLHeadingElement>(null);
+  const resultHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (calcTimerRef.current) clearTimeout(calcTimerRef.current);
+    };
+  }, []);
 
   const currentQuestion = HERO_QUIZ_QUESTIONS[currentId];
   const stepNumber = Math.min(history.length + 1, 3);
@@ -72,7 +81,9 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       const matched = HERO_LENS_RESULTS[lensKey];
       setCalculating(true);
 
-      setTimeout(() => {
+      if (calcTimerRef.current) clearTimeout(calcTimerRef.current);
+      calcTimerRef.current = setTimeout(() => {
+        calcTimerRef.current = null;
         setCalculating(false);
         setResult(matched);
         trackQuizComplete(matched.name, matched.key);
@@ -81,10 +92,16 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         } catch {
           // ignore storage errors
         }
+        requestAnimationFrame(() => {
+          resultHeadingRef.current?.focus({ preventScroll: true });
+        });
       }, 320);
     } else {
       setHistory((prev) => [...prev, currentId]);
       setCurrentId(option.next);
+      requestAnimationFrame(() => {
+        questionHeadingRef.current?.focus({ preventScroll: true });
+      });
     }
   };
 
@@ -94,19 +111,33 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
     setHistory((prev) => prev.slice(0, -1));
     setAnswers((prev) => prev.slice(0, -1));
     setCurrentId(prevId);
+    requestAnimationFrame(() => {
+      questionHeadingRef.current?.focus({ preventScroll: true });
+    });
   };
 
   const handleRestart = () => {
+    if (calcTimerRef.current) {
+      clearTimeout(calcTimerRef.current);
+      calcTimerRef.current = null;
+    }
     setCurrentId('q1');
     setHistory([]);
     setAnswers([]);
     setResult(null);
     setCalculating(false);
+    requestAnimationFrame(() => {
+      questionHeadingRef.current?.focus({ preventScroll: true });
+    });
   };
 
   if (calculating) {
     return (
-      <div className="py-12 flex flex-col items-center justify-center text-center">
+      <div
+        role="status"
+        aria-live="polite"
+        className="py-12 flex flex-col items-center justify-center text-center"
+      >
         <div className="w-12 h-12 rounded-full border-2 border-primary/25 border-t-primary animate-spin mb-4 shadow-[0_0_24px_rgba(197,160,89,0.35)]" />
         <p className="font-display text-lg font-semibold text-white">
           Matching Your Optical Profile...
@@ -152,7 +183,11 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
               <span className="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-[#F5E4C3] mb-0.5">
                 {result.badge}
               </span>
-              <h3 className="font-display text-xl font-semibold text-white leading-tight">
+              <h3
+                ref={resultHeadingRef}
+                tabIndex={-1}
+                className="font-display text-xl font-semibold text-white leading-tight focus:outline-none"
+              >
                 {result.name}
               </h3>
               <p className="text-xs text-slate-300 leading-snug mt-0.5">{result.tagline}</p>
@@ -248,6 +283,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       {/* 3-Lens Studio Macro Triptych on Step 1 */}
       {history.length === 0 && (
         <div
+          role="group"
           className="grid grid-cols-3 gap-2 mb-4 p-2 rounded-2xl bg-[#080b13]/90 border border-white/[0.07]"
           aria-label="Featured FDA-approved intraocular lenses"
         >
@@ -270,7 +306,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
                 <p className="text-[11px] font-bold text-white leading-tight truncate">
                   {lens.name}
                 </p>
-                <p className="text-[9.5px] sm:text-[10px] text-[#F5E4C3]/90 font-medium leading-tight mt-0.5 truncate">
+                <p className="text-[10.5px] sm:text-[11px] text-[#F5E4C3]/90 font-medium leading-tight mt-0.5 truncate">
                   {lens.tag}
                 </p>
               </div>
@@ -303,7 +339,14 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       </div>
 
       {/* Refined Champagne Progress Bar */}
-      <div className="w-full h-1.5 rounded-full bg-[#090c14] border border-white/[0.06] overflow-hidden mb-4">
+      <div
+        role="progressbar"
+        aria-valuenow={progressPercent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Lens assessment progress"
+        className="w-full h-1.5 rounded-full bg-[#090c14] border border-white/[0.06] overflow-hidden mb-4"
+      >
         <div
           className="h-full bg-gradient-to-r from-[#C9A052] via-[#E5C585] to-[#F6E2B3] rounded-full transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
@@ -311,7 +354,11 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       </div>
 
       {/* Question Prompt */}
-      <h2 className="font-display text-lg sm:text-[1.28rem] font-semibold text-white leading-snug mb-1">
+      <h2
+        ref={questionHeadingRef}
+        tabIndex={-1}
+        className="font-display text-lg sm:text-[1.28rem] font-semibold text-white leading-snug mb-1 focus:outline-none"
+      >
         {currentQuestion.shortText}
       </h2>
       {currentQuestion.subtext && (

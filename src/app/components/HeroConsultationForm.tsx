@@ -11,7 +11,7 @@ import {
   type NjOfficeStatus,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
-import { smoothScrollToElement } from '@/lib/ui';
+import { getPreferredScrollBehavior, smoothScrollToElement } from '@/lib/ui';
 
 const OFFICES = [
   {
@@ -28,7 +28,7 @@ const OFFICES = [
   },
   {
     label: 'Newark',
-    value: 'Newark Office (306 Martin Luther King Blvd)',
+    value: 'Newark Office (306 Martin L. King Blvd)',
     phoneDisplay: '(973) 877-5534',
     phoneHref: 'tel:9738775534',
   },
@@ -211,10 +211,10 @@ export default function HeroConsultationForm({
       const firstErrorField = ['fullName', 'phone', 'location'].find((key) => mappedErrors[key]);
       if (firstErrorField) {
         const targetId =
-          firstErrorField === 'location' ? 'hero-office-label' : `hero-${firstErrorField}`;
+          firstErrorField === 'location' ? 'hero-office-0' : `hero-${firstErrorField}`;
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'center' });
           (el as HTMLElement).focus?.({ preventScroll: true });
         }
       }
@@ -347,7 +347,11 @@ export default function HeroConsultationForm({
       )}
 
       {submitted ? (
-        <div className="flex flex-col items-center justify-center text-center py-8 sm:py-10">
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex flex-col items-center justify-center text-center py-8 sm:py-10"
+        >
           <div className="w-16 h-16 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(197,160,89,0.28)]">
             <Icon name="CheckCircleIcon" size={32} className="text-primary" />
           </div>
@@ -415,7 +419,7 @@ export default function HeroConsultationForm({
                 <button
                   type="button"
                   onClick={() => setForm((prev) => ({ ...prev, lens: '' }))}
-                  className="text-slate-200 hover:text-white text-xs font-semibold underline min-h-[44px] sm:min-h-[34px] px-2.5 rounded-lg hover:bg-white/10 transition-colors shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="text-slate-200 hover:text-white text-xs font-semibold underline min-h-[44px] px-2.5 rounded-lg hover:bg-white/10 transition-colors shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   Clear
                 </button>
@@ -471,10 +475,11 @@ export default function HeroConsultationForm({
                 maxLength={100}
                 required
                 aria-invalid={errors.fullName ? 'true' : 'false'}
+                aria-describedby={errors.fullName ? 'hero-fullName-error' : undefined}
                 className={`${inputClass} ${errors.fullName ? 'border-red-500/60' : ''}`}
               />
               {errors.fullName && (
-                <p role="alert" className="text-red-400 text-[11px] mt-1">
+                <p id="hero-fullName-error" role="alert" className="text-red-400 text-[11px] mt-1">
                   {errors.fullName}
                 </p>
               )}
@@ -499,10 +504,11 @@ export default function HeroConsultationForm({
                   maxLength={25}
                   required
                   aria-invalid={errors.phone ? 'true' : 'false'}
+                  aria-describedby={errors.phone ? 'hero-phone-error' : undefined}
                   className={`${inputClass} ${errors.phone ? 'border-red-500/60' : ''}`}
                 />
                 {errors.phone && (
-                  <p role="alert" className="text-red-400 text-[11px] mt-1">
+                  <p id="hero-phone-error" role="alert" className="text-red-400 text-[11px] mt-1">
                     {errors.phone}
                   </p>
                 )}
@@ -516,14 +522,34 @@ export default function HeroConsultationForm({
                   aria-labelledby="hero-contact-label"
                   className="grid grid-cols-3 gap-1.5"
                 >
-                  {CONTACT_METHODS.map((m) => {
+                  {CONTACT_METHODS.map((m, idx) => {
                     const checked = form.preferredContact === m.value;
                     return (
                       <button
+                        id={`hero-contact-${m.value}`}
                         key={m.value}
                         type="button"
                         role="radio"
                         aria-checked={checked}
+                        tabIndex={checked ? 0 : -1}
+                        onKeyDown={(e) => {
+                          if (
+                            e.key === 'ArrowRight' ||
+                            e.key === 'ArrowDown' ||
+                            e.key === 'ArrowLeft' ||
+                            e.key === 'ArrowUp'
+                          ) {
+                            e.preventDefault();
+                            const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+                            const nextIdx =
+                              (idx + step + CONTACT_METHODS.length) % CONTACT_METHODS.length;
+                            const nextMethod = CONTACT_METHODS[nextIdx];
+                            setForm((prev) => ({ ...prev, preferredContact: nextMethod.value }));
+                            requestAnimationFrame(() =>
+                              document.getElementById(`hero-contact-${nextMethod.value}`)?.focus()
+                            );
+                          }
+                        }}
                         onClick={() => setForm((prev) => ({ ...prev, preferredContact: m.value }))}
                         className={`min-h-[44px] rounded-xl border text-xs font-bold transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                           checked
@@ -549,14 +575,38 @@ export default function HeroConsultationForm({
                 aria-labelledby="hero-office-label"
                 className="grid grid-cols-3 gap-2"
               >
-                {OFFICES.map((office) => {
+                {OFFICES.map((office, idx) => {
                   const selected = form.location === office.value;
                   return (
                     <button
+                      id={`hero-office-${idx}`}
                       key={office.label}
                       type="button"
                       role="radio"
                       aria-checked={selected}
+                      tabIndex={selected ? 0 : -1}
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === 'ArrowRight' ||
+                          e.key === 'ArrowDown' ||
+                          e.key === 'ArrowLeft' ||
+                          e.key === 'ArrowUp'
+                        ) {
+                          e.preventDefault();
+                          const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+                          const nextIdx = (idx + step + OFFICES.length) % OFFICES.length;
+                          const nextOffice = OFFICES[nextIdx];
+                          setForm((prev) => ({ ...prev, location: nextOffice.value }));
+                          setOfficePhone({
+                            display: nextOffice.phoneDisplay,
+                            href: nextOffice.phoneHref,
+                          });
+                          if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
+                          requestAnimationFrame(() =>
+                            document.getElementById(`hero-office-${nextIdx}`)?.focus()
+                          );
+                        }
+                      }}
                       onClick={() => {
                         setForm((prev) => ({ ...prev, location: office.value }));
                         setOfficePhone({ display: office.phoneDisplay, href: office.phoneHref });
@@ -591,6 +641,7 @@ export default function HeroConsultationForm({
                 type="button"
                 onClick={() => setShowNotes((prev) => !prev)}
                 aria-expanded={showNotes}
+                aria-controls="hero-message"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-accent transition-colors min-h-[44px] py-2 px-1 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <Icon name={showNotes ? 'ChevronUpIcon' : 'PlusCircleIcon'} size={14} />
@@ -600,7 +651,9 @@ export default function HeroConsultationForm({
               </button>
               {showNotes && (
                 <textarea
+                  id="hero-message"
                   name="message"
+                  aria-label="Optional questions or notes"
                   rows={2}
                   maxLength={1000}
                   value={form.message}
@@ -615,12 +668,20 @@ export default function HeroConsultationForm({
             <button
               type="submit"
               disabled={loading}
-              className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal disabled:opacity-60 touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
+              aria-busy={loading}
+              className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
             >
               <span className="text-left">
                 {loading ? 'Submitting Request...' : 'Request My 1-on-1 Surgeon Evaluation'}
               </span>
-              {!loading && (
+              {loading ? (
+                <span
+                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <span className="w-4 h-4 border-2 border-[#050608]/30 border-t-[#050608] rounded-full animate-spin" />
+                </span>
+              ) : (
                 <span
                   className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                   aria-hidden="true"

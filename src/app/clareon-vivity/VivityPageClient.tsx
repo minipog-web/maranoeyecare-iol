@@ -528,8 +528,10 @@ export default function VivityPageClient() {
               >
                 <button
                   type="button"
+                  id="vivity-tab-distance"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'distance'}
+                  aria-controls="vivity-panel-distance"
                   onClick={() => handleSimulatorTabClick('distance')}
                   className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'distance'
@@ -542,8 +544,10 @@ export default function VivityPageClient() {
                 </button>
                 <button
                   type="button"
+                  id="vivity-tab-intermediate"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'intermediate'}
+                  aria-controls="vivity-panel-intermediate"
                   onClick={() => handleSimulatorTabClick('intermediate')}
                   className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'intermediate'
@@ -556,8 +560,10 @@ export default function VivityPageClient() {
                 </button>
                 <button
                   type="button"
+                  id="vivity-tab-near"
                   role="tab"
                   aria-selected={selectedDistanceTab === 'near'}
+                  aria-controls="vivity-panel-near"
                   onClick={() => handleSimulatorTabClick('near')}
                   className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'near'
@@ -572,7 +578,12 @@ export default function VivityPageClient() {
 
               {/* Active Distance Detail */}
               {selectedDistanceTab === 'distance' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="vivity-panel-distance"
+                  role="tabpanel"
+                  aria-labelledby="vivity-tab-distance"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: 20/20 Crisp
@@ -619,7 +630,12 @@ export default function VivityPageClient() {
               )}
 
               {selectedDistanceTab === 'intermediate' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="vivity-panel-intermediate"
+                  role="tabpanel"
+                  aria-labelledby="vivity-tab-intermediate"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: 20/20 to 20/25
@@ -662,7 +678,12 @@ export default function VivityPageClient() {
               )}
 
               {selectedDistanceTab === 'near' && (
-                <div className="grid md:grid-cols-2 gap-8 items-center animate-fade-in">
+                <div
+                  id="vivity-panel-near"
+                  role="tabpanel"
+                  aria-labelledby="vivity-tab-near"
+                  className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
+                >
                   <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: ~20/32 to 20/40 (Functional Near)
@@ -1156,7 +1177,7 @@ export default function VivityPageClient() {
       >
         <span id="faqs" className="sr-only top-0 left-0" aria-hidden="true" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14 sm:mb-18">
+          <div className="text-center mb-14 sm:mb-20">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Clinical Questions Answered
             </div>
@@ -1180,6 +1201,8 @@ export default function VivityPageClient() {
                   <div className="rounded-[calc(1.75rem-4px)] bg-[#090b10] overflow-hidden">
                     <button
                       type="button"
+                      id={`vivity-faq-button-${index}`}
+                      aria-controls={`vivity-faq-answer-${index}`}
                       onClick={() => handleFaqClick(index, faq.question)}
                       className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors"
                       aria-expanded={isOpen}
@@ -1199,6 +1222,9 @@ export default function VivityPageClient() {
                     </button>
 
                     <div
+                      id={`vivity-faq-answer-${index}`}
+                      role="region"
+                      aria-labelledby={`vivity-faq-button-${index}`}
                       className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                       }`}

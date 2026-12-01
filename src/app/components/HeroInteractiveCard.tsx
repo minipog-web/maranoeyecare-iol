@@ -10,7 +10,11 @@ import { handleSpotlightMouseMove, smoothScrollToElement } from '@/lib/ui';
 
 const HeroConsultationForm = dynamic(() => import('@/app/components/HeroConsultationForm'), {
   loading: () => (
-    <div className="min-h-[360px] flex flex-col items-center justify-center text-center py-10">
+    <div
+      role="status"
+      aria-live="polite"
+      className="min-h-[360px] flex flex-col items-center justify-center text-center py-10"
+    >
       <div className="w-8 h-8 rounded-full border-2 border-primary/25 border-t-primary animate-spin mb-3" />
       <p className="text-xs font-semibold text-slate-300">Loading Consultation Form...</p>
     </div>
@@ -102,7 +106,24 @@ export default function HeroInteractiveCard() {
       if (bookingCard && bookingCard.getBoundingClientRect().top < headerHeight + 8) {
         smoothScrollToElement('booking');
       }
+      setTimeout(() => {
+        const focusTarget =
+          document.getElementById('hero-fullName') || document.getElementById('tab-hero-booking');
+        focusTarget?.focus({ preventScroll: true });
+      }, 80);
     });
+  };
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const nextTab: HeroTab = activeTab === 'quiz' ? 'booking' : 'quiz';
+      if (nextTab === 'booking') preloadHeroConsultationForm();
+      switchTab(nextTab, 'keyboard');
+      requestAnimationFrame(() => {
+        document.getElementById(`tab-hero-${nextTab}`)?.focus({ preventScroll: true });
+      });
+    }
   };
 
   return (
@@ -158,6 +179,8 @@ export default function HeroInteractiveCard() {
               id="tab-hero-quiz"
               aria-selected={activeTab === 'quiz'}
               aria-controls="panel-hero-quiz"
+              tabIndex={activeTab === 'quiz' ? 0 : -1}
+              onKeyDown={handleTabKeyDown}
               onClick={() => switchTab('quiz', 'tab_click')}
               className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'quiz'
@@ -179,6 +202,8 @@ export default function HeroInteractiveCard() {
               id="tab-hero-booking"
               aria-selected={activeTab === 'booking'}
               aria-controls="panel-hero-booking"
+              tabIndex={activeTab === 'booking' ? 0 : -1}
+              onKeyDown={handleTabKeyDown}
               onMouseEnter={preloadHeroConsultationForm}
               onFocus={preloadHeroConsultationForm}
               onClick={() => switchTab('booking', 'tab_click')}

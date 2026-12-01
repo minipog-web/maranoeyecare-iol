@@ -117,7 +117,7 @@ const progressionStages: ProgressionStage[] = [
     id: 4,
     label: 'Brown & Opaque',
     badge: 'Stage 4 · Advanced Stage',
-    stageName: 'Advanced Brunenscent & Opaque Cataract',
+    stageName: 'Advanced Brunescent & Opaque Cataract',
     lensState: 'Dense / Mature Cataract',
     colorGrade: 'Dark Brown & Heavily Opaque',
     description:
@@ -406,6 +406,7 @@ export default function CataractEducationClient() {
                 return (
                   <button
                     key={stage.id}
+                    type="button"
                     onClick={() => handleStageSelect(stage.id, stage.stageName)}
                     role="tab"
                     aria-selected={isSelected}
@@ -444,7 +445,7 @@ export default function CataractEducationClient() {
                       />
                     </div>
 
-                    <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-full my-1.5 flex items-center justify-center bg-black/80 p-1 border border-white/10 shadow-inner group-hover:scale-105 transition-transform duration-300">
+                    <div className="relative w-20 h-20 sm:w-[5.5rem] sm:h-[5.5rem] rounded-full my-1.5 flex items-center justify-center bg-black/80 p-1 border border-white/10 shadow-inner group-hover:scale-105 transition-transform duration-300">
                       <div
                         className={`relative w-full h-full rounded-full transition-all duration-500 flex items-center justify-center overflow-hidden ${
                           stage.id === 1
@@ -875,6 +876,7 @@ export default function CataractEducationClient() {
                   className="rounded-2xl border border-white/[0.08] bg-white/[0.02] overflow-hidden transition-all duration-300 hover:border-white/20"
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                     className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -943,7 +945,7 @@ export default function CataractEducationClient() {
                   // Ignore storage write issues
                 }
               }}
-              className="w-full sm:w-auto px-5 py-3 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-foreground text-xs sm:text-sm font-semibold transition-all text-center touch-manipulation min-h-[48px] flex items-center justify-center"
+              className="w-full sm:w-auto px-5 py-3 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-foreground text-xs sm:text-sm font-semibold transition-all text-center touch-manipulation min-h-[48px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               Compare Lens Options
             </Link>

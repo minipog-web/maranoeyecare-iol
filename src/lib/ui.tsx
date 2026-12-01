@@ -78,7 +78,7 @@ export function renderFootnoteText(
                   smoothScrollToElement(`footnote-${num}`);
                   window.history.pushState(null, '', `#footnote-${num}`);
                 }}
-                className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] px-1 -my-1 rounded text-primary hover:underline hover:text-accent font-bold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="relative inline-flex items-center justify-center min-w-[24px] min-h-[24px] px-1 -my-1 rounded text-primary hover:underline hover:text-accent font-bold touch-manipulation after:content-[''] after:absolute after:-inset-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 aria-label={`View citation footnote ${num}`}
               >
                 [{num}]
@@ -156,6 +156,20 @@ export function resolveScrollTarget(targetId: string): HTMLElement | null {
   }
 
   return document.getElementById(cleanId);
+}
+
+/**
+ * Returns `'auto'` when the user prefers reduced motion, otherwise `'smooth'`.
+ */
+export function getPreferredScrollBehavior(): ScrollBehavior {
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return 'auto';
+  }
+  return 'smooth';
 }
 
 let cancelActiveScroll: (() => void) | null = null;
@@ -261,10 +275,7 @@ export function smoothScrollToElement(targetId: string, customOffset?: number) {
     return Math.min(maxScroll, Math.max(0, Math.round(rawTop)));
   };
 
-  const prefersReduced =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
+  const behavior = getPreferredScrollBehavior();
 
   const scrollToTarget = () => {
     window.scrollTo({

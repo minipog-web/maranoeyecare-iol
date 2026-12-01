@@ -82,7 +82,7 @@ export default function TrustSection() {
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-foreground font-normal max-w-3xl mx-auto leading-relaxed">
             Matthew Marano Jr., MD and Sherief Raouf, MD personally perform every evaluation, 3D
-            corneal scan, and surgery—never delegating to optometrists or fellows. Four decades of
+            corneal scan, and surgery—never delegating to optometrists or fellows. Over 35 years of
             New Jersey microsurgical experience, backed by corneal fellowship training and LENSAR
             ALLY® laser precision.
           </p>
@@ -101,7 +101,7 @@ export default function TrustSection() {
                   src="/assets/images/Marano-1777328574709.jpg"
                   alt="Matthew Marano Jr., MD - Board-Certified Ophthalmologist"
                   fill
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-103 z-10"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] z-10"
                   sizes="(max-width: 640px) 80vw, (max-width: 768px) 60vw, 400px"
                 />
 
@@ -114,7 +114,7 @@ export default function TrustSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10" />
 
                 {/* Consistent thin glass border overlay */}
-                <div className="absolute inset-0 border border-primary/40 ring-1 ring-inset ring-white/10 rounded-t-[6rem] rounded-b-[2.5rem] pointer-events-none z-35 shadow-[inset_0_1px_0_rgba(255,240,200,0.22)]" />
+                <div className="absolute inset-0 border border-primary/40 ring-1 ring-inset ring-white/10 rounded-t-[6rem] rounded-b-[2.5rem] pointer-events-none z-[35] shadow-[inset_0_1px_0_rgba(255,240,200,0.22)]" />
 
                 {/* Name plate */}
                 <div className="absolute bottom-0 inset-x-0 sm:inset-x-auto sm:left-0 sm:max-w-[220px] p-5 sm:p-6 bg-gradient-to-tr from-background via-background/90 to-transparent z-30">
@@ -128,7 +128,7 @@ export default function TrustSection() {
               </div>
 
               {/* Floating credential card */}
-              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl animate-float z-40 hidden sm:block">
+              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl animate-float-slow z-40 hidden sm:block">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
                     <Icon name="StarIcon" size={12} className="text-primary" />
@@ -253,8 +253,10 @@ export default function TrustSection() {
             <div className="w-full border-t border-border/60" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-[#0c0e14] px-4 sm:px-6 text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.25em] text-primary/80 border border-primary/20 rounded-full py-1.5 backdrop-blur-md text-center max-w-full">
-              Cornea &amp; Refractive Subspecialist
+            <span className="inline-flex items-center justify-center min-h-[28px] sm:min-h-[30px] px-4 sm:px-6 py-1.5 bg-[#0c0e14] text-[11px] sm:text-xs leading-snug sm:leading-none font-bold uppercase tracking-[0.12em] sm:tracking-[0.25em] text-primary/80 border border-primary/20 rounded-full backdrop-blur-md text-center max-w-full">
+              <span className="-mr-[0.12em] sm:-mr-[0.25em] [text-box:trim-both_cap_alphabetic]">
+                Cornea &amp; Refractive Subspecialist
+              </span>
             </span>
           </div>
         </div>
@@ -272,7 +274,7 @@ export default function TrustSection() {
                   src="/assets/images/Raouf.jpg"
                   alt="Sherief Raouf, MD - Board-Certified Ophthalmologist & Cornea Specialist"
                   fill
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-103 z-10"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] z-10"
                   sizes="(max-width: 640px) 80vw, (max-width: 768px) 60vw, 400px"
                 />
 
@@ -285,7 +287,7 @@ export default function TrustSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent z-10" />
 
                 {/* Consistent thin glass border overlay */}
-                <div className="absolute inset-0 border border-primary/40 ring-1 ring-inset ring-white/10 rounded-t-[6rem] rounded-b-[2.5rem] pointer-events-none z-35 shadow-[inset_0_1px_0_rgba(255,240,200,0.22)]" />
+                <div className="absolute inset-0 border border-primary/40 ring-1 ring-inset ring-white/10 rounded-t-[6rem] rounded-b-[2.5rem] pointer-events-none z-[35] shadow-[inset_0_1px_0_rgba(255,240,200,0.22)]" />
 
                 {/* Name plate */}
                 <div className="absolute bottom-0 inset-x-0 sm:inset-x-auto sm:left-0 sm:max-w-[220px] p-5 sm:p-6 bg-gradient-to-tr from-background via-background/90 to-transparent z-30">

@@ -5,7 +5,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
+import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import PanOptixPageClient from './PanOptixPageClient';
+
+export const revalidate = 86400;
 
 const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
@@ -162,7 +165,9 @@ const panoptixSchemas = [
   },
 ];
 
-export default function ClareonPanOptixPage() {
+export default async function ClareonPanOptixPage() {
+  const reviews = await fetchGoogleReviewsSummary();
+
   return (
     <>
       {panoptixSchemas.map((schema, index) => (
@@ -173,31 +178,30 @@ export default function ClareonPanOptixPage() {
         />
       ))}
 
-      <main
-        className="min-h-screen bg-background overflow-x-hidden text-foreground"
-        suppressHydrationWarning
-      >
+      <div className="min-h-screen bg-background text-foreground" suppressHydrationWarning>
         <Header />
 
-        {/* Client Interactive Body Content */}
-        <PanOptixPageClient />
+        <main id="main-content" className="overflow-x-clip">
+          {/* Client Interactive Body Content */}
+          <PanOptixPageClient />
 
-        {/* Hub-and-Spoke Internal Link Mesh */}
-        <RelatedClinicalGuides currentSlug="panoptix-pro" />
+          {/* Hub-and-Spoke Internal Link Mesh */}
+          <RelatedClinicalGuides currentSlug="panoptix-pro" />
 
-        {/* Dedicated Booking Section with PanOptix Pre-Selected */}
-        <div id="consultation" className="scroll-mt-20">
-          <BookingSection
-            preselectedLens="panoptix"
-            bookingHeadline="Schedule Your Clareon® PanOptix® Pro Consultation"
-            bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
-            bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
-          />
-        </div>
+          {/* Dedicated Booking Section with PanOptix Pre-Selected */}
+          <div id="consultation" className="scroll-mt-20">
+            <BookingSection
+              preselectedLens="panoptix"
+              bookingHeadline="Schedule Your Clareon® PanOptix® Pro Consultation"
+              bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
+              bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
+            />
+          </div>
+        </main>
 
-        <StickyCTABar />
+        <StickyCTABar initialReviews={reviews} />
         <Footer />
-      </main>
+      </div>
     </>
   );
 }

@@ -1,14 +1,41 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
-import { getBottomBookingTargetId, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
+import { trackPhoneClick } from '@/lib/gtag';
+import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
+import {
+  getBottomBookingTargetId,
+  getPreferredScrollBehavior,
+  resolveScrollTarget,
+  smoothScrollToElement,
+} from '@/lib/ui';
 
 export default function Footer() {
   const pathname = usePathname();
+  const [office, setOffice] = useState<OfficeContext>({
+    city: null,
+    phoneDisplay: '(973) 322-0100',
+    phoneHref: 'tel:9733220100',
+    conciergeLabel: 'Surgical Concierge',
+    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    isPaid: false,
+  });
+
+  useEffect(() => {
+    const nextOffice = getOfficeContext();
+    setOffice(nextOffice);
+    if (nextOffice.phoneHref !== 'tel:9733220100' && window.CallTrk?.swap) {
+      try {
+        window.CallTrk.swap();
+      } catch {
+        // Ignore swap errors
+      }
+    }
+  }, []);
 
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-[#080b13] to-[#04060a] border-t border-primary/25 pt-12 pb-28 md:pb-16">
@@ -18,7 +45,7 @@ export default function Footer() {
         aria-hidden="true"
       />
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[140px] opacity-20 blur-3xl pointer-events-none"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[140px] opacity-20 pointer-events-none"
         aria-hidden="true"
         style={{
           background: 'radial-gradient(ellipse at top, rgba(197,160,89,0.45), transparent 70%)',
@@ -32,7 +59,7 @@ export default function Footer() {
               onClick={(e) => {
                 if (pathname === '/') {
                   e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
                   window.history.pushState(null, '', '/');
                 }
               }}
@@ -85,7 +112,7 @@ export default function Footer() {
                     }
                   } else if (link.href === pathname) {
                     e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
                     window.history.pushState(null, '', pathname);
                   }
                 }}
@@ -99,12 +126,22 @@ export default function Footer() {
           {/* Phone + Dedicated Book Consultation CTA */}
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <a
-              href="tel:9733220100"
+              key={office.phoneHref}
+              href={office.phoneHref}
               suppressHydrationWarning
+              onClick={(e) => {
+                const rawHref = e.currentTarget.getAttribute('href') || office.phoneHref;
+                const dialed = rawHref.replace(/^tel:/i, '').trim() || office.phoneDisplay;
+                trackPhoneClick(
+                  'Footer Call',
+                  dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
+                );
+              }}
+              aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
               className="flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-muted-foreground hover:text-primary transition-colors touch-manipulation py-2 px-3 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               <Icon name="PhoneIcon" size={14} className="text-primary" />
-              <span suppressHydrationWarning>(973) 322-0100</span>
+              <span suppressHydrationWarning>{office.phoneDisplay}</span>
             </a>
             <Link
               href="/#bottom-booking"
@@ -179,7 +216,7 @@ export default function Footer() {
         {/* Clinical References & Footnotes */}
         <div className="pt-2 text-xs sm:text-sm text-white/90 leading-relaxed max-w-5xl mx-auto">
           <p className="font-bold uppercase tracking-wider text-xs sm:text-sm text-primary mb-4 select-none text-center sm:text-left">
-            Clinical References & Study Data Disclosures:
+            Clinical References &amp; Study Data Disclosures
           </p>
           <div className="grid sm:grid-cols-2 gap-6 sm:gap-10">
             <div className="space-y-3">
@@ -196,7 +233,7 @@ export default function Footer() {
                   href="https://pubmed.ncbi.nlm.nih.gov/36745314/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-primary hover:underline font-semibold touch-manipulation"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View PubMed Meta-Analysis]
                 </a>
@@ -211,7 +248,8 @@ export default function Footer() {
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P930014S126"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-primary hover:underline font-semibold touch-manipulation"
+                  aria-label="View Clareon Vivity FDA PMA Registry"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View FDA PMA Registry]
                 </a>
@@ -231,7 +269,7 @@ export default function Footer() {
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P980040S176"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-primary hover:underline font-semibold touch-manipulation"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View FDA PMA Approval]
                 </a>
@@ -247,7 +285,7 @@ export default function Footer() {
                   href="https://www.aao.org/eye-health/diseases/cataracts-iol-implants"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-primary hover:underline font-semibold touch-manipulation"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View AAO IOL Guide]
                 </a>
@@ -266,7 +304,8 @@ export default function Footer() {
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P040020S087"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] sm:min-h-0 py-1 sm:py-0 text-primary hover:underline font-semibold touch-manipulation"
+                  aria-label="View PanOptix FDA PMA Registry"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View FDA PMA Registry]
                 </a>

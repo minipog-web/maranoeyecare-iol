@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { getOfficeContext, OfficeContext } from '@/lib/tracking-params';
 import { getBottomBookingTargetId, smoothScrollToElement } from '@/lib/ui';
 
 export type FAQCategory =
@@ -196,7 +197,7 @@ function FAQItemCard({
 }) {
   return (
     <div
-      className={`relative group rounded-2xl transition-all duration-400 overflow-hidden ${
+      className={`relative group rounded-2xl transition-all duration-300 overflow-hidden ${
         isOpen
           ? 'bg-gradient-to-b from-[#171a25] via-[#12141d] to-[#0c0e14] border border-primary/45 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_35px_rgba(197,160,89,0.12),inset_0_1px_1px_rgba(255,255,255,0.12)] -translate-y-0.5'
           : 'bg-gradient-to-b from-white/[0.03] to-white/[0.008] border border-white/[0.08] hover:border-primary/35 hover:bg-white/[0.045] hover:shadow-[0_14px_32px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.06)] hover:-translate-y-0.5'
@@ -261,7 +262,7 @@ function FAQItemCard({
           className={`shrink-0 mt-1 w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 ${
             isOpen
               ? 'border-primary bg-primary text-[#050608] rotate-180 shadow-[0_0_16px_rgba(197,160,89,0.5)]'
-              : 'border-white/12 bg-white/[0.03] text-muted-foreground group-hover:border-primary/50 group-hover:text-primary group-hover:bg-primary/10'
+              : 'border-white/[0.12] bg-white/[0.03] text-muted-foreground group-hover:border-primary/50 group-hover:text-primary group-hover:bg-primary/10'
           }`}
         >
           <Icon name="ChevronDownIcon" size={16} className={isOpen ? 'stroke-[2.5]' : 'stroke-2'} />
@@ -314,6 +315,11 @@ export default function FAQSection() {
   const [activeCategory, setActiveCategory] = useState<FAQCategory>('All Questions');
   const [openFAQId, setOpenFAQId] = useState<string | null>('glare-halos');
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [office, setOffice] = useState<OfficeContext | null>(null);
+
+  useEffect(() => {
+    setOffice(getOfficeContext());
+  }, []);
 
   const filteredFAQs = useMemo(() => {
     if (activeCategory === 'All Questions') return allFAQs;
@@ -580,24 +586,25 @@ export default function FAQSection() {
                       label: 'Request My Evaluation',
                     });
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-all sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)]"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-all sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <span>Request My Evaluation</span>
                   <Icon name="ArrowRightIcon" size={14} className="text-black shrink-0" />
                 </a>
                 <a
-                  href="tel:9733220100"
+                  href={office?.phoneHref || 'tel:9733220100'}
                   suppressHydrationWarning
                   onClick={(e) => {
                     const dialed =
                       e.currentTarget.getAttribute('href')?.replace('tel:', '').trim() ||
+                      office?.phoneDisplay ||
                       '(973) 322-0100';
                     trackPhoneClick('FAQ Call CTA', dialed);
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/40 bg-primary/15 text-primary text-xs sm:text-sm font-bold text-center leading-snug hover:bg-primary/25 transition-all sm:whitespace-nowrap min-h-[46px]"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/40 bg-primary/15 text-primary text-xs sm:text-sm font-bold text-center leading-snug hover:bg-primary/25 transition-all sm:whitespace-nowrap min-h-[46px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <Icon name="PhoneIcon" size={14} className="shrink-0" />
-                  <span suppressHydrationWarning>(973) 322-0100</span>
+                  <span suppressHydrationWarning>{office?.phoneDisplay || '(973) 322-0100'}</span>
                 </a>
               </div>
             </div>

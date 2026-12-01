@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import LensComparisonMatrix from '@/app/components/LensComparisonMatrix';
@@ -25,8 +24,6 @@ const LENS_CARDS = [
     name: 'Clareon® Vivity®',
     shortName: 'Vivity®',
     category: 'Non-Diffractive Extended Depth of Focus (EDOF)',
-    href: '/clareon-vivity',
-    ctaLabel: 'Explore Clareon® Vivity®',
     badge: 'MOST POPULAR FOR NIGHT DRIVERS',
     image: '/assets/images/vivity_hero.jpg',
     alt: 'Clareon Vivity extended depth of focus intraocular lens',
@@ -64,8 +61,6 @@ const LENS_CARDS = [
     name: 'Clareon® PanOptix® Pro',
     shortName: 'PanOptix® Pro',
     category: 'Next-Generation Trifocal IOL',
-    href: '/panoptix-pro',
-    ctaLabel: 'Explore PanOptix® Pro',
     badge: 'MAXIMUM FREEDOM FROM GLASSES',
     image: '/assets/images/panoptix_hero.jpg',
     alt: 'Clareon PanOptix Pro trifocal intraocular lens',
@@ -103,8 +98,6 @@ const LENS_CARDS = [
     name: 'TECNIS PureSee™',
     shortName: 'PureSee™',
     category: 'Purely Refractive EDOF IOL',
-    href: '/tecnis-puresee',
-    ctaLabel: 'Explore TECNIS PureSee™',
     badge: 'NEXT-GENERATION REFRACTIVE EDOF',
     image: '/assets/images/puresee_hero.jpg',
     alt: 'TECNIS PureSee purely refractive EDOF intraocular lens',
@@ -233,7 +226,7 @@ export default function InteractiveMediaHubSection() {
                   </span>
                 </div>
 
-                <div className="p-5 sm:p-6">
+                <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-4">
                   <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mb-1 tracking-tight">
                     {lens.name}
                   </h3>
@@ -279,7 +272,7 @@ export default function InteractiveMediaHubSection() {
                     ))}
                   </div>
 
-                  <ul className="space-y-2.5 mb-5">
+                  <ul className="space-y-2.5">
                     {lens.benefits.map((b) => (
                       <li
                         key={b.label}
@@ -295,29 +288,26 @@ export default function InteractiveMediaHubSection() {
                 </div>
               </div>
 
-              <div className="mt-auto px-5 sm:px-6 pb-5 sm:pb-6 space-y-2">
-                <button
-                  type="button"
-                  onClick={() => handleBookWithLens(lens.key, `Compare Card: ${lens.name}`)}
-                  className="w-full h-[48px] px-4 rounded-xl border border-primary/45 bg-primary/15 hover:bg-primary hover:text-[#000000] active:scale-[0.99] text-[#F6E6C4] font-bold text-sm text-center whitespace-nowrap transition-all flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-                >
-                  <span>Evaluate {lens.shortName}</span>
-                  <Icon name="ArrowRightIcon" size={14} className="shrink-0" />
-                </button>
-                <Link
-                  href={lens.href}
-                  onClick={() =>
-                    trackEvent({
-                      action: 'lens_detail_link_click',
-                      category: 'Engagement',
-                      label: lens.name,
-                    })
-                  }
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-slate-200 hover:text-primary whitespace-nowrap transition-colors touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                >
-                  <span>{lens.ctaLabel}</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
+              <div className="mt-auto px-5 sm:px-6 pb-5 sm:pb-6">
+                <div className="pt-4 border-t border-white/[0.08]">
+                  <button
+                    type="button"
+                    onClick={() => handleBookWithLens(lens.key, `Compare Card: ${lens.name}`)}
+                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-[13.5px] xl:text-[15px] font-extrabold leading-snug whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
+                  >
+                    <span className="text-left">Evaluate {lens.shortName}</span>
+                    <span
+                      className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                      aria-hidden="true"
+                    >
+                      <Icon
+                        name="ArrowRightIcon"
+                        size={16}
+                        className="transition-transform duration-300 group-hover/cta:translate-x-0.5"
+                      />
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
           ))}

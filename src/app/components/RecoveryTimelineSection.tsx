@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Icon from '@/components/ui/AppIcon';
+import { getPreferredScrollBehavior } from '@/lib/ui';
 
 export default function RecoveryTimelineSection() {
   const [activeStep, setActiveStep] = useState<number>(0);
@@ -38,7 +39,7 @@ export default function RecoveryTimelineSection() {
     if (card) {
       container.scrollTo({
         left: card.offsetLeft - (container.clientWidth - card.clientWidth) / 2,
-        behavior: 'smooth',
+        behavior: getPreferredScrollBehavior(),
       });
     }
   };
@@ -139,8 +140,9 @@ export default function RecoveryTimelineSection() {
               {steps.map((step, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => setActiveStep(idx)}
-                  className="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-500 focus:outline-none"
+                  className="relative after:content-[''] after:absolute after:-inset-2.5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a14]"
                   style={{
                     borderColor: idx <= activeStep ? step.color : 'rgba(255,255,255,0.2)',
                     backgroundColor: idx <= activeStep ? step.color : '#0a0c10',

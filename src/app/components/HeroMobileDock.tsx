@@ -32,7 +32,7 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
             className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
             aria-hidden="true"
           >
-            <Icon name="ArrowDownIcon" size={16} />
+            <Icon name="ArrowDownIcon" size={16} className="lg:-rotate-90 transition-transform" />
           </span>
         </a>
 

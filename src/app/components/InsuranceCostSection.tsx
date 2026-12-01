@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
-import { trackEvent } from '@/lib/gtag';
+import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { getOfficeContext, OfficeContext } from '@/lib/tracking-params';
 import {
   getBottomBookingTargetId,
   handleSpotlightMouseMove,
@@ -75,6 +76,12 @@ const costPillars: CostPillar[] = [
 ];
 
 export default function InsuranceCostSection() {
+  const [office, setOffice] = useState<OfficeContext | null>(null);
+
+  useEffect(() => {
+    setOffice(getOfficeContext());
+  }, []);
+
   return (
     <section
       id="financing"
@@ -98,7 +105,7 @@ export default function InsuranceCostSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
+        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 mb-4 shadow-[0_0_15px_rgba(197,160,89,0.15)]">
             <Icon name="ShieldCheckIcon" size={15} className="text-primary shrink-0" />
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-primary">
@@ -225,7 +232,7 @@ export default function InsuranceCostSection() {
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20">
               The Economics of Visual Freedom
             </span>
-            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 md:whitespace-nowrap">
+            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 lg:whitespace-nowrap">
               One-Time Lens Upgrade vs. 20 Years of Glasses
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
@@ -402,7 +409,7 @@ export default function InsuranceCostSection() {
                   Zero Surprise Billing
                 </span>
               </div>
-              <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2 lg:whitespace-nowrap">
+              <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2 xl:whitespace-nowrap">
                 Written Benefit Breakdown Before Every Procedure
               </h4>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
@@ -434,13 +441,20 @@ export default function InsuranceCostSection() {
               <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
             </a>
             <p className="text-center text-xs text-muted-foreground">
-              Or call Livingston:{' '}
+              Or call {office?.city || 'Livingston'}:{' '}
               <a
-                href="tel:9733220100"
+                href={office?.phoneHref || 'tel:9733220100'}
                 suppressHydrationWarning
-                className="text-primary hover:underline font-semibold font-mono"
+                onClick={(e) => {
+                  const dialed =
+                    e.currentTarget.getAttribute('href')?.replace('tel:', '').trim() ||
+                    office?.phoneDisplay ||
+                    '(973) 322-0100';
+                  trackPhoneClick('Insurance Guarantee Call', dialed);
+                }}
+                className="inline-flex items-center min-h-[44px] px-1.5 rounded text-primary hover:underline font-semibold font-mono focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
-                <span suppressHydrationWarning>(973) 322-0100</span>
+                <span suppressHydrationWarning>{office?.phoneDisplay || '(973) 322-0100'}</span>
               </a>
             </p>
           </div>

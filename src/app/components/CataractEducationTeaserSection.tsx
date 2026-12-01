@@ -7,7 +7,7 @@ import Icon from '@/components/ui/AppIcon';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import { Cataract3DPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
-import { smoothScrollToElement } from '@/lib/ui';
+import { getPreferredScrollBehavior, smoothScrollToElement } from '@/lib/ui';
 
 const CataractLandingHook3D = dynamic(
   () => import('@/components/cataract-3d/CataractLandingHook3D'),
@@ -100,13 +100,19 @@ export default function CataractEducationTeaserSection() {
                     <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-300 mb-2">
                       Tap Any Stage to Inspect the 3D Eye Model:
                     </p>
-                    <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible scrollbar-none -mx-1 px-1 py-0.5">
+                    <div
+                      role="tablist"
+                      aria-label="Cataract progression stages"
+                      className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible scrollbar-none -mx-1 px-1 py-0.5"
+                    >
                       {STAGE_PILLS.map((stage) => {
                         const selected = activeStage === stage.idx;
                         return (
                           <button
                             key={stage.code}
                             type="button"
+                            role="tab"
+                            aria-selected={selected}
                             onClick={() => {
                               setActiveStage(stage.idx);
                               setUserRequested3D(true);
@@ -134,7 +140,10 @@ export default function CataractEducationTeaserSection() {
                                         window.scrollY -
                                         (headerHeight + 16)
                                     );
-                                    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+                                    window.scrollTo({
+                                      top: targetTop,
+                                      behavior: getPreferredScrollBehavior(),
+                                    });
                                   }
                                 });
                               }
@@ -174,7 +183,7 @@ export default function CataractEducationTeaserSection() {
                       smoothScrollToElement('vision');
                       window.history.pushState(null, '', '#vision');
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-primary/45 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition-colors min-h-[48px] touch-manipulation"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-primary/45 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition-colors min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
                     <span>Compare Replacement Lenses</span>
                     <Icon name="ArrowDownIcon" size={14} className="text-primary shrink-0" />
