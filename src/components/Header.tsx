@@ -346,7 +346,7 @@ export default function Header() {
             suppressHydrationWarning
             onClick={(e) => handlePhoneClick('mobile-header', e)}
             aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
-            className="sm:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 xs:px-3 rounded-full border border-primary/50 bg-primary/15 text-primary text-[11px] xs:text-xs font-bold tracking-wide whitespace-nowrap active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="sm:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 xs:px-3 rounded-full border border-primary/50 bg-primary/15 text-primary text-xs font-bold tracking-wide whitespace-nowrap active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <Icon name="PhoneIcon" size={14} className="text-primary shrink-0" />
             <span suppressHydrationWarning>{office.phoneDisplay}</span>
@@ -386,7 +386,7 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`min-h-[48px] flex items-center justify-between px-2 text-sm font-semibold uppercase tracking-wider py-2.5 transition-colors touch-manipulation rounded-xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                    className={`min-h-[48px] flex items-center justify-between px-2 text-[15px] sm:text-sm font-semibold uppercase tracking-wider py-2.5 transition-colors touch-manipulation rounded-xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                       isActive
                         ? 'text-primary font-bold bg-primary/10'
                         : 'text-slate-100 hover:text-primary active:bg-white/[0.05]'
@@ -412,7 +412,7 @@ export default function Header() {
                     <Link
                       key={lens.href}
                       href={lens.href}
-                      className={`min-h-[48px] flex items-center justify-between sm:flex-col sm:items-start sm:justify-center px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                      className={`min-h-[48px] flex items-center justify-between sm:flex-col sm:items-start sm:justify-center px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         pathname === lens.href
                           ? 'border-primary/60 bg-primary/15 text-primary'
                           : 'border-white/[0.12] bg-white/[0.04] text-white hover:border-primary/40 hover:text-primary'
@@ -424,7 +424,7 @@ export default function Header() {
                     >
                       <span>
                         <span className="block font-bold">{lens.label}</span>
-                        <span className="block text-[11px] text-slate-300 font-normal mt-0.5">
+                        <span className="block text-xs text-slate-300 font-normal mt-0.5">
                           {lens.sublabel}
                         </span>
                       </span>

@@ -233,7 +233,7 @@ export default function StickyCTABar({
               suppressHydrationWarning
               tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
-              className="flex-1 flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2.5 min-h-[48px] rounded-full border-2 border-primary bg-[#161a24] text-white hover:bg-[#1f2533] text-xs xs:text-sm font-bold text-center leading-tight transition-all active:scale-[0.98] touch-manipulation shadow-[0_2px_12px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="flex-1 flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2.5 min-h-[48px] rounded-full border-2 border-primary bg-[#161a24] text-white hover:bg-[#1f2533] text-[13.5px] xs:text-[15px] font-extrabold text-center leading-tight transition-all active:scale-[0.98] touch-manipulation shadow-[0_2px_12px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label={`Call Marano Eye Care ${office.phoneDisplay}`}
             >
               <Icon name="PhoneIcon" size={16} className="text-primary shrink-0" />
@@ -248,7 +248,7 @@ export default function StickyCTABar({
               href="#bottom-booking"
               tabIndex={visible ? 0 : -1}
               onClick={handleBookClick}
-              className="flex-[1.35] flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2.5 bg-primary text-[#000000] rounded-full text-xs xs:text-sm font-bold text-center leading-tight hover:bg-accent transition-all active:scale-[0.98] touch-manipulation min-h-[48px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="flex-[1.35] flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2.5 bg-primary text-[#000000] rounded-full text-[13.5px] xs:text-[15px] font-extrabold text-center leading-tight hover:bg-accent transition-all active:scale-[0.98] touch-manipulation min-h-[48px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>Book Consult</span>
               <Icon

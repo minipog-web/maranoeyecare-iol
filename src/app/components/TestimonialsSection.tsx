@@ -433,7 +433,7 @@ export default function TestimonialsSection({
                         )}
 
                         <p
-                          className={`text-sm sm:text-base text-foreground/85 leading-relaxed mb-6 relative z-10 ${
+                          className={`text-[15.5px] sm:text-base text-foreground/95 leading-[1.7] mb-6 relative z-10 ${
                             t.isIllustrative ? '' : 'italic'
                           }`}
                         >
@@ -676,7 +676,7 @@ export default function TestimonialsSection({
                           Tap to Call
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground break-words leading-normal">
+                      <p className="text-[14px] sm:text-xs text-muted-foreground break-words leading-normal">
                         {loc?.address}
                       </p>
                       <p

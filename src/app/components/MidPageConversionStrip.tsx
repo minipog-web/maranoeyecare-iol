@@ -58,7 +58,7 @@ export default function MidPageConversionStrip({ variant }: MidPageConversionStr
             <h3 className="font-display text-xl sm:text-2xl font-medium text-foreground leading-snug mb-1">
               {copy.headline}
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed">
               {copy.subtext}
             </p>
           </div>

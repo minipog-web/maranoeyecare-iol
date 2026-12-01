@@ -9,8 +9,8 @@
 
 .premiumInput {
   background: rgba(10, 12, 20, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #eeedf0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
   transition:
     border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
@@ -32,7 +32,7 @@
 }
 
 .premiumInput::placeholder {
-  color: rgba(203, 213, 225, 0.6);
+  color: rgba(226, 232, 240, 0.78);
 }
 
 .premiumInput:hover {

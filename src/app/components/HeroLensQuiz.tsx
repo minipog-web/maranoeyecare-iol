@@ -170,13 +170,13 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         {/* Matched Lens Visual Card */}
         <div className="rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-primary/40 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <div className="flex items-center gap-3.5 mb-3">
-            <div className="relative w-[68px] h-[68px] rounded-2xl overflow-hidden border border-primary/50 shrink-0 bg-slate-950 shadow-[0_8px_24px_rgba(0,0,0,0.55),0_0_20px_rgba(197,160,89,0.16)]">
+            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-primary/50 shrink-0 bg-[#07090f] shadow-[0_8px_24px_rgba(0,0,0,0.55),0_0_20px_rgba(197,160,89,0.16)]">
               <AppImage
                 src={result.src}
                 alt={result.alt}
                 fill
-                sizes="68px"
-                className="object-cover"
+                sizes="(max-width: 640px) 128px, 160px"
+                className="object-cover scale-[1.08] brightness-[1.1] contrast-[1.05]"
               />
             </div>
             <div className="min-w-0">
@@ -190,13 +190,18 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
               >
                 {result.name}
               </h3>
-              <p className="text-xs text-slate-300 leading-snug mt-0.5">{result.tagline}</p>
+              <p className="text-[14px] sm:text-xs text-slate-200 leading-relaxed mt-0.5">
+                {result.tagline}
+              </p>
             </div>
           </div>
 
           <ul className="space-y-1.5 pt-3 border-t border-white/10">
             {result.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-2 text-xs text-slate-200 leading-snug">
+              <li
+                key={item}
+                className="flex items-start gap-2 text-[14px] sm:text-xs text-slate-200 leading-relaxed"
+              >
                 <Icon name="CheckCircleIcon" size={14} className="text-primary shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
@@ -284,29 +289,29 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       {history.length === 0 && (
         <div
           role="group"
-          className="grid grid-cols-3 gap-2 mb-4 p-2 rounded-2xl bg-[#080b13]/90 border border-white/[0.07]"
+          className="grid grid-cols-3 gap-2 mb-4 p-2 rounded-2xl bg-[#080b13]/95 border border-white/[0.09]"
           aria-label="Featured FDA-approved intraocular lenses"
         >
           {STUDIO_LENS_SHOWCASE.map((lens) => (
             <div
               key={lens.name}
-              className="flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-2 p-1.5 rounded-xl bg-white/[0.025] border border-white/[0.05] text-center sm:text-left min-w-0"
+              className="flex flex-col items-center p-1.5 sm:p-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-center min-w-0"
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-primary/40 shadow-[0_0_14px_rgba(197,160,89,0.18)] shrink-0 bg-slate-950">
+              <div className="relative w-full aspect-square rounded-xl overflow-hidden border border-primary/40 shadow-[0_6px_18px_rgba(0,0,0,0.55),0_0_16px_rgba(197,160,89,0.14)] bg-[#07090f] mb-2">
                 <AppImage
                   src={lens.src}
                   alt={lens.alt}
                   fill
                   priority
-                  sizes="40px"
-                  className="object-cover"
+                  sizes="(max-width: 640px) 33vw, 180px"
+                  className="object-cover scale-[1.08] brightness-[1.12] contrast-[1.06]"
                 />
               </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold text-white leading-tight truncate">
+              <div className="min-w-0 w-full px-0.5">
+                <p className="text-xs sm:text-[13px] font-bold text-white leading-tight">
                   {lens.name}
                 </p>
-                <p className="text-[10.5px] sm:text-[11px] text-[#F5E4C3]/90 font-medium leading-tight mt-0.5 truncate">
+                <p className="text-[11px] sm:text-xs text-[#F6E6C4] font-semibold leading-tight mt-0.5">
                   {lens.tag}
                 </p>
               </div>
@@ -357,12 +362,14 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       <h2
         ref={questionHeadingRef}
         tabIndex={-1}
-        className="font-display text-lg sm:text-[1.28rem] font-semibold text-white leading-snug mb-1 focus:outline-none"
+        className="font-display text-[1.2rem] sm:text-[1.28rem] font-semibold text-white leading-snug mb-1 focus:outline-none"
       >
         {currentQuestion.shortText}
       </h2>
       {currentQuestion.subtext && (
-        <p className="text-xs text-slate-300/95 mb-4 leading-relaxed">{currentQuestion.subtext}</p>
+        <p className="text-[14px] sm:text-xs text-slate-200 mb-4 leading-relaxed">
+          {currentQuestion.subtext}
+        </p>
       )}
 
       {/* Bespoke Clinical Option Cards */}
@@ -390,11 +397,11 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
               />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[13.5px] sm:text-sm font-bold text-white group-hover:text-[#F6E6C4] leading-snug">
+              <span className="block text-[15px] sm:text-sm font-bold text-white group-hover:text-[#F6E6C4] leading-snug">
                 {option.shortLabel}
               </span>
               {option.sublabel && (
-                <span className="block text-[11px] text-slate-300 leading-snug mt-0.5">
+                <span className="block text-[13px] sm:text-xs text-slate-200 leading-snug mt-0.5">
                   {option.sublabel}
                 </span>
               )}
@@ -414,7 +421,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       </div>
 
       {/* Micro-Reassurance Footer */}
-      <p className="text-center text-[11px] text-slate-300/90 font-medium leading-snug pt-4">
+      <p className="text-center text-[13px] sm:text-xs text-slate-200 font-medium leading-snug pt-4">
         No email required to see your match · Personalized in under 60 seconds
       </p>
     </div>

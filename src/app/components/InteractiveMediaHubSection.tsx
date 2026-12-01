@@ -191,7 +191,7 @@ export default function InteractiveMediaHubSection() {
             Explore Your{' '}
             <span className="font-semibold text-gradient-primary">Premium Lens Options</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-base text-slate-200 leading-relaxed">
             Compare FDA-approved lenses side by side, preview how each lens looks day and night, and
             explore our interactive 3D cataract lens replacement model.
           </p>
@@ -230,13 +230,13 @@ export default function InteractiveMediaHubSection() {
                   <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mb-1 tracking-tight">
                     {lens.name}
                   </h3>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.11em] text-primary mb-2.5">
+                  <p className="text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.11em] text-primary mb-2.5">
                     {lens.category}
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-white leading-snug mb-2.5 lg:min-h-[40px]">
+                  <p className="text-[15px] sm:text-sm font-medium text-white leading-snug mb-2.5 lg:min-h-[40px]">
                     {lens.tagline}
                   </p>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4 lg:min-h-[112px]">
+                  <p className="text-[15px] sm:text-sm text-slate-200 leading-relaxed mb-4 lg:min-h-[112px]">
                     {lens.summary}
                   </p>
 
@@ -276,7 +276,7 @@ export default function InteractiveMediaHubSection() {
                     {lens.benefits.map((b) => (
                       <li
                         key={b.label}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-slate-200 leading-relaxed"
+                        className="flex items-start gap-2 text-[15px] sm:text-sm text-slate-200 leading-relaxed"
                       >
                         <Icon name="CheckIcon" size={15} className="text-primary shrink-0 mt-0.5" />
                         <span>
@@ -293,7 +293,7 @@ export default function InteractiveMediaHubSection() {
                   <button
                     type="button"
                     onClick={() => handleBookWithLens(lens.key, `Compare Card: ${lens.name}`)}
-                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-[13.5px] xl:text-[15px] font-extrabold leading-snug whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
+                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-[15px] font-extrabold leading-snug whitespace-normal touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
                   >
                     <span className="text-left">Evaluate {lens.shortName}</span>
                     <span
@@ -322,7 +322,7 @@ export default function InteractiveMediaHubSection() {
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-0.5">
               The Marano Eye Care Standard
             </p>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className="text-[15px] sm:text-sm text-slate-200 leading-relaxed">
               <strong className="font-semibold text-white">Included Astigmatism Correction:</strong>{' '}
               Because over 60% of cataract patients have astigmatism, we include custom Toric lens
               technology with every premium IOL at no additional upgrade fee.

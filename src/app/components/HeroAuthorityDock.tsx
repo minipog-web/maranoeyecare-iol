@@ -29,11 +29,11 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
             <div key={item.value} className="hero-metric-cell min-w-0 px-3.5 py-2.5 sm:py-3">
               <div className="flex items-start gap-2 mb-0.5">
                 <Icon name={item.icon} size={15} className="text-primary shrink-0 mt-0.5" />
-                <span className="text-[13px] sm:text-sm font-bold tracking-tight text-white leading-snug">
+                <span className="text-[14.5px] sm:text-sm font-bold tracking-tight text-white leading-snug">
                   {item.value}
                 </span>
               </div>
-              <span className="block pl-[23px] text-[11px] sm:text-xs font-medium text-slate-300 leading-snug">
+              <span className="block pl-[23px] text-[13px] sm:text-xs font-medium text-slate-200 leading-snug">
                 {item.label}
               </span>
             </div>
@@ -48,9 +48,9 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
             key={row.id}
             href={`#${row.id}`}
             onClick={(e) => jumpToSection(e, row.id, row.action, row.eventLabel)}
-            className="min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-3 group hover:bg-white/[0.03] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary focus-visible:outline-none"
+            className="min-h-[44px] px-3.5 py-3 flex items-center justify-between gap-3 group hover:bg-white/[0.03] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary focus-visible:outline-none"
           >
-            <span className="flex items-center gap-2.5 min-w-0 text-xs sm:text-[13px] leading-snug">
+            <span className="flex items-center gap-2.5 min-w-0 text-[13.5px] sm:text-[13px] leading-snug">
               <span
                 className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${row.badgeClass}`}
               >
@@ -89,7 +89,7 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
               </div>
             ))}
           </div>
-          <div className="text-xs leading-snug min-w-0">
+          <div className="text-[13.5px] sm:text-xs leading-snug min-w-0">
             <p className="font-bold text-white">Matthew Marano Jr., MD &amp; Sherief Raouf, MD</p>
             <p className="text-slate-200/90 mt-0.5">
               Board-Certified · LENSAR ALLY® Femtosecond Laser

@@ -613,7 +613,7 @@ export default function CataractEducationClient() {
                     <Icon name="BeakerIcon" size={14} />
                     Biological Protein State
                   </h5>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed">
                     {activeStage.biologicalMechanism}
                   </p>
                 </div>
@@ -626,7 +626,7 @@ export default function CataractEducationClient() {
                     <p className="text-xs font-bold text-primary uppercase tracking-wider mb-1">
                       Clinical Surgeon Perspective
                     </p>
-                    <p className="text-xs sm:text-sm text-foreground/90 italic leading-relaxed">
+                    <p className="text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                       &ldquo;{activeStage.doctorNote}&rdquo;
                     </p>
                   </div>
@@ -771,13 +771,13 @@ export default function CataractEducationClient() {
               <h3 className="text-lg font-bold text-foreground mb-3">
                 The Natural Crystalline Lens
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
+              <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed mb-6">
                 Living biological tissue made of water and crystallin proteins. While pristine in
                 youth, cumulative oxidative stress causes proteins to clump and yellow over time,
                 blocking light and rendering updated glasses ineffective.
               </p>
 
-              <ul className="space-y-3.5 text-xs sm:text-sm mb-6">
+              <ul className="space-y-3.5 text-[15px] sm:text-sm mb-6">
                 {[
                   'Subject to continuous oxidative stress and protein breakdown',
                   'Loses focus flexibility around age 45 (presbyopia / reading glasses)',
@@ -816,13 +816,13 @@ export default function CataractEducationClient() {
               <h3 className="text-lg font-bold text-foreground mb-3">
                 The Clear Acrylic IOL Replacement
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
+              <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed mb-6">
                 Engineered from high-purity, medical-grade hydrophobic acrylic polymer. Once
                 positioned inside your natural capsular bag, it becomes a permanent optical
                 component that never fogs, degrades, or yellows.
               </p>
 
-              <ul className="space-y-3.5 text-xs sm:text-sm mb-6">
+              <ul className="space-y-3.5 text-[15px] sm:text-sm mb-6">
                 {[
                   'Never breaks down, denatures, or clouds again',
                   'Prescription remains permanently stable for the rest of your life',

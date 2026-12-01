@@ -154,7 +154,7 @@ export default function TrustSection() {
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-foreground">
                   Matthew Marano Jr., MD
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                <p className="text-muted-foreground leading-relaxed text-[15.5px] sm:text-base">
                   Dr. Marano has spent over three decades helping patients achieve lasting freedom
                   from glasses and contacts. Named a Top Doctor for 15 consecutive years and Chief
                   of Ophthalmology across premier regional medical centers, he is a recognized
@@ -331,7 +331,7 @@ export default function TrustSection() {
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold text-foreground">
                   Sherief Raouf, MD
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                <p className="text-muted-foreground leading-relaxed text-[15.5px] sm:text-base">
                   Dr. Sherief Raouf is a board-certified ophthalmologist and subspecialty
                   fellowship-trained cornea and refractive surgeon. Born and raised in Bergen
                   County, NJ, Dr. Raouf completed his medical degree with honors at Stony Brook

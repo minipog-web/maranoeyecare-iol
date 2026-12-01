@@ -242,7 +242,7 @@ export default function VivityPageClient() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl font-light">
+              <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
                 Engineered for active lifestyles and night drivers. The Clareon Vivity is the
                 world’s leading non-diffractive extended depth of focus (EDOF) lens, delivering
                 seamless focus from crisp distance to computer screens without diffractive glare
@@ -407,7 +407,7 @@ export default function VivityPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               How X-WAVE™ Eliminates Diffractive Glare Rings
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               {renderFootnoteText(
                 'Traditional multifocal lenses split incoming light into multiple distinct focal points using sharp microscopic concentric rings. This light-splitting creates visual disturbances like halos and starbursts around light sources. Vivity replaces rings with a continuous wavefront transition [2].'
               )}
@@ -429,7 +429,7 @@ export default function VivityPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     1. Wavefront Plateau (No Rings)
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A microscopic surface contour gently stretches incoming light into one continuous range of focus—bridging distance and arm’s-length vision without splitting light into harsh rings [2].'
                     )}
@@ -455,7 +455,7 @@ export default function VivityPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     2. Arm’s-Length Screen Focus
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A second smooth curvature transition gently extends sharp focus across arm’s-length computer, dashboard, and kitchen distances (26 inches / 66 cm)—without sacrificing crisp distance vision [2].'
                     )}
@@ -481,7 +481,7 @@ export default function VivityPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     3. Clareon® Lifelong Optical Polymer
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'Manufactured from Alcon’s purest hydrophobic acrylic polymer. Tested to yield a 0.0 glistening grade for permanent optical clarity that never degrades over your lifetime [2].'
                     )}
@@ -512,7 +512,7 @@ export default function VivityPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               Your Everyday Range of Vision with Vivity
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               The clinical defocus curve shows how clearly you see across various distances. Explore
               how Clareon Vivity performs across your active day.
             </p>
@@ -591,7 +591,7 @@ export default function VivityPageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Distance Vision: Driving, Golf &amp; Outdoors
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
                         'In FDA trials, binocular uncorrected distance visual acuity with Clareon Vivity matched standard monofocal lenses (20/20 or better) [2]. Road signs, street navigation, movies, and golf ball trajectory remain crisp and sharp.'
                       )}
@@ -643,7 +643,7 @@ export default function VivityPageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Intermediate: Computers, Dashboards &amp; Cooking
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
                         'This is Vivity’s greatest everyday strength. While monofocal patients must reach for glasses to see their car speedometer, laptop, or grocery prices, Vivity maintains continuous focus across the entire arm’s-length corridor [2].'
                       )}
@@ -691,7 +691,7 @@ export default function VivityPageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Near Vision: Smartphones, Menus &amp; Daily Tasks
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       Vivity provides excellent functional near vision for quick glances at your
                       phone, checking texts, reading menus, and signing receipts. For prolonged
                       reading of small book font in dim light, lightweight readers remain a helpful
@@ -750,7 +750,7 @@ export default function VivityPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               Clareon Vivity vs. PanOptix Pro vs. TECNIS PureSee
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Every eye is unique. Dr. Matthew Marano Jr. and Dr. Sherief Raouf offer all three
               premier FDA-approved advanced optics so you receive the exact lens engineered for your
               visual priorities.
@@ -770,7 +770,7 @@ export default function VivityPageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Extended Depth of Focus (EDOF)
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for active drivers, computer professionals, and patients sensitive to
                     glare. Stretches light smoothly without diffractive rings.
                   </p>
@@ -807,7 +807,7 @@ export default function VivityPageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Trifocal Diffractive IOL
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for patients who want maximum near reading independence for books and fine
                     print, and are comfortable with minor night halos.
                   </p>
@@ -846,7 +846,7 @@ export default function VivityPageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Latest Refractive Extended Depth
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for patients seeking Johnson &amp; Johnson’s next-generation purely
                     refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA
                     contrast loss warning) and crisp night clarity.
@@ -942,10 +942,10 @@ export default function VivityPageClient() {
                     <td className="p-5 text-primary font-medium bg-primary/[0.03] border-x border-primary/20 font-mono text-xs sm:text-[13px]">
                       {renderFootnoteText(row.vivity)}
                     </td>
-                    <td className="p-5 text-muted-foreground font-light text-xs sm:text-[13px]">
+                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
                       {renderFootnoteText(row.panoptix)}
                     </td>
-                    <td className="p-5 text-muted-foreground font-light text-xs sm:text-[13px]">
+                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
                       {renderFootnoteText(row.puresee)}
                     </td>
                   </tr>
@@ -971,7 +971,7 @@ export default function VivityPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               Is Clareon Vivity the Right Choice for You?
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Dr. Matthew Marano Jr. and Dr. Sherief Raouf evaluate each patient’s corneal
               topography, lifestyle habits, and visual expectations before recommending an
               intraocular lens.
@@ -997,7 +997,7 @@ export default function VivityPageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-xs sm:text-sm text-muted-foreground font-light">
+                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
                       <span>
@@ -1057,7 +1057,7 @@ export default function VivityPageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-xs sm:text-sm text-muted-foreground font-light">
+                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                       <span>
@@ -1112,7 +1112,7 @@ export default function VivityPageClient() {
                   LENSAR ALLY<sup>®</sup> Laser
                 </span>
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed mb-8 font-light max-w-xl">
+              <p className="text-base text-slate-100 leading-[1.7] mb-8 font-normal max-w-xl">
                 {renderFootnoteText(
                   'Corneal astigmatism scatters incoming light and softens even the finest optic if left unaddressed. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric IOL with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens along your eye’s exact steep axis [2].'
                 )}
@@ -1141,7 +1141,7 @@ export default function VivityPageClient() {
                     <h4 className="text-sm font-bold text-white mb-1">
                       Sub-Micron Corneal Topography
                     </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Automated Iris Registration tracks cyclotorsion when you lie down for exact
                       degrees of alignment.
                     </p>
@@ -1158,7 +1158,7 @@ export default function VivityPageClient() {
                     <h4 className="text-sm font-bold text-white mb-1">
                       Zero-Needle Topical Anesthesia
                     </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Gentle numbing eye drops make the 10-minute outpatient procedure completely
                       comfortable without needle injections.
                     </p>
@@ -1184,7 +1184,7 @@ export default function VivityPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 tracking-tight">
               Frequently Asked Questions About Clareon Vivity
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-light">
+            <p className="text-slate-100 text-[15.5px] sm:text-base max-w-xl mx-auto leading-[1.7] font-normal">
               Clear, transparent clinical guidance from Board-Certified Surgeons Matthew Marano Jr.,
               MD &amp; Sherief Raouf, MD.
             </p>
@@ -1230,7 +1230,7 @@ export default function VivityPageClient() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-muted-foreground leading-relaxed border-t border-white/[0.05] pt-4 font-light">
+                        <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-[15.5px] sm:text-base text-slate-100 leading-[1.7] border-t border-white/[0.05] pt-4 font-normal">
                           {faq.answer}
                         </div>
                       </div>

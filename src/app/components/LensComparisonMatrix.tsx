@@ -290,7 +290,7 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setMobileLens(col.key)}
-                  className={`min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold text-center leading-tight whitespace-normal transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`min-h-[44px] px-2.5 py-2 rounded-xl text-[13.5px] sm:text-xs font-bold text-center leading-tight whitespace-normal transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selected
                       ? 'bg-primary text-[#050608] shadow-[0_4px_16px_rgba(197,160,89,0.35)]'
                       : 'text-slate-200 hover:bg-white/[0.05]'
@@ -308,7 +308,7 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
                 <h4 className="font-display text-lg font-semibold text-white">
                   {activeMobileCol.name}
                 </h4>
-                <p className="text-xs text-slate-300">{activeMobileCol.category}</p>
+                <p className="text-[14px] sm:text-xs text-slate-200">{activeMobileCol.category}</p>
               </div>
               {activeMobileCol.badge && (
                 <span
@@ -327,9 +327,9 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
                     key={`m-${row.label}`}
                     className="flex flex-col xs:flex-row xs:items-center justify-between gap-1.5 py-2 border-b border-white/[0.05] last:border-b-0"
                   >
-                    <span className="text-xs font-bold text-white">{row.label}</span>
+                    <span className="text-[14px] sm:text-xs font-bold text-white">{row.label}</span>
                     <span
-                      className={`inline-flex w-fit items-center px-2.5 py-1 rounded-lg border text-xs font-semibold leading-snug ${getToneClasses(cell.tone)}`}
+                      className={`inline-flex w-fit items-center px-2.5 py-1 rounded-lg border text-[14px] sm:text-xs font-semibold leading-snug ${getToneClasses(cell.tone)}`}
                     >
                       {cell.text}
                     </span>

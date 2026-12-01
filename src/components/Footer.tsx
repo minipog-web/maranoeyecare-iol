@@ -214,7 +214,7 @@ export default function Footer() {
         </div>
 
         {/* Clinical References & Footnotes */}
-        <div className="pt-2 text-xs sm:text-sm text-white/90 leading-relaxed max-w-5xl mx-auto">
+        <div className="pt-2 text-[14px] sm:text-sm text-white/95 leading-[1.65] max-w-5xl mx-auto">
           <p className="font-bold uppercase tracking-wider text-xs sm:text-sm text-primary mb-4 select-none text-center sm:text-left">
             Clinical References &amp; Study Data Disclosures
           </p>
@@ -310,7 +310,7 @@ export default function Footer() {
                   [View FDA PMA Registry]
                 </a>
               </p>
-              <p className="text-xs text-slate-300/90 border-t border-border/30 pt-3 leading-relaxed">
+              <p className="text-[13.5px] sm:text-xs text-slate-200 border-t border-border/30 pt-3 leading-relaxed">
                 Simulations are for illustrative/educational purposes only. Individual patient
                 visual outcomes, recovery speeds, and clinical experiences may vary. A comprehensive
                 biometric consultation with Dr. Marano or Dr. Raouf is required for medical

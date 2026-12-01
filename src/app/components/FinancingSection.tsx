@@ -22,7 +22,7 @@ export default function FinancingSection() {
             Clear Vision Made Accessible:{' '}
             <span className="font-semibold text-gradient-primary">Flexible Payment Options</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+          <p className="text-muted-foreground leading-relaxed text-base">
             Standard cataract surgery is covered by Medicare and most commercial insurance plans. We
             offer flexible payment solutions and interest-free options so you can choose the lens
             that fits your active lifestyle with confidence.
@@ -37,7 +37,7 @@ export default function FinancingSection() {
               <Icon name="BriefcaseIcon" size={24} />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-3">HSA & FSA Eligible</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+            <p className="text-[15.5px] sm:text-sm text-muted-foreground leading-relaxed flex-1">
               Premium upgrades are considered eligible medical expenses. You can use your pre-tax
               Flexible Spending Account (FSA) or Health Savings Account (HSA) dollars, maximizing
               your tax-advantaged healthcare savings.
@@ -55,7 +55,7 @@ export default function FinancingSection() {
               <Icon name="CreditCardIcon" size={24} />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-3">CareCredit® Financing</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+            <p className="text-[15.5px] sm:text-sm text-muted-foreground leading-relaxed flex-1">
               We offer flexible payment plans through CareCredit®, including{' '}
               <strong className="text-foreground">0% APR promotional financing</strong> for 12 or 24
               months. Premium IOL packages start from ~$170/month over 24 months, or ~$66/month for
@@ -75,7 +75,7 @@ export default function FinancingSection() {
               <Icon name="ShieldCheckIcon" size={24} />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-3">Insurance Integration</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+            <p className="text-[15.5px] sm:text-sm text-muted-foreground leading-relaxed flex-1">
               Your insurance or Medicare covers the foundational surgery, facility fees, and
               baseline care. Our dedicated billing coordinators handle all insurance authorizations
               and provide a clear breakdown during your consultation.
@@ -90,10 +90,10 @@ export default function FinancingSection() {
 
         {/* CTA banner */}
         <div className="mt-12 max-w-4xl mx-auto text-center glass-card border border-white/[0.08] rounded-3xl p-8 sm:p-10">
-          <h3 className="font-display text-2xl sm:text-3xl font-light text-foreground mb-3">
+          <h3 className="font-display text-2xl sm:text-3xl font-normal text-foreground mb-3">
             Explore Your Options with Our Care Team
           </h3>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto mb-6 leading-relaxed">
+          <p className="text-[15.5px] sm:text-base text-muted-foreground max-w-2xl mx-auto mb-6 leading-relaxed">
             During your private consultation, our patient coordinators will review your insurance
             benefits, HSA/FSA eligibility, and custom financing plans tailored to your needs.
           </p>

@@ -410,7 +410,7 @@ export default function BookingSection({
 
   const inputClass = `w-full px-4 py-3.5 ${styles.premiumInput} rounded-2xl text-base sm:text-sm focus:outline-none min-h-[52px] touch-manipulation`;
   const labelClass =
-    'block text-[11px] font-semibold text-muted-foreground mb-2 uppercase tracking-[0.15em]';
+    'block text-xs font-bold text-white mb-2 uppercase tracking-[0.08em] sm:tracking-[0.14em]';
 
   return (
     <section
@@ -444,7 +444,7 @@ export default function BookingSection({
           <div className="p-3.5 rounded-2xl bg-gradient-to-r from-primary/[0.22] via-[#161824] to-[#11131c] border border-primary/70 relative overflow-hidden">
             <div className="flex items-start gap-2.5">
               <span className="w-2 h-2 rounded-full bg-primary shrink-0 mt-1.5" />
-              <p className="text-xs sm:text-sm text-foreground font-medium leading-relaxed">
+              <p className="text-[14.5px] sm:text-sm text-foreground font-medium leading-relaxed">
                 {bookingUrgencyTitle && bookingUrgencyText ? (
                   <>
                     <strong className="text-primary font-semibold mr-1">
@@ -519,7 +519,7 @@ export default function BookingSection({
               <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-primary/[0.22] via-[#161824] to-[#11131c] border-2 border-primary/85 shadow-[0_4px_24px_rgba(0,0,0,0.7),0_0_28px_rgba(197,160,89,0.25),inset_0_1px_2px_rgba(255,255,255,0.2)] relative overflow-hidden">
                 <div className="flex items-start gap-3 relative z-10">
                   <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shrink-0 mt-1 shadow-[0_0_10px_rgba(197,160,89,1)]" />
-                  <p className="text-xs sm:text-sm text-foreground font-medium leading-relaxed">
+                  <p className="text-[14.5px] sm:text-sm text-foreground font-medium leading-relaxed">
                     {bookingUrgencyTitle && bookingUrgencyText ? (
                       <>
                         <strong className="text-primary font-semibold mr-1">
@@ -560,10 +560,12 @@ export default function BookingSection({
                       {item.step}
                     </div>
                     <div className="pt-0.5">
-                      <p className="text-xs sm:text-sm font-semibold text-foreground leading-tight mb-0.5">
+                      <p className="text-[14.5px] sm:text-sm font-semibold text-foreground leading-tight mb-0.5">
                         {item.title}
                       </p>
-                      <p className="text-xs text-muted-foreground leading-snug">{item.desc}</p>
+                      <p className="text-[14px] sm:text-xs text-muted-foreground leading-relaxed">
+                        {item.desc}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -606,7 +608,7 @@ export default function BookingSection({
                       Dr. Marano &amp; Dr. Raouf
                     </span>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed text-xs">
+                  <p className="text-muted-foreground leading-relaxed text-[14.5px] sm:text-xs">
                     Every surgical evaluation is conducted directly with Dr. Matthew Marano or Dr.
                     Sherief Raouf. They personally analyze your 3D corneal biometry while planning
                     your procedure. If an advanced lifestyle lens is not clinically superior for
@@ -685,7 +687,9 @@ export default function BookingSection({
                         {offices[activeOfficeTab].badge}
                       </span>
                     </div>
-                    <p className="text-xs text-white/70 mt-1">{offices[activeOfficeTab].address}</p>
+                    <p className="text-sm sm:text-xs text-slate-200 mt-1">
+                      {offices[activeOfficeTab].address}
+                    </p>
                   </div>
                   <a
                     key={offices[activeOfficeTab].city}

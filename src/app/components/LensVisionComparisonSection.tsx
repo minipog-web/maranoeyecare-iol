@@ -671,7 +671,7 @@ export default function LensVisionComparisonSection() {
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-normal sm:font-medium text-foreground mb-6 leading-tight">
             See Your <span className="font-semibold text-gradient-primary">Future Vision</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Compare visual outcomes across distance, intermediate, and near ranges to see which lens
             best fits your lifestyle.
           </p>
@@ -1028,13 +1028,13 @@ export default function LensVisionComparisonSection() {
             <div className="md:hidden flex flex-col gap-5">
               {/* Mobile Consolidated Lens Selector */}
               <div className="flex flex-col w-full gap-2">
-                <span className="text-[10px] text-primary/80 font-bold uppercase tracking-[0.2em] text-center">
+                <span className="text-xs text-primary font-bold uppercase tracking-[0.08em] sm:tracking-[0.2em] text-center">
                   Select Lens to Simulate
                 </span>
                 <div
                   role="tablist"
                   aria-label="Lens comparison selector"
-                  className="flex p-1 bg-black/60 rounded-2xl border border-white/[0.08] w-full min-h-[65px] gap-1 shadow-inner"
+                  className="grid grid-cols-2 p-1.5 bg-black/60 rounded-2xl border border-white/[0.08] w-full gap-1.5 shadow-inner"
                 >
                   {lenses.map((lens) => {
                     const isActive = activeMobileLensId === lens.id;
@@ -1046,28 +1046,28 @@ export default function LensVisionComparisonSection() {
                         aria-selected={isActive}
                         onClick={() => selectMobileLens(lens.id)}
                         data-lens={lens.id}
-                        className={`flex-1 min-w-0 flex flex-col items-center justify-center px-1.5 py-2.5 min-h-[58px] rounded-xl text-center transition-all duration-300 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none border ${
+                        className={`min-w-0 flex flex-col items-center justify-center px-2 py-2.5 min-h-[56px] rounded-xl text-center transition-all duration-300 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none border ${
                           isActive
                             ? `scale-[1.02] ${styles.mobileLensBtn}`
                             : 'text-slate-200 hover:text-white border-transparent'
                         }`}
                       >
-                        <span className="text-xs font-bold leading-none flex items-center justify-center gap-1 max-w-full">
+                        <span className="text-[14px] font-bold leading-snug flex items-center justify-center gap-1.5 max-w-full">
                           <span
                             data-lens={lens.id}
                             className={`w-1.5 h-1.5 rounded-full inline-block shrink-0 ${isActive ? styles.mobileLensDot : styles.lensDot}`}
                           />
-                          <span className="truncate">
+                          <span>
                             {lens.id === 'monofocal'
-                              ? 'Mono'
+                              ? 'Monofocal'
                               : lens.id === 'panoptix'
-                                ? 'PanOptix'
+                                ? 'PanOptix Pro'
                                 : lens.id === 'vivity'
-                                  ? 'Vivity'
-                                  : 'PureSee'}
+                                  ? 'Clareon Vivity'
+                                  : 'TECNIS PureSee'}
                           </span>
                         </span>
-                        <span className="block text-[9.5px] text-slate-300 font-semibold mt-1 uppercase tracking-normal xs:tracking-wider">
+                        <span className="block text-xs text-slate-200 font-semibold mt-0.5 uppercase tracking-wider">
                           {lens.id === 'monofocal'
                             ? 'Baseline'
                             : lens.id === 'panoptix'
@@ -1253,7 +1253,7 @@ export default function LensVisionComparisonSection() {
                       <div className="space-y-4 mb-6">
                         {lens.specs.map((spec) => (
                           <div key={spec.label} className="space-y-1.5">
-                            <div className="flex justify-between items-baseline text-xs sm:text-sm gap-2">
+                            <div className="flex justify-between items-baseline text-[14.5px] sm:text-sm gap-2">
                               <span className="text-slate-100 font-semibold min-w-0">
                                 {spec.label}
                               </span>
@@ -1300,7 +1300,7 @@ export default function LensVisionComparisonSection() {
                         <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-primary mb-1.5">
                           Best for
                         </p>
-                        <p className="text-sm text-slate-200 font-normal leading-relaxed">
+                        <p className="text-[15px] sm:text-sm text-slate-200 font-normal leading-relaxed">
                           {lens.bestFor}
                         </p>
                       </div>

@@ -182,7 +182,7 @@ export default function InsuranceCostSection() {
                   <h3 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-1 min-h-[3.25rem] sm:min-h-[4rem] flex items-center">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground mb-5 min-h-[40px] flex items-center">
+                  <p className="text-[15px] sm:text-sm text-muted-foreground mb-5 min-h-[40px] flex items-center leading-relaxed">
                     {pillar.subtitle}
                   </p>
 
@@ -191,11 +191,13 @@ export default function InsuranceCostSection() {
                     <div className="text-xl sm:text-2xl font-bold text-primary font-display leading-tight">
                       {pillar.priceHeadline}
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1">{pillar.priceSub}</p>
+                    <p className="text-[14px] sm:text-xs text-muted-foreground mt-1">
+                      {pillar.priceSub}
+                    </p>
                   </div>
 
                   {/* Highlights Bullet List */}
-                  <ul className="space-y-3 text-xs sm:text-sm mb-6 flex-1">
+                  <ul className="space-y-3 text-[15px] sm:text-sm mb-6 flex-1">
                     {pillar.highlights.map((item, hIdx) => (
                       <li key={hIdx} className="flex items-start gap-2.5 min-h-[40px]">
                         <Icon
@@ -213,7 +215,7 @@ export default function InsuranceCostSection() {
 
                 {/* Footer Note */}
                 <div
-                  className={`p-3.5 rounded-xl border text-center text-xs min-h-[64px] flex items-center justify-center ${
+                  className={`p-3.5 rounded-xl border text-center text-[14.5px] sm:text-xs min-h-[64px] flex items-center justify-center leading-relaxed ${
                     isFeatured
                       ? 'bg-primary/10 border-primary/25 text-primary font-medium'
                       : 'bg-white/[0.02] border-white/[0.06] text-muted-foreground'
@@ -235,7 +237,7 @@ export default function InsuranceCostSection() {
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 lg:whitespace-nowrap">
               One-Time Lens Upgrade vs. 20 Years of Glasses
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Many patients mistakenly view an advanced IOL as an expense. In reality, it
               permanently halts decades of recurring optical costs.
             </p>
@@ -412,7 +414,7 @@ export default function InsuranceCostSection() {
               <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2 xl:whitespace-nowrap">
                 Written Benefit Breakdown Before Every Procedure
               </h4>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
+              <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
                 Prior to scheduling surgery, our dedicated patient coordinators contact your
                 insurance provider to verify covered benefits. You receive a transparent, printed
                 breakdown of all covered costs and elective upgrade options. No surprise medical
@@ -440,7 +442,7 @@ export default function InsuranceCostSection() {
               <span>Request Surgical Consultation</span>
               <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
             </a>
-            <p className="text-center text-xs text-muted-foreground">
+            <p className="text-center text-[14px] sm:text-xs text-muted-foreground">
               Or call {office?.city || 'Livingston'}:{' '}
               <a
                 href={office?.phoneHref || 'tel:9733220100'}

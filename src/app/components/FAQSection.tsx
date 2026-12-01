@@ -294,10 +294,10 @@ function FAQItemCard({
                 <Icon name="CheckIcon" size={12} className="text-primary stroke-[2.5]" />
               </span>
               <div>
-                <p className="text-[10px] sm:text-xs uppercase tracking-wider font-extrabold text-primary mb-0.5">
+                <p className="text-xs uppercase tracking-wider font-extrabold text-primary mb-0.5">
                   Surgeon Takeaway
                 </p>
-                <p className="text-xs sm:text-sm font-medium text-foreground/95 leading-relaxed">
+                <p className="text-[15px] sm:text-sm font-medium text-foreground/95 leading-relaxed">
                   {item.takeaway}
                 </p>
               </div>

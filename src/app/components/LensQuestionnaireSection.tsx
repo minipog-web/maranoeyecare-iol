@@ -613,7 +613,7 @@ export default function LensQuestionnaireSection() {
                     {currentQuestion.text}
                   </h3>
                   {currentQuestion.subtext && (
-                    <p className="text-muted-foreground text-xs sm:text-sm">
+                    <p className="text-slate-200 text-[15px] sm:text-sm leading-relaxed">
                       {currentQuestion.subtext}
                     </p>
                   )}
@@ -648,11 +648,13 @@ export default function LensQuestionnaireSection() {
                         {opt.icon}
                       </span>
                       <div className="flex-1 min-w-0">
-                        <p className="text-white font-semibold text-sm sm:text-base leading-snug group-hover:text-amber-100 transition-colors">
+                        <p className="text-white font-semibold text-[15.5px] sm:text-base leading-snug group-hover:text-amber-100 transition-colors">
                           {opt.label}
                         </p>
                         {opt.sublabel && (
-                          <p className="text-slate-300 text-xs mt-0.5">{opt.sublabel}</p>
+                          <p className="text-slate-200 text-[13.5px] sm:text-xs mt-1 leading-snug">
+                            {opt.sublabel}
+                          </p>
                         )}
                       </div>
                       <span
@@ -748,7 +750,7 @@ export default function LensQuestionnaireSection() {
                     <div>
                       <label
                         htmlFor="quiz-first-name"
-                        className="block text-[10.5px] font-bold uppercase tracking-wider text-slate-300 mb-1"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5"
                       >
                         First Name *
                       </label>
@@ -764,13 +766,13 @@ export default function LensQuestionnaireSection() {
                         placeholder="Jane"
                         maxLength={80}
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 focus:border-primary text-white placeholder:text-white/45 text-sm min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/20 focus:border-primary text-white placeholder:text-slate-300 text-base sm:text-sm min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/30"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="quiz-phone"
-                        className="block text-[10.5px] font-bold uppercase tracking-wider text-slate-300 mb-1"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5"
                       >
                         Phone Number *
                       </label>
@@ -786,13 +788,13 @@ export default function LensQuestionnaireSection() {
                         placeholder="(973) 555-0123"
                         maxLength={25}
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 focus:border-primary text-white placeholder:text-white/45 text-sm min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/20 focus:border-primary text-white placeholder:text-slate-300 text-base sm:text-sm min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/30"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <span className="block text-[10.5px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">
                       Preferred Office *
                     </span>
                     <div className="grid grid-cols-3 gap-2">
@@ -803,7 +805,7 @@ export default function LensQuestionnaireSection() {
                             key={off.label}
                             type="button"
                             onClick={() => setQuickOffice(off.value)}
-                            className={`px-1.5 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border transition-all min-h-[44px] touch-manipulation ${
+                            className={`px-1.5 sm:px-3 py-2.5 rounded-xl text-xs font-bold border transition-all min-h-[44px] touch-manipulation ${
                               active
                                 ? 'bg-primary/20 border-primary text-white shadow-[0_0_12px_rgba(197,160,89,0.25)]'
                                 : 'bg-white/[0.03] border-white/15 text-white/80 hover:border-primary/50'

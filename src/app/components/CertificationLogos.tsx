@@ -82,7 +82,7 @@ export default function CertificationLogos() {
                   {/* Text Details */}
                   <div className="min-w-0">
                     <div className="flex items-center gap-1">
-                      <p className="text-[11px] sm:text-xs font-extrabold tracking-wider text-foreground group-hover:text-white transition-colors leading-none whitespace-nowrap">
+                      <p className="text-xs font-extrabold tracking-wider text-foreground group-hover:text-white transition-colors leading-snug sm:whitespace-nowrap">
                         {item.name}
                       </p>
                       <Icon
@@ -91,7 +91,7 @@ export default function CertificationLogos() {
                         className="text-primary/70 group-hover:text-primary transition-colors shrink-0"
                       />
                     </div>
-                    <p className="text-[10px] sm:text-[10.5px] text-muted-foreground group-hover:text-primary/90 transition-colors uppercase tracking-wider mt-1 font-semibold whitespace-nowrap">
+                    <p className="text-[11px] sm:text-[10.5px] text-muted-foreground group-hover:text-primary/90 transition-colors uppercase tracking-wider mt-1 font-semibold leading-snug sm:whitespace-nowrap">
                       {item.badge}
                     </p>
                   </div>

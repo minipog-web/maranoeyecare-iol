@@ -405,7 +405,7 @@ export default function CataractFormationSection() {
                   <Icon name="BeakerIcon" size={14} />
                   Biological Protein State
                 </h5>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed">
                   {activeStage.biologicalMechanism}
                 </p>
               </div>
@@ -419,7 +419,7 @@ export default function CataractFormationSection() {
                   <p className="text-xs font-bold text-primary uppercase tracking-wider mb-1">
                     Matthew Marano Jr., MD | Clinical Perspective
                   </p>
-                  <p className="text-xs sm:text-sm text-foreground/90 italic leading-relaxed">
+                  <p className="text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                     &ldquo;{activeStage.doctorNote}&rdquo;
                   </p>
                 </div>
@@ -567,14 +567,14 @@ export default function CataractFormationSection() {
                 <h4 className="text-lg font-bold text-foreground mb-3">
                   The Natural Crystalline Lens
                 </h4>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
+                <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed mb-6">
                   Living biological tissue made of water and crystallin proteins. While highly
                   flexible in youth, it naturally deteriorates over time. Over time, cataract
                   formation blocks the amount of light able to reach the back of the eye, meaning
                   that updated glasses are no longer effective at improving vision.
                 </p>
 
-                <ul className="space-y-3.5 text-xs sm:text-sm mb-6">
+                <ul className="space-y-3.5 text-[15px] sm:text-sm mb-6">
                   {[
                     'Subject to continuous oxidative stress and protein degradation',
                     'Loses flexibility around age 45 (presbyopia / reading glasses)',
@@ -613,12 +613,12 @@ export default function CataractFormationSection() {
                 <h4 className="text-lg font-bold text-foreground mb-3">
                   The Clear Acrylic IOL Replacement
                 </h4>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
+                <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed mb-6">
                   Engineered from ultra-pure, medical-grade hydrophobic acrylic polymer. Once placed
                   inside the eye’s natural capsular bag, it becomes a permanent part of your optics.
                 </p>
 
-                <ul className="space-y-3.5 text-xs sm:text-sm mb-6">
+                <ul className="space-y-3.5 text-[15px] sm:text-sm mb-6">
                   {[
                     'Never breaks down, degrades, or turns cloudy again',
                     'Prescription remains permanently stable for the rest of your life',

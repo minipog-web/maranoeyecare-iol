@@ -338,7 +338,7 @@ export default function HeroConsultationForm({
   // 16px (text-base) on mobile prevents iOS Safari forced viewport auto-zoom on input focus
   const inputClass = `w-full px-3.5 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-sm focus:outline-none min-h-[46px] sm:min-h-[44px] touch-manipulation`;
   const labelClass =
-    'block text-[10.5px] font-bold text-slate-200/90 mb-1 uppercase tracking-[0.14em]';
+    'block text-xs font-bold text-white mb-1.5 uppercase tracking-[0.08em] sm:tracking-[0.12em]';
 
   const content = (
     <>
@@ -383,7 +383,7 @@ export default function HeroConsultationForm({
               <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight">
                 Request Your Cataract Evaluation
               </h2>
-              <p className="text-xs text-slate-300 mt-0.5">
+              <p className="text-[13.5px] sm:text-xs text-slate-200 mt-0.5">
                 Meet 1-on-1 with Dr. Marano or Dr. Raouf · Medicare Accepted
               </p>
             </div>
@@ -612,7 +612,7 @@ export default function HeroConsultationForm({
                         setOfficePhone({ display: office.phoneDisplay, href: office.phoneHref });
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}
-                      className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                         selected
                           ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
                           : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'

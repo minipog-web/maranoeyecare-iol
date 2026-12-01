@@ -41,14 +41,14 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
           onClick={(e) =>
             handleMobileAction(e, 'booking', 'booking', 'Schedule Your Lens Screening')
           }
-          className="btn-premium-secondary rounded-full min-h-[52px] px-5 flex items-center justify-center gap-2 text-sm font-bold whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          className="btn-premium-secondary rounded-full min-h-[52px] px-5 flex items-center justify-center gap-2 text-[15px] sm:text-sm font-bold whitespace-normal text-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="CalendarDaysIcon" size={15} className="text-[#F6E6C4] shrink-0" />
           <span>Schedule Your Lens Screening</span>
         </a>
       </div>
 
-      <p className="mt-2.5 text-[11.5px] sm:text-xs text-slate-300/90 leading-relaxed max-w-xl">
+      <p className="mt-2.5 text-[14px] sm:text-xs text-slate-200 leading-relaxed max-w-xl">
         Complimentary 15-minute IOL education &amp; candidacy screening. Comprehensive medical
         cataract evaluations are billed to insurance.
       </p>
@@ -67,9 +67,9 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
               dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
             );
           }}
-          className="w-full rounded-full min-h-[46px] px-4 bg-[#121622] hover:bg-[#191f30] border border-primary/45 text-white font-bold text-[13px] tabular-nums flex items-center justify-center gap-2 transition-colors active:scale-[0.98] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          className="w-full rounded-full min-h-[50px] px-4 bg-[#121622] hover:bg-[#191f30] border border-primary/45 text-white font-bold text-[15px] tabular-nums flex items-center justify-center gap-2 transition-colors active:scale-[0.98] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
-          <Icon name="PhoneIcon" variant="solid" size={13} className="text-[#F6E6C4] shrink-0" />
+          <Icon name="PhoneIcon" variant="solid" size={15} className="text-[#F6E6C4] shrink-0" />
           <span suppressHydrationWarning>Call {office.phoneDisplay}</span>
         </a>
       </div>

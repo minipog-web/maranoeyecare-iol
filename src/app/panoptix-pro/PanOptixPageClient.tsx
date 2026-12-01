@@ -234,7 +234,7 @@ export default function PanOptixPageClient() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl font-light">
+              <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
                 Engineered for maximum spectacle independence. Launched in the US in May 2025, the
                 Clareon PanOptix Pro uses proprietary ENLIGHTEN® NXT optical design to deliver 94%
                 light utilization and seamless, high-definition clarity from natural reading
@@ -400,7 +400,7 @@ export default function PanOptixPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               How ENLIGHTEN® NXT Delivers 94% Light Utilization
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               {renderFootnoteText(
                 'While purely refractive lenses like TECNIS PureSee transmit ~100% of light by avoiding diffractive rings, the original AcrySof/Clareon PanOptix delivered 88% light utilization (12% scatter). Launched in the US in May 2025, Alcon’s proprietary ENLIGHTEN® NXT optical system delivers 94% light utilization with just 6% light scatter—50% less scatter than the original PanOptix—while distributing sharp focus seamlessly across distance, arm’s-length screens (24 inches / 60 cm), and natural reading distance (16 inches / 40 cm) [5].'
               )}
@@ -422,7 +422,7 @@ export default function PanOptixPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     1. Arm’s-Length Screen Focus (24 in / 60 cm)
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'Unlike older trifocals set for an awkward 32-inch (80 cm) reach, PanOptix Pro places intermediate focus at natural arm’s-length screen distance (24 inches / 60 cm)—ideal for computer monitors, tablets, and car instrument panels [1].'
                     )}
@@ -448,7 +448,7 @@ export default function PanOptixPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     2. Natural Reading Focus (16 in / 40 cm)
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A dedicated focal point at natural reading distance (16 inches / 40 cm) delivers crisp 20/20 to 20/25 vision for paperback books, smartwatches, text messages, and menus without reading glasses [1].'
                     )}
@@ -474,7 +474,7 @@ export default function PanOptixPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     3. Clareon® 0.0 Glistening Acrylic
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'Cast from Alcon’s purest hydrophobic acrylic polymer. Tested to yield a 0.0 glistening grade for lifelong optical clarity with blue-light filtering chromophores [1].'
                     )}
@@ -503,7 +503,7 @@ export default function PanOptixPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               Experience the Full Visual Range of PanOptix Pro
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Toggle between near, intermediate, and distance focal points to preview the visual
               acuity achieved with Clareon PanOptix Pro trifocal optics.
             </p>
@@ -604,7 +604,7 @@ export default function PanOptixPageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Near Vision: Novels, Smartphones &amp; Menus
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
                         'PanOptix Pro provides a dedicated focal peak at natural reading distance (16 inches / 40 cm). Over 85–90% of patients report never needing reading glasses for paperback books, restaurant menus, medication labels, or texting on smart devices [1].'
                       )}
@@ -648,7 +648,7 @@ export default function PanOptixPageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Intermediate: Laptop Screens &amp; Car Dashboards
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
                         'Tuned for natural arm’s-length screen distance (24 inches / 60 cm), PanOptix Pro lets you work comfortably on laptops and desktop monitors and read GPS maps and car speedometers without eye strain [1].'
                       )}
@@ -700,7 +700,7 @@ export default function PanOptixPageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Distance Vision: Driving, Golf &amp; Landscapes
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
                         'PanOptix delivers crisp 20/20 distance clarity for daytime highway driving, theater, watching sports, and tracking golf ball flight [1].'
                       )}
@@ -757,7 +757,7 @@ export default function PanOptixPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               PanOptix® Pro vs. Clareon® Vivity® vs. TECNIS PureSee™
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Explore how trifocal diffractive optics differ from non-diffractive EDOF and pure
               refractive designs so you choose with complete clinical confidence.
             </p>
@@ -776,7 +776,7 @@ export default function PanOptixPageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Trifocal Diffractive IOL
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for patients whose highest priority is reading novels, menus, and
                     smartphones without glasses, and are comfortable with brief neuroadaptation.
                   </p>
@@ -813,7 +813,7 @@ export default function PanOptixPageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Extended Depth of Focus (EDOF)
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for frequent night drivers and screen workers wanting continuous
                     intermediate focus with a monofocal-like night glare safety profile.
                   </p>
@@ -848,7 +848,7 @@ export default function PanOptixPageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Latest Refractive Extended Depth
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for patients seeking Johnson &amp; Johnson’s next-generation purely
                     refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA
                     contrast loss warning) and crisp night clarity.
@@ -942,10 +942,10 @@ export default function PanOptixPageClient() {
                     <td className="p-5 text-[#a78bfa] font-medium bg-[#8b5cf6]/[0.03] border-x border-[#8b5cf6]/20 font-mono text-xs sm:text-[13px]">
                       {renderFootnoteText(row.panoptix)}
                     </td>
-                    <td className="p-5 text-muted-foreground font-light text-xs sm:text-[13px]">
+                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
                       {renderFootnoteText(row.vivity)}
                     </td>
-                    <td className="p-5 text-muted-foreground font-light text-xs sm:text-[13px]">
+                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
                       {renderFootnoteText(row.puresee)}
                     </td>
                   </tr>
@@ -971,7 +971,7 @@ export default function PanOptixPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               Is Clareon PanOptix Pro the Right Choice for You?
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Dr. Matthew Marano Jr. and Dr. Sherief Raouf evaluate your lifestyle habits, hobbies,
               and corneal measurements before recommending an advanced intraocular lens.
             </p>
@@ -996,7 +996,7 @@ export default function PanOptixPageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-xs sm:text-sm text-muted-foreground font-light">
+                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#a78bfa] mt-2 shrink-0" />
                       <span>
@@ -1056,7 +1056,7 @@ export default function PanOptixPageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-xs sm:text-sm text-muted-foreground font-light">
+                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                       <span>
@@ -1109,7 +1109,7 @@ export default function PanOptixPageClient() {
                   LENSAR ALLY<sup>®</sup> Laser
                 </span>
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed mb-8 font-light max-w-xl">
+              <p className="text-base text-slate-100 leading-[1.7] mb-8 font-normal max-w-xl">
                 {renderFootnoteText(
                   'Corneal astigmatism blurs incoming light focus and softens visual detail if left uncorrected. Dr. Marano and Dr. Raouf combine the Clareon PanOptix Toric IOL with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and position the lens precisely along your eye’s steep axis [1].'
                 )}
@@ -1138,7 +1138,7 @@ export default function PanOptixPageClient() {
                     <h4 className="text-sm font-bold text-white mb-1">
                       3D High-Res Corneal Reconstruction
                     </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Automated Iris Registration and Streamline IV cyclotorsion tracking ensure
                       exact-degree rotational alignment.
                     </p>
@@ -1155,7 +1155,7 @@ export default function PanOptixPageClient() {
                     <h4 className="text-sm font-bold text-white mb-1">
                       Zero-Needle Topical Comfort
                     </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Gentle numbing eye drops make the 10-minute outpatient procedure completely
                       comfortable without injections.
                     </p>
@@ -1181,7 +1181,7 @@ export default function PanOptixPageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 tracking-tight">
               Frequently Asked Questions About PanOptix Pro
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-light">
+            <p className="text-slate-100 text-[15.5px] sm:text-base max-w-xl mx-auto leading-[1.7] font-normal">
               Clear clinical guidance from Board-Certified Surgeons Matthew Marano Jr., MD &amp;
               Sherief Raouf, MD.
             </p>
@@ -1227,7 +1227,7 @@ export default function PanOptixPageClient() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-muted-foreground leading-relaxed border-t border-white/[0.05] pt-4 font-light">
+                        <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-[15.5px] sm:text-base text-slate-100 leading-[1.7] border-t border-white/[0.05] pt-4 font-normal">
                           {faq.answer}
                         </div>
                       </div>

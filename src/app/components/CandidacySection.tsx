@@ -29,7 +29,7 @@ export default function CandidacySection() {
             Why Our Surgeons Decline Premium Lenses for{' '}
             <span className="font-semibold text-gradient-primary">~20% of Inquiries</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+          <p className="text-muted-foreground leading-relaxed text-base">
             Premium optics require a healthy cornea and retina. If 3D biometry shows dry eye or
             retinal changes would limit your clarity, Dr. Marano and Dr. Raouf will advise against
             an upgrade.
@@ -46,7 +46,7 @@ export default function CandidacySection() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">Ideal Candidates</h3>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[14px] sm:text-xs text-muted-foreground">
                   Patients who typically experience the best outcomes
                 </p>
               </div>
@@ -74,8 +74,8 @@ export default function CandidacySection() {
                 <li key={idx} className="flex items-start gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
                   <div>
-                    <h4 className="text-sm font-semibold text-foreground/90">{item.title}</h4>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                    <h4 className="text-[15.5px] sm:text-sm font-bold text-white">{item.title}</h4>
+                    <p className="text-[14.5px] sm:text-xs text-muted-foreground mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -92,7 +92,7 @@ export default function CandidacySection() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">Important Considerations</h3>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[14px] sm:text-xs text-muted-foreground">
                   Conditions that may require alternative lens choices
                 </p>
               </div>
@@ -124,8 +124,8 @@ export default function CandidacySection() {
                 <li key={idx} className="flex items-start gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
                   <div>
-                    <h4 className="text-sm font-semibold text-foreground/90">{item.title}</h4>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                    <h4 className="text-[15.5px] sm:text-sm font-bold text-white">{item.title}</h4>
+                    <p className="text-[14.5px] sm:text-xs text-muted-foreground mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -141,7 +141,7 @@ export default function CandidacySection() {
             <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 text-primary">
               <Icon name="InformationCircleIcon" size={18} />
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl">
+            <p className="text-[14.5px] sm:text-xs text-muted-foreground leading-relaxed max-w-2xl">
               <strong className="text-foreground">Honest Clinical Advice:</strong> A comprehensive
               diagnostic mapping at our clinic is the only way to verify candidate status. If a
               premium lens isn&apos;t the safest choice for your unique eye anatomy, Dr. Marano and

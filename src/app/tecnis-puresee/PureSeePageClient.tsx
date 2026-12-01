@@ -235,7 +235,7 @@ export default function PureSeePageClient() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl font-light">
+              <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
                 Johnson &amp; Johnson’s next-generation purely refractive extended depth of focus
                 (EDOF) lens, engineered for uncompromised contrast sensitivity with no FDA contrast
                 loss warning. PureSee shapes light across a smooth, continuous surface—delivering
@@ -401,7 +401,7 @@ export default function PureSeePageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               How Pure Refraction Eliminates Diffractive Light Scatter
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               {renderFootnoteText(
                 'Traditional multifocal and diffractive lenses divide incoming light with microscopic grooved concentric rings. TECNIS PureSee re-engineers the anterior surface with smooth, continuous refractive power progression, transmitting 100% of light energy to the retina with zero diffractive scatter [3].'
               )}
@@ -423,7 +423,7 @@ export default function PureSeePageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     1. Continuous Refractive Zonal Profile
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A smoothly curved anterior refractive surface creates an extended depth of focus without sharp diffractive steps, delivering continuous distance and intermediate vision with monofocal-like night comfort [3].'
                     )}
@@ -449,7 +449,7 @@ export default function PureSeePageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     2. Abbe 55 Chromatic Clarity
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'Engineered with Johnson & Johnson’s patented hydrophobic acrylic material featuring an industry-leading Abbe number of 55 for minimum chromatic aberration and superior edge contrast in dim lighting [3].'
                     )}
@@ -475,7 +475,7 @@ export default function PureSeePageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     3. 360° Continuous Square Edge
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A continuous 360-degree frosted posterior square edge acts as a physical barrier against lens epithelial cell migration, dramatically reducing long-term capsular opacification (PCO) rates [3].'
                     )}
@@ -504,7 +504,7 @@ export default function PureSeePageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               Experience the Visual Clarity of TECNIS PureSee
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Toggle across distances to preview the sharp, contrast-rich visual acuity delivered by
               TECNIS PureSee purely refractive optics.
             </p>
@@ -605,7 +605,7 @@ export default function PureSeePageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Distance Vision: Driving, Golf &amp; Outdoors
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
                         'TECNIS PureSee provides uncompromised 20/20 binocular distance vision. Driving on highways, reading street signs, enjoying golf ball trajectory, and scenic vistas remain crisp and vivid with maximum contrast [3].'
                       )}
@@ -657,7 +657,7 @@ export default function PureSeePageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Intermediate: Computer Screens &amp; Dashboards
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
                         'PureSee delivers continuous, uninterrupted focus across the intermediate range. Enjoy hours on desktop monitors, laptops, car dashboards, and GPS navigation without eye strain or glasses [3].'
                       )}
@@ -701,7 +701,7 @@ export default function PureSeePageClient() {
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
                       Near Vision: Smartphones, Menus &amp; Daily Tasks
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 font-light">
+                    <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       PureSee provides solid functional near vision for quick glances at your phone,
                       checking text messages, smartwatches, restaurant menus, and receipts. For
                       prolonged reading of fine novel print in dim lighting, lightweight readers
@@ -759,7 +759,7 @@ export default function PureSeePageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               TECNIS PureSee™ vs. PanOptix® Pro vs. Clareon® Vivity®
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Explore how pure continuous refraction contrasts with wavefront shaping and
               diffractive trifocal optics to match your precise lifestyle demands.
             </p>
@@ -778,7 +778,7 @@ export default function PureSeePageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Latest Refractive Extended Depth
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Johnson &amp; Johnson’s next-generation purely refractive EDOF lens—ideal for
                     patients who prize uncompromised dim-light contrast, zero diffractive rings, and
                     effortless clarity from dashboards to dark highways.
@@ -814,7 +814,7 @@ export default function PureSeePageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Extended Depth of Focus (EDOF)
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for active drivers and screen workers wanting smooth wavefront-extended
                     focus with a monofocal-like halo safety record.
                   </p>
@@ -849,7 +849,7 @@ export default function PureSeePageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Trifocal Diffractive IOL
                   </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
+                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for patients who prioritize reading novels and fine print without glasses
                     and are comfortable with minor night halos.
                   </p>
@@ -946,10 +946,10 @@ export default function PureSeePageClient() {
                     <td className="p-5 text-[#38bdf8] font-medium bg-[#00a3ff]/[0.03] border-x border-[#00a3ff]/20 font-mono text-xs sm:text-[13px]">
                       {renderFootnoteText(row.puresee)}
                     </td>
-                    <td className="p-5 text-muted-foreground font-light text-xs sm:text-[13px]">
+                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
                       {renderFootnoteText(row.vivity)}
                     </td>
-                    <td className="p-5 text-muted-foreground font-light text-xs sm:text-[13px]">
+                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
                       {renderFootnoteText(row.panoptix)}
                     </td>
                   </tr>
@@ -975,7 +975,7 @@ export default function PureSeePageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
               Is TECNIS PureSee the Right Choice for You?
             </h2>
-            <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-2xl mx-auto font-light">
+            <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               Dr. Matthew Marano Jr. and Dr. Sherief Raouf examine your corneal curvature, lifestyle
               habits, and visual needs before personalizing your IOL recommendation.
             </p>
@@ -1000,7 +1000,7 @@ export default function PureSeePageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-xs sm:text-sm text-muted-foreground font-light">
+                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] mt-2 shrink-0" />
                       <span>
@@ -1057,7 +1057,7 @@ export default function PureSeePageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-xs sm:text-sm text-muted-foreground font-light">
+                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                       <span>
@@ -1110,7 +1110,7 @@ export default function PureSeePageClient() {
                   LENSAR ALLY<sup>®</sup> Laser
                 </span>
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed mb-8 font-light max-w-xl">
+              <p className="text-base text-slate-100 leading-[1.7] mb-8 font-normal max-w-xl">
                 {renderFootnoteText(
                   'Corneal astigmatism distorts incoming light and diminishes low-light sharpness when left unaddressed. Dr. Marano and Dr. Raouf pair the TECNIS PureSee Toric II lens with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens with exact-degree rotational accuracy [3].'
                 )}
@@ -1139,7 +1139,7 @@ export default function PureSeePageClient() {
                     <h4 className="text-sm font-bold text-white mb-1">
                       3D High-Res Corneal Reconstruction
                     </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Automated Iris Registration and Streamline IV cyclotorsion tracking guarantee
                       precision alignment.
                     </p>
@@ -1156,7 +1156,7 @@ export default function PureSeePageClient() {
                     <h4 className="text-sm font-bold text-white mb-1">
                       Zero-Needle Topical Comfort
                     </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Gentle numbing eye drops make the 10-minute outpatient procedure completely
                       comfortable without injections.
                     </p>
@@ -1182,7 +1182,7 @@ export default function PureSeePageClient() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 tracking-tight">
               Frequently Asked Questions About TECNIS PureSee
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-light">
+            <p className="text-slate-100 text-[15.5px] sm:text-base max-w-xl mx-auto leading-[1.7] font-normal">
               Clear clinical guidance from Board-Certified Surgeons Matthew Marano Jr., MD &amp;
               Sherief Raouf, MD.
             </p>
@@ -1228,7 +1228,7 @@ export default function PureSeePageClient() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-muted-foreground leading-relaxed border-t border-white/[0.05] pt-4 font-light">
+                        <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-[15.5px] sm:text-base text-slate-100 leading-[1.7] border-t border-white/[0.05] pt-4 font-normal">
                           {faq.answer}
                         </div>
                       </div>
