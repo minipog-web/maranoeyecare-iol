@@ -472,9 +472,9 @@ gtag('consent', 'default', {
         {/* Google tag (gtag.js) - GA4 & Google Ads with Enhanced Conversions */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
-        <Script id="gtag-init" strategy="lazyOnload">
+        <Script id="gtag-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
 window.gtag('js', new Date());
@@ -491,8 +491,7 @@ window.gtag('config', '${GA_MEASUREMENT_ID}', {
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
 });
 window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
-  allow_enhanced_conversions: true,
-  send_page_view: false
+  allow_enhanced_conversions: true
 });
 window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', {
   allow_enhanced_conversions: true,
@@ -502,7 +501,7 @@ window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', {
         {/* End Google tag (gtag.js) */}
 
         {/* Google Tag Manager */}
-        <Script id="gtm-script" strategy="lazyOnload">
+        <Script id="gtm-script" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
