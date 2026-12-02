@@ -4,74 +4,67 @@ const path = require('path');
 
 const imagesDir = path.join(__dirname, '..', 'public', 'assets', 'images');
 
+async function optimizeImage({ name, width, height, mime, quality }) {
+  const file = path.join(imagesDir, name);
+  if (!fs.existsSync(file)) return;
+
+  const beforeSize = fs.statSync(file).size;
+  const img = await Jimp.read(file);
+
+  if (width && height) {
+    img.resize({ w: width, h: height });
+  }
+
+  const buffer =
+    mime === 'image/png' ? await img.getBuffer('image/png') : await img.getBuffer('image/jpeg', { quality });
+
+  if (buffer.length > 0 && buffer.length < beforeSize) {
+    fs.writeFileSync(file, buffer);
+    console.log(
+      `${name}: ${(beforeSize / 1024).toFixed(1)} KB -> ${(buffer.length / 1024).toFixed(1)} KB`
+    );
+  } else {
+    console.log(
+      `${name}: kept original (${(beforeSize / 1024).toFixed(1)} KB, re-encoded=${(buffer.length / 1024).toFixed(1)} KB)`
+    );
+  }
+}
+
 async function optimize() {
-  console.log('--- Optimizing heavy images for Netlify production performance ---');
+  console.log('--- Optimizing active images for production performance ---');
 
-  // 1. Five huge 1024x1024 avatars (currently ~800KB each, displayed at 48x48)
-  const avatars = [
-    'avatar_donna.jpg',
-    'avatar_eleanor.jpg',
-    'avatar_evelyn.jpg',
-    'avatar_marcus.jpg',
-    'avatar_thomas.jpg',
+  const jobs = [
+    // Real IOL studio macro cards (1024x1024 ~580KB -> 768x768 q82)
+    { name: 'vivity_iol_real.jpg', width: 768, height: 768, mime: 'image/jpeg', quality: 82 },
+    { name: 'panoptix_iol_real.jpg', width: 768, height: 768, mime: 'image/jpeg', quality: 82 },
+    { name: 'puresee_iol_real.jpg', width: 768, height: 768, mime: 'image/jpeg', quality: 82 },
+
+    // LENSAR ALLY hardware cutout (1000x1032 -> 680x702 PNG preserving alpha)
+    { name: 'lensar_ally_system.png', width: 680, height: 702, mime: 'image/png' },
+
+    // Simulator day distance & intermediate scenes (1200x960 / 1024x819 -> 800x640 q80)
+    { name: 'monofocal_day_distance_pro.jpg', width: 800, height: 640, mime: 'image/jpeg', quality: 80 },
+    { name: 'sharp_day_intermediate_pro.jpg', width: 800, height: 640, mime: 'image/jpeg', quality: 80 },
+    { name: 'monofocal_day_intermediate_pro.jpg', width: 800, height: 640, mime: 'image/jpeg', quality: 80 },
+
+    // Simulator day near scenes (697x558 q80)
+    { name: 'panoptix_day_near_pro.jpg', width: 697, height: 558, mime: 'image/jpeg', quality: 80 },
+    { name: 'monofocal_day_near_pro_v2.jpg', width: 697, height: 558, mime: 'image/jpeg', quality: 80 },
+    { name: 'puresee_day_near_pro.jpg', width: 697, height: 558, mime: 'image/jpeg', quality: 80 },
+    { name: 'vivity_day_near_pro.jpg', width: 697, height: 558, mime: 'image/jpeg', quality: 80 },
+
+    // Testimonial founder thumbnail (240x240 -> 160x160 PNG)
+    { name: 'marano_thumbnail.png', width: 160, height: 160, mime: 'image/png' },
   ];
 
-  for (const name of avatars) {
-    const file = path.join(imagesDir, name);
-    if (!fs.existsSync(file)) continue;
-    const beforeSize = fs.statSync(file).size;
-    const img = await Jimp.read(file);
-    img.resize({ w: 128, h: 128 });
-    const buffer = await img.getBuffer('image/jpeg', { quality: 80 });
-    fs.writeFileSync(file, buffer);
-    const afterSize = fs.statSync(file).size;
-    console.log(`Avatar ${name}: ${(beforeSize / 1024).toFixed(1)} KB -> ${(afterSize / 1024).toFixed(1)} KB`);
-  }
-
-  // 2. Hero lens cards (currently 1024x1024, ~420KB each, displayed in 162px wide card)
-  const heroImages = [
-    'vivity_hero.jpg',
-    'panoptix_hero.jpg',
-    'puresee_hero.jpg',
-  ];
-
-  for (const name of heroImages) {
-    const file = path.join(imagesDir, name);
-    if (!fs.existsSync(file)) continue;
-    const beforeSize = fs.statSync(file).size;
-    const img = await Jimp.read(file);
-    img.resize({ w: 512, h: 512 });
-    const buffer = await img.getBuffer('image/jpeg', { quality: 82 });
-    fs.writeFileSync(file, buffer);
-    const afterSize = fs.statSync(file).size;
-    console.log(`Hero ${name}: ${(beforeSize / 1024).toFixed(1)} KB -> ${(afterSize / 1024).toFixed(1)} KB`);
-  }
-
-  // 3. Doctor Raouf portrait (currently 959x1440, 218KB)
-  const raoufFile = path.join(imagesDir, 'Raouf.jpg');
-  if (fs.existsSync(raoufFile)) {
-    const beforeSize = fs.statSync(raoufFile).size;
-    const img = await Jimp.read(raoufFile);
-    img.resize({ w: 480, h: 720 });
-    const buffer = await img.getBuffer('image/jpeg', { quality: 80 });
-    fs.writeFileSync(raoufFile, buffer);
-    const afterSize = fs.statSync(raoufFile).size;
-    console.log(`Raouf.jpg: ${(beforeSize / 1024).toFixed(1)} KB -> ${(afterSize / 1024).toFixed(1)} KB`);
-  }
-
-  // 4. Simulator driving image (day_driving_pro.jpg - currently 1024x819, 390KB)
-  const drivingFile = path.join(imagesDir, 'day_driving_pro.jpg');
-  if (fs.existsSync(drivingFile)) {
-    const beforeSize = fs.statSync(drivingFile).size;
-    const img = await Jimp.read(drivingFile);
-    img.resize({ w: 800, h: 640 });
-    const buffer = await img.getBuffer('image/jpeg', { quality: 80 });
-    fs.writeFileSync(drivingFile, buffer);
-    const afterSize = fs.statSync(drivingFile).size;
-    console.log(`day_driving_pro.jpg: ${(beforeSize / 1024).toFixed(1)} KB -> ${(afterSize / 1024).toFixed(1)} KB`);
+  for (const job of jobs) {
+    await optimizeImage(job);
   }
 
   console.log('--- Image optimization complete ---');
 }
 
-optimize().catch(console.error);
+optimize().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -19,7 +19,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Non-Diffractive EDOF',
     title: 'Clareon® Vivity® Clinical Guide',
     summary:
-      'X-WAVE™ wavefront shaping for seamless distance & dashboard vision with monofocal-like night clarity.',
+      'Ring-free X-WAVE™ optics for effortless road-to-dashboard focus and monofocal-like night clarity (<2% severe halos).',
     href: '/clareon-vivity',
     accentClass: 'border-primary/35 hover:border-primary/70 text-primary',
   },
@@ -28,7 +28,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Full-Range Trifocal',
     title: 'Clareon® PanOptix® Pro Guide',
     summary:
-      'ENLIGHTEN® NXT 94% light utilization for natural reading (16 in / 40 cm), arm’s-length screens (24 in / 60 cm), and distance freedom.',
+      'ENLIGHTEN® NXT 94% light utilization for crisp reading (16 in / 40 cm), laptop screens (24 in / 60 cm), and highway distance.',
     href: '/panoptix-pro',
     accentClass: 'border-purple-400/35 hover:border-purple-400/70 text-purple-300',
   },
@@ -37,7 +37,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Pure Refractive EDOF',
     title: 'TECNIS PureSee™ Clinical Guide',
     summary:
-      'Purely refractive EDOF optics with uncompromised contrast sensitivity (no FDA contrast loss warning)—engineered for dark highways & screens.',
+      'Purely refractive EDOF with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) for dark highways and screens.',
     href: '/tecnis-puresee',
     accentClass: 'border-sky-400/35 hover:border-sky-400/70 text-sky-300',
   },
@@ -46,7 +46,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Pathology & Permanence',
     title: '5 Stages of Cataracts & IOL Guide',
     summary:
-      'Why natural lenses yellow over time and why biocompatible acrylic IOL replacement never clouds again.',
+      'Why updated glasses fail as natural lenses yellow—and why medical-grade acrylic replacement never clouds again.',
     href: '/cataract-education',
     accentClass: 'border-emerald-400/35 hover:border-emerald-400/70 text-emerald-300',
   },

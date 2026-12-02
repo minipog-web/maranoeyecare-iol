@@ -110,55 +110,55 @@ const panoptixSchemas = [
         name: 'What makes Clareon PanOptix Pro unique among trifocal lenses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Unlike older European trifocals set for a 32-inch (80 cm) reach, Clareon PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original 88% PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), alongside natural reading distance (16 in / 40 cm) and 20/20 distance acuity.',
+          text: 'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Will I be able to read books and smartphones without glasses?',
+        name: 'Will I be able to read books, menus, and phones without glasses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Clareon PanOptix Pro offers the highest rate of near reading independence among FDA-approved lenses, with over 85–90%+ complete spectacle freedom across reading books, smartphones, text messages, restaurant menus, and labels.',
+          text: 'Yes. PanOptix Pro delivers the highest reading independence among FDA-approved IOLs—over 91% of patients in global meta-analyses achieved complete freedom from glasses across books, menus, labels, and phones (registry data primarily reflects the original PanOptix platform while Pro studies mature).',
         },
       },
       {
         '@type': 'Question',
-        name: 'What is neuroadaptation and how long does it take?',
+        name: 'What is neuroadaptation, and how quickly do night halos fade?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Because ENLIGHTEN® NXT splits incoming light across near, intermediate, and distance focal planes simultaneously, your visual cortex adapts over 2 to 8 weeks to select the sharp image while filtering out subtle night headlight rings.',
+          text: 'Because trifocal optics present near, screen, and distance focus simultaneously, your visual cortex takes 2 to 8 weeks to tune out subtle background rings around headlights. Most patients find night halos mild and effortlessly filtered within weeks.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Is there a Toric option for PanOptix Pro to correct astigmatism?',
+        name: 'Does PanOptix Pro correct astigmatism without an extra Toric fee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. The Clareon PanOptix Toric IOL corrects corneal astigmatism during cataract removal using 3D LENSAR ALLY® Femtosecond Laser alignment. At Marano Eye Care, Toric astigmatism correction is included on all premium lenses at no extra upgrade charge.',
+          text: 'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL using LENSAR ALLY® 3D laser iris registration—and include custom Toric correction at $0 extra upgrade fee.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How does Clareon PanOptix Pro compare to Clareon Vivity?',
+        name: 'How do I choose between PanOptix Pro and Clareon Vivity?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'PanOptix Pro is a diffractive trifocal lens delivering maximum near reading freedom (20/20 at natural reading distance, 16 in / 40 cm) with a brief neuroadaptation period. Clareon Vivity is a non-diffractive EDOF lens delivering seamless distance-to-computer clarity and monofocal-like night driving safety, using occasional low-power readers for tiny print.',
+          text: 'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal. Choose Clareon Vivity if you prefer ring-free, monofocal-like night highway clarity and don’t mind occasional readers for tiny print.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How does cataract surgery work with PanOptix Pro, and is the result permanent?',
+        name: 'Can a cataract return, or will my PanOptix Pro prescription ever shift?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Our board-certified surgeons remove the clouded natural crystalline lens and replace it with the Clareon PanOptix Pro hydrophobic acrylic IOL. Because medical-grade acrylic never yellows or clouds, the prescription remains permanently stable for life.',
+          text: 'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic—an optical polymer that never yellows, clouds, or shifts power for the rest of your life.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How fast is the recovery after PanOptix Pro cataract surgery?',
+        name: 'How fast is recovery after PanOptix Pro laser surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Dr. Matthew Marano Jr. and Dr. Sherief Raouf perform outpatient laser cataract surgery at Ridgedale Surgery Center in ~10–15 minutes using zero-needle numbing eye drops. Most patients notice vivid brightness within 24 to 48 hours and resume light daily activities the next day.',
+          text: 'Performed in ~10 minutes under gentle numbing drops at Ridgedale Surgery Center (zero needles, zero stitches), most patients see vivid brightness within 24 to 48 hours and resume normal daily routines the next day.',
         },
       },
     ],
@@ -193,8 +193,8 @@ export default async function ClareonPanOptixPage() {
             <BookingSection
               preselectedLens="panoptix"
               bookingHeadline="Schedule Your Clareon® PanOptix® Pro Consultation"
-              bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
-              bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
+              bookingUrgencyTitle="Replaced Once in Your Lifetime"
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry—with custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

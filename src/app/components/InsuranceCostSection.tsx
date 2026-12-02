@@ -1,14 +1,6 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Icon from '@/components/ui/AppIcon';
-import { trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, OfficeContext } from '@/lib/tracking-params';
-import {
-  getBottomBookingTargetId,
-  handleSpotlightMouseMove,
-  smoothScrollToElement,
-} from '@/lib/ui';
+import InsuranceOfficeCallLink from '@/app/components/InsuranceOfficeCallLink';
 
 interface CostPillar {
   badge: string;
@@ -26,35 +18,35 @@ const costPillars: CostPillar[] = [
     badge: '100% Medically Covered',
     badgeType: 'covered',
     title: 'Core Cataract Surgery',
-    subtitle: 'Standard Medicare Part B & Commercial Insurance',
+    subtitle: 'Medicare Part B & Major Commercial Plans',
     priceHeadline: '$0 Procedure Out-of-Pocket*',
-    priceSub: 'Subject only to your routine medical deductible & copay',
+    priceSub: 'Subject only to your standard medical deductible & copay',
     highlights: [
-      'Board-certified ophthalmic microsurgeon procedure fee (CPT 66984)',
-      'Licensed Ambulatory Surgical Center (ASC) care at Ridgedale Surgery Center',
-      'Board-certified anesthesiologist & gentle sedation monitoring',
-      'Standard baseline monofocal lens (single-distance focus)',
-      'Full 90-day post-operative surgical examinations & care',
+      'Board-certified microsurgeon fee (CPT 66984)',
+      'Accredited Ridgedale Surgery Center facility care',
+      'Board-certified anesthesiologist & gentle twilight care',
+      'Standard single-focus monofocal lens (distance only)',
+      'Full 90-day post-operative surgeon follow-up visits',
     ],
     footerNote:
-      '*Medicare & commercial insurers cover the entire medical procedure, operating room, and basic lens.',
+      '*Medicare & commercial plans cover the medical surgery, operating suite, and baseline lens.',
   },
   {
     badge: 'Most Popular Upgrade',
     badgeType: 'featured',
     title: 'Advanced Lifestyle IOLs',
     subtitle: 'Clareon Vivity · PanOptix Pro · TECNIS PureSee',
-    priceHeadline: 'The Optical Difference',
-    priceSub: 'Insurance covers the surgery; you only invest in the lens upgrade',
+    priceHeadline: 'The Lifetime Optical Upgrade',
+    priceSub: 'Insurance covers your surgery; you invest only in the multi-distance optic',
     highlights: [
-      'Continuous multi-distance clarity (distance, intermediate & near)',
-      'Toric astigmatism correction included at no additional charge',
-      'LENSAR ALLY® 3D femtosecond laser biometry & micro-precise arcuate incisions',
-      'Medical-grade acrylic polymer that never clouds, ages, or requires replacement',
-      'Designed to permanently reduce or eliminate daily reading glasses',
+      'Seamless distance, dashboard, computer & reading focus',
+      'Custom Toric astigmatism correction included ($0 extra)',
+      'LENSAR ALLY® 3D laser mapping & micro-precise arcuate incisions',
+      'Medical-grade acrylic that never clouds, yellows, or ages',
+      'Eliminates or dramatically reduces daily reading glasses',
     ],
     footerNote:
-      'One-time lifetime investment. Your natural lens is replaced only once in your entire life.',
+      'Replaced once in your lifetime—never requires maintenance, refills, or future upgrades.',
   },
   {
     badge: 'Flexible & Tax-Advantaged',
@@ -64,24 +56,18 @@ const costPillars: CostPillar[] = [
     priceHeadline: 'From ~$170 / Month',
     priceSub: '~$5.60/day over 24 months at 0% APR (or ~$66/mo for laser-only)',
     highlights: [
-      '24-month 0% APR deferred interest financing from ~$170/mo for advanced premium IOLs',
-      'Laser-only option available from ~$66/mo over 24 months (without premium lens)',
-      '100% HSA and FSA eligible: save an immediate 20%–35% using pre-tax dollars',
-      'Zero pre-payment penalties or hidden maintenance fees',
-      'Soft credit check pre-qualification in 2 minutes with dedicated coordinator support',
+      '24-month 0% APR financing from ~$170/mo (~$5.60/day) for premium IOLs',
+      'Laser-only precision option from ~$66/mo over 24 months',
+      '100% HSA & FSA eligible—save 20%–35% instantly using pre-tax dollars',
+      'Zero pre-payment penalties or hidden administrative fees',
+      '2-minute soft credit check with dedicated coordinator support',
     ],
     footerNote:
-      'Many patients combine employer FSA/HSA accounts with 0% financing for maximum affordability.',
+      'Combine pre-tax HSA/FSA dollars with 24-month 0% APR financing for effortless monthly comfort.',
   },
 ];
 
 export default function InsuranceCostSection() {
-  const [office, setOffice] = useState<OfficeContext | null>(null);
-
-  useEffect(() => {
-    setOffice(getOfficeContext());
-  }, []);
-
   return (
     <section
       id="financing"
@@ -133,8 +119,7 @@ export default function InsuranceCostSection() {
             return (
               <div
                 key={idx}
-                onMouseMove={handleSpotlightMouseMove}
-                className={`luxury-glass-card pointer-sheen-card relative overflow-visible rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                className={`luxury-glass-card relative overflow-visible rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                   isFeatured
                     ? 'pt-8 sm:pt-8 border-2 border-primary/85 bg-gradient-to-b from-primary/[0.08] to-transparent shadow-[0_0_45px_rgba(197,160,89,0.22)]'
                     : 'border border-white/[0.10] hover:border-primary/40'
@@ -238,8 +223,9 @@ export default function InsuranceCostSection() {
               One-Time Lens Upgrade vs. 20 Years of Glasses
             </h3>
             <p className="text-[15px] sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Many patients mistakenly view an advanced IOL as an expense. In reality, it
-              permanently halts decades of recurring optical costs.
+              An advanced IOL isn&apos;t an added medical expense—it permanently ends a 20-year
+              cycle of progressive frames, prescription sunglasses, and 18,000+ yearly reaches for
+              readers.
             </p>
           </div>
 
@@ -415,10 +401,9 @@ export default function InsuranceCostSection() {
                 Written Benefit Breakdown Before Every Procedure
               </h4>
               <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
-                Prior to scheduling surgery, our dedicated patient coordinators contact your
-                insurance provider to verify covered benefits. You receive a transparent, printed
-                breakdown of all covered costs and elective upgrade options. No surprise medical
-                bills.
+                Before you ever schedule a surgery date, our coordinators verify your exact Medicare
+                or commercial coverage and hand you a clear, printed cost summary. Zero surprise
+                medical bills—ever.
               </p>
             </div>
           </div>
@@ -426,39 +411,15 @@ export default function InsuranceCostSection() {
           <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
             <a
               href="#bottom-booking"
-              onClick={(e) => {
-                e.preventDefault();
-                const targetId = getBottomBookingTargetId();
-                smoothScrollToElement(targetId);
-                window.history.pushState(null, '', `#${targetId}`);
-                trackEvent({
-                  action: 'insurance_section_cta_click',
-                  category: 'Conversion',
-                  label: 'Request Surgical Consultation',
-                });
-              }}
+              data-track-action="insurance_section_cta_click"
+              data-track-category="Conversion"
+              data-track-label="Reserve Consultation & Benefit Check"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-[#000000] font-bold text-sm sm:text-base hover:bg-accent transition-all hover:scale-[1.02] shrink-0 active:scale-95 touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
-              <span>Request Surgical Consultation</span>
+              <span>Reserve Consultation &amp; Benefit Check</span>
               <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
             </a>
-            <p className="text-center text-[14px] sm:text-xs text-muted-foreground">
-              Or call {office?.city || 'Livingston'}:{' '}
-              <a
-                href={office?.phoneHref || 'tel:9733220100'}
-                suppressHydrationWarning
-                onClick={(e) => {
-                  const dialed =
-                    e.currentTarget.getAttribute('href')?.replace('tel:', '').trim() ||
-                    office?.phoneDisplay ||
-                    '(973) 322-0100';
-                  trackPhoneClick('Insurance Guarantee Call', dialed);
-                }}
-                className="inline-flex items-center min-h-[44px] px-1.5 rounded text-primary hover:underline font-semibold font-mono focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              >
-                <span suppressHydrationWarning>{office?.phoneDisplay || '(973) 322-0100'}</span>
-              </a>
-            </p>
+            <InsuranceOfficeCallLink />
           </div>
         </div>
       </div>

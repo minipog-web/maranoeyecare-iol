@@ -47,51 +47,51 @@ export default function RecoveryTimelineSection() {
   const steps = [
     {
       phase: '01',
-      title: 'Precision Planning',
+      title: '3D Biometric Scan',
       timeframe: '1–2 Weeks Prior',
       icon: 'DocumentTextIcon',
       description:
-        'High-resolution 3D biometry maps your eye’s unique anatomy, calculating the exact replacement power to program into the LENSAR ALLY® system.',
+        'Your surgeon maps your cornea and retina in 3D, programming your exact optical power into the LENSAR ALLY® laser.',
       color: '#00A3FF',
       rgb: '0, 163, 255',
     },
     {
       phase: '02',
-      title: 'Procedure Day',
+      title: '10-Minute Procedure',
       timeframe: '~10 Minutes',
       icon: 'ClockIcon',
       description:
-        'A gentle, ~10-minute outpatient procedure under numbing eye drops and light twilight sedation. No needles, no stitches, and you head home shortly after.',
+        'Gentle numbing eye drops and light relaxation keep you completely comfortable. Zero needles, zero stitches, and home the same morning.',
       color: '#8B5CF6',
       rgb: '139, 92, 246',
     },
     {
       phase: '03',
-      title: 'Immediate Shift',
+      title: 'Rapid Brightening',
       timeframe: '24–48 Hours',
       icon: 'EyeIcon',
       description:
-        'Colors instantly brighten and initial blur clears rapidly. Most patients resume driving, screens, and everyday routines within one to two days.',
+        'Colors immediately brighten and cataract haze lifts. Most patients drive, use screens, and resume normal routines the very next day.',
       color: '#10B981',
       rgb: '16, 185, 129',
     },
     {
       phase: '04',
-      title: 'Healing Response',
+      title: 'Crisp Stabilization',
       timeframe: 'Days 2–7',
       icon: 'SparklesIcon',
       description:
-        'Prescription anti-inflammatory drops resolve minor tissue swelling while distance vision locks in sharp and contrast begins to stabilize.',
+        'Soothing eye drops calm delicate tissue as distance clarity locks in sharp and contrast deepens.',
       color: '#EC4899',
       rgb: '236, 72, 153',
     },
     {
       phase: '05',
-      title: 'Neuroadaptation',
+      title: 'Full Visual Sync',
       timeframe: '4–6 Weeks',
       icon: 'BrainIcon',
       description:
-        'Your brain naturally adapts to the new optics. Near and intermediate focus sync with distance clarity for lasting visual independence.',
+        'Your brain effortlessly syncs near, screen, and distance focus—completing your permanent transition beyond cataracts.',
       color: '#C5A059',
       rgb: '197, 160, 89',
     },
@@ -118,8 +118,9 @@ export default function RecoveryTimelineSection() {
             <span className="font-semibold text-gradient-primary">Visual Freedom</span>
           </h2>
           <p className="text-foreground font-normal leading-relaxed text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
-            Fear of surgery is natural, but premium cataract correction is one of the safest, most
-            precise procedures in modern medicine. Here is your timeline.
+            Feeling nervous about eye surgery is completely natural. Modern laser cataract care
+            takes ~10 minutes with gentle numbing drops—zero needles, zero stitches, and clear sight
+            within 48 hours.
           </p>
         </div>
 

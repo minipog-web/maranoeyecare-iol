@@ -74,16 +74,16 @@ export default function CataractEducationTeaserSection() {
                   </div>
 
                   <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-medium text-white leading-[1.1] tracking-tight">
-                    Cataracts Form Over Decades.{' '}
+                    Cataracts Cloud Your Sight Over Years.{' '}
                     <span className="block mt-1 font-semibold text-gradient-primary">
-                      One 10-Minute Replacement Cures Them Forever.
+                      One 10-Minute Replacement Clears Them Forever.
                     </span>
                   </h2>
 
                   <p className="mt-3.5 text-sm sm:text-base text-slate-200/95 leading-relaxed">
-                    Updated eyeglasses cannot clear a cataract because natural lens proteins
-                    physically oxidize, yellow, and scatter light inside the eye. Replacing that
-                    clouded lens with a biocompatible acrylic IOL restores crisp transmission—and{' '}
+                    New glasses cannot clear a cataract because your eye&apos;s natural proteins
+                    physically yellow and scatter light from within. Replacing that clouded lens
+                    with a medical-grade acrylic optic restores vivid, high-contrast clarity—and{' '}
                     <strong className="text-white font-semibold">
                       can never cloud or form a cataract again
                     </strong>

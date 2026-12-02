@@ -136,7 +136,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Insurance-only coverage trade-off',
     quote:
-      "Many patients initially choose a standard monofocal lens because Medicare covers it in full—only to realize afterward that checking a text message, reading a restaurant menu, or comparing grocery prices still requires putting glasses on every time. That daily friction is why it's worth weighing premium EDOF or trifocal options before surgery.",
+      'Many patients default to a Medicare-covered monofocal lens—only to realize afterward that checking a text, reading a dashboard, or glancing at a menu requires glasses every single time. Because your lens is replaced only once, weighing multi-distance options beforehand prevents decades of reader friction.',
     name: 'Harvey S.',
     location: 'Illustrative Comparison • Standard Monofocal',
     surgeon: 'Illustrative Scenario',
@@ -553,16 +553,12 @@ export default function TestimonialsSection({
 
                 <div className="flex-1">
                   <p className="text-base sm:text-lg text-foreground/90 leading-relaxed italic mb-5 sm:mb-6">
-                    &ldquo;In over thirty years and 40,000 surgeries, the most meaningful reward
-                    remains hearing back from patients about the life-liberating clarity they regain
-                    after cataract surgery. Seeing someone rediscover effortless independence,
-                    whether that means driving comfortably at night or seeing their loved ones
-                    without hunting for glasses, is what makes this work so special. If I were
-                    choosing a lens for my own family, I would pair the Clareon Vivity or PureSee
-                    with the precision 3D LENSAR ALLY® laser. But no single lens fits every life.
-                    That is why Dr. Raouf and I sit down with every patient to understand your daily
-                    routines, hobbies, and visual demands first. Your eyes, and how you live, guide
-                    the decision.&rdquo;
+                    &ldquo;After 40,000 surgeries, nothing rivals hearing a patient say they drove
+                    home after dark with total confidence—or read a grandchild’s birthday card
+                    without reaching for glasses. If I were choosing for my own family, I would pair
+                    Clareon Vivity or TECNIS PureSee with the LENSAR ALLY® laser. Still, no single
+                    lens fits every eye. That is why Dr. Raouf and I sit down with you personally
+                    first. Your anatomy and your daily life guide every recommendation.&rdquo;
                   </p>
 
                   <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-white/[0.08]">

@@ -672,8 +672,8 @@ export default function LensVisionComparisonSection() {
             See Your <span className="font-semibold text-gradient-primary">Future Vision</span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Compare visual outcomes across distance, intermediate, and near ranges to see which lens
-            best fits your lifestyle.
+            Toggle between daytime tasks and night driving to see what a basic Medicare lens leaves
+            blurry—and what advanced optics bring into focus.
           </p>
         </div>
 
@@ -1444,18 +1444,18 @@ export default function LensVisionComparisonSection() {
         <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
-              title: 'Range of Focus',
-              desc: 'Premium IOLs extend your vision across different focal points, reducing or eliminating the need for glasses.',
+              title: 'One Permanent Window',
+              desc: 'Your clouded lens is replaced only once. Upgrading now ends decades of swapping between computer and reading glasses.',
               icon: 'EyeIcon',
             },
             {
-              title: 'Night Vision',
-              desc: 'Advanced optics minimize halos and glare, though some diffractive lenses may have a minor adjustment period.',
+              title: 'Engineered for Night Confidence',
+              desc: 'Ring-free EDOF designs (Vivity & PureSee) preserve monofocal-like headlight clarity on dark New Jersey highways.',
               icon: 'MoonIcon',
             },
             {
-              title: 'Personalized Choice',
-              desc: 'Your visual goals and eye health dictate the best lens. Our surgeons provide expert guidance for your unique case.',
+              title: 'Verified by 3D Biometry',
+              desc: 'Dr. Marano and Dr. Raouf map your cornea and macula first—recommending an upgrade only when your eyes will thrive.',
               icon: 'SparklesIcon',
             },
           ].map((item, i) => (
@@ -1490,16 +1490,15 @@ export default function LensVisionComparisonSection() {
           <div className="space-y-4 max-w-full w-full">
             <h4 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-foreground text-center">
               Included Astigmatism Correction:{' '}
-              <span className="text-primary font-bold">Custom Toric Lens Technology</span> at{' '}
-              <span className="text-primary font-bold">No Extra Upgrade Fee</span>
+              <span className="text-primary font-bold">Custom Toric Optics</span> at{' '}
+              <span className="text-primary font-bold">$0 Extra Upgrade Fee</span>
             </h4>
             <p className="text-base sm:text-lg text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
-              Because over 60% of cataract patients have corneal astigmatism, clear vision
-              shouldn&apos;t come with surprise add-on charges. While most practices bill extra for
-              astigmatism-correcting optics, Marano Eye Care includes custom Toric lens technology
-              with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ IOL at no additional
-              upgrade fee. (For patients selecting a single-focus lens, Toric monofocal optics carry
-              a separate fee over standard Medicare-covered monofocals.)
+              Over 60% of cataract patients have corneal astigmatism—yet most practices bill extra
+              per eye to correct it. Marano Eye Care includes custom Toric lens technology with
+              every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ IOL at no additional
+              upgrade fee. (Single-focus Toric monofocals carry a separate fee above standard
+              Medicare coverage.)
             </p>
           </div>
         </div>

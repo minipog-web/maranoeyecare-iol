@@ -78,13 +78,31 @@ export default function HeroInteractiveCard() {
       }
     };
 
-    const idlePreloadId = window.setTimeout(preloadHeroConsultationForm, 2000);
+    let idlePreloadId: number | undefined;
+    const navWithConnection = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const delayTimerId = window.setTimeout(() => {
+      if (navWithConnection.connection?.saveData) return;
+      const w = window as unknown as {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (w.requestIdleCallback) {
+        idlePreloadId = w.requestIdleCallback(preloadHeroConsultationForm, { timeout: 2000 });
+      } else {
+        preloadHeroConsultationForm();
+      }
+    }, 5500);
 
     window.addEventListener('hashchange', handleHashChange);
     window.addEventListener('select-lens', handleSelectLens);
     window.addEventListener('hero-switch-tab', handleOpenTab);
     return () => {
-      window.clearTimeout(idlePreloadId);
+      window.clearTimeout(delayTimerId);
+      if (idlePreloadId !== undefined) {
+        (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(
+          idlePreloadId
+        );
+      }
       window.removeEventListener('hashchange', handleHashChange);
       window.removeEventListener('select-lens', handleSelectLens);
       window.removeEventListener('hero-switch-tab', handleOpenTab);
@@ -193,7 +211,7 @@ export default function HeroInteractiveCard() {
                 size={15}
                 className={`shrink-0 ${activeTab === 'quiz' ? 'text-primary' : 'text-slate-400'}`}
               />
-              <span>Find My Lens (60s)</span>
+              <span>Match My Lens (60s)</span>
             </button>
 
             <button
@@ -205,6 +223,7 @@ export default function HeroInteractiveCard() {
               tabIndex={activeTab === 'booking' ? 0 : -1}
               onKeyDown={handleTabKeyDown}
               onMouseEnter={preloadHeroConsultationForm}
+              onTouchStart={preloadHeroConsultationForm}
               onFocus={preloadHeroConsultationForm}
               onClick={() => switchTab('booking', 'tab_click')}
               className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13.5px] sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
@@ -218,7 +237,7 @@ export default function HeroInteractiveCard() {
                 size={15}
                 className={`shrink-0 ${activeTab === 'booking' ? 'text-primary' : 'text-slate-400'}`}
               />
-              <span>Book Evaluation</span>
+              <span>Reserve Evaluation</span>
               {matchedLensKey && activeTab !== 'booking' && (
                 <span
                   className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] shrink-0"

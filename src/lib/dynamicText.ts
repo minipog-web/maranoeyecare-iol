@@ -10,15 +10,15 @@ export interface DynamicContent {
 }
 
 export const DEFAULT_CONTENT: DynamicContent = {
-  badgeText: 'MARANO EYE CARE · LIVINGSTON & DENVILLE, NJ',
+  badgeText: 'MARANO EYE CARE · LIVINGSTON, DENVILLE & NEWARK, NJ',
   heroTitleLine1: 'One Surgery. One Decision.',
   heroTitleLine2: 'A Lifetime of Effortless Vision.',
   heroDesc:
-    "Cataract surgery is a once-in-a-lifetime opportunity to restore—and elevate—how you see the world. Using LENSAR ALLY® laser precision and the world's most advanced intraocular lenses, Matthew Marano Jr., MD and Sherief Raouf, MD tailor your vision to the way you actually live.",
+    'Your natural lens is replaced only once. Combining LENSAR ALLY® robotic laser precision with custom-matched optics, Matthew Marano Jr., MD and Sherief Raouf, MD restore crisp, confident vision—built for how you drive, read, and live.',
   bookingHeadline: 'Reclaim Clear Vision',
-  bookingUrgencyTitle: 'Cataracts only progress',
+  bookingUrgencyTitle: 'Cataracts never clear on their own',
   bookingUrgencyText:
-    'and never improve on their own. Waiting makes vision worse and recovery longer.',
+    'Delaying surgery hardens the lens and prolongs recovery. Meet 1-on-1 with your surgeon while laser removal is gentlest.',
 };
 
 interface KeywordMapping {
@@ -30,88 +30,88 @@ const KEYWORD_MAPS: KeywordMapping[] = [
   {
     pattern: /vivity/i,
     content: {
-      badgeText: 'Vivity IOL Specialists • Livingston, Denville & Newark',
+      badgeText: 'Clareon® Vivity® Specialists • Livingston, Denville & Newark',
       heroTitleLine1: 'Clareon Vivity EDOF.',
-      heroTitleLine2: 'Continuous Visual Depth.',
+      heroTitleLine2: 'Seamless Range. Confident Nights.',
       heroDesc:
-        'Reclaim sharp, high-definition vision without the glare and halo profile of traditional multi-focal lenses. The non-diffractive Clareon Vivity IOL offers seamless focus from distance to intermediate ranges.',
-      bookingHeadline: 'Discuss Vivity With Our Surgeons',
-      bookingUrgencyTitle: 'A Single, Permanent Opportunity',
+        'See road signs, car dashboards, and computer screens effortlessly—with monofocal-like night clarity (<2% severe halos in FDA trials) and $0 extra for Toric astigmatism correction.',
+      bookingHeadline: 'Evaluate Clareon Vivity With Our Surgeons',
+      bookingUrgencyTitle: 'Replaced Once in Your Lifetime',
       bookingUrgencyText:
-        'Your lens choice is a once-in-a-lifetime decision. Explore Vivity to minimize dependence on glasses.',
+        'Your cataract lens is permanent. Discover whether non-diffractive Vivity optics fit your corneal anatomy and night-driving routine.',
       preselectedLens: 'vivity',
     },
   },
   {
     pattern: /panoptix/i,
     content: {
-      badgeText: 'PanOptix IOL Specialists • Livingston, Denville & Newark',
-      heroTitleLine1: 'PanOptix Trifocal IOL.',
-      heroTitleLine2: 'Complete Visual Range.',
+      badgeText: 'PanOptix® Pro Specialists • Livingston, Denville & Newark',
+      heroTitleLine1: 'Clareon PanOptix Pro.',
+      heroTitleLine2: 'Leave Reading Glasses Behind.',
       heroDesc:
-        'Imagine reading your phone, working on your computer, and driving safely without glasses. The Clareon PanOptix trifocal lens delivers exceptional clarity across near, intermediate, and far distances.',
-      bookingHeadline: 'Discuss PanOptix With Our Surgeons',
-      bookingUrgencyTitle: 'A Single, Permanent Opportunity',
+        'Read texts, menus, laptops, and highway signs without hunting for readers. Alcon’s 94%-light-utilization trifocal restores crisp clarity across near, screen, and far distances.',
+      bookingHeadline: 'Evaluate PanOptix Pro With Our Surgeons',
+      bookingUrgencyTitle: 'Replaced Once in Your Lifetime',
       bookingUrgencyText:
-        'Restore your natural visual spectrum in a single 10-minute procedure. Compare premium options today.',
+        'Restore full-range focus in one gentle 10-minute laser procedure—with custom Toric astigmatism correction included at $0 extra.',
       preselectedLens: 'panoptix',
     },
   },
   {
     pattern: /puresee/i,
     content: {
-      badgeText: 'PureSee IOL Specialists • Livingston, Denville & Newark',
+      badgeText: 'TECNIS PureSee™ Specialists • Livingston, Denville & Newark',
       heroTitleLine1: 'TECNIS PureSee IOL.',
-      heroTitleLine2: 'Pure Refractive EDOF Depth.',
+      heroTitleLine2: 'Continuous Depth. Pure Contrast.',
       heroDesc:
-        'Experience continuous vision with uncompromised contrast sensitivity. Johnson & Johnson’s next-generation purely refractive EDOF lens delivers seamless clarity from distance to arm’s-length screens and functional near, with monofocal-like night clarity.',
-      bookingHeadline: 'Discuss PureSee With Our Surgeons',
-      bookingUrgencyTitle: 'Pure Refractive EDOF Technology',
+        'Johnson & Johnson’s purely refractive EDOF lens delivers seamless vision from open highways to arm’s-length screens—with monofocal-like night clarity and no FDA contrast loss warning.',
+      bookingHeadline: 'Evaluate TECNIS PureSee With Our Surgeons',
+      bookingUrgencyTitle: 'Zero Diffractive Glare Rings',
       bookingUrgencyText:
-        'Unlike diffractive lenses, PureSee uses proprietary refractive optics to eliminate glare and halos while restoring continuous visual depth.',
+        'PureSee shapes light across a smooth refractive surface—preserving dim-light contrast and minimal glare while reducing daily reliance on glasses.',
       preselectedLens: 'puresee',
     },
   },
   {
     pattern: /astigmatism|toric/i,
     content: {
-      badgeText: 'Astigmatism Specialists • Livingston, Denville & Newark',
-      heroTitleLine1: 'Precision Toric Lenses.',
-      heroTitleLine2: 'Astigmatism-Free Clarity.',
+      badgeText: 'Toric Astigmatism Specialists • Livingston, Denville & Newark',
+      heroTitleLine1: 'Custom Toric Precision.',
+      heroTitleLine2: 'Astigmatism Corrected at $0 Extra.',
       heroDesc:
-        "Don't let astigmatism hold your vision back. We utilize advanced diagnostic technology and customized toric IOLs to correct astigmatism directly during your cataract surgery.",
-      bookingHeadline: 'Schedule Your Astigmatism Consultation',
-      bookingUrgencyTitle: 'Permanent Correction',
+        'Over 60% of cataract patients have corneal astigmatism. While most clinics upcharge for Toric lenses, we include LENSAR ALLY® 3D laser alignment and Toric correction with every premium IOL.',
+      bookingHeadline: 'Schedule Your Astigmatism & Cataract Evaluation',
+      bookingUrgencyTitle: 'Correct Both in One 10-Minute Step',
       bookingUrgencyText:
-        'Cataract surgery is your primary opportunity to permanently eliminate corneal astigmatism and reduce your daily reliance on glasses.',
+        'Cataract replacement is your single window to clear cloudy vision and neutralize corneal astigmatism simultaneously.',
     },
   },
   {
     pattern: /doctor|surgeon|marano|raouf/i,
     content: {
-      badgeText: 'Top Eye Surgeons • Livingston, Denville & Newark',
-      heroTitleLine1: 'Led by Matthew Marano, MD & Sherief Raouf, MD.',
-      heroTitleLine2: '40,000+ Completed Procedures.',
+      badgeText: 'NJ Top Eye Surgeons • Livingston, Denville & Newark',
+      heroTitleLine1: 'Matthew Marano Jr., MD & Sherief Raouf, MD.',
+      heroTitleLine2: '40,000+ Microsurgeries Performed.',
       heroDesc:
-        'Trust your eyes to recognized leaders in cataract and corneal microsurgery. With 40,000+ completed procedures and fellowship training, our team is dedicated to premium lens technology.',
-      bookingHeadline: 'Request a Visit with Our Surgeons',
-      bookingUrgencyTitle: 'Experience Matters',
+        'Your eyes are examined, mapped, and operated on personally by a 15× NJ Monthly Top Doctor or Cornea Fellowship subspecialist—never delegated to fellows or optometrists.',
+      bookingHeadline: 'Reserve Your 1-on-1 Surgeon Evaluation',
+      bookingUrgencyTitle: 'Direct Surgeon Candor',
       bookingUrgencyText:
-        "Schedule with NJ's leading premium IOL surgeons. Consultations are highly personalized and comprehensive.",
+        'We decline paid lens upgrades for ~20% of inquiries whenever a Medicare-covered monofocal lens is safer for your eyes.',
     },
   },
   {
     pattern: /cataract/i,
     content: {
-      badgeText: 'Cataract Surgery Specialists • Livingston, Denville & Newark',
-      heroTitleLine1: 'Modern Cataract Care.',
+      badgeText: 'Laser Cataract Specialists • Livingston, Denville & Newark',
+      heroTitleLine1: '10-Minute Laser Cataract Care.',
       heroTitleLine2: 'Lifetime Visual Freedom.',
       heroDesc:
-        'Cataract surgery is a single, permanent choice to reclaim your active lifestyle. Rather than accepting standard lenses, discover the freedom of advanced premium lenses designed to restore clear, multi-distance vision.',
-      bookingHeadline: 'Schedule Your Cataract Consultation',
-      bookingUrgencyTitle: 'Cataracts only progress',
+        'New glasses cannot clear a clouded natural lens—but one gentle, needle-free replacement cures cataracts permanently while restoring crisp distance, screen, and reading focus.',
+      bookingHeadline: 'Schedule Your Cataract Evaluation',
+      bookingUrgencyTitle: 'Cataracts never clear on their own',
       bookingUrgencyText:
-        'and never improve on their own. Delaying surgery makes procedures more complex and prolongs recovery.',
+        'Treating cataracts before they harden reduces laser energy and speeds recovery to 24–48 hours.',
     },
   },
 ];

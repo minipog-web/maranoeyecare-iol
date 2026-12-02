@@ -22,21 +22,21 @@ export default function LensarAllySection() {
   const patientBenefits = [
     {
       icon: 'HeartIcon',
-      title: 'Gentler on Delicate Ocular Tissues',
-      desc: 'The femtosecond laser pre-softens cataracts before extraction, reducing ultrasound energy by up to 50%. This dramatically minimizes post-operative inflammation and accelerates corneal recovery.',
+      title: 'Gentler on Delicate Tissue',
+      desc: 'Cool femtosecond laser pulses pre-soften the cataract before removal—cutting ultrasound energy by up to 50% for calmer eyes and faster 24–48 hour clarity.',
       metric: 'Up to 50% less energy',
     },
     {
       icon: 'SparklesIcon',
-      title: 'Sub-Micron Robotic Centration',
-      desc: 'While traditional surgery relies on manual handheld blade incisions that can vary by fractions of a millimeter, ALLY creates a 99.8% mathematically circular opening to lock your premium lens into exact focal center.',
-      metric: 'Sub-micron accuracy',
+      title: 'Sub-Micron Lens Centration',
+      desc: 'Handheld blade incisions vary slightly by touch. ALLY sculpts a 99.8% circular opening so your multi-distance lens locks into exact optical center.',
+      metric: '99.8% circular precision',
     },
     {
       icon: 'BuildingOfficeIcon',
-      title: 'Single-Bed Suite Comfort',
-      desc: 'No transferring between rooms or repositioning surgical beds mid-procedure. The entire laser and micro-implantation process takes place in one quiet, accredited suite.',
-      metric: '100% single-suite flow',
+      title: 'Seamless Single-Suite Comfort',
+      desc: 'No transferring between rooms or surgical beds. Imaging, laser softening, and lens placement happen smoothly in one quiet Ridgedale suite in ~10 minutes.',
+      metric: 'Zero room transfers',
     },
   ];
 
@@ -44,20 +44,20 @@ export default function LensarAllySection() {
     {
       icon: 'EyeIcon',
       title: 'Augmented Reality™ 3D Biometry',
-      desc: "Generates a high-definition 3D reconstruction of your eye's unique anterior chamber, giving Dr. Marano and Dr. Raouf real-time anatomical depth guidance during every second of the procedure.",
-      metric: 'High-definition 3D scan',
+      desc: 'Builds a live 3D reconstruction of your anterior chamber, giving Dr. Marano and Dr. Raouf micron-level depth guidance throughout every second of surgery.',
+      metric: 'Live 3D anatomy map',
     },
     {
       icon: 'BoltIcon',
       title: 'Adaptive Cataract Density Profiling',
-      desc: 'Automatically quantifies cataract hardness, allowing the laser to dynamically adapt fragmentation grids for the gentlest, most efficient tissue removal.',
-      metric: 'Adaptive real-time density',
+      desc: 'Quantifies cataract hardness in real time and tailors laser fragmentation patterns automatically for the gentlest possible removal.',
+      metric: 'Real-time density scan',
     },
     {
       icon: 'ScaleIcon',
-      title: 'Digital Astigmatism Axis Guidance',
-      desc: 'Projects digital alignment reticles directly onto the cornea, ensuring toric astigmatism and multi-focal lenses are placed with flawless rotational accuracy.',
-      metric: 'Perfect IOL orientation',
+      title: 'Digital Toric Axis Lock',
+      desc: 'Projects digital alignment guides directly onto your iris—compensating for natural eye rotation when you lie down so astigmatism correction lands on the exact degree.',
+      metric: 'Exact-degree orientation',
     },
   ];
 
@@ -91,11 +91,11 @@ export default function LensarAllySection() {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Traditional cataract surgery relies on handheld blades. LENSAR ALLY® replaces manual
-            incisions with 3D Augmented Reality imaging and sub-micron femtosecond laser precision.{' '}
-            <strong>
-              Dr. Marano and Dr. Raouf use the LENSAR ALLY® system on every premium lens procedure
-              to lock your optic into exact focal center.
+            Conventional surgery relies on handheld blades. LENSAR ALLY® replaces manual incisions
+            with 3D Augmented Reality mapping and sub-micron femtosecond laser pulses—
+            <strong className="text-foreground">
+              included by Dr. Marano and Dr. Raouf on every premium lens procedure to lock your
+              optic into exact focal center.
             </strong>
           </p>
         </div>

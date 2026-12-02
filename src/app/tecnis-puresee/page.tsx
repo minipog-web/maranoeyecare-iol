@@ -110,55 +110,55 @@ const pureseeSchemas = [
         name: 'What makes TECNIS PureSee different from other EDOF lenses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Unlike older EDOF lenses that relied on diffractive rings or light splitting, TECNIS PureSee is purely refractive. It utilizes continuous surface refraction to harness 100% of incoming light without diffractive scatter and is the first FDA-approved EDOF lens with zero clinical contrast sensitivity loss warning.',
+          text: 'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light—making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning).',
         },
       },
       {
         '@type': 'Question',
-        name: 'How does night driving compare with TECNIS PureSee?',
+        name: 'How does night driving feel with TECNIS PureSee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Because PureSee has zero diffractive rings, its dysphotopsia profile (night glare and halos) is statistically comparable to a standard monofocal lens, enabling confident highway and rainy-night driving.',
+          text: 'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens—giving you crisp confidence against oncoming headlights and rainy highways.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Will I need reading glasses with TECNIS PureSee?',
+        name: 'Will I still need reading glasses with TECNIS PureSee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'TECNIS PureSee delivers sharp 20/20 distance vision, continuous 20/20–20/25 intermediate vision for computers and dashboards, and functional near vision for phones and menus. Lightweight readers may occasionally be used for sustained small print in dim lighting.',
+          text: 'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in dim light.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Is there a Toric option for astigmatism with TECNIS PureSee?',
+        name: 'Does TECNIS PureSee correct astigmatism at no extra Toric fee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. The TECNIS PureSee Toric II lens corrects corneal astigmatism with squared-edge haptics for rotational stability. At Marano Eye Care, Dr. Matthew Marano Jr. and Dr. Sherief Raouf include custom Toric upgrades on all premium lenses at zero extra upgrade fee.',
+          text: 'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact rotational stability—included at $0 extra upgrade fee.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What is the Abbe number and why does Abbe 55 matter?',
+        name: 'What is Abbe 55, and why does it improve contrast?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The Abbe number measures optical dispersion. PureSee is engineered from a proprietary hydrophobic acrylic biomaterial with an Abbe number of 55, minimizing chromatic aberration for sharper edge contrast and color fidelity in daylight and dim evening conditions.',
+          text: 'The Abbe number measures how cleanly a lens focuses colors without rainbow fringing (chromatic aberration). PureSee’s proprietary Abbe 55 biomaterial preserves crisp edge contrast and vivid color fidelity in both bright sunlight and dim restaurants.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What causes cataracts, and will the TECNIS PureSee lens ever need replacement?',
+        name: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Cataracts form when natural crystalline lens proteins clump and yellow with age. Replacing the natural lens with the clear acrylic TECNIS PureSee IOL provides lifetime optical clarity with a permanent prescription that never clouds or degrades.',
+          text: 'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again—locking in stable optical clarity for life.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How fast is recovery after TECNIS PureSee cataract surgery?',
+        name: 'How fast is recovery after TECNIS PureSee laser surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Outpatient laser cataract surgery at Ridgedale Surgery Center takes ~10–15 minutes under zero-needle numbing eye drops. Most patients notice clear vision within 24 to 48 hours and resume light driving and screen work the next day.',
+          text: 'Performed in ~10 minutes under gentle numbing eye drops at Ridgedale Surgery Center (zero needles, zero stitches), most patients drive and return to screens within 24 to 48 hours.',
         },
       },
     ],
@@ -193,8 +193,8 @@ export default async function TecnisPureSeePage() {
             <BookingSection
               preselectedLens="puresee"
               bookingHeadline="Schedule Your TECNIS PureSee™ Consultation"
-              bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
-              bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
+              bookingUrgencyTitle="Replaced Once in Your Lifetime"
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry—with custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

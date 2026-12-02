@@ -171,22 +171,22 @@ const cataractFaqs = [
   {
     question: 'Can a cataract ever grow back after surgery?',
     answer:
-      'No. A cataract cannot grow back because your natural biological lens, where cataract proteins form, has been completely removed. In some patients, the clear membrane (capsular bag) that supports the new lens can develop a mild haze months or years later, called Posterior Capsule Opacification (PCO). This is easily, permanently cleared in under 60 seconds with a quick, painless in-office YAG laser procedure.',
+      'No. Your clouded biological lens is completely removed and replaced with medical-grade acrylic that never degrades or forms a cataract. If the thin supporting membrane develops a mild frost months or years later (Posterior Capsule Opacification), a painless 60-second in-office YAG laser clears it permanently.',
   },
   {
     question: 'At what stage should I have cataract surgery?',
     answer:
-      'In modern ophthalmology, you no longer need to wait for a cataract to become "ripe" or brown. The ideal time for surgery is when cataract haze begins interfering with your daily quality of life, such as night driving glare, difficulty reading in low light, or washed-out colors. Removing the cataract during moderate stages ensures faster laser fragmentation and quicker recovery.',
+      'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, dim reading, or muted colors begin interfering with your daily life—requiring up to 50% less ultrasound energy.',
   },
   {
     question: 'Why don’t updated eyeglasses clear my vision anymore?',
     answer:
-      'Glasses correct refractive errors (nearsightedness, farsightedness, astigmatism) by focusing incoming light onto the lens. However, when the lens itself becomes cloudy or discolored from cataractous proteins, light cannot physically pass through cleanly regardless of how strong your eyeglass prescription is.',
+      'Glasses only focus light in front of your eye. Once proteins inside your natural lens clump and turn amber-yellow, light physically scatters before reaching the retina—no matter how strong your eyeglass prescription is.',
   },
   {
     question: 'Is the cataract surgery procedure painful?',
     answer:
-      'Not at all. The procedure is performed under gentle topical numbing eye drops combined with light twilight sedation. Patients do not feel needles, injections, or surgical discomfort. The entire outpatient procedure typically takes only 10–15 minutes, and patients return home comfortably the same morning.',
+      'Not at all. We use gentle topical numbing eye drops and light twilight relaxation—zero needles, zero injections, and zero stitches. The ~10-minute procedure is comfortable and you head home the same morning.',
   },
 ];
 
@@ -273,10 +273,9 @@ export default function CataractEducationClient() {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-3xl mx-auto font-normal">
-            A cataract is not a growth or film across the eye; it is the biological breakdown and
-            clumping of crystalline proteins deep inside your natural biological lens. Explore the 5
-            optical progression stages below and discover how clear medical acrylic IOLs provide a
-            permanent replacement that never fogs or degrades.
+            A cataract isn&apos;t a film on the surface of your eye—it&apos;s the gradual yellowing
+            and clumping of proteins inside your natural lens. Explore all 5 progression stages in
+            3D below and see why a clear acrylic optic cures cataracts permanently.
           </p>
         </div>
 
@@ -968,7 +967,7 @@ export default function CataractEducationClient() {
               }}
               className="w-full sm:w-auto group inline-flex items-center justify-center pl-6 pr-3 py-3 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-bold hover:bg-accent transition-all hover:scale-[1.02] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
-              <span>Schedule Evaluation</span>
+              <span>Reserve Evaluation</span>
               <div className="ml-3 w-6 h-6 rounded-full bg-black/10 flex items-center justify-center transition-all duration-500 group-hover:translate-x-1 shrink-0">
                 <Icon name="ArrowRightIcon" size={14} className="text-black" />
               </div>

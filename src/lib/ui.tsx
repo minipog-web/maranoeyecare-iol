@@ -3,17 +3,41 @@ import React from 'react';
 // WeakMap to track RAF handles per DOM element to prevent layout thrashing and redundant updates
 const rafMap = new WeakMap<HTMLElement, number>();
 
+let mediaListenersInitialized = false;
+let cachedReducedMotion = false;
+let cachedNoHover = false;
+
+function shouldSkipSpotlight(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return true;
+  }
+
+  if (!mediaListenersInitialized) {
+    mediaListenersInitialized = true;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverQuery = window.matchMedia('(hover: none)');
+    cachedReducedMotion = motionQuery.matches;
+    cachedNoHover = hoverQuery.matches;
+
+    motionQuery.addEventListener?.('change', (ev) => {
+      cachedReducedMotion = ev.matches;
+    });
+    hoverQuery.addEventListener?.('change', (ev) => {
+      cachedNoHover = ev.matches;
+    });
+  }
+
+  return cachedReducedMotion || cachedNoHover;
+}
+
 /**
  * Updates CSS custom properties `--mouse-x` and `--mouse-y` on an element
  * for interactive card spotlight/glow effects, using requestAnimationFrame
  * to eliminate layout thrashing and maintain 60fps interaction.
  */
 export function handleSpotlightMouseMove(e: React.MouseEvent<HTMLElement>) {
-  // Skip expensive calculations if user prefers reduced motion
-  if (
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  ) {
+  // Skip expensive calculations if user prefers reduced motion or device lacks hover
+  if (shouldSkipSpotlight()) {
     return;
   }
 

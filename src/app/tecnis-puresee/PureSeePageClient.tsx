@@ -81,37 +81,37 @@ const faqs = [
   {
     question: 'What makes TECNIS PureSee different from other EDOF lenses?',
     answer:
-      'Unlike older EDOF lenses that relied on diffractive rings or light splitting, TECNIS PureSee is purely refractive. It utilizes proprietary continuous surface refraction to harness 100% of incoming light without diffractive scatter. It is the first FDA-approved EDOF lens with zero clinical contrast sensitivity loss warning [3].',
+      'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light—making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
   },
   {
-    question: 'How does night driving compare with TECNIS PureSee?',
+    question: 'How does night driving feel with TECNIS PureSee?',
     answer:
-      'Because PureSee has zero diffractive rings, its dysphotopsia profile (night glare and halos) is statistically comparable to a standard monofocal lens. Patients can drive at night on highways and in rainy conditions with excellent confidence and comfort [3].',
+      'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens—giving you crisp confidence against oncoming headlights and rainy highways [3].',
   },
   {
-    question: 'Will I need reading glasses with TECNIS PureSee?',
+    question: 'Will I still need reading glasses with TECNIS PureSee?',
     answer:
-      'TECNIS PureSee delivers sharp 20/20 distance vision and continuous 20/20 to 20/25 intermediate vision for computer monitors, car dashboards, laptops, and tablets. It also provides functional near vision for smartphones and restaurant menus. For sustained reading of small paperback books or fine medicine print in dim lighting, lightweight readers may occasionally be used.',
+      'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in dim light.',
   },
   {
-    question: 'Is there a Toric option for astigmatism with TECNIS PureSee?',
+    question: 'Does TECNIS PureSee correct astigmatism at no extra Toric fee?',
     answer:
-      'Yes. The TECNIS PureSee Toric II lens corrects corneal astigmatism with squared-edge haptics for rotational stability. At Marano Eye Care, Dr. Matthew Marano Jr. and Dr. Sherief Raouf provide custom Toric upgrades on all premium lenses with zero extra upgrade fees.',
+      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact rotational stability—included at $0 extra upgrade fee.',
   },
   {
-    question: 'What is the Abbe number and why does Abbe 55 matter?',
+    question: 'What is Abbe 55, and why does it improve contrast?',
     answer:
-      'The Abbe number measures optical dispersion. A higher Abbe number means lower chromatic aberration (less color distortion and sharper edge contrast). PureSee is engineered from Johnson & Johnson’s proprietary biomaterial with an Abbe number of 55, providing superior optical clarity and color fidelity in both bright daylight and dim evening conditions [3].',
+      'The Abbe number measures how cleanly a lens focuses colors without rainbow fringing (chromatic aberration). PureSee’s proprietary Abbe 55 biomaterial preserves crisp edge contrast and vivid color fidelity in both bright sunlight and dim restaurants [3].',
   },
   {
-    question: 'What causes cataracts, and will the TECNIS PureSee lens ever need replacement?',
+    question: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
     answer:
-      'A cataract forms in your eye’s natural crystalline lens as proteins break down and turn cloudy, yellow, and eventually brown and opaque. During surgery, our board-certified surgeons remove the cataractous natural lens and implant the clear acrylic TECNIS PureSee IOL. Because high-purity optical acrylic never ages or clouds, the lens provides lifetime optical clarity with a permanent, stable prescription that never changes.',
+      'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again—locking in stable optical clarity for life.',
   },
   {
-    question: 'How fast is recovery after TECNIS PureSee cataract surgery?',
+    question: 'How fast is recovery after TECNIS PureSee laser surgery?',
     answer:
-      'Dr. Matthew Marano Jr. and Dr. Sherief Raouf perform outpatient laser cataract surgery at Ridgedale Surgery Center in approximately 10–15 minutes using gentle zero-needle numbing eye drops. Most patients notice clear vision within 24 to 48 hours and can resume light driving and work the following day.',
+      'Performed in ~10 minutes under gentle numbing eye drops at Ridgedale Surgery Center (zero needles, zero stitches), most patients drive and return to screens within 24 to 48 hours.',
   },
 ];
 
@@ -236,11 +236,10 @@ export default function PureSeePageClient() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
-                Johnson &amp; Johnson’s next-generation purely refractive extended depth of focus
-                (EDOF) lens, engineered for uncompromised contrast sensitivity with no FDA contrast
-                loss warning. PureSee shapes light across a smooth, continuous surface—delivering
-                effortless clarity from open highways to computer screens and everyday near tasks
-                without diffractive glare rings.
+                Johnson &amp; Johnson&apos;s next-generation purely refractive EDOF lens—engineered
+                for Uncompromised Contrast Sensitivity (no FDA contrast loss warning). PureSee
+                shapes light across a smooth, ring-free surface for seamless highway, dashboard, and
+                everyday phone clarity with monofocal-like night vision.
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
@@ -1005,8 +1004,8 @@ export default function PureSeePageClient() {
                       <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] mt-2 shrink-0" />
                       <span>
                         <strong className="text-white font-medium">Frequent Night Driver:</strong>{' '}
-                        You drive frequently after dusk and demand zero diffractive glare rings or
-                        halos around headlights.
+                        You drive regularly after dusk and want zero diffractive rings with
+                        monofocal-like headlight clarity.
                       </span>
                     </li>
                     <li className="flex items-start gap-3">

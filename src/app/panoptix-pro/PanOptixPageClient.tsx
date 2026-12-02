@@ -80,37 +80,37 @@ const faqs = [
   {
     question: 'What makes Clareon PanOptix Pro unique among trifocal lenses?',
     answer:
-      'Unlike older European trifocals set for a far 32-inch (80 cm) reach—forcing patients to lean back from laptop screens—Clareon PanOptix Pro is tuned for natural arm’s-length screen distance (24 inches / 60 cm). That puts laptops, tablets, and car dashboards effortlessly in focus, paired with a dedicated natural reading point (16 inches / 40 cm) and crisp 20/20 distance vision [1].',
+      'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance [1, 5].',
   },
   {
-    question: 'Will I be able to read books and smartphones without glasses?',
+    question: 'Will I be able to read books, menus, and phones without glasses?',
     answer:
-      'Yes. Clareon PanOptix Pro offers the highest rate of near reading independence among FDA-approved lenses. Over 85–90% of patients achieve complete freedom from glasses for reading books, smartphones, text messages, restaurant menus, and food labels (peer-reviewed clinical registry data comes primarily from the original PanOptix platform while Pro-specific studies mature) [1].',
+      'Yes. PanOptix Pro delivers the highest reading independence among FDA-approved IOLs—over 91% of patients in global meta-analyses achieved complete freedom from glasses across books, menus, labels, and phones (registry data primarily reflects the original PanOptix platform while Pro studies mature) [1].',
   },
   {
-    question: 'What is neuroadaptation and how long does it take?',
+    question: 'What is neuroadaptation, and how quickly do night halos fade?',
     answer:
-      'Because the ENLIGHTEN® NXT optical design splits incoming light across near, intermediate, and distance focal planes simultaneously, your brain’s visual cortex must learn to select the sharp image while filtering out minor background focal rings. This natural process is called neuroadaptation. Most patients adapt within 2 to 8 weeks, during which subtle night halos around headlights become soft and imperceptible.',
+      'Because trifocal optics present near, screen, and distance focus simultaneously, your visual cortex takes 2 to 8 weeks to tune out subtle background rings around headlights. Most patients find night halos mild and effortlessly filtered within weeks.',
   },
   {
-    question: 'Is there a Toric option for PanOptix Pro to correct astigmatism?',
+    question: 'Does PanOptix Pro correct astigmatism without an extra Toric fee?',
     answer:
-      'Yes. The Clareon PanOptix Toric IOL corrects pre-existing corneal astigmatism at the exact same moment your cataract is removed. Dr. Matthew Marano Jr. and Dr. Sherief Raouf use the 3D high-resolution LENSAR ALLY® laser system to align the Toric axis with sub-micron accuracy. At Marano Eye Care, Toric astigmatism correction is included on all premium lenses at no extra upgrade charge.',
+      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL using LENSAR ALLY® 3D laser iris registration—and include custom Toric correction at $0 extra upgrade fee.',
   },
   {
-    question: 'How does Clareon PanOptix Pro compare to Clareon Vivity?',
+    question: 'How do I choose between PanOptix Pro and Clareon Vivity?',
     answer:
-      'PanOptix Pro is a diffractive trifocal lens that delivers maximum near reading freedom (20/20 at natural reading distance, 16 inches / 40 cm) with a brief neuroadaptation period. Clareon Vivity is a non-diffractive extended depth of focus (EDOF) lens that delivers exceptional intermediate computer vision and monofocal-like night driving safety with fewer night halos, but may require lightweight reading glasses for prolonged small book reading.',
+      'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal. Choose Clareon Vivity if you prefer ring-free, monofocal-like night highway clarity and don’t mind occasional readers for tiny print.',
   },
   {
-    question: 'How does cataract surgery work with PanOptix Pro, and is the result permanent?',
+    question: 'Can a cataract return, or will my PanOptix Pro prescription ever shift?',
     answer:
-      'Cataracts form when natural crystalline lens proteins break down, causing the lens to turn cloudy, yellow, and eventually brown and opaque. During surgery, our board-certified eye surgeons remove the cloudy natural lens and replace it with the Clareon PanOptix Pro acrylic IOL. Because high-purity acrylic never clouds or degrades, the custom prescription inside your new lens remains stable for the rest of your life.',
+      'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic—an optical polymer that never yellows, clouds, or shifts power for the rest of your life.',
   },
   {
-    question: 'How fast is the recovery after PanOptix Pro cataract surgery?',
+    question: 'How fast is recovery after PanOptix Pro laser surgery?',
     answer:
-      'Dr. Matthew Marano Jr. and Dr. Sherief Raouf perform outpatient laser cataract surgery at Ridgedale Surgery Center in approximately 10–15 minutes using gentle zero-needle numbing eye drops. Most patients notice dramatic improvements in brightness and color vibrancy within 24 to 48 hours, and can resume light daily activities the very next day.',
+      'Performed in ~10 minutes under gentle numbing drops at Ridgedale Surgery Center (zero needles, zero stitches), most patients see vivid brightness within 24 to 48 hours and resume normal daily routines the next day.',
   },
 ];
 
@@ -235,11 +235,10 @@ export default function PanOptixPageClient() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
-                Engineered for maximum spectacle independence. Launched in the US in May 2025, the
-                Clareon PanOptix Pro uses proprietary ENLIGHTEN® NXT optical design to deliver 94%
-                light utilization and seamless, high-definition clarity from natural reading
-                distance (16 inches / 40 cm) to arm’s-length computer screens (24 inches / 60 cm)
-                and distant horizons.
+                Built for patients ready to leave reading glasses behind. Alcon&apos;s
+                next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization—cutting
+                scatter in half while putting natural reading distance (16 in / 40 cm),
+                arm&apos;s-length screens (24 in / 60 cm), and distant horizons sharply in focus.
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}

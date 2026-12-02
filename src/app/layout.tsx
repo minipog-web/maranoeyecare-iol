@@ -13,7 +13,6 @@ import {
 } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
-import '../styles/tailwind-directives.css';
 import '../styles/index.css';
 
 export const revalidate = 86400;
@@ -22,7 +21,7 @@ const dmSans = DM_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
-  weight: ['300', '400', '500', '700'],
+  adjustFontFallback: true,
   fallback: [
     'system-ui',
     '-apple-system',
@@ -37,7 +36,7 @@ const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
-  weight: ['300', '400', '600', '700'],
+  adjustFontFallback: true,
   fallback: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
 });
 

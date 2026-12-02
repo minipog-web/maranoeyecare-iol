@@ -71,7 +71,7 @@ export default function HeroSection({
                   <span className="min-w-0 break-words sm:whitespace-nowrap text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.15em] text-[#FFF3D6] leading-snug">
                     {office.city === 'Newark'
                       ? 'MARANO EYE CARE · NEWARK & ESSEX COUNTY, NJ'
-                      : 'MARANO EYE CARE · LIVINGSTON & DENVILLE, NJ'}
+                      : 'MARANO EYE CARE · LIVINGSTON, DENVILLE & NEWARK, NJ'}
                   </span>
                 </div>
               </div>
@@ -89,13 +89,12 @@ export default function HeroSection({
             <p className="text-base sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.7] mb-6 font-normal">
               {heroDesc || (
                 <>
-                  Cataract surgery is a once-in-a-lifetime opportunity to restore—and elevate—how
-                  you see the world. Using{' '}
-                  <span className="text-white font-medium">LENSAR ALLY®</span> laser precision and
-                  the world&apos;s most advanced intraocular lenses,{' '}
+                  Your natural lens is replaced only once. Combining{' '}
+                  <span className="text-white font-medium">LENSAR ALLY®</span> robotic laser
+                  precision with custom-matched optics,{' '}
                   <span className="text-white font-medium">Matthew Marano Jr., MD</span> and{' '}
-                  <span className="text-white font-medium">Sherief Raouf, MD</span> tailor your
-                  vision to the way you actually live.
+                  <span className="text-white font-medium">Sherief Raouf, MD</span> restore crisp,
+                  confident vision—built for how you drive, read, and live.
                 </>
               )}
             </p>

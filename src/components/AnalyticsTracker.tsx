@@ -64,6 +64,7 @@ function AnalyticsNavigationObserver() {
     };
 
     const observer = new MutationObserver((mutations) => {
+      if (!window.CallTrk?.swap) return;
       const addedOfficeLink = mutations.some((m) =>
         Array.from(m.addedNodes).some(hasUnswappedOfficeLink)
       );
@@ -158,6 +159,16 @@ function AnalyticsNavigationObserver() {
           },
         });
         return;
+      }
+
+      // Declarative event tracking for Server Component CTA links
+      const trackAction = target.dataset.trackAction;
+      if (trackAction) {
+        trackEvent({
+          action: trackAction,
+          category: target.dataset.trackCategory || 'Engagement',
+          label: target.dataset.trackLabel || target.innerText?.trim() || undefined,
+        });
       }
 
       try {

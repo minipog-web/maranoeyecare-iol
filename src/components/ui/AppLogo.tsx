@@ -11,6 +11,7 @@ interface AppLogoProps {
   width?: number; // Explicit width
   height?: number; // Explicit height
   className?: string; // Additional classes
+  priority?: boolean; // Preload only when rendered above the fold (e.g. Header)
   onClick?: () => void; // Click handler
 }
 
@@ -21,6 +22,7 @@ const AppLogo = memo(function AppLogo({
   width,
   height,
   className = '',
+  priority = false,
   onClick,
 }: AppLogoProps) {
   // Memoize className calculation
@@ -53,8 +55,9 @@ const AppLogo = memo(function AppLogo({
           alt="Marano Eye Care"
           width={width || size}
           height={height || size}
+          sizes="(max-width: 640px) 130px, (max-width: 1280px) 160px, 220px"
           className="flex-shrink-0 object-contain"
-          priority={true}
+          priority={priority}
           unoptimized={src.endsWith('.svg')}
           transparent={true}
         />

@@ -2,24 +2,18 @@
 
 /* ── Dynamic background glow (runtime position via CSS vars) ── */
 .ambientGlow {
-  width: 450px;
-  height: 450px;
+  width: 640px;
+  height: 640px;
   border-radius: 9999px;
-  filter: blur(90px);
   pointer-events: none;
   z-index: 0;
-  transition:
-    left 800ms cubic-bezier(0.16, 1, 0.3, 1),
-    top 800ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
-    background 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1);
   position: absolute;
   left: var(--glow-x, 65%);
   top: var(--glow-y, 50%);
   opacity: var(--glow-opacity, 0.15);
   background: var(--glow-bg);
   transform: translate3d(-50%, -50%, 0);
-  will-change: left, top, background;
 }
 
 /* ── Indicator dot (desktop right header) ── */
@@ -89,70 +83,62 @@
 /* ── Refined ambient halo aura behind each lens card ── */
 .cardAmbientGlow {
   position: absolute;
-  inset: -38px -26px;
+  inset: -44px -30px;
   border-radius: 56px;
   pointer-events: none;
   z-index: 0;
-  filter: blur(48px);
-  opacity: 0.65;
+  opacity: 0.55;
   transition:
     opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
   transform: translate3d(0, 0, 0);
-  will-change: opacity, transform;
 }
 
 .cardAmbientGlow[data-lens='panoptix'] {
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(139, 92, 246, 0.76) 0%,
-    rgba(139, 92, 246, 0.46) 45%,
-    rgba(139, 92, 246, 0.18) 72%,
-    transparent 88%
+    rgba(139, 92, 246, 0.34) 0%,
+    rgba(139, 92, 246, 0.14) 42%,
+    transparent 76%
   );
 }
 
 .cardAmbientGlow[data-lens='vivity'] {
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(197, 160, 89, 0.78) 0%,
-    rgba(197, 160, 89, 0.48) 45%,
-    rgba(197, 160, 89, 0.18) 72%,
-    transparent 88%
+    rgba(197, 160, 89, 0.36) 0%,
+    rgba(197, 160, 89, 0.15) 42%,
+    transparent 76%
   );
 }
 
 .cardAmbientGlow[data-lens='puresee'] {
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(0, 163, 255, 0.76) 0%,
-    rgba(0, 163, 255, 0.44) 45%,
-    rgba(0, 163, 255, 0.18) 72%,
-    transparent 88%
+    rgba(0, 163, 255, 0.34) 0%,
+    rgba(0, 163, 255, 0.14) 42%,
+    transparent 76%
   );
 }
 
 .cardAmbientGlow[data-lens='monofocal'] {
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(148, 163, 184, 0.62) 0%,
-    rgba(100, 116, 139, 0.38) 45%,
-    rgba(100, 116, 139, 0.14) 72%,
-    transparent 88%
+    rgba(148, 163, 184, 0.26) 0%,
+    rgba(100, 116, 139, 0.11) 42%,
+    transparent 76%
   );
 }
 
 /* Elevate and intensify glow on card hover */
 .cardWrapper:hover .cardAmbientGlow {
-  opacity: 0.92;
-  filter: blur(52px);
+  opacity: 0.85;
   transform: translate3d(0, -8px, 0);
 }
 
 /* Accentuate glow when card is actively selected in the simulator */
 .cardAmbientGlowActive {
-  opacity: 0.82;
-  filter: blur(50px);
+  opacity: 0.78;
 }
 
 .specCard {
@@ -165,18 +151,23 @@
 
 /* ── Mouse spotlight glow ── */
 .spotlightGlow {
-  width: 160px;
-  height: 160px;
+  width: 240px;
+  height: 240px;
   position: absolute;
   border-radius: 9999px;
   pointer-events: none;
   opacity: 0;
-  filter: blur(40px);
   z-index: 0;
-  left: var(--mouse-x, 50%);
-  top: var(--mouse-y, 50%);
-  transform: translate(-50%, -50%);
+  left: 0;
+  top: 0;
+  transform: translate3d(calc(var(--mouse-x, 120px) - 50%), calc(var(--mouse-y, 120px) - 50%), 0);
   transition: opacity 500ms;
+}
+
+@media (hover: none) {
+  .spotlightGlow {
+    display: none;
+  }
 }
 
 .spotlightGlow[data-lens='panoptix'] {

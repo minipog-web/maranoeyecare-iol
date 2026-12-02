@@ -110,23 +110,23 @@ const vivitySchemas = [
         name: 'How does Clareon Vivity differ from a standard monofocal lens?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'A standard monofocal lens (covered by standard Medicare) provides sharp vision at only one fixed focal distance, typically far distance, requiring glasses for your computer, dashboard, cell phone, and reading. Clareon Vivity stretches light into an extended continuous corridor, delivering clear distance vision plus sharp intermediate vision (screens, dashboards, cooking) and functional near vision without increasing nighttime glare.',
+          text: 'A standard Medicare-covered monofocal lens focuses at only one fixed distance—leaving dashboards, computers, and phones blurry without glasses. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Why is Clareon Vivity considered the best lens for night driving?',
+        name: 'Why is Clareon Vivity favored by frequent night drivers?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Older multifocal and trifocal lenses use concentric rings (diffractive optics) to split light, which can cause halos around headlights. Clareon Vivity utilizes non-diffractive X-WAVE™ technology that does not split light. In FDA clinical trials, bothersome glare and halo rates were statistically identical to a standard monofocal lens.',
+          text: 'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping—delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
         },
       },
       {
         '@type': 'Question',
-        name: 'Will I need reading glasses after getting the Clareon Vivity IOL?',
+        name: 'Will I still need reading glasses after Clareon Vivity surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Most Clareon Vivity patients achieve independence from glasses for driving, outdoor activities, computer work, cooking, and everyday tasks. Fine near vision (such as small pill bottle labels or paperback print in dim light) may occasionally use lightweight +1.25 to +1.50D readers.',
+          text: 'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in dim light.',
         },
       },
       {
@@ -134,31 +134,31 @@ const vivitySchemas = [
         name: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'PanOptix Pro is a diffractive trifocal lens offering maximum complete spectacle freedom for close reading, with mild temporary nighttime halos during neuroadaptation. Vivity uses non-diffractive wavefront shaping for seamless distance and intermediate vision with monofocal-like night driving clarity.',
+          text: 'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether—trading tiny-print magnification for monofocal-like night driving comfort.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can Vivity correct my astigmatism?',
+        name: 'Can Clareon Vivity correct my corneal astigmatism?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. The Clareon Vivity Toric II IOL corrects corneal astigmatism with exact rotational stability, aligned via 3D LENSAR ALLY® Femtosecond Laser mapping. At Marano Eye Care, custom Toric astigmatism correction is included on all premium lenses at no extra upgrade fee.',
+          text: 'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact-degree alignment—and include custom Toric correction at $0 extra upgrade fee.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Is Clareon Vivity covered by Medicare or private medical insurance?',
+        name: 'What does Medicare cover, and what is out of pocket?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Medicare and commercial insurance plans cover the core cataract surgery, surgeon fees, and anesthesia costs. The advanced optical design of Clareon Vivity and custom laser imaging involve an out-of-pocket upgrade fee eligible for HSA/FSA funds and 24-month 0% APR financing.',
+          text: 'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision—with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How long does the recovery take after Clareon Vivity surgery?',
+        name: 'How fast is recovery after Clareon Vivity laser surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Laser cataract surgery with Clareon Vivity takes approximately 10–15 minutes per eye at Ridgedale Surgery Center in Cedar Knolls using 100% topical numbing eye drops (zero needles or stitches). Most patients return to light driving, reading, and screen use within 24 to 48 hours.',
+          text: 'The gentle, needle-free procedure takes ~10 minutes under numbing eye drops at Ridgedale Surgery Center in Cedar Knolls. Most patients drive, read screens, and return to everyday routines within 24 to 48 hours.',
         },
       },
     ],
@@ -193,8 +193,8 @@ export default async function ClareonVivityPage() {
             <BookingSection
               preselectedLens="vivity"
               bookingHeadline="Schedule Your Clareon® Vivity® Consultation"
-              bookingUrgencyTitle="Precision LENSAR ALLY® Laser Cataract Surgery"
-              bookingUrgencyText="Personalized 3D corneal biometry with Matthew Marano Jr., MD & Sherief Raouf, MD. Because over 60% of cataract patients have astigmatism, every premium IOL includes custom Toric correction at no additional upgrade fee."
+              bookingUrgencyTitle="Replaced Once in Your Lifetime"
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry—with custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

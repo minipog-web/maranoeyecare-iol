@@ -1,9 +1,5 @@
-'use client';
-
 import React from 'react';
 import Icon from '@/components/ui/AppIcon';
-import { trackCandidacyClick } from '@/lib/gtag';
-import { getBottomBookingTargetId, smoothScrollToElement } from '@/lib/ui';
 
 export default function CandidacySection() {
   return (
@@ -30,9 +26,9 @@ export default function CandidacySection() {
             <span className="font-semibold text-gradient-primary">~20% of Inquiries</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed text-base">
-            Premium optics require a healthy cornea and retina. If 3D biometry shows dry eye or
-            retinal changes would limit your clarity, Dr. Marano and Dr. Raouf will advise against
-            an upgrade.
+            Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade
+            won&apos;t outperform a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr.
+            Raouf will tell you—plainly and upfront.
           </p>
         </div>
 
@@ -142,24 +138,20 @@ export default function CandidacySection() {
               <Icon name="InformationCircleIcon" size={18} />
             </div>
             <p className="text-[14.5px] sm:text-xs text-muted-foreground leading-relaxed max-w-2xl">
-              <strong className="text-foreground">Honest Clinical Advice:</strong> A comprehensive
-              diagnostic mapping at our clinic is the only way to verify candidate status. If a
-              premium lens isn&apos;t the safest choice for your unique eye anatomy, Dr. Marano and
-              Dr. Raouf will advise a standard lens or a custom monofocal-plus solution.
+              <strong className="text-foreground">Zero-Sales-Pressure Pledge:</strong> Only 3D
+              corneal and retinal mapping can confirm whether a multi-distance lens suits your
+              anatomy. If a Medicare-covered monofocal is safer for your eyes, we will never
+              recommend an upgrade.
             </p>
           </div>
           <a
             href="#bottom-booking"
-            onClick={(e) => {
-              e.preventDefault();
-              trackCandidacyClick('Candidacy Section CTA');
-              const targetId = getBottomBookingTargetId();
-              smoothScrollToElement(targetId);
-              window.history.pushState(null, '', `#${targetId}`);
-            }}
+            data-track-action="candidacy_click"
+            data-track-category="Engagement"
+            data-track-label="Candidacy Section CTA"
             className="group shrink-0 inline-flex items-center justify-center pl-6 pr-3 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-bold hover:bg-accent transition-all hover:scale-[1.02] active:scale-[0.98] touch-manipulation min-h-[46px] shadow-[0_4px_12px_rgba(197,160,89,0.2)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
-            <span>Schedule Candidacy Exam</span>
+            <span>Check My Candidacy</span>
             <div className="ml-3 w-6 h-7 rounded-full bg-black/10 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 shrink-0">
               <Icon name="ArrowRightIcon" size={14} className="text-current" />
             </div>

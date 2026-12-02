@@ -64,7 +64,8 @@ export default function Header() {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 20);
+          const nextScrolled = window.scrollY > 20;
+          setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
           ticking = false;
         });
         ticking = true;
@@ -211,6 +212,7 @@ export default function Header() {
               src="/assets/images/marano_logo.png"
               width={200}
               height={50}
+              priority
               className="w-[112px] xs:w-[130px] sm:w-[150px] lg:w-[160px] xl:w-[195px] 2xl:w-[220px] h-auto shrink-0"
             />
           </Link>
@@ -334,7 +336,7 @@ export default function Header() {
             onClick={(e) => handleBookingClick(e, 'desktop')}
             className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs sm:text-sm font-bold px-4 py-2.5 xl:px-6 xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0"
           >
-            Book Evaluation
+            Reserve Evaluation
           </Link>
         </div>
 
@@ -463,7 +465,7 @@ export default function Header() {
                   setMenuOpen(false);
                 }}
               >
-                <span>Book 1-on-1 Consultation</span>
+                <span>Reserve 1-on-1 Consultation</span>
                 <Icon name="ArrowRightIcon" size={15} className="text-black shrink-0" />
               </Link>
             </div>

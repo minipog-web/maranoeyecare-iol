@@ -115,7 +115,8 @@ export default function StickyCTABar({
             }
           });
           isAtBookingOrFooter = intersectingElements.size > 0;
-          setVisible(window.scrollY > 400 && !isAtBookingOrFooter);
+          const nextVisible = window.scrollY > 400 && !isAtBookingOrFooter;
+          setVisible((prev) => (prev === nextVisible ? prev : nextVisible));
         },
         { rootMargin: '100px 0px 0px 0px' }
       );
@@ -138,7 +139,8 @@ export default function StickyCTABar({
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setVisible(window.scrollY > 400 && !isAtBookingOrFooter);
+          const nextVisible = window.scrollY > 400 && !isAtBookingOrFooter;
+          setVisible((prev) => (prev === nextVisible ? prev : nextVisible));
           ticking = false;
         });
         ticking = true;
@@ -250,7 +252,7 @@ export default function StickyCTABar({
               onClick={handleBookClick}
               className="flex-[1.35] flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2.5 bg-primary text-[#000000] rounded-full text-[13.5px] xs:text-[15px] font-extrabold text-center leading-tight hover:bg-accent transition-all active:scale-[0.98] touch-manipulation min-h-[48px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <span>Book Consult</span>
+              <span>Reserve Consult</span>
               <Icon
                 name="ArrowRightIcon"
                 size={14}
@@ -296,7 +298,7 @@ export default function StickyCTABar({
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
             <div className="min-w-0">
               <p className="text-sm font-bold text-white truncate">
-                One-Time Cataract Lens Window ·{' '}
+                Replaced Once in Your Lifetime ·{' '}
                 <span className="text-primary">$0 Toric Astigmatism Upgrade</span>
               </p>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300 truncate tabular-nums">
@@ -344,7 +346,7 @@ export default function StickyCTABar({
               onClick={handleBookClick}
               className="btn-premium-chic inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-bold hover:bg-accent transition-all whitespace-nowrap min-h-[44px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <span>Book Consultation</span>
+              <span>Reserve Consultation</span>
               <Icon
                 name="ArrowRightIcon"
                 size={15}

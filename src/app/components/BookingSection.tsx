@@ -79,20 +79,20 @@ const whatHappensNext = [
   {
     step: '1',
     icon: 'ClipboardDocumentCheckIcon',
-    title: 'Submit Your Request',
-    desc: 'Takes 30 seconds · Zero obligation · No email or credit card needed.',
+    title: '30-Second Request',
+    desc: 'Name, phone, and preferred NJ office. No email or medical records required.',
   },
   {
     step: '2',
     icon: 'PhoneIcon',
-    title: 'Quick 5-Min Phone Callback',
-    desc: 'Our friendly patient care coordinator calls you back the same business day to confirm your time.',
+    title: 'Same-Day Coordinator Call',
+    desc: 'Our NJ coordinator calls to lock in a convenient time and verify your Medicare or insurance benefits.',
   },
   {
     step: '3',
     icon: 'ChatBubbleLeftRightIcon',
-    title: 'Surgeon Evaluation',
-    desc: 'Comprehensive 1-on-1 optical scan with Dr. Marano or Dr. Raouf. Zero obligation.',
+    title: '1-on-1 Surgeon Biometry',
+    desc: 'Dr. Marano or Dr. Raouf maps your cornea in 3D and gives candid, zero-pressure guidance.',
   },
 ];
 
@@ -454,9 +454,11 @@ export default function BookingSection({
                   </>
                 ) : (
                   <>
-                    <strong className="text-primary font-semibold">Cataracts only progress</strong>{' '}
-                    and never improve on their own. Complete the 30-second form below or call any of
-                    our 3 NJ offices.
+                    <strong className="text-primary font-semibold">
+                      Cataracts never clear on their own:
+                    </strong>{' '}
+                    Delaying surgery hardens the lens and prolongs recovery. Reserve in 30 seconds
+                    below or call any of our 3 NJ offices.
                   </>
                 )}
               </p>
@@ -469,7 +471,7 @@ export default function BookingSection({
           <div className="order-2 lg:order-1 lg:sticky lg:top-28">
             <div className="hidden lg:block">
               <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-3">
-                {`IOL Consultation`}
+                {`1-on-1 Surgeon Evaluation`}
               </p>
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 sm:mb-6">
                 {bookingHeadline === 'Reclaim Clear Vision' || !bookingHeadline ? (
@@ -530,10 +532,10 @@ export default function BookingSection({
                     ) : (
                       <>
                         <strong className="text-primary font-semibold">
-                          Cataracts only progress
+                          Cataracts never clear on their own:
                         </strong>{' '}
-                        and never improve on their own. Waiting makes vision worse and recovery
-                        longer.
+                        Delaying surgery hardens the lens and prolongs recovery. Meet 1-on-1 with
+                        your surgeon while laser removal is gentlest.
                       </>
                     )}
                   </p>
@@ -541,11 +543,9 @@ export default function BookingSection({
               </div>
             </div>
 
-            <p className="text-base sm:text-lg text-white font-medium leading-relaxed mb-3">
-              {`Call any of our 3 New Jersey offices directly to schedule by phone, or complete the form to have our care coordinator contact you.`}
-            </p>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-              {`Whether you call or submit online, our dedicated team is here to answer your questions and find a time that fits your schedule.`}
+            <p className="text-base sm:text-lg text-white font-medium leading-relaxed mb-6">
+              Call Livingston, Denville, or Newark directly—or request a callback in 30 seconds and
+              let our surgical coordinator verify your Medicare or insurance benefits in advance.
             </p>
 
             {/* What happens next */}
@@ -609,11 +609,10 @@ export default function BookingSection({
                     </span>
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-[14.5px] sm:text-xs">
-                    Every surgical evaluation is conducted directly with Dr. Matthew Marano or Dr.
-                    Sherief Raouf. They personally analyze your 3D corneal biometry while planning
-                    your procedure. If an advanced lifestyle lens is not clinically superior for
-                    your eye anatomy, they would be the first to advise you against spending the
-                    extra money.
+                    Every surgical evaluation is conducted personally by Dr. Matthew Marano Jr. or
+                    Dr. Sherief Raouf—never delegated. If an advanced lifestyle lens won&apos;t
+                    meaningfully outperform a Medicare-covered monofocal in your eyes, they will
+                    advise you not to spend a dollar extra.
                   </p>
                 </div>
               </div>
@@ -828,7 +827,7 @@ export default function BookingSection({
                     <h3
                       className={`font-display text-xl sm:text-2xl font-medium text-foreground ${styles.formHeader}`}
                     >
-                      Request Your Cataract Evaluation
+                      Reserve Your 1-on-1 Surgeon Evaluation
                     </h3>
                     <span
                       className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap shrink-0 border ${
@@ -1349,11 +1348,11 @@ export default function BookingSection({
                     {loading ? (
                       <span className="flex items-center gap-2.5 text-sm font-bold">
                         <span className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                        Submitting Request...
+                        Reserving Request...
                       </span>
                     ) : (
                       <>
-                        <span>Request My 1-on-1 Surgeon Evaluation</span>
+                        <span>Reserve My 1-on-1 Surgeon Evaluation</span>
                         <Icon
                           name="ArrowRightIcon"
                           size={18}

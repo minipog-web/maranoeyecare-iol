@@ -5,13 +5,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
+import TrustSection from '@/app/components/TrustSection';
+import CertificationLogos from '@/app/components/CertificationLogos';
+import CandidacySection from '@/app/components/CandidacySection';
+import InsuranceCostSection from '@/app/components/InsuranceCostSection';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 
 export const revalidate = 86400;
 
-// Below-the-fold sections code-split dynamically to minimize initial mobile JS bundle and optimize LCP/FCP
-const TrustSection = dynamic(() => import('@/app/components/TrustSection'));
-const CertificationLogos = dynamic(() => import('@/app/components/CertificationLogos'));
+// Below-the-fold interactive client sections code-split dynamically to minimize initial mobile JS bundle and optimize LCP/FCP
 const TestimonialsSection = dynamic(() => import('@/app/components/TestimonialsSection'));
 const CataractEducationTeaserSection = dynamic(
   () => import('@/app/components/CataractEducationTeaserSection')
@@ -21,8 +23,6 @@ const InteractiveMediaHubSection = dynamic(
 );
 const LensarAllySection = dynamic(() => import('@/app/components/LensarAllySection'));
 const RecoveryTimelineSection = dynamic(() => import('@/app/components/RecoveryTimelineSection'));
-const CandidacySection = dynamic(() => import('@/app/components/CandidacySection'));
-const InsuranceCostSection = dynamic(() => import('@/app/components/InsuranceCostSection'));
 const FAQSection = dynamic(() => import('@/app/components/FAQSection'));
 const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 

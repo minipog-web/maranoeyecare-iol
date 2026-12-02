@@ -168,12 +168,12 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
               Side-by-Side Clinical Matrix
             </p>
             <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">
-              Compare All 4 Lens Architectures at a Glance
+              Every Lens Architecture at a Glance
             </h3>
           </div>
           <p className="text-xs text-slate-300 max-w-sm leading-relaxed">
-            Every premium lens includes LENSAR ALLY® 3D laser precision and Toric astigmatism
-            correction when indicated.
+            Every premium upgrade includes LENSAR ALLY® 3D laser precision and $0 Toric astigmatism
+            correction.
           </p>
         </div>
 

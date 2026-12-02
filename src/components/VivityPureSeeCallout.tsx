@@ -25,9 +25,9 @@ export default function VivityPureSeeCallout() {
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal">
-            Because both are non-diffractive EDOF lenses, their headline acuity and night-glare
-            metrics look nearly identical on paper. During your consultation, Dr. Marano and Dr.
-            Raouf weigh subtle optical and clinical differences tailored to your eyes:
+            On paper, Vivity and PureSee share nearly identical distance, screen, and night-glare
+            scores. In the exam room, Dr. Marano and Dr. Raouf match your corneal anatomy to the
+            distinct strength of each optic:
           </p>
           <div className="grid sm:grid-cols-2 gap-4 pt-1">
             <div className="rounded-2xl bg-white/[0.02] border border-[#00a3ff]/20 p-4 sm:p-5">
@@ -36,7 +36,7 @@ export default function VivityPureSeeCallout() {
               </div>
               <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-normal">
                 {renderFootnoteText(
-                  'Built on an Abbe 55 low-dispersion acrylic material with a posterior continuous refractive design, and is the first FDA-approved EDOF lens without a clinical contrast-sensitivity warning—ideal when maximizing chromatic clarity and dim-light contrast is top priority [3].'
+                  'Crafted from Abbe 55 low-dispersion acrylic, PureSee is the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning)—ideal when dim-light contrast and color crispness come first [3].'
                 )}
               </p>
             </div>
@@ -46,7 +46,7 @@ export default function VivityPureSeeCallout() {
               </div>
               <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-normal">
                 {renderFootnoteText(
-                  'Supported by a 6-year real-world US clinical track record on Alcon’s glistening-free Clareon® platform, offering deeply established surgical predictability and long-term US outcome data [2].'
+                  'Backed by a 6-year real-world US track record on Alcon’s 0.0-glistening Clareon® platform—ideal when proven surgical predictability and forgiving wavefront optics matter most [2].'
                 )}
               </p>
             </div>

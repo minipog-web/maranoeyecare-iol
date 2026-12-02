@@ -82,7 +82,6 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
                   src={s.src}
                   alt={s.alt}
                   fill
-                  priority
                   sizes="52px"
                   className="object-cover object-top"
                 />

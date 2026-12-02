@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {
   AcademicCapIcon,
@@ -13,7 +11,6 @@ import {
   BeakerIcon,
   BoltIcon,
   BookOpenIcon,
-  BriefcaseIcon,
   BuildingOfficeIcon,
   CalendarDaysIcon,
   ChatBubbleBottomCenterTextIcon,
@@ -29,6 +26,7 @@ import {
   ClipboardDocumentListIcon,
   ClockIcon,
   ComputerDesktopIcon,
+  CpuChipIcon,
   CreditCardIcon,
   CursorArrowRaysIcon,
   DevicePhoneMobileIcon,
@@ -63,7 +61,6 @@ import {
   UserCircleIcon,
   UserGroupIcon,
   UserIcon,
-  XCircleIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import {
@@ -96,7 +93,6 @@ const OUTLINE_ICONS: Record<string, IconComponentType> = {
   BeakerIcon,
   BoltIcon,
   BookOpenIcon,
-  BriefcaseIcon,
   BuildingOfficeIcon,
   CalendarDaysIcon,
   ChatBubbleBottomCenterTextIcon,
@@ -112,6 +108,7 @@ const OUTLINE_ICONS: Record<string, IconComponentType> = {
   ClipboardDocumentListIcon,
   ClockIcon,
   ComputerDesktopIcon,
+  CpuChipIcon,
   CreditCardIcon,
   CursorArrowRaysIcon,
   DevicePhoneMobileIcon,
@@ -146,7 +143,6 @@ const OUTLINE_ICONS: Record<string, IconComponentType> = {
   UserCircleIcon,
   UserGroupIcon,
   UserIcon,
-  XCircleIcon,
   XMarkIcon,
 };
 
@@ -168,24 +164,14 @@ const SOLID_ICONS: Record<string, IconComponentType> = {
 
 type IconVariant = 'outline' | 'solid';
 
-interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'onClick'> {
+interface IconProps extends React.SVGProps<SVGSVGElement> {
   name: string;
   variant?: IconVariant;
   size?: number;
   className?: string;
-  onClick?: () => void;
-  disabled?: boolean;
 }
 
-function Icon({
-  name,
-  variant = 'outline',
-  size = 24,
-  className = '',
-  onClick,
-  disabled = false,
-  ...props
-}: IconProps) {
+function Icon({ name, variant = 'outline', size = 24, className = '', ...props }: IconProps) {
   if (name === 'Brain' || name === 'BrainIcon') {
     return (
       <svg
@@ -198,8 +184,7 @@ function Icon({
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`${disabled ? 'opacity-50 cursor-not-allowed' : onClick ? 'cursor-pointer hover:opacity-80' : ''} ${className}`}
-        onClick={disabled ? undefined : onClick}
+        className={className}
         {...props}
       >
         <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
@@ -219,22 +204,13 @@ function Icon({
       <QuestionMarkCircleIcon
         width={size}
         height={size}
-        className={`text-gray-400 ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
-        onClick={disabled ? undefined : onClick}
+        className={`text-gray-400 ${className}`}
         {...props}
       />
     );
   }
 
-  return (
-    <IconComponent
-      width={size}
-      height={size}
-      className={`${disabled ? 'opacity-50 cursor-not-allowed' : onClick ? 'cursor-pointer hover:opacity-80' : ''} ${className}`}
-      onClick={disabled ? undefined : onClick}
-      {...props}
-    />
-  );
+  return <IconComponent width={size} height={size} className={className} {...props} />;
 }
 
 export default Icon;

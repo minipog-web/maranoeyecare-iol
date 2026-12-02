@@ -54,8 +54,8 @@ export default function CertificationLogos() {
               </span>
             </div>
             <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-              Recipient of NJ Top Doc awards for 15 consecutive years, backed by board-certified
-              credentials and recognized clinical excellence.
+              15 consecutive NJ Monthly Top Doctor honors, national Castle Connolly recognition, and
+              board-certified fellowship credentials.
             </p>
           </div>
 

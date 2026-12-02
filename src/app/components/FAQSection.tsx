@@ -30,19 +30,19 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'EyeIcon',
     answer:
-      'For active night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older diffractive multifocals that split light, both preserve monofocal-like night contrast with minimal glare and halos.',
+      'For frequent night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older multifocals that split light across rings, both shape light smoothly—delivering monofocal-like night clarity (<2% severe halos in FDA trials) with minimal glare.',
     takeaway:
-      'Clareon Vivity delivers night glare and halo rates virtually identical to standard monofocal lenses.',
+      'Vivity and PureSee deliver night glare and halo rates comparable to standard monofocal lenses.',
   },
   {
     id: 'cost-upgrade',
-    question: 'Why should I consider paying out-of-pocket for premium lenses?',
+    question: 'Why should I consider investing in a premium lens over the basic option?',
     category: 'Cost & Insurance',
     icon: 'SparklesIcon',
     answer:
-      'The lens you choose permanently replaces your cloudy natural lens. Standard lenses still require reading glasses for phones and computers, whereas premium lenses deliver continuous multi-distance focus—bundled with 3D mapping, LENSAR ALLY® laser precision, and interest-free CareCredit or HSA/FSA options.',
+      'Your natural lens is replaced only once in your life. Standard lenses leave you dependent on glasses for dashboards, computers, and phones (~18,000 reaches a year), whereas advanced IOLs bundle multi-distance clarity, LENSAR ALLY® 3D laser precision, and $0 Toric astigmatism correction.',
     takeaway:
-      'A permanent, once-in-a-lifetime investment in continuous multi-distance vision without reading glasses.',
+      'A one-time lifetime upgrade that ends decades of swapping reading and computer glasses.',
   },
   {
     id: 'regret-exchange',
@@ -50,119 +50,115 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'ArrowPathIcon',
     answer:
-      'Lens exchanges are possible, though exceptionally rare—99% of premium lens patients say they would choose the same lens again. Dr. Marano and Dr. Raouf use 3D corneal topography beforehand and will advise against a premium upgrade if your eye anatomy is not an ideal fit.',
+      'Lens exchanges are possible but extraordinarily rare—99.2% of PanOptix patients in FDA trials said they would choose their lens again. Better still, Dr. Marano and Dr. Raouf map your cornea and macula beforehand and decline upgrades for ~20% of inquiries whenever a standard lens is safer.',
     takeaway:
-      '99% of patients would choose a premium lens again; candidacy is verified through 3D topography beforehand.',
+      '99%+ patient satisfaction, protected upfront by 3D topography and our 20% Surgeon Candor Pledge.',
   },
   {
     id: 'insurance-coverage',
-    question: 'My insurance covers the basic lens. Why should I pay more?',
+    question: 'What does Medicare cover, and what is out of pocket?',
     category: 'Cost & Insurance',
     icon: 'ShieldCheckIcon',
     answer:
-      'Medicare and private insurance cover the core surgery and a single-focus monofocal lens (usually set for distance, leaving you needing reading glasses). The out-of-pocket upgrade covers the advanced optics that restore near and intermediate freedom.',
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping—with 0% APR (~$170/mo) and HSA/FSA options.',
     takeaway:
-      'Insurance covers 100% of the medical procedure; the upgrade covers permanent daily reading freedom.',
+      'Medicare covers your medical surgery; you invest only in permanent multi-distance visual freedom.',
   },
   {
     id: 'safety-complications',
-    question: 'Will premium lenses make my surgery more complicated or risky?',
+    question: 'Do premium lenses make cataract surgery riskier or longer?',
     category: 'Procedure & Recovery',
     icon: 'CheckBadgeIcon',
     answer:
-      'No. The surgery is the same gentle, 10-minute outpatient procedure performed with numbing eye drops. The only difference is the optical design of the lens placed inside your eye. Our board-certified surgeons, Dr. Matthew Marano Jr. and Dr. Sherief Raouf, bring over four decades of combined surgical excellence and fellowship-trained precision.',
+      'No. It is the exact same gentle, 10-minute outpatient microsurgery performed under numbing eye drops. Only the optical engineering of the clear acrylic lens placed inside your eye changes.',
     takeaway:
-      'The exact same gentle 10-minute outpatient technique performed by fellowship-trained microsurgeons.',
+      'Same gentle 10-minute topical-drop procedure—zero added surgical time or complexity.',
   },
   {
     id: 'surgeon-care',
-    question: 'Do Dr. Marano and Dr. Raouf perform the surgery themselves?',
+    question: 'Will Dr. Marano or Dr. Raouf personally perform my exam and surgery?',
     category: 'Surgeons & Facilities',
     icon: 'UserGroupIcon',
     answer:
-      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf personally perform every cataract surgery. You will meet directly with your surgeon during your consultation, and they will personally perform your procedure and oversee your post-operative care.',
-    takeaway:
-      '100% direct surgeon care: your surgeon examines your eyes, maps your cornea, and performs your operation.',
+      'Yes, 100%. Unlike high-volume clinics that hand off exams to optometrists or trainees, Dr. Matthew Marano Jr. and Dr. Sherief Raouf personally evaluate your 3D biometry, help you select your lens, and perform your surgery.',
+    takeaway: '100% direct surgeon care from first 3D scan through final recovery—never delegated.',
   },
   {
     id: 'surgery-location',
-    question: 'Where is the cataract surgery performed?',
+    question: 'Where do my consultations and surgery take place?',
     category: 'Surgeons & Facilities',
     icon: 'BuildingOfficeIcon',
     answer:
-      'Our outpatient cataract microsurgeries are performed at the accredited, state-of-the-art Ridgedale Surgery Center in Cedar Knolls, NJ, utilizing the LENSAR ALLY® Femtosecond Laser. All preliminary consultations, 3D corneal biometry measurements, and post-operative follow-up appointments take place at your preferred local Marano Eye Care office in Livingston, Denville, or Newark.',
+      'All consultations, 3D corneal scans, and follow-up visits happen at your preferred office in Livingston, Denville, or Newark. Your 10-minute laser procedure takes place at the accredited Ridgedale Surgery Center in Cedar Knolls, NJ.',
     takeaway:
-      'Surgery at the accredited Ridgedale Surgery Center; consults and post-ops at your local Marano office.',
+      'Laser microsurgery in Cedar Knolls; all consults and follow-ups at your local NJ office.',
   },
   {
     id: 'recovery-timeline',
-    question: 'How long is recovery, and when can I return to my hobbies?',
+    question: 'How fast is recovery, and when can I drive or play golf?',
     category: 'Procedure & Recovery',
     icon: 'ClockIcon',
     answer:
-      "Most patients return to light daily activities within 24 to 48 hours. Distance vision typically clears rapidly first, while fine reading vision naturally lags behind by about two weeks as your brain neuroadapts to the new premium optics. High-performance activities like golf, tennis, and cycling can typically be resumed after 1 to 2 weeks following your surgeon's post-operative evaluation.",
-    takeaway:
-      'Normal daily routines resume in 24–48 hours; sports and hobbies after 1–2 weeks following evaluation.',
+      'Most patients drive, work on screens, and resume light routines within 24 to 48 hours. Distance sharpens immediately, near focus syncs over 1–2 weeks, and golf, tennis, or workouts typically resume after your one-week surgeon check.',
+    takeaway: 'Driving and screens in 24–48 hours; golf and workouts in 1–2 weeks.',
   },
   {
     id: 'pain-anesthesia',
-    question: 'Will I feel any pain during or after surgery?',
+    question: 'Will I feel any pain during or after the procedure?',
     category: 'Procedure & Recovery',
     icon: 'HeartIcon',
     answer:
-      'No. Numbing eye drops are used with no needles, no injections, and no general anesthesia. Most patients describe feeling light pressure for a few minutes, but no pain. You remain awake and comfortable throughout.',
+      'No. We use gentle numbing eye drops and light twilight relaxation—zero needles, zero injections, and zero stitches. Patients feel only brief, mild hydration for a few minutes and head home comfortably the same morning.',
     takeaway:
       'Topical numbing drops only: zero needles, zero stitches, and zero general anesthesia.',
   },
   {
     id: 'hsa-fsa',
-    question: 'Can I use HSA or FSA funds for my premium lens upgrade?',
+    question: 'Can I use HSA, FSA, or 0% APR financing?',
     category: 'Cost & Insurance',
     icon: 'CreditCardIcon',
     answer:
-      'Yes. Both HSA and FSA funds can be used for your premium upgrade. We also offer CareCredit® to break the cost into interest-free monthly payments.',
-    takeaway:
-      '100% eligible for pre-tax HSA and FSA dollars, plus 0% interest 24-month CareCredit financing options.',
+      'Yes. Premium lens upgrades are 100% eligible for pre-tax HSA and FSA dollars (saving 20%–35% immediately), and can be paired with 24-month 0% APR CareCredit® financing starting around ~$170/month.',
+    takeaway: '100% HSA/FSA eligible plus 24-month 0% APR financing (~$5.60/day).',
   },
   {
     id: 'dry-eyes',
-    question: 'What if I have dry eyes or other pre-existing eye conditions?',
+    question: 'What if I have dry eye, prior LASIK, or macular changes?',
     category: 'Procedure & Recovery',
     icon: 'MagnifyingGlassIcon',
     answer:
-      'Conditions like dry eye, macular changes, or a history of LASIK affect which lens is safest and most effective for you. Dr. Marano and Dr. Raouf perform a full biometric evaluation at consultation and will only recommend premium lenses when the clinical data supports an excellent outcome.',
+      'Pre-existing dry eye, macular changes, or prior LASIK strongly influence which optic is safest. Dr. Marano and Dr. Raouf analyze your tear film and retina in 3D first—often favoring ring-free EDOF or standard monofocal lenses when diffractive rings aren’t ideal.',
     takeaway:
-      'We conduct advanced biometric and tear film analysis before recommending any premium technology.',
+      '3D retinal and tear-film screening ensures we only recommend optics your eyes will love.',
   },
   {
     id: 'cataract-science',
-    question: 'How do cataracts form and progress inside the eye?',
+    question: 'Why won’t a stronger eyeglass prescription fix my cataract?',
     category: 'Vision & Lenses',
     icon: 'AcademicCapIcon',
     answer:
-      'A cataract occurs when natural lens proteins clump together, causing cloudiness, glare, and muted colors. Because cataracts are progressive, replacing the cloudy lens is the only definitive cure.',
+      'Eyeglasses only bend light in front of the eye. A cataract forms when proteins inside your natural lens clump and turn yellow—physically blocking light from reaching the retina until that clouded lens is replaced.',
     takeaway:
-      'Cataracts are progressive protein clumping; surgical lens replacement is the only definitive cure.',
+      'New glasses cannot see through a yellowed internal lens; replacement is the only cure.',
   },
   {
     id: 'lens-longevity',
-    question: 'How does cataract surgery work, and will the new lens prescription ever change?',
+    question: 'Can a cataract ever grow back, or will my new lens wear out?',
     category: 'Vision & Lenses',
     icon: 'SparklesIcon',
     answer:
-      'During a gentle 10-minute outpatient procedure with numbing eye drops, Dr. Marano or Dr. Raouf removes your cloudy natural cataractous lens and replaces it with a crystal-clear acrylic intraocular lens (IOL). High-purity medical acrylic does not age, degrade, or develop cataracts again. The lens contains a customized optical prescription engineered to remain permanently stable for the rest of your life.',
+      'Never. Your clouded biological lens is permanently replaced with medical-grade hydrophobic acrylic that never ages, yellows, or develops a cataract again—keeping its optical power stable for life.',
     takeaway:
-      'Medical-grade acrylic never develops cataracts again and maintains a permanently stable optical power.',
+      'Medical-grade acrylic never clouds or wears out—your clarity is built to last a lifetime.',
   },
   {
     id: 'astigmatism-toric',
-    question: 'What if I have astigmatism? Do Toric lenses cost more?',
+    question: 'What if I have astigmatism? Do Toric lenses cost extra?',
     category: 'Vision & Lenses',
     icon: 'AdjustmentsHorizontalIcon',
     answer:
-      'Because over 60% of cataract patients have corneal astigmatism, we include custom Toric lens technology with every premium IOL (Clareon Vivity, PanOptix Pro, and TECNIS PureSee) at no additional upgrade fee. (For patients selecting a single-focus lens, standard monofocal Toric optics carry an added cost over non-toric monofocals.)',
-    takeaway:
-      'Included Astigmatism Correction: custom Toric lens technology is included with every premium IOL at no additional upgrade fee.',
+      'Over 60% of cataract patients have corneal astigmatism. While most practices charge extra per eye for Toric optics, Marano Eye Care includes custom Toric correction at $0 additional upgrade fee with every Vivity, PanOptix Pro, and PureSee lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare monofocals.)',
+    takeaway: 'Custom Toric astigmatism correction is included at $0 extra on every premium IOL.',
   },
 ];
 
@@ -566,10 +562,11 @@ export default function FAQSection() {
             <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-primary/[0.12] via-[#10131e] to-primary/[0.06] border border-primary/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_12px_32px_rgba(0,0,0,0.4)]">
               <div>
                 <p className="text-base font-bold text-foreground">
-                  Ready to see which premium lens fits your eyes?
+                  Still weighing Vivity, PanOptix Pro, or PureSee?
                 </p>
                 <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                  Schedule your evaluation in Livingston, Denville, or Newark—same-day callback.
+                  Meet 1-on-1 with Dr. Marano or Dr. Raouf in Livingston, Denville, or
+                  Newark—same-day callback.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
@@ -583,12 +580,12 @@ export default function FAQSection() {
                     trackEvent({
                       action: 'faq_final_cta_click',
                       category: 'Conversion',
-                      label: 'Request My Evaluation',
+                      label: 'Reserve My Evaluation',
                     });
                   }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-all sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
-                  <span>Request My Evaluation</span>
+                  <span>Reserve My Evaluation</span>
                   <Icon name="ArrowRightIcon" size={14} className="text-black shrink-0" />
                 </a>
                 <a

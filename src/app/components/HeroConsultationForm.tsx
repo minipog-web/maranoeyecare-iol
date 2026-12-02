@@ -356,12 +356,12 @@ export default function HeroConsultationForm({
             <Icon name="CheckCircleIcon" size={32} className="text-primary" />
           </div>
           <h2 className="font-display text-2xl font-semibold text-white mb-2">
-            Evaluation Request Received!
+            Your Evaluation Request Is In
           </h2>
           <p className="text-sm text-slate-200/90 leading-relaxed max-w-sm">
-            Our NJ patient care coordinator will reach out{' '}
+            Our New Jersey surgical coordinator will reach out{' '}
             {officeStatus.isOpen ? 'shortly' : 'first thing next business morning'} to confirm your
-            visit with Dr. Marano or Dr. Raouf.
+            preferred time with Dr. Marano or Dr. Raouf.
           </p>
           <a
             key={officePhone.href}
@@ -372,7 +372,8 @@ export default function HeroConsultationForm({
           >
             <Icon name="PhoneIcon" size={15} />
             <span>
-              Need immediate help? Call <span suppressHydrationWarning>{officePhone.display}</span>
+              Want to pick your time now? Call{' '}
+              <span suppressHydrationWarning>{officePhone.display}</span>
             </span>
           </a>
         </div>
@@ -381,10 +382,10 @@ export default function HeroConsultationForm({
           <div className="flex flex-wrap items-start justify-between gap-2 mb-3.5">
             <div className="min-w-0">
               <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight">
-                Request Your Cataract Evaluation
+                Reserve Your 1-on-1 Surgeon Evaluation
               </h2>
               <p className="text-[13.5px] sm:text-xs text-slate-200 mt-0.5">
-                Meet 1-on-1 with Dr. Marano or Dr. Raouf · Medicare Accepted
+                Direct 3D corneal scan with Dr. Marano or Dr. Raouf · Medicare Accepted
               </p>
             </div>
             <span
@@ -672,7 +673,7 @@ export default function HeroConsultationForm({
               className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
             >
               <span className="text-left">
-                {loading ? 'Submitting Request...' : 'Request My 1-on-1 Surgeon Evaluation'}
+                {loading ? 'Reserving Request...' : 'Reserve My 1-on-1 Surgeon Evaluation'}
               </span>
               {loading ? (
                 <span
@@ -696,8 +697,7 @@ export default function HeroConsultationForm({
             </button>
 
             <p className="text-center text-[11px] text-slate-300/90 font-medium leading-snug pt-0.5">
-              Written Medicare &amp; insurance check included · Zero sales pressure · HIPAA
-              Protected
+              Written Medicare &amp; benefit check included · Zero sales pressure · HIPAA Protected
             </p>
             <div className="text-center pt-0.5">
               <a

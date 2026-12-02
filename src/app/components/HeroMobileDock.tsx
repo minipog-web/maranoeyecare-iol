@@ -24,10 +24,12 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
       <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-stretch xl:items-center gap-3">
         <a
           href="#hero-quiz"
-          onClick={(e) => handleMobileAction(e, 'quiz', 'hero-quiz', 'Find Your Ideal Lens')}
+          onClick={(e) => handleMobileAction(e, 'quiz', 'hero-quiz', 'Match My Ideal Lens')}
           className="btn-premium-primary rounded-full pl-6 pr-2.5 py-2.5 min-h-[52px] flex items-center justify-between gap-3 whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
         >
-          <span className="text-[15px] font-extrabold tracking-tight">Find Your Ideal Lens</span>
+          <span className="text-[15px] font-extrabold tracking-tight">
+            Match My Ideal Lens (60s)
+          </span>
           <span
             className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
             aria-hidden="true"
@@ -38,19 +40,17 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
 
         <a
           href="#booking"
-          onClick={(e) =>
-            handleMobileAction(e, 'booking', 'booking', 'Schedule Your Lens Screening')
-          }
+          onClick={(e) => handleMobileAction(e, 'booking', 'booking', 'Reserve Surgeon Evaluation')}
           className="btn-premium-secondary rounded-full min-h-[52px] px-5 flex items-center justify-center gap-2 text-[15px] sm:text-sm font-bold whitespace-normal text-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="CalendarDaysIcon" size={15} className="text-[#F6E6C4] shrink-0" />
-          <span>Schedule Your Lens Screening</span>
+          <span>Reserve Surgeon Evaluation</span>
         </a>
       </div>
 
       <p className="mt-2.5 text-[14px] sm:text-xs text-slate-200 leading-relaxed max-w-xl">
-        Complimentary 15-minute IOL education &amp; candidacy screening. Comprehensive medical
-        cataract evaluations are billed to insurance.
+        Includes a complimentary 15-minute lens candidacy review. Medical cataract evaluations are
+        billed to Medicare or insurance.
       </p>
 
       <div className="mt-2.5 sm:hidden">

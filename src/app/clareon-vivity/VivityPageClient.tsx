@@ -80,37 +80,37 @@ const faqs = [
   {
     question: 'How does Clareon Vivity differ from a standard monofocal lens?',
     answer:
-      'A standard monofocal lens (the type covered by standard Medicare) provides sharp vision at only one fixed focal distance, typically far distance. With a monofocal lens, you will require glasses for your computer, dashboard, cell phone, and reading. The Clareon Vivity stretches light into an extended continuous corridor, giving you clear distance vision PLUS sharp intermediate vision (screens, dashboards, cooking) and functional near vision without increasing nighttime glare.',
+      'A standard Medicare-covered monofocal lens focuses at only one fixed distance—leaving dashboards, computers, and phones blurry without glasses. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare.',
   },
   {
-    question: 'Why is Clareon Vivity considered the best lens for night driving?',
+    question: 'Why is Clareon Vivity favored by frequent night drivers?',
     answer:
-      'Older multifocal and trifocal lenses use concentric rings (diffractive optics) to create distinct focal points, which inherently cause light scatter, glare, and starburst halos around oncoming headlights. Clareon Vivity utilizes non-diffractive X-WAVE™ technology that does not split light. In FDA clinical trials, the incidence of bothersome glare and halos was statistically identical to a standard monofocal lens.',
+      'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping—delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
   },
   {
-    question: 'Will I need reading glasses after getting the Clareon Vivity IOL?',
+    question: 'Will I still need reading glasses after Clareon Vivity surgery?',
     answer:
-      'Most Clareon Vivity patients achieve complete independence from glasses for driving, outdoor activities, computer work, cooking, and everyday tasks. Because Vivity prioritizes exceptional night vision without glare rings, fine near vision (such as reading small pill bottle labels or fine paperback novel print in dim light) may occasionally require a pair of lightweight +1.25 to +1.50D readers.',
+      'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in dim light.',
   },
   {
     question: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
     answer:
-      'PanOptix Pro is a diffractive trifocal lens with three distinct focal points, offering higher complete spectacle freedom for very close reading, but with a slight possibility of mild nighttime halos around headlights. Vivity uses non-diffractive wavefront shaping, giving you seamless distance and intermediate vision with minimal night glare (<2% severe halos in FDA trials), matching the safety profile of a standard single-focus lens.',
+      'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether—trading tiny-print magnification for monofocal-like night driving comfort.',
   },
   {
-    question: 'Can Vivity correct my astigmatism?',
+    question: 'Can Clareon Vivity correct my corneal astigmatism?',
     answer:
-      'Yes. The Clareon Vivity Toric II IOL corrects corneal astigmatism with exact rotational stability. At Marano Eye Care, our surgeons pair the Vivity Toric II with high-resolution 3D LENSAR ALLY® laser mapping to align your lens with precise degree accuracy.',
+      'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact-degree alignment—and include custom Toric correction at $0 extra upgrade fee.',
   },
   {
-    question: 'Is Clareon Vivity covered by Medicare or private medical insurance?',
+    question: 'What does Medicare cover, and what is out of pocket?',
     answer:
-      'Medicare and commercial insurance plans cover the basic cataract surgery, surgeon fees, and anesthesia costs. The advanced optical design of the Clareon Vivity lens and custom laser imaging involve an out-of-pocket upgrade fee. Our surgical coordinators provide transparent, all-inclusive pricing with zero hidden facility costs during your consultation.',
+      'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision—with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
   },
   {
-    question: 'How long does the recovery take after Clareon Vivity surgery?',
+    question: 'How fast is recovery after Clareon Vivity laser surgery?',
     answer:
-      'Laser cataract surgery with the Clareon Vivity takes approximately 10–15 minutes per eye at Ridgedale Surgery Center in Cedar Knolls. Our surgeons use 100% topical numbing eye drops with no needles, no retrobulbar injections, and no general anesthesia. Most patients return to light driving, reading, and screen use within 24 to 48 hours.',
+      'The gentle, needle-free procedure takes ~10 minutes under numbing eye drops at Ridgedale Surgery Center in Cedar Knolls. Most patients drive, read screens, and return to everyday routines within 24 to 48 hours.',
   },
 ];
 
@@ -243,10 +243,9 @@ export default function VivityPageClient() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
-                Engineered for active lifestyles and night drivers. The Clareon Vivity is the
-                world’s leading non-diffractive extended depth of focus (EDOF) lens, delivering
-                seamless focus from crisp distance to computer screens without diffractive glare
-                rings.
+                Built for active adults and frequent night drivers. America&apos;s #1 implanted EDOF
+                lens shapes incoming light without diffractive rings—delivering effortless clarity
+                from highway signs to dashboards and laptops with minimal night glare.
               </p>
 
               {/* 4 Clinical Benefit Badges (Double-Bezel Micro-Architecture) */}

@@ -254,7 +254,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
           }}
           className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
         >
-          <span className="text-left">Lock In My {result.name} Evaluation</span>
+          <span className="text-left">Reserve My {result.name} Evaluation</span>
           <span
             className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
             aria-hidden="true"
@@ -269,13 +269,13 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
 
         <div className="flex items-center justify-between text-xs pt-0.5">
           <span className="text-slate-300/90">
-            1-on-1 surgeon review · Zero obligation to upgrade
+            1-on-1 surgeon biometry · Zero pressure to upgrade
           </span>
           <Link
             href={result.href}
             className="text-primary hover:underline font-semibold inline-flex items-center gap-1 min-h-[44px] px-2 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           >
-            <span>Lens Details</span>
+            <span>Clinical Guide</span>
             <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
@@ -303,7 +303,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
                   alt={lens.alt}
                   fill
                   priority
-                  sizes="(max-width: 640px) 33vw, 180px"
+                  sizes="(max-width: 640px) 104px, 136px"
                   className="object-cover scale-[1.08] brightness-[1.12] contrast-[1.06]"
                 />
               </div>
@@ -422,7 +422,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
 
       {/* Micro-Reassurance Footer */}
       <p className="text-center text-[13px] sm:text-xs text-slate-200 font-medium leading-snug pt-4">
-        No email required to see your match · Personalized in under 60 seconds
+        Instant match in under 60 seconds · No email or phone required to view
       </p>
     </div>
   );

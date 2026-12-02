@@ -24,14 +24,14 @@ const AppImage = memo(function AppImage({
   fill = false,
   sizes,
   onClick,
-  fallbackSrc = '/assets/images/no_image.png',
+  fallbackSrc,
   loading = 'lazy',
   unoptimized = false,
   transparent = false,
   ...props
 }: AppImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const effectiveSrc = failedSrc === src ? fallbackSrc : src;
+  const effectiveSrc = fallbackSrc && failedSrc === src ? fallbackSrc : src;
 
   const isExternalUrl = useMemo(
     () => typeof effectiveSrc === 'string' && effectiveSrc.startsWith('http'),
@@ -40,7 +40,7 @@ const AppImage = memo(function AppImage({
   const resolvedUnoptimized = unoptimized || isExternalUrl;
 
   const handleError = useCallback(() => {
-    if (failedSrc !== src && src !== fallbackSrc) {
+    if (fallbackSrc && failedSrc !== src && src !== fallbackSrc) {
       setFailedSrc(src);
     }
   }, [failedSrc, src, fallbackSrc]);
