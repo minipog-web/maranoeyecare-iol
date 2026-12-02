@@ -89,6 +89,34 @@ export default function HashScrollHandler() {
       }
     };
 
+    const onFootnoteCapture = (e: MouseEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const footnoteLink = target?.closest?.('a[data-footnote-ref]') as HTMLAnchorElement | null;
+      if (!footnoteLink) return;
+
+      const refNum = footnoteLink.getAttribute('data-footnote-ref');
+      if (!refNum) return;
+
+      const hashId = `footnote-${refNum}`;
+      if (resolveScrollTarget(hashId)) {
+        e.preventDefault();
+        e.stopPropagation();
+        smoothScrollToElement(hashId);
+        window.history.pushState(null, '', `#${hashId}`);
+      }
+    };
+
     const onDocumentClick = (e: MouseEvent) => {
       if (
         e.defaultPrevented ||
@@ -131,12 +159,14 @@ export default function HashScrollHandler() {
 
     window.addEventListener('hashchange', onHashOrPopState);
     window.addEventListener('popstate', onHashOrPopState);
+    document.addEventListener('click', onFootnoteCapture, true);
     document.addEventListener('click', onDocumentClick);
 
     return () => {
       clearTimers();
       window.removeEventListener('hashchange', onHashOrPopState);
       window.removeEventListener('popstate', onHashOrPopState);
+      document.removeEventListener('click', onFootnoteCapture, true);
       document.removeEventListener('click', onDocumentClick);
     };
   }, [pathname]);

@@ -41,10 +41,10 @@ export default function CertificationLogos() {
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/[0.04] to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
+        <div className="flex flex-col items-center text-center gap-5">
           {/* Label Header */}
-          <div className="text-center lg:text-left shrink-0 max-w-sm lg:max-w-xs xl:max-w-sm">
-            <div className="flex items-center justify-center lg:justify-start gap-2 flex-wrap">
+          <div className="text-center max-w-2xl mx-auto">
+            <div className="flex items-center justify-center gap-2 flex-wrap">
               <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
@@ -60,13 +60,11 @@ export default function CertificationLogos() {
           </div>
 
           {/* Badges Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5 xl:gap-3 w-full lg:w-auto shrink-0 justify-center">
-            {AFFILIATIONS.map((item, idx) => (
+          <div className="flex flex-wrap items-center justify-center gap-2.5 xl:gap-3 w-full">
+            {AFFILIATIONS.map((item) => (
               <div
                 key={item.id}
-                className={`relative group text-left rounded-xl px-3 py-2.5 sm:px-3.5 sm:py-2.5 bg-gradient-to-b from-white/[0.05] via-[#0e1322]/90 to-[#0a0d18]/95 border border-white/[0.08] hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_-4px_rgba(197,160,89,0.22),0_2px_8px_rgba(0,0,0,0.5)] ${
-                  idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-                }`}
+                className="relative group text-left rounded-xl px-3 py-2.5 sm:px-3.5 sm:py-2.5 bg-gradient-to-b from-white/[0.05] via-[#0e1322]/90 to-[#0a0d18]/95 border border-white/[0.08] hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_-4px_rgba(197,160,89,0.22),0_2px_8px_rgba(0,0,0,0.5)]"
               >
                 {/* Badge Content */}
                 <div className="relative z-10 flex items-center gap-2.5 sm:gap-3">

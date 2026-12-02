@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
+import { renderFootnoteText } from '@/lib/ui';
 
 interface LensComparisonMatrixProps {
   onSelectLens: (lensKey: string, label: string) => void;
@@ -74,40 +75,40 @@ const ROWS: MatrixRow[] = [
     label: 'Distance Vision',
     sublabel: 'Driving, TV, golf & outdoors',
     values: {
-      vivity: { text: 'Crisp HD Clarity', tone: 'emerald' },
-      panoptix: { text: 'Crisp HD Clarity', tone: 'emerald' },
-      puresee: { text: 'Crisp HD Clarity', tone: 'emerald' },
-      monofocal: { text: 'Crisp Single Focus', tone: 'emerald' },
+      vivity: { text: 'Crisp HD Clarity [2]', tone: 'emerald' },
+      panoptix: { text: 'Crisp HD Clarity [1]', tone: 'emerald' },
+      puresee: { text: 'Crisp HD Clarity [3]', tone: 'emerald' },
+      monofocal: { text: 'Crisp Single Focus [4]', tone: 'emerald' },
     },
   },
   {
     label: 'Computer & Dashboard',
     sublabel: 'Intermediate (2–3 ft)',
     values: {
-      vivity: { text: 'Seamless · Glasses-Free', tone: 'emerald' },
-      panoptix: { text: 'Seamless · Glasses-Free', tone: 'emerald' },
-      puresee: { text: 'Seamless · Glasses-Free', tone: 'emerald' },
-      monofocal: { text: 'Glasses Typically Needed', tone: 'muted' },
+      vivity: { text: 'Seamless · Glasses-Free [2]', tone: 'emerald' },
+      panoptix: { text: 'Seamless · Glasses-Free [1]', tone: 'emerald' },
+      puresee: { text: 'Seamless · Glasses-Free [3]', tone: 'emerald' },
+      monofocal: { text: 'Glasses Typically Needed [4]', tone: 'muted' },
     },
   },
   {
     label: 'Phone, Menus & Books',
     sublabel: 'Close-up reading (14–16 in)',
     values: {
-      vivity: { text: 'Functional (Readers for tiny print)', tone: 'gold' },
-      panoptix: { text: 'Full Near · Zero Readers', tone: 'purple' },
-      puresee: { text: 'Strong Functional Near', tone: 'sky' },
-      monofocal: { text: 'Reading Glasses Required', tone: 'muted' },
+      vivity: { text: 'Functional (Readers for tiny print) [2]', tone: 'gold' },
+      panoptix: { text: 'Full Near · Zero Readers [1]', tone: 'purple' },
+      puresee: { text: 'Strong Functional Near [3]', tone: 'sky' },
+      monofocal: { text: 'Reading Glasses Required [4]', tone: 'muted' },
     },
   },
   {
     label: 'Night Driving & Halos',
     sublabel: 'Headlights & dark highways',
     values: {
-      vivity: { text: 'Monofocal-Like Night Clarity', tone: 'emerald' },
-      panoptix: { text: 'Mild Halos (Neuroadapts)', tone: 'gold' },
-      puresee: { text: 'Zero Rings · Max Contrast', tone: 'sky' },
-      monofocal: { text: 'Minimal Glare', tone: 'emerald' },
+      vivity: { text: 'Monofocal-Like Night Clarity [2]', tone: 'emerald' },
+      panoptix: { text: 'Mild Halos (Neuroadapts) [1]', tone: 'gold' },
+      puresee: { text: 'Zero Rings · Max Contrast [3]', tone: 'sky' },
+      monofocal: { text: 'Minimal Glare [4]', tone: 'emerald' },
     },
   },
   {
@@ -117,7 +118,7 @@ const ROWS: MatrixRow[] = [
       vivity: { text: 'Included ($0 Extra)', tone: 'gold' },
       panoptix: { text: 'Included ($0 Extra)', tone: 'gold' },
       puresee: { text: 'Included ($0 Extra)', tone: 'gold' },
-      monofocal: { text: 'Extra Fee (If Toric)', tone: 'muted' },
+      monofocal: { text: 'Extra Fee (If Toric) [8]', tone: 'muted' },
     },
   },
   {
@@ -127,7 +128,7 @@ const ROWS: MatrixRow[] = [
       vivity: { text: 'Upgrade · 0% APR / HSA', tone: 'gold' },
       panoptix: { text: 'Upgrade · 0% APR / HSA', tone: 'gold' },
       puresee: { text: 'Upgrade · 0% APR / HSA', tone: 'gold' },
-      monofocal: { text: '100% Covered by Medicare*', tone: 'muted' },
+      monofocal: { text: '100% Covered by Medicare* [8]', tone: 'muted' },
     },
   },
 ];
@@ -172,8 +173,9 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
             </h3>
           </div>
           <p className="text-xs text-slate-300 max-w-sm leading-relaxed">
-            Every premium upgrade includes LENSAR ALLY® 3D laser precision and $0 Toric astigmatism
-            correction.
+            {renderFootnoteText(
+              'Every premium upgrade includes LENSAR ALLY® 3D laser precision [7] and $0 Toric astigmatism correction.'
+            )}
           </p>
         </div>
 
@@ -235,7 +237,7 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
                         <span
                           className={`inline-flex items-center px-2.5 py-1 rounded-lg border text-xs font-semibold leading-snug ${getToneClasses(cell.tone)}`}
                         >
-                          {cell.text}
+                          {renderFootnoteText(cell.text)}
                         </span>
                       </td>
                     );
@@ -331,7 +333,7 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
                     <span
                       className={`inline-flex w-fit items-center px-2.5 py-1 rounded-lg border text-[14px] sm:text-xs font-semibold leading-snug ${getToneClasses(cell.tone)}`}
                     >
-                      {cell.text}
+                      {renderFootnoteText(cell.text)}
                     </span>
                   </div>
                 );

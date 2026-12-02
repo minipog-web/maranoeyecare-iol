@@ -44,10 +44,10 @@ const lenses = [
       { label: 'Night Vision Quality', value: 'Mild Halos', score: 72 },
     ],
     highlights: [
-      'Complete freedom from glasses and contacts',
+      'Complete freedom from glasses and contacts [1]',
       '99.2% of patients would choose this lens again [5]',
-      'Full visual spectrum (Near, Intermediate, Distance)',
-      'Designed for reading, driving, and active living',
+      'Full visual spectrum (Near, Intermediate, Distance) [1]',
+      '94% light utilization (50% less scatter vs. original) [5]',
     ],
     bestFor:
       'Patients who want maximum freedom from glasses—for reading, phone screens, and driving.',
@@ -95,9 +95,9 @@ const lenses = [
     ],
     highlights: [
       'Non-diffractive X-WAVE™ Technology [2]',
-      'Freedom from glasses for screens and distance',
+      'Freedom from glasses for screens and distance [2]',
       'Similar night halo profile to a standard lens [2]',
-      'Pristine active-lifestyle vision range',
+      '0.0-glistening Clareon® polymer for lifelong clarity [6]',
     ],
     bestFor:
       'Active patients who use screens heavily and want extended range with the fewest visual disturbances.',
@@ -145,10 +145,10 @@ const lenses = [
       { label: 'Night Vision Quality', value: 'Excellent', score: 98 },
     ],
     highlights: [
-      'Purely refractive optics with zero diffractive rings',
+      'Purely refractive optics with zero diffractive rings [3]',
       'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
-      'Continuous vision to natural reading range (~16 in / 40 cm)',
-      'Monofocal-like night vision & glare safety profile',
+      'Continuous vision to functional reading range (~16 in / 40 cm) [3]',
+      'Monofocal-like night vision & glare safety profile [3]',
     ],
     bestFor:
       'Patients who want continuous arm’s-length and functional near vision with the monofocal-like night clarity and contrast of a standard lens.',
@@ -195,10 +195,10 @@ const lenses = [
       { label: 'Night Vision Quality', value: 'Excellent', score: 98 },
     ],
     highlights: [
-      'Restores basic distance vision only',
-      'Dependent on glasses for screens & reading',
-      'Fully covered by basic insurance',
-      'A permanent choice with fixed visual limitations',
+      'Restores basic single-focus distance vision only [4]',
+      'Dependent on glasses for screens & reading [4]',
+      'Covered by Medicare Part B & medical insurance [8]',
+      'Permanent acrylic lens with fixed single focus [4]',
     ],
     bestFor:
       'Patients comfortable relying on reading glasses for daily tasks who prefer a standard, insurance-covered distance lens.',
@@ -312,43 +312,43 @@ const visualStatusOverlays: Record<
 const visionDescriptions: Record<string, Record<Distance, string>> = {
   monofocal: {
     distance:
-      'Clear distance vision for driving and watching TV. Requires glasses for intermediate and reading ranges.',
+      'Clear distance vision for driving and watching TV. Requires glasses for intermediate and reading ranges [4].',
     intermediate:
-      'Screens and dashboard dials are blurry. Reading glasses or computer-specific lenses are required.',
-    near: 'Fine print, smartphones, and reading materials are highly blurred. Reading glasses are strictly necessary.',
+      'Screens and dashboard dials are blurry. Reading glasses or computer-specific lenses are required [4].',
+    near: 'Fine print, smartphones, and reading materials are highly blurred. Reading glasses are strictly necessary [4].',
   },
   puresee: {
     distance:
-      'Pristine distance clarity. High-contrast driving and outdoor vision with a standard-monofocal safety profile.',
+      'Pristine distance clarity. High-contrast driving and outdoor vision with a standard-monofocal safety profile [3].',
     intermediate:
-      'Clear, continuous intermediate focus. Effortless computer work, dashboard dials, and tablet viewing.',
-    near: 'Functional near vision. Easily check text messages, read car console screens, and view menus at arm’s length.',
+      'Clear, continuous intermediate focus. Effortless computer work, dashboard dials, and tablet viewing [3].',
+    near: 'Functional near vision. Easily check text messages, read car console screens, and view menus at arm’s length [3].',
   },
   vivity: {
     distance:
-      'Superb distance vision for driving, golf, and active outdoor living with minimal glare (<2% severe halos in FDA trials).',
+      'Superb distance vision for driving, golf, and active outdoor living with minimal glare (<2% severe halos in FDA trials) [2].',
     intermediate:
-      'Seamless intermediate vision. Effortless computer work, cooking, and viewing dashboard indicators.',
-    near: 'Functional near vision. Easily check text messages and read menus, but reading glasses may be needed for long reading sessions.',
+      'Seamless intermediate vision. Effortless computer work, cooking, and viewing dashboard indicators [2].',
+    near: 'Functional near vision. Easily check text messages and read menus, though low-power readers may assist prolonged fine-print reading [2].',
   },
   panoptix: {
     distance:
-      'Excellent distance vision. Sharp, clear view for driving, movies, and everyday outdoor activities.',
+      'Excellent distance vision. Sharp, clear 20/20 view for driving, movies, and everyday outdoor activities [1].',
     intermediate:
-      'Exceptional intermediate focus. Perfect for computer screen distances, dashboard dials, and store shelves.',
-    near: 'Full reading independence with crisp focus at natural reading distance (16 inches / 40 cm). Read books, text messages, and menus without reading glasses.',
+      'Exceptional intermediate focus tuned for natural screen reach (24 in / 60 cm), dashboard dials, and store shelves [1].',
+    near: 'Full reading independence with crisp focus at natural reading distance (16 inches / 40 cm). Read books, text messages, and menus without reading glasses [1].',
   },
 };
 
 const nightVisionDescriptions: Record<string, string> = {
   monofocal:
-    'Pristine night driving. Standard single-focus lens with no added glare, halos, or starbursts around headlights.',
+    'Pristine night driving. Standard single-focus lens with no added glare, halos, or starbursts around headlights [4].',
   puresee:
-    'Crisp, monofocal-like night driving. Purely refractive optics preserve natural contrast with zero diffractive rings.',
+    'Crisp, monofocal-like night driving. Purely refractive optics preserve natural contrast with zero diffractive rings [3].',
   vivity:
-    'Very low glare and minimal halos around headlights. Extremely safe and comfortable night driving.',
+    'Very low glare and minimal halos around headlights (<2% severe halos in FDA trials) for confident night driving [2].',
   panoptix:
-    'Mild halos or starburst rings around headlights due to trifocal rings. Most patients easily adapt to this within weeks.',
+    'Mild halos or starburst rings around headlights due to trifocal rings; ENLIGHTEN® NXT cuts scatter by 50% and most patients adapt within weeks [1, 5].',
 };
 
 export default function LensVisionComparisonSection() {
@@ -1008,9 +1008,11 @@ export default function LensVisionComparisonSection() {
                 className="text-sm sm:text-base text-slate-200 leading-relaxed min-h-[3rem] px-2"
                 aria-live="polite"
               >
-                {timeOfDay === 'night'
-                  ? nightVisionDescriptions.monofocal
-                  : visionDescriptions.monofocal[activeDistance]}
+                {renderFootnoteText(
+                  timeOfDay === 'night'
+                    ? nightVisionDescriptions.monofocal
+                    : visionDescriptions.monofocal[activeDistance]
+                )}
               </p>
 
               {/* Right Description */}
@@ -1018,9 +1020,11 @@ export default function LensVisionComparisonSection() {
                 className="text-sm sm:text-base text-white leading-relaxed min-h-[3rem] px-2"
                 aria-live="polite"
               >
-                {timeOfDay === 'night'
-                  ? nightVisionDescriptions[activePremiumLensId]
-                  : visionDescriptions[activePremiumLensId][activeDistance]}
+                {renderFootnoteText(
+                  timeOfDay === 'night'
+                    ? nightVisionDescriptions[activePremiumLensId]
+                    : visionDescriptions[activePremiumLensId][activeDistance]
+                )}
               </p>
             </div>
 
@@ -1174,13 +1178,15 @@ export default function LensVisionComparisonSection() {
                 className="text-sm sm:text-base text-white leading-relaxed min-h-[3rem] px-1"
                 aria-live="polite"
               >
-                {timeOfDay === 'night'
-                  ? isPeekingBaseline || activeMobileLensId === 'monofocal'
-                    ? nightVisionDescriptions.monofocal
-                    : nightVisionDescriptions[activeMobileLensId]
-                  : isPeekingBaseline
-                    ? visionDescriptions.monofocal[activeDistance]
-                    : visionDescriptions[activeMobileLensId][activeDistance]}
+                {renderFootnoteText(
+                  timeOfDay === 'night'
+                    ? isPeekingBaseline || activeMobileLensId === 'monofocal'
+                      ? nightVisionDescriptions.monofocal
+                      : nightVisionDescriptions[activeMobileLensId]
+                    : isPeekingBaseline
+                      ? visionDescriptions.monofocal[activeDistance]
+                      : visionDescriptions[activeMobileLensId][activeDistance]
+                )}
               </p>
             </div>
           </div>
@@ -1212,7 +1218,8 @@ export default function LensVisionComparisonSection() {
                     onMouseEnter={(e) => handleMouseEnter(e, lens.id)}
                     onMouseLeave={handleMouseLeave}
                     onMouseMove={handleMouseMove}
-                    onClick={() => {
+                    onClick={(e) => {
+                      if ((e.target as HTMLElement)?.closest('a')) return;
                       if (
                         typeof window !== 'undefined' &&
                         window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -1445,12 +1452,12 @@ export default function LensVisionComparisonSection() {
           {[
             {
               title: 'One Permanent Window',
-              desc: 'Your clouded lens is replaced only once. Upgrading now ends decades of swapping between computer and reading glasses.',
+              desc: 'Your clouded lens is replaced only once [4]. Upgrading now ends decades of swapping between computer and reading glasses.',
               icon: 'EyeIcon',
             },
             {
               title: 'Engineered for Night Confidence',
-              desc: 'Ring-free EDOF designs (Vivity & PureSee) preserve monofocal-like headlight clarity on dark New Jersey highways.',
+              desc: 'Ring-free EDOF designs (Vivity & PureSee) preserve monofocal-like headlight clarity on dark New Jersey highways [2, 3].',
               icon: 'MoonIcon',
             },
             {
@@ -1475,7 +1482,7 @@ export default function LensVisionComparisonSection() {
                     {item.title}
                   </h4>
                   <p className="text-xs text-muted-foreground leading-relaxed font-light">
-                    {item.desc}
+                    {renderFootnoteText(item.desc)}
                   </p>
                 </div>
               </div>
@@ -1494,11 +1501,9 @@ export default function LensVisionComparisonSection() {
               <span className="text-primary font-bold">$0 Extra Upgrade Fee</span>
             </h4>
             <p className="text-base sm:text-lg text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
-              Over 60% of cataract patients have corneal astigmatism—yet most practices bill extra
-              per eye to correct it. Marano Eye Care includes custom Toric lens technology with
-              every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ IOL at no additional
-              upgrade fee. (Single-focus Toric monofocals carry a separate fee above standard
-              Medicare coverage.)
+              {renderFootnoteText(
+                'Over 60% of cataract patients have corneal astigmatism [7]—yet most practices bill extra per eye to correct it. Marano Eye Care includes custom Toric lens technology with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ IOL at no additional upgrade fee. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
+              )}
             </p>
           </div>
         </div>

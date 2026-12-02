@@ -27,7 +27,7 @@ export default function HeroSection({
     city: null,
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
-    conciergeLabel: 'Surgical Concierge',
+    conciergeLabel: 'Front Desk',
     heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid: false,
   });
@@ -87,7 +87,9 @@ export default function HeroSection({
             </h1>
 
             <p className="text-base sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.7] mb-6 font-normal">
-              {heroDesc || (
+              {heroDesc ? (
+                heroDesc.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
+              ) : (
                 <>
                   Your natural lens is replaced only once. Combining{' '}
                   <span className="text-white font-medium">LENSAR ALLY®</span> robotic laser

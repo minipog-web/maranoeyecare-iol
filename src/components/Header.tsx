@@ -41,7 +41,7 @@ export default function Header() {
     city: null,
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
-    conciergeLabel: 'Surgical Concierge',
+    conciergeLabel: 'Front Desk',
     heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid: false,
   });

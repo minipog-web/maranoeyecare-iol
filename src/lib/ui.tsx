@@ -62,58 +62,80 @@ export function handleSpotlightMouseMove(e: React.MouseEvent<HTMLElement>) {
   rafMap.set(target, rafId);
 }
 
+const FOOTNOTE_PATTERN = /([ \t]*\[\d+(?:,\s*\d+)*\])/;
+const FOOTNOTE_TEST_PATTERN = /\[\d+(?:,\s*\d+)*\]/;
+
 /**
- * Parses and renders text containing footnote references like "[1]", "[2]"
- * into clickable sup links with proper accessibility labels.
+ * Strips inline bracketed citation markers (e.g., " [1]", " [2, 3]") from plain text
+ * for clean JSON-LD structured data and screen-reader/analytics strings.
+ */
+export function stripFootnoteMarkers(text: string): string {
+  return text.replace(/[ \t]*\[\d+(?:,\s*\d+)*\]/g, '');
+}
+
+/**
+ * Parses and renders text containing footnote references like "[1]" or "[1, 5]"
+ * into zero-layout-shift inline citation labels.
+ *
+ * - RSC-safe: emits pure declarative `<a href="#footnote-N" data-footnote-ref="N">`
+ *   without inline JS closures (smooth scroll + highlight handled by `HashScrollHandler`).
+ * - Zero layout shift: `sup.inline-citation` uses `line-height: 0; vertical-align: baseline`
+ *   and absorbs the preceding space into `padding-left` so `[n]` never expands line-box
+ *   height or wraps onto an orphan line.
+ * - Flex-safe: wraps multi-node output in `<span className="inline">` so flex/inline-flex
+ *   containers never split text and citation into separate flex items.
+ * - Pass `{ withoutLink: true }` when rendering inside `<button>` or `<a>`/`<Link>`.
  */
 export function renderFootnoteText(
   text: string,
   options?: { withoutLink?: boolean }
 ): React.ReactNode {
-  const parts = text.split(/(\[\d+(?:,\s*\d+)*\])/);
-  return parts.map((part, idx) => {
-    const match = part.match(/^\[([\d,\s]+)\]$/);
+  if (!FOOTNOTE_TEST_PATTERN.test(text)) {
+    return text;
+  }
+
+  const parts = text.split(FOOTNOTE_PATTERN);
+  const nodes = parts.map((part, idx) => {
+    if (!part) return null;
+    const match = part.match(/^[ \t]*\[([\d,\s]+)\]$/);
     if (match) {
       const nums = match[1].split(',').map((n) => n.trim());
+      const hasLeadingSpace = /^[ \t]+/.test(part) || idx > 0;
+      const supClass = hasLeadingSpace
+        ? 'inline-citation'
+        : 'inline-citation inline-citation-flush';
+
       if (options?.withoutLink) {
         return (
-          <sup
-            key={idx}
-            className="text-[10px] font-bold text-primary inline-block ml-0.5"
-            aria-label={`Citation reference ${match[1]}`}
-          >
-            [{nums.join(', ')}]
+          <sup key={idx} className={supClass} aria-label={`Citation reference ${nums.join(', ')}`}>
+            [{nums.join(',')}]
           </sup>
         );
       }
+
       return (
-        <sup
-          key={idx}
-          className="text-[10.5px] font-bold text-primary inline-flex items-center ml-0.5"
-        >
+        <sup key={idx} className={supClass}>
+          [
           {nums.map((num, i) => (
             <React.Fragment key={num}>
-              {i > 0 && <span className="mr-0.5">,</span>}
+              {i > 0 && ','}
               <a
                 href={`#footnote-${num}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  smoothScrollToElement(`footnote-${num}`);
-                  window.history.pushState(null, '', `#footnote-${num}`);
-                }}
-                className="relative inline-flex items-center justify-center min-w-[24px] min-h-[24px] px-1 -my-1 rounded text-primary hover:underline hover:text-accent font-bold touch-manipulation after:content-[''] after:absolute after:-inset-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                aria-label={`View citation footnote ${num}`}
+                data-footnote-ref={num}
+                aria-label={`View clinical source ${num} in footer`}
               >
-                [{num}]
+                {num}
               </a>
             </React.Fragment>
           ))}
+          ]
         </sup>
       );
     }
     return part;
   });
+
+  return <span className="inline">{nodes}</span>;
 }
 
 /**

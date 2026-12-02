@@ -25,7 +25,7 @@ export default function StickyCTABar({
     city: null,
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
-    conciergeLabel: 'Surgical Concierge',
+    conciergeLabel: 'Front Desk',
     heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid: false,
   });
@@ -298,8 +298,7 @@ export default function StickyCTABar({
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
             <div className="min-w-0">
               <p className="text-sm font-bold text-white truncate">
-                Replaced Once in Your Lifetime ·{' '}
-                <span className="text-primary">$0 Toric Astigmatism Upgrade</span>
+                Replaced Once in Your Lifetime
               </p>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300 truncate tabular-nums">
                 <GoogleGIcon className="w-3 h-3 shrink-0" />

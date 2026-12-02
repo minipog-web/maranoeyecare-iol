@@ -46,7 +46,7 @@ export default function VivityPureSeeCallout() {
               </div>
               <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed font-normal">
                 {renderFootnoteText(
-                  'Backed by a 6-year real-world US track record on Alcon’s 0.0-glistening Clareon® platform—ideal when proven surgical predictability and forgiving wavefront optics matter most [2].'
+                  'Backed by a 6-year real-world US track record [2] on Alcon’s 0.0-glistening Clareon® platform [6]—ideal when proven surgical predictability and forgiving wavefront optics matter most.'
                 )}
               </p>
             </div>

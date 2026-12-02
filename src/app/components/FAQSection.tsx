@@ -5,7 +5,12 @@ import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { getOfficeContext, OfficeContext } from '@/lib/tracking-params';
-import { getBottomBookingTargetId, smoothScrollToElement } from '@/lib/ui';
+import {
+  getBottomBookingTargetId,
+  renderFootnoteText,
+  smoothScrollToElement,
+  stripFootnoteMarkers,
+} from '@/lib/ui';
 
 export type FAQCategory =
   | 'All Questions'
@@ -30,9 +35,9 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'EyeIcon',
     answer:
-      'For frequent night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older multifocals that split light across rings, both shape light smoothly—delivering monofocal-like night clarity (<2% severe halos in FDA trials) with minimal glare.',
+      'For frequent night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older multifocals that split light across rings, both shape light smoothly—delivering monofocal-like night clarity (<2% severe halos in FDA trials) with minimal glare [2, 3].',
     takeaway:
-      'Vivity and PureSee deliver night glare and halo rates comparable to standard monofocal lenses.',
+      'Vivity and PureSee deliver night glare and halo rates comparable to standard monofocal lenses [2, 3].',
   },
   {
     id: 'cost-upgrade',
@@ -40,9 +45,9 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'SparklesIcon',
     answer:
-      'Your natural lens is replaced only once in your life. Standard lenses leave you dependent on glasses for dashboards, computers, and phones (~18,000 reaches a year), whereas advanced IOLs bundle multi-distance clarity, LENSAR ALLY® 3D laser precision, and $0 Toric astigmatism correction.',
+      'Your natural lens is replaced only once in your life [4]. Standard lenses leave you dependent on glasses for dashboards, computers, and phones (~18,000 reaches a year) [4], whereas advanced IOLs bundle multi-distance clarity, LENSAR ALLY® 3D laser precision [7], and $0 Toric astigmatism correction.',
     takeaway:
-      'A one-time lifetime upgrade that ends decades of swapping reading and computer glasses.',
+      'A one-time lifetime upgrade that ends decades of swapping reading and computer glasses [4].',
   },
   {
     id: 'regret-exchange',
@@ -50,9 +55,9 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'ArrowPathIcon',
     answer:
-      'Lens exchanges are possible but extraordinarily rare—99.2% of PanOptix patients in FDA trials said they would choose their lens again. Better still, Dr. Marano and Dr. Raouf map your cornea and macula beforehand and decline upgrades for ~20% of inquiries whenever a standard lens is safer.',
+      'Lens exchanges are possible but extraordinarily rare—99.2% of PanOptix patients in FDA trials said they would choose their lens again [5]. Better still, Dr. Marano and Dr. Raouf map your cornea and macula beforehand and decline upgrades for ~20% of inquiries whenever a standard lens is safer.',
     takeaway:
-      '99%+ patient satisfaction, protected upfront by 3D topography and our 20% Surgeon Candor Pledge.',
+      '99%+ patient satisfaction [5], protected upfront by 3D topography and our 20% Surgeon Candor Pledge.',
   },
   {
     id: 'insurance-coverage',
@@ -60,9 +65,9 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'ShieldCheckIcon',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping—with 0% APR (~$170/mo) and HSA/FSA options.',
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7]—with 0% APR (~$170/mo) and HSA/FSA options.',
     takeaway:
-      'Medicare covers your medical surgery; you invest only in permanent multi-distance visual freedom.',
+      'Medicare covers your medical surgery [8]; you invest only in permanent multi-distance visual freedom.',
   },
   {
     id: 'safety-complications',
@@ -127,7 +132,7 @@ const allFAQs: FAQItem[] = [
     category: 'Procedure & Recovery',
     icon: 'MagnifyingGlassIcon',
     answer:
-      'Pre-existing dry eye, macular changes, or prior LASIK strongly influence which optic is safest. Dr. Marano and Dr. Raouf analyze your tear film and retina in 3D first—often favoring ring-free EDOF or standard monofocal lenses when diffractive rings aren’t ideal.',
+      'Pre-existing dry eye, macular changes, or prior LASIK strongly influence which optic is safest. Dr. Marano and Dr. Raouf analyze your tear film and retina in 3D first—often favoring ring-free EDOF [2, 3] or standard monofocal lenses [4] when diffractive rings aren’t ideal.',
     takeaway:
       '3D retinal and tear-film screening ensures we only recommend optics your eyes will love.',
   },
@@ -137,9 +142,9 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'AcademicCapIcon',
     answer:
-      'Eyeglasses only bend light in front of the eye. A cataract forms when proteins inside your natural lens clump and turn yellow—physically blocking light from reaching the retina until that clouded lens is replaced.',
+      'Eyeglasses only bend light in front of the eye. A cataract forms when proteins inside your natural lens clump and turn yellow—physically blocking light from reaching the retina until that clouded lens is replaced [4].',
     takeaway:
-      'New glasses cannot see through a yellowed internal lens; replacement is the only cure.',
+      'New glasses cannot see through a yellowed internal lens; replacement is the only cure [4].',
   },
   {
     id: 'lens-longevity',
@@ -147,9 +152,9 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'SparklesIcon',
     answer:
-      'Never. Your clouded biological lens is permanently replaced with medical-grade hydrophobic acrylic that never ages, yellows, or develops a cataract again—keeping its optical power stable for life.',
+      'Never. Your clouded biological lens is permanently replaced with medical-grade hydrophobic acrylic that never ages, yellows, or develops a cataract again—keeping its optical power stable for life [4, 6].',
     takeaway:
-      'Medical-grade acrylic never clouds or wears out—your clarity is built to last a lifetime.',
+      'Medical-grade acrylic never clouds or wears out—your clarity is built to last a lifetime [4, 6].',
   },
   {
     id: 'astigmatism-toric',
@@ -157,7 +162,7 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'AdjustmentsHorizontalIcon',
     answer:
-      'Over 60% of cataract patients have corneal astigmatism. While most practices charge extra per eye for Toric optics, Marano Eye Care includes custom Toric correction at $0 additional upgrade fee with every Vivity, PanOptix Pro, and PureSee lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare monofocals.)',
+      'Over 60% of cataract patients have corneal astigmatism [7]. While most practices charge extra per eye for Toric optics, Marano Eye Care includes custom Toric correction at $0 additional upgrade fee with every Vivity, PanOptix Pro, and PureSee lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare monofocals [8].)',
     takeaway: 'Custom Toric astigmatism correction is included at $0 extra on every premium IOL.',
   },
 ];
@@ -281,7 +286,7 @@ function FAQItemCard({
 
             {/* Answer Text */}
             <p className="text-base sm:text-[1.03rem] text-slate-200/95 leading-relaxed font-normal">
-              {item.answer}
+              {renderFootnoteText(item.answer)}
             </p>
 
             {/* Uniform Clinical Takeaway Card */}
@@ -294,7 +299,7 @@ function FAQItemCard({
                   Surgeon Takeaway
                 </p>
                 <p className="text-[15px] sm:text-sm font-medium text-foreground/95 leading-relaxed">
-                  {item.takeaway}
+                  {renderFootnoteText(item.takeaway)}
                 </p>
               </div>
             </div>
@@ -359,7 +364,7 @@ export default function FAQSection() {
       name: faq.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
+        text: stripFootnoteMarkers(faq.answer),
       },
     })),
   };

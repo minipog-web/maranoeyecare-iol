@@ -1,5 +1,6 @@
 import React from 'react';
 import Icon from '@/components/ui/AppIcon';
+import { renderFootnoteText } from '@/lib/ui';
 
 export default function CandidacySection() {
   return (
@@ -98,23 +99,23 @@ export default function CandidacySection() {
               {[
                 {
                   title: 'Severe Dry Eye Disease',
-                  desc: 'Disrupts the tear film and causes glare, especially with diffractive multifocals.',
+                  desc: 'Disrupts the tear film and causes glare, especially with diffractive multifocals [1].',
                 },
                 {
                   title: 'Macular Degeneration / Retinal Scars',
-                  desc: 'Limits contrast sensitivity; a standard monofocal or TECNIS PureSee (no FDA contrast loss warning) is safer.',
+                  desc: 'Limits contrast sensitivity; a standard monofocal [4] or TECNIS PureSee (no FDA contrast loss warning) [3] is safer.',
                 },
                 {
                   title: 'Advanced or Uncontrolled Glaucoma',
-                  desc: 'Optic nerve damage reduces contrast, making diffractive lenses unsuitable.',
+                  desc: 'Optic nerve damage reduces contrast, making diffractive lenses unsuitable [4].',
                 },
                 {
                   title: 'Advanced Diabetic Retinopathy',
-                  desc: 'Standard monofocal lenses give retinal specialists a clearer view for future care.',
+                  desc: 'Standard monofocal lenses give retinal specialists a clearer view for future care [4].',
                 },
                 {
                   title: 'Dense Brown / Hyper-Mature Cataracts',
-                  desc: 'Severe clouding may benefit from femtosecond laser softening first to protect the cornea.',
+                  desc: 'Severe clouding may benefit from femtosecond laser softening first to protect the cornea [7].',
                 },
               ]?.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3">
@@ -122,7 +123,7 @@ export default function CandidacySection() {
                   <div>
                     <h4 className="text-[15.5px] sm:text-sm font-bold text-white">{item.title}</h4>
                     <p className="text-[14.5px] sm:text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                      {item.desc}
+                      {renderFootnoteText(item.desc)}
                     </p>
                   </div>
                 </li>

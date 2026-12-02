@@ -5,7 +5,7 @@ import Icon from '@/components/ui/AppIcon';
 import AppImage from '@/components/ui/AppImage';
 import styles from './LensarAllySection.module.css';
 import { trackEvent } from '@/lib/gtag';
-import { handleSpotlightMouseMove } from '@/lib/ui';
+import { handleSpotlightMouseMove, renderFootnoteText } from '@/lib/ui';
 
 export default function LensarAllySection() {
   const [activeTab, setActiveTab] = useState<'patient' | 'surgeon'>('patient');
@@ -23,13 +23,13 @@ export default function LensarAllySection() {
     {
       icon: 'HeartIcon',
       title: 'Gentler on Delicate Tissue',
-      desc: 'Cool femtosecond laser pulses pre-soften the cataract before removal—cutting ultrasound energy by up to 50% for calmer eyes and faster 24–48 hour clarity.',
+      desc: 'Cool femtosecond laser pulses pre-soften the cataract before removal—cutting ultrasound energy by up to 50% for calmer eyes and faster 24–48 hour clarity [7].',
       metric: 'Up to 50% less energy',
     },
     {
       icon: 'SparklesIcon',
       title: 'Sub-Micron Lens Centration',
-      desc: 'Handheld blade incisions vary slightly by touch. ALLY sculpts a 99.8% circular opening so your multi-distance lens locks into exact optical center.',
+      desc: 'Handheld blade incisions vary slightly by touch. ALLY sculpts a 99.8% circular opening so your multi-distance lens locks into exact optical center [7].',
       metric: '99.8% circular precision',
     },
     {
@@ -44,19 +44,19 @@ export default function LensarAllySection() {
     {
       icon: 'EyeIcon',
       title: 'Augmented Reality™ 3D Biometry',
-      desc: 'Builds a live 3D reconstruction of your anterior chamber, giving Dr. Marano and Dr. Raouf micron-level depth guidance throughout every second of surgery.',
+      desc: 'Builds a live 3D reconstruction of your anterior chamber, giving Dr. Marano and Dr. Raouf micron-level depth guidance throughout every second of surgery [7].',
       metric: 'Live 3D anatomy map',
     },
     {
       icon: 'BoltIcon',
       title: 'Adaptive Cataract Density Profiling',
-      desc: 'Quantifies cataract hardness in real time and tailors laser fragmentation patterns automatically for the gentlest possible removal.',
+      desc: 'Quantifies cataract hardness in real time and tailors laser fragmentation patterns automatically for the gentlest possible removal [7].',
       metric: 'Real-time density scan',
     },
     {
       icon: 'ScaleIcon',
       title: 'Digital Toric Axis Lock',
-      desc: 'Projects digital alignment guides directly onto your iris—compensating for natural eye rotation when you lie down so astigmatism correction lands on the exact degree.',
+      desc: 'Projects digital alignment guides directly onto your iris—compensating for natural eye rotation when you lie down so astigmatism correction lands on the exact degree [7].',
       metric: 'Exact-degree orientation',
     },
   ];
@@ -205,7 +205,7 @@ export default function LensarAllySection() {
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground leading-relaxed">
-                        {benefit.desc}
+                        {renderFootnoteText(benefit.desc)}
                       </p>
                     </div>
                   </div>

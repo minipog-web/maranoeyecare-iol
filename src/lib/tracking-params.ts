@@ -123,7 +123,7 @@ export function getOfficeContext(): OfficeContext {
       city: null,
       phoneDisplay: '(973) 322-0100',
       phoneHref: 'tel:9733220100',
-      conciergeLabel: 'Surgical Concierge',
+      conciergeLabel: 'Front Desk',
       heroLocationText: 'Livingston, Denville & Newark, NJ',
       isPaid: false,
     };
@@ -138,7 +138,7 @@ export function getOfficeContext(): OfficeContext {
       city,
       phoneDisplay: '(973) 625-7970',
       phoneHref: 'tel:9736257970',
-      conciergeLabel: 'Denville Concierge',
+      conciergeLabel: 'Denville Office',
       heroLocationText: 'Denville & Morris County, NJ',
       isPaid,
     };
@@ -149,7 +149,7 @@ export function getOfficeContext(): OfficeContext {
       city,
       phoneDisplay: '(973) 877-5534',
       phoneHref: 'tel:9738775534',
-      conciergeLabel: 'Newark Concierge',
+      conciergeLabel: 'Newark Office',
       heroLocationText: 'Newark & Essex County, NJ',
       isPaid,
     };
@@ -160,7 +160,7 @@ export function getOfficeContext(): OfficeContext {
       city,
       phoneDisplay: '(973) 322-0100',
       phoneHref: 'tel:9733220100',
-      conciergeLabel: 'Livingston Concierge',
+      conciergeLabel: 'Livingston Office',
       heroLocationText: 'Livingston & Short Hills, NJ',
       isPaid,
     };
@@ -170,7 +170,7 @@ export function getOfficeContext(): OfficeContext {
     city: null,
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
-    conciergeLabel: 'Surgical Concierge',
+    conciergeLabel: 'Front Desk',
     heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid,
   };

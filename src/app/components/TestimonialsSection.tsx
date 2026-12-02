@@ -136,7 +136,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Insurance-only coverage trade-off',
     quote:
-      'Many patients default to a Medicare-covered monofocal lens—only to realize afterward that checking a text, reading a dashboard, or glancing at a menu requires glasses every single time. Because your lens is replaced only once, weighing multi-distance options beforehand prevents decades of reader friction.',
+      'Many patients default to a Medicare-covered monofocal lens [8]—only to realize afterward that checking a text, reading a dashboard, or glancing at a menu requires glasses every single time [4]. Because your lens is replaced only once [4], weighing multi-distance options beforehand prevents decades of reader friction.',
     name: 'Harvey S.',
     location: 'Illustrative Comparison • Standard Monofocal',
     surgeon: 'Illustrative Scenario',
@@ -437,7 +437,11 @@ export default function TestimonialsSection({
                             t.isIllustrative ? '' : 'italic'
                           }`}
                         >
-                          {t.isIllustrative ? t?.quote : <>&ldquo;{t?.quote}&rdquo;</>}
+                          {t.isIllustrative ? (
+                            renderFootnoteText(t.quote)
+                          ) : (
+                            <>&ldquo;{t?.quote}&rdquo;</>
+                          )}
                         </p>
 
                         <div className="flex items-center gap-3 sm:gap-4 flex-wrap relative z-10 mt-auto">

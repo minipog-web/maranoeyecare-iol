@@ -8,7 +8,7 @@ import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { Cataract3DPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
-import { smoothScrollToElement } from '@/lib/ui';
+import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const CataractEducation3DViewer = dynamic(
   () => import('@/components/cataract-3d/CataractEducation3DViewer'),
@@ -146,9 +146,9 @@ const progressionStages: ProgressionStage[] = [
     lensState: 'Advanced Premium Intraocular Lens',
     colorGrade: 'Permanent Optical Clarity · Pure Hydrophobic Acrylic',
     description:
-      'During a gentle 10-minute outpatient procedure, your surgeon removes the cloudy, cataractous natural lens and replaces it with a medical-grade clear acrylic intraocular lens (IOL) with a customized prescription engineered to remain stable for life.',
+      'During a gentle 10-minute outpatient procedure, your surgeon removes the cloudy, cataractous natural lens and replaces it with a medical-grade clear acrylic intraocular lens (IOL) with a customized prescription engineered to remain stable for life [4].',
     biologicalMechanism:
-      'High-purity acrylic polymers do not age, degrade, or break down. Unlike your biological lens, an acrylic IOL will never yellow, fog, or develop a cataract again.',
+      'High-purity acrylic polymers do not age, degrade, or break down. Unlike your biological lens, an acrylic IOL will never yellow, fog, or develop a cataract again [4, 6].',
     visualSymptoms: [
       'Immediate restoration of vibrant, true-color brightness',
       'Crisp multi-distance focus (reading, computer, and driving)',
@@ -171,17 +171,17 @@ const cataractFaqs = [
   {
     question: 'Can a cataract ever grow back after surgery?',
     answer:
-      'No. Your clouded biological lens is completely removed and replaced with medical-grade acrylic that never degrades or forms a cataract. If the thin supporting membrane develops a mild frost months or years later (Posterior Capsule Opacification), a painless 60-second in-office YAG laser clears it permanently.',
+      'No. Your clouded biological lens is completely removed and replaced with medical-grade acrylic that never degrades or forms a cataract [4, 6]. If the thin supporting membrane develops a mild frost months or years later (Posterior Capsule Opacification), a painless 60-second in-office YAG laser clears it permanently [4].',
   },
   {
     question: 'At what stage should I have cataract surgery?',
     answer:
-      'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, dim reading, or muted colors begin interfering with your daily life—requiring up to 50% less ultrasound energy.',
+      'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, dim reading, or muted colors begin interfering with your daily life—requiring up to 50% less ultrasound energy [7].',
   },
   {
     question: 'Why don’t updated eyeglasses clear my vision anymore?',
     answer:
-      'Glasses only focus light in front of your eye. Once proteins inside your natural lens clump and turn amber-yellow, light physically scatters before reaching the retina—no matter how strong your eyeglass prescription is.',
+      'Glasses only focus light in front of your eye. Once proteins inside your natural lens clump and turn amber-yellow, light physically scatters before reaching the retina—no matter how strong your eyeglass prescription is [4].',
   },
   {
     question: 'Is the cataract surgery procedure painful?',
@@ -273,9 +273,9 @@ export default function CataractEducationClient() {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-3xl mx-auto font-normal">
-            A cataract isn&apos;t a film on the surface of your eye—it&apos;s the gradual yellowing
-            and clumping of proteins inside your natural lens. Explore all 5 progression stages in
-            3D below and see why a clear acrylic optic cures cataracts permanently.
+            {renderFootnoteText(
+              'A cataract isn’t a film on the surface of your eye—it’s the gradual yellowing and clumping of proteins inside your natural lens [4]. Explore all 5 progression stages in 3D below and see why a clear acrylic optic cures cataracts permanently [4, 6].'
+            )}
           </p>
         </div>
 
@@ -323,7 +323,7 @@ export default function CataractEducationClient() {
                   Lifetime Stability
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                  Acrylic IOL never develops cataracts
+                  {renderFootnoteText('Acrylic IOL never develops cataracts [4, 6]')}
                 </p>
               </div>
             </div>
@@ -339,7 +339,7 @@ export default function CataractEducationClient() {
                   LENSAR ALLY® Laser
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                  Femtosecond 3D corneal alignment
+                  {renderFootnoteText('Femtosecond 3D corneal alignment [7]')}
                 </p>
               </div>
             </div>
@@ -603,7 +603,7 @@ export default function CataractEducationClient() {
                     What Is Happening Inside The Lens
                   </h4>
                   <p className="text-foreground text-sm sm:text-base leading-relaxed">
-                    {activeStage.description}
+                    {renderFootnoteText(activeStage.description)}
                   </p>
                 </div>
 
@@ -613,7 +613,7 @@ export default function CataractEducationClient() {
                     Biological Protein State
                   </h5>
                   <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed">
-                    {activeStage.biologicalMechanism}
+                    {renderFootnoteText(activeStage.biologicalMechanism)}
                   </p>
                 </div>
 
@@ -816,17 +816,17 @@ export default function CataractEducationClient() {
                 The Clear Acrylic IOL Replacement
               </h3>
               <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed mb-6">
-                Engineered from high-purity, medical-grade hydrophobic acrylic polymer. Once
-                positioned inside your natural capsular bag, it becomes a permanent optical
-                component that never fogs, degrades, or yellows.
+                {renderFootnoteText(
+                  'Engineered from high-purity, medical-grade hydrophobic acrylic polymer. Once positioned inside your natural capsular bag, it becomes a permanent optical component that never fogs, degrades, or yellows [4, 6].'
+                )}
               </p>
 
               <ul className="space-y-3.5 text-[15px] sm:text-sm mb-6">
                 {[
-                  'Never breaks down, denatures, or clouds again',
-                  'Prescription remains permanently stable for the rest of your life',
-                  'Restores true color fidelity and vivid contrast brightness',
-                  'Available in advanced multifocal and EDOF designs (PanOptix, Vivity, PureSee)',
+                  'Never breaks down, denatures, or clouds again [4, 6]',
+                  'Prescription remains permanently stable for the rest of your life [4]',
+                  'Restores true color fidelity and vivid contrast brightness [4]',
+                  'Available in advanced multifocal and EDOF designs (PanOptix [1], Vivity [2], PureSee [3])',
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <Icon
@@ -834,7 +834,9 @@ export default function CataractEducationClient() {
                       size={16}
                       className="text-primary mt-0.5 shrink-0 font-bold"
                     />
-                    <span className="text-foreground font-medium leading-snug">{item}</span>
+                    <span className="text-foreground font-medium leading-snug">
+                      {renderFootnoteText(item)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -906,7 +908,7 @@ export default function CataractEducationClient() {
                   >
                     <div className="overflow-hidden">
                       <div className="px-5 sm:px-6 pb-6 pt-3 text-sm sm:text-base text-muted-foreground leading-relaxed border-t border-white/[0.04]">
-                        {faq.answer}
+                        {renderFootnoteText(faq.answer)}
                       </div>
                     </div>
                   </div>

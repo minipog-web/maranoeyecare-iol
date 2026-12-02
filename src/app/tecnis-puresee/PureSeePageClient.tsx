@@ -22,7 +22,7 @@ const comparisonMetrics: ComparisonMetric[] = [
     title: 'Optical Design',
     puresee: 'Proprietary Refractive EDOF Surface Zonal Optics [3]',
     vivity: 'X-WAVE™ Non-Diffractive Wavefront Shaping [2]',
-    panoptix: 'ENLIGHTEN® NXT Diffractive Trifocal (Concentric Rings) [1]',
+    panoptix: 'ENLIGHTEN® NXT Diffractive Trifocal (Concentric Rings) [1, 5]',
   },
   {
     title: 'Light Transmission Efficiency',
@@ -31,7 +31,7 @@ const comparisonMetrics: ComparisonMetric[] = [
     vivity:
       '~100% transmitted light utilization (Non-diffractive wavefront shaping, zero light splitting) [2]',
     panoptix:
-      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [1]',
+      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [5]',
   },
   {
     title: 'FDA Contrast Sensitivity Status',
@@ -53,8 +53,8 @@ const comparisonMetrics: ComparisonMetric[] = [
   },
   {
     title: 'Near Vision (Smartphones, Menus, Books)',
-    puresee: 'Functional Near (~20/32–20/40); readers for small fine print',
-    vivity: 'Functional Near (~20/32–20/40); readers for small fine print',
+    puresee: 'Functional Near (~20/32–20/40); readers for small fine print [3]',
+    vivity: 'Functional Near (~20/32–20/40); readers for small fine print [2]',
     panoptix: 'High Glasses Freedom (20/20) at Natural Reading Distance (16 in / 40 cm) [1]',
   },
   {
@@ -66,8 +66,8 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Material & Chromatic Aberration',
     puresee: 'High Abbe Number (55) patented hydrophobic acrylic [3]',
-    vivity: 'Clareon 0.0 glistening hydrophobic acrylic [2]',
-    panoptix: 'Clareon 0.0 glistening hydrophobic acrylic [1]',
+    vivity: 'Clareon 0.0 glistening hydrophobic acrylic [6]',
+    panoptix: 'Clareon 0.0 glistening hydrophobic acrylic [6]',
   },
   {
     title: 'Neuroadaptation Timeline',
@@ -91,12 +91,12 @@ const faqs = [
   {
     question: 'Will I still need reading glasses with TECNIS PureSee?',
     answer:
-      'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in dim light.',
+      'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus [3]. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in dim light [3].',
   },
   {
     question: 'Does TECNIS PureSee correct astigmatism at no extra Toric fee?',
     answer:
-      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact rotational stability—included at $0 extra upgrade fee.',
+      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL [3] with LENSAR ALLY® 3D laser iris registration for exact rotational stability [7]—included at $0 extra upgrade fee.',
   },
   {
     question: 'What is Abbe 55, and why does it improve contrast?',
@@ -106,7 +106,7 @@ const faqs = [
   {
     question: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
     answer:
-      'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again—locking in stable optical clarity for life.',
+      'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again—locking in stable optical clarity for life [3, 4].',
   },
   {
     question: 'How fast is recovery after TECNIS PureSee laser surgery?',
@@ -236,10 +236,9 @@ export default function PureSeePageClient() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
-                Johnson &amp; Johnson&apos;s next-generation purely refractive EDOF lens—engineered
-                for Uncompromised Contrast Sensitivity (no FDA contrast loss warning). PureSee
-                shapes light across a smooth, ring-free surface for seamless highway, dashboard, and
-                everyday phone clarity with monofocal-like night vision.
+                {renderFootnoteText(
+                  'Johnson & Johnson’s next-generation purely refractive EDOF lens—engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity with monofocal-like night vision [3].'
+                )}
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
@@ -270,7 +269,7 @@ export default function PureSeePageClient() {
                         100% Light Energy
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        Zero diffractive light scatter
+                        {renderFootnoteText('Zero diffractive light scatter [3]')}
                       </p>
                     </div>
                   </div>
@@ -701,10 +700,9 @@ export default function PureSeePageClient() {
                       Near Vision: Smartphones, Menus &amp; Daily Tasks
                     </h3>
                     <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
-                      PureSee provides solid functional near vision for quick glances at your phone,
-                      checking text messages, smartwatches, restaurant menus, and receipts. For
-                      prolonged reading of fine novel print in dim lighting, lightweight readers
-                      remain helpful.
+                      {renderFootnoteText(
+                        'PureSee provides solid functional near vision (~20/32–20/40) for quick glances at your phone, checking text messages, smartwatches, restaurant menus, and receipts [3]. For prolonged reading of fine novel print in dim lighting, lightweight readers remain helpful.'
+                      )}
                     </p>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-foreground/90 font-medium">
                       <li className="flex items-center gap-2.5">
@@ -778,15 +776,17 @@ export default function PureSeePageClient() {
                     Latest Refractive Extended Depth
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
-                    Johnson &amp; Johnson’s next-generation purely refractive EDOF lens—ideal for
-                    patients who prize uncompromised dim-light contrast, zero diffractive rings, and
-                    effortless clarity from dashboards to dark highways.
+                    {renderFootnoteText(
+                      'Johnson & Johnson’s next-generation purely refractive EDOF lens—ideal for patients who prize uncompromised dim-light contrast, zero diffractive rings, and effortless clarity from dashboards to dark highways [3].'
+                    )}
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
-                    <span className="font-bold text-emerald-400 font-mono">Monofocal-like</span>
+                    <span className="font-bold text-emerald-400 font-mono">
+                      {renderFootnoteText('Monofocal-like [3]')}
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
@@ -796,7 +796,9 @@ export default function PureSeePageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Intermediate Focus:</span>
-                    <span className="font-bold text-primary font-mono">20/20 to 20/25</span>
+                    <span className="font-bold text-primary font-mono">
+                      {renderFootnoteText('20/20 to 20/25 [3]')}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -827,7 +829,9 @@ export default function PureSeePageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Intermediate Focus:</span>
-                    <span className="font-bold text-primary font-mono">20/20 to 20/25</span>
+                    <span className="font-bold text-primary font-mono">
+                      {renderFootnoteText('20/20 to 20/25 [2]')}
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Fine Print Readers:</span>
@@ -857,13 +861,13 @@ export default function PureSeePageClient() {
                   <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-amber-400 font-mono text-right">
-                      Mild rings (adapts)
+                      {renderFootnoteText('Mild rings (adapts) [1]')}
                     </span>
                   </div>
                   <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Near Reading Focus:</span>
                     <span className="font-bold text-emerald-400 font-mono text-right">
-                      20/20 (16&quot; / 40 cm)
+                      {renderFootnoteText('20/20 (16" / 40 cm) [1]')}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3 py-1">
@@ -1111,7 +1115,7 @@ export default function PureSeePageClient() {
               </h2>
               <p className="text-base text-slate-100 leading-[1.7] mb-8 font-normal max-w-xl">
                 {renderFootnoteText(
-                  'Corneal astigmatism distorts incoming light and diminishes low-light sharpness when left unaddressed. Dr. Marano and Dr. Raouf pair the TECNIS PureSee Toric II lens with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens with exact-degree rotational accuracy [3].'
+                  'Corneal astigmatism distorts incoming light and diminishes low-light sharpness when left unaddressed. Dr. Marano and Dr. Raouf pair the TECNIS PureSee Toric II lens [3] with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens with exact-degree rotational accuracy [7].'
                 )}
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-[#00a3ff]/30 to-transparent border border-[#00a3ff]/30 shadow-lg mb-4 max-w-xl">
@@ -1121,8 +1125,9 @@ export default function PureSeePageClient() {
                     <strong className="text-[#38bdf8] font-bold">
                       Included Astigmatism Correction:
                     </strong>{' '}
-                    Because over 60% of cataract patients have astigmatism, we include custom Toric
-                    lens technology with every premium IOL at no additional upgrade fee.
+                    {renderFootnoteText(
+                      'Because over 60% of cataract patients have astigmatism [7], we include custom Toric lens technology with every premium IOL at no additional upgrade fee.'
+                    )}
                   </p>
                 </div>
               </div>
@@ -1228,7 +1233,7 @@ export default function PureSeePageClient() {
                     >
                       <div className="overflow-hidden">
                         <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-[15.5px] sm:text-base text-slate-100 leading-[1.7] border-t border-white/[0.05] pt-4 font-normal">
-                          {faq.answer}
+                          {renderFootnoteText(faq.answer)}
                         </div>
                       </div>
                     </div>

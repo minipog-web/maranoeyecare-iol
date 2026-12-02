@@ -20,22 +20,22 @@ interface ComparisonMetric {
 const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Optical Technology',
-    panoptix: 'ENLIGHTEN® NXT Diffractive Trifocal (Concentric Rings) [1]',
+    panoptix: 'ENLIGHTEN® NXT Diffractive Trifocal (Concentric Rings) [1, 5]',
     vivity: 'X-WAVE™ Non-Diffractive Wavefront Shaping [2]',
     puresee: 'Proprietary Refractive EDOF Surface Zonal Optics [3]',
   },
   {
     title: 'Light Transmission Efficiency',
     panoptix:
-      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [1]',
+      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [5]',
     vivity: '~100% transmitted light utilization (Non-diffractive, zero light splitting) [2]',
     puresee: '~100% transmitted light (Pure refractive focus, zero diffractive loss) [3]',
   },
   {
     title: 'Near Vision (Reading Books, Menus, Smartwatches)',
     panoptix: 'Dedicated 20/20 Peak at Natural Reading Distance (16 in / 40 cm) [1]',
-    vivity: 'Functional Near (~20/32–20/40); readers for fine print',
-    puresee: 'Functional Near (~20/32–20/40); readers for fine print',
+    vivity: 'Functional Near (~20/32–20/40); readers for fine print [2]',
+    puresee: 'Functional Near (~20/32–20/40); readers for fine print [3]',
   },
   {
     title: 'Intermediate Clarity (Computer Screens & Dashboards)',
@@ -64,8 +64,8 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Spectacle Independence Rate',
     panoptix: 'Over 85–90%+ complete freedom from reading glasses [1]',
-    vivity: 'High freedom for distance/screens; readers for fine print',
-    puresee: 'High freedom for distance/screens; readers for fine print',
+    vivity: 'High freedom for distance/screens; readers for fine print [2]',
+    puresee: 'High freedom for distance/screens; readers for fine print [3]',
   },
   {
     title: 'Overall Patient Satisfaction',
@@ -80,7 +80,7 @@ const faqs = [
   {
     question: 'What makes Clareon PanOptix Pro unique among trifocal lenses?',
     answer:
-      'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance [1, 5].',
+      'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original PanOptix) [5] tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance [1].',
   },
   {
     question: 'Will I be able to read books, menus, and phones without glasses?',
@@ -90,22 +90,22 @@ const faqs = [
   {
     question: 'What is neuroadaptation, and how quickly do night halos fade?',
     answer:
-      'Because trifocal optics present near, screen, and distance focus simultaneously, your visual cortex takes 2 to 8 weeks to tune out subtle background rings around headlights. Most patients find night halos mild and effortlessly filtered within weeks.',
+      'Because trifocal optics present near, screen, and distance focus simultaneously, your visual cortex takes 2 to 8 weeks to tune out subtle background rings around headlights [1]. Most patients find night halos mild and effortlessly filtered within weeks.',
   },
   {
     question: 'Does PanOptix Pro correct astigmatism without an extra Toric fee?',
     answer:
-      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL using LENSAR ALLY® 3D laser iris registration—and include custom Toric correction at $0 extra upgrade fee.',
+      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL [1] using LENSAR ALLY® 3D laser iris registration [7]—and include custom Toric correction at $0 extra upgrade fee.',
   },
   {
     question: 'How do I choose between PanOptix Pro and Clareon Vivity?',
     answer:
-      'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal. Choose Clareon Vivity if you prefer ring-free, monofocal-like night highway clarity and don’t mind occasional readers for tiny print.',
+      'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal [1]. Choose Clareon Vivity if you prefer ring-free, monofocal-like night highway clarity and don’t mind occasional readers for tiny print [2].',
   },
   {
     question: 'Can a cataract return, or will my PanOptix Pro prescription ever shift?',
     answer:
-      'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic—an optical polymer that never yellows, clouds, or shifts power for the rest of your life.',
+      'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic—an optical polymer that never yellows, clouds, or shifts power for the rest of your life [4, 6].',
   },
   {
     question: 'How fast is recovery after PanOptix Pro laser surgery?',
@@ -235,10 +235,9 @@ export default function PanOptixPageClient() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
-                Built for patients ready to leave reading glasses behind. Alcon&apos;s
-                next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization—cutting
-                scatter in half while putting natural reading distance (16 in / 40 cm),
-                arm&apos;s-length screens (24 in / 60 cm), and distant horizons sharply in focus.
+                {renderFootnoteText(
+                  'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization—cutting scatter in half [5] while putting natural reading distance (16 in / 40 cm), arm’s-length screens (24 in / 60 cm), and distant horizons sharply in focus [1].'
+                )}
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
@@ -269,7 +268,7 @@ export default function PanOptixPageClient() {
                         Natural Reading Peak
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        Crisp 16 in (40 cm) books, phones &amp; menus
+                        {renderFootnoteText('Crisp 16 in (40 cm) books, phones & menus [1]')}
                       </p>
                     </div>
                   </div>
@@ -475,7 +474,7 @@ export default function PanOptixPageClient() {
                   </h3>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
-                      'Cast from Alcon’s purest hydrophobic acrylic polymer. Tested to yield a 0.0 glistening grade for lifelong optical clarity with blue-light filtering chromophores [1].'
+                      'Cast from Alcon’s purest hydrophobic acrylic polymer. Tested to yield a 0.0 glistening grade for lifelong optical clarity with blue-light filtering chromophores [6].'
                     )}
                   </p>
                 </div>
@@ -784,7 +783,7 @@ export default function PanOptixPageClient() {
                   <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Near Reading Focus:</span>
                     <span className="font-bold text-emerald-400 font-mono text-right">
-                      20/20 (16&quot; / 40 cm)
+                      {renderFootnoteText('20/20 (16" / 40 cm) [1]')}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3 py-1">
@@ -795,7 +794,9 @@ export default function PanOptixPageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
-                    <span className="font-medium text-amber-400 font-mono">Diffractive rings</span>
+                    <span className="font-medium text-amber-400 font-mono">
+                      {renderFootnoteText('Diffractive rings [1]')}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -826,7 +827,9 @@ export default function PanOptixPageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Intermediate Focus:</span>
-                    <span className="font-bold text-primary font-mono">20/20 to 20/25</span>
+                    <span className="font-bold text-primary font-mono">
+                      {renderFootnoteText('20/20 to 20/25 [2]')}
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Fine Print Readers:</span>
@@ -848,15 +851,17 @@ export default function PanOptixPageClient() {
                     Latest Refractive Extended Depth
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
-                    Best for patients seeking Johnson &amp; Johnson’s next-generation purely
-                    refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA
-                    contrast loss warning) and crisp night clarity.
+                    {renderFootnoteText(
+                      'Best for patients seeking Johnson & Johnson’s next-generation purely refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA contrast loss warning) and crisp night clarity [3].'
+                    )}
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
-                    <span className="font-bold text-emerald-400 font-mono">Monofocal-like</span>
+                    <span className="font-bold text-emerald-400 font-mono">
+                      {renderFootnoteText('Monofocal-like [3]')}
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
@@ -866,7 +871,9 @@ export default function PanOptixPageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Intermediate Focus:</span>
-                    <span className="font-bold text-primary font-mono">20/20 to 20/25</span>
+                    <span className="font-bold text-primary font-mono">
+                      {renderFootnoteText('20/20 to 20/25 [3]')}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -1110,7 +1117,7 @@ export default function PanOptixPageClient() {
               </h2>
               <p className="text-base text-slate-100 leading-[1.7] mb-8 font-normal max-w-xl">
                 {renderFootnoteText(
-                  'Corneal astigmatism blurs incoming light focus and softens visual detail if left uncorrected. Dr. Marano and Dr. Raouf combine the Clareon PanOptix Toric IOL with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and position the lens precisely along your eye’s steep axis [1].'
+                  'Corneal astigmatism blurs incoming light focus and softens visual detail if left uncorrected. Dr. Marano and Dr. Raouf combine the Clareon PanOptix Toric IOL [1] with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and position the lens precisely along your eye’s steep axis [7].'
                 )}
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-[#8b5cf6]/30 to-transparent border border-[#8b5cf6]/30 shadow-lg mb-4 max-w-xl">
@@ -1120,8 +1127,9 @@ export default function PanOptixPageClient() {
                     <strong className="text-[#a78bfa] font-bold">
                       Included Astigmatism Correction:
                     </strong>{' '}
-                    Because over 60% of cataract patients have astigmatism, we include custom Toric
-                    lens technology with every premium IOL at no additional upgrade fee.
+                    {renderFootnoteText(
+                      'Because over 60% of cataract patients have astigmatism [7], we include custom Toric lens technology with every premium IOL at no additional upgrade fee.'
+                    )}
                   </p>
                 </div>
               </div>
@@ -1227,7 +1235,7 @@ export default function PanOptixPageClient() {
                     >
                       <div className="overflow-hidden">
                         <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-[15.5px] sm:text-base text-slate-100 leading-[1.7] border-t border-white/[0.05] pt-4 font-normal">
-                          {faq.answer}
+                          {renderFootnoteText(faq.answer)}
                         </div>
                       </div>
                     </div>

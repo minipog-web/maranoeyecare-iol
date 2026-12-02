@@ -7,7 +7,7 @@ import Icon from '@/components/ui/AppIcon';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import { Cataract3DPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
-import { getPreferredScrollBehavior, smoothScrollToElement } from '@/lib/ui';
+import { getPreferredScrollBehavior, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const CataractLandingHook3D = dynamic(
   () => import('@/components/cataract-3d/CataractLandingHook3D'),
@@ -85,9 +85,8 @@ export default function CataractEducationTeaserSection() {
                     physically yellow and scatter light from within. Replacing that clouded lens
                     with a medical-grade acrylic optic restores vivid, high-contrast clarity—and{' '}
                     <strong className="text-white font-semibold">
-                      can never cloud or form a cataract again
+                      {renderFootnoteText('can never cloud or form a cataract again [4, 6].')}
                     </strong>
-                    .
                   </p>
 
                   {/* Interactive 5-Stage Synced Control Pills */}

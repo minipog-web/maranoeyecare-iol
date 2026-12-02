@@ -8,7 +8,7 @@ import LensComparisonMatrix from '@/app/components/LensComparisonMatrix';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import { VisionSimulatorPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
-import { smoothScrollToElement } from '@/lib/ui';
+import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const LensVisionComparisonSection = dynamic(
   () => import('@/app/components/LensVisionComparisonSection'),
@@ -27,9 +27,9 @@ const LENS_CARDS = [
     badge: 'MOST POPULAR FOR NIGHT DRIVERS',
     image: '/assets/images/vivity_hero.jpg',
     alt: 'Clareon Vivity extended depth of focus intraocular lens',
-    tagline: 'Effortless road-to-screen clarity—with monofocal-like night vision.',
+    tagline: 'Effortless road-to-screen clarity—with monofocal-like night vision [2].',
     summary:
-      'Built without light-splitting rings, Clareon® Vivity® stretches incoming light into one smooth, continuous range. Move seamlessly from highway signs to your dashboard and laptop with minimal night glare.',
+      'Built without light-splitting rings, Clareon® Vivity® stretches incoming light into one smooth, continuous range. Move seamlessly from highway signs to your dashboard and laptop with minimal night glare [2].',
     benefits: [
       {
         label: 'Best For:',
@@ -37,15 +37,15 @@ const LENS_CARDS = [
       },
       {
         label: 'Distance & Screens:',
-        text: 'Uninterrupted 20/20 clarity from the horizon to arm’s-length screens (~24 in).',
+        text: 'Uninterrupted 20/20 clarity from the horizon to arm’s-length screens (~26 in / 66 cm) [2].',
       },
       {
         label: 'Near Vision:',
-        text: 'Checks texts and menus easily; low-power readers for tiny print in dim light.',
+        text: 'Checks texts and menus easily; low-power readers for tiny print in dim light [2].',
       },
       {
         label: 'Night Driving:',
-        text: 'Monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
+        text: 'Monofocal-like night clarity (<2% severe halos in FDA clinical trials) [2].',
       },
       {
         label: 'Astigmatism:',
@@ -64,9 +64,9 @@ const LENS_CARDS = [
     badge: 'MAXIMUM FREEDOM FROM GLASSES',
     image: '/assets/images/panoptix_hero.jpg',
     alt: 'Clareon PanOptix Pro trifocal intraocular lens',
-    tagline: 'Complete visual freedom—from distant horizons to fine print.',
+    tagline: 'Complete visual freedom—from distant horizons to fine print [1].',
     summary:
-      'Engineered for patients ready to retire reading glasses for good. PanOptix® Pro channels 94% of incoming light—cutting light scatter in half vs. original trifocals—for vivid clarity at every distance.',
+      'Engineered for patients ready to retire reading glasses for good [1]. PanOptix® Pro channels 94% of incoming light—cutting light scatter in half vs. original trifocals—for vivid clarity at every distance [5].',
     benefits: [
       {
         label: 'Best For:',
@@ -74,15 +74,15 @@ const LENS_CARDS = [
       },
       {
         label: 'Distance & Screens:',
-        text: 'Sharp 20/20 focus tuned for driving and natural laptop reach (24 in / 60 cm).',
+        text: 'Sharp 20/20 focus tuned for driving and natural laptop reach (24 in / 60 cm) [1].',
       },
       {
         label: 'Near Vision:',
-        text: 'Dedicated 20/20 peak at natural reading distance (16 in / 40 cm) for books and labels.',
+        text: 'Dedicated 20/20 peak at natural reading distance (16 in / 40 cm) for books and labels [1].',
       },
       {
         label: 'Night Driving:',
-        text: 'Mild headlight rings during early adaptation that soften naturally over weeks.',
+        text: 'Mild headlight rings during early adaptation that soften naturally over weeks [1].',
       },
       {
         label: 'Astigmatism:',
@@ -101,9 +101,9 @@ const LENS_CARDS = [
     badge: 'NEXT-GENERATION REFRACTIVE EDOF',
     image: '/assets/images/puresee_hero.jpg',
     alt: 'TECNIS PureSee purely refractive EDOF intraocular lens',
-    tagline: 'Pure refractive optics—engineered for peak dim-light contrast.',
+    tagline: 'Pure refractive optics—engineered for peak dim-light contrast [3].',
     summary:
-      'Johnson & Johnson’s newest purely refractive EDOF lens shapes light across a smooth, ring-free surface—delivering crisp distance-to-screen focus with Uncompromised Contrast Sensitivity (no FDA contrast loss warning).',
+      'Johnson & Johnson’s newest purely refractive EDOF lens shapes light across a smooth, ring-free surface—delivering crisp distance-to-screen focus with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
     benefits: [
       {
         label: 'Best For:',
@@ -111,15 +111,15 @@ const LENS_CARDS = [
       },
       {
         label: 'Distance & Screens:',
-        text: 'High-contrast sharpness from open highways to desktop monitors (~24 in).',
+        text: 'High-contrast 20/20 sharpness from open highways to desktop monitors (~26 in / 66 cm) [3].',
       },
       {
         label: 'Near Vision:',
-        text: 'Reliable everyday near focus for phones and menus; light readers for tiny print.',
+        text: 'Reliable everyday near focus for phones and menus; light readers for tiny print [3].',
       },
       {
         label: 'Night Driving:',
-        text: 'Monofocal-like night clarity with minimal glare and zero diffractive rings.',
+        text: 'Monofocal-like night clarity with minimal glare and zero diffractive rings [3].',
       },
       {
         label: 'Astigmatism:',
@@ -192,8 +192,9 @@ export default function InteractiveMediaHubSection() {
             <span className="font-semibold text-gradient-primary">For Life</span>
           </h2>
           <p className="text-base text-slate-200 leading-relaxed">
-            Every lens below never clouds or ages. Compare how each optic handles night highways,
-            computer screens, and fine print—then test them live in our vision simulator.
+            {renderFootnoteText(
+              'Every lens below never clouds or ages [4, 6]. Compare how each optic handles night highways, computer screens, and fine print—then test them live in our vision simulator.'
+            )}
           </p>
         </div>
 
@@ -234,10 +235,10 @@ export default function InteractiveMediaHubSection() {
                     {lens.category}
                   </p>
                   <p className="text-[15px] sm:text-sm font-medium text-white leading-snug mb-2.5 lg:min-h-[40px]">
-                    {lens.tagline}
+                    {renderFootnoteText(lens.tagline)}
                   </p>
                   <p className="text-[15px] sm:text-sm text-slate-200 leading-relaxed mb-4 lg:min-h-[112px]">
-                    {lens.summary}
+                    {renderFootnoteText(lens.summary)}
                   </p>
 
                   {/* Optical Range Clarity Bars */}
@@ -280,7 +281,8 @@ export default function InteractiveMediaHubSection() {
                       >
                         <Icon name="CheckIcon" size={15} className="text-primary shrink-0 mt-0.5" />
                         <span>
-                          <strong className="font-semibold text-white">{b.label}</strong> {b.text}
+                          <strong className="font-semibold text-white">{b.label}</strong>{' '}
+                          {renderFootnoteText(b.text)}
                         </span>
                       </li>
                     ))}
@@ -293,9 +295,9 @@ export default function InteractiveMediaHubSection() {
                   <button
                     type="button"
                     onClick={() => handleBookWithLens(lens.key, `Compare Card: ${lens.name}`)}
-                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-[15px] font-extrabold leading-snug whitespace-normal touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
+                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-sm font-extrabold leading-none whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
                   >
-                    <span className="text-left">Evaluate {lens.shortName} for My Eyes</span>
+                    <span className="text-left">Evaluate {lens.shortName}</span>
                     <span
                       className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                       aria-hidden="true"
@@ -324,9 +326,9 @@ export default function InteractiveMediaHubSection() {
             </p>
             <p className="text-[15px] sm:text-sm text-slate-200 leading-relaxed">
               <strong className="font-semibold text-white">Included Astigmatism Correction:</strong>{' '}
-              Over 60% of cataract patients have astigmatism. While most clinics charge extra per
-              eye for Toric optics, we include custom Toric correction with every premium IOL at $0
-              additional fee.
+              {renderFootnoteText(
+                'Over 60% of cataract patients have astigmatism [7]. While most clinics charge extra per eye for Toric optics, we include custom Toric correction with every premium IOL at $0 additional fee.'
+              )}
             </p>
           </div>
         </div>

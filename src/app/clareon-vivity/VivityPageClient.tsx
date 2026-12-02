@@ -21,7 +21,7 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Optical Technology',
     vivity: 'X-WAVE™ Non-Diffractive Wavefront Shaping [2]',
-    panoptix: 'ENLIGHTEN® NXT Diffractive Trifocal (Concentric Rings) [1]',
+    panoptix: 'ENLIGHTEN® NXT Diffractive Trifocal (Concentric Rings) [1, 5]',
     puresee: 'Proprietary Refractive EDOF Surface Zonal Optics [3]',
   },
   {
@@ -29,7 +29,7 @@ const comparisonMetrics: ComparisonMetric[] = [
     vivity:
       '~100% transmitted light utilization (Non-diffractive wavefront shaping, zero light splitting) [2]',
     panoptix:
-      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [1]',
+      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [5]',
     puresee: '~100% transmitted light (Pure refractive focus, zero diffractive loss) [3]',
   },
   {
@@ -46,9 +46,9 @@ const comparisonMetrics: ComparisonMetric[] = [
   },
   {
     title: 'Near Vision (Smartphones, Menus, Books)',
-    vivity: 'Functional Near (~20/32–20/40); readers for small fine print',
+    vivity: 'Functional Near (~20/32–20/40); readers for small fine print [2]',
     panoptix: 'High Glasses Freedom (~20/20–20/25) at Natural Reading Distance (16 in / 40 cm) [1]',
-    puresee: 'Functional Near (~20/32–20/40); readers for small fine print',
+    puresee: 'Functional Near (~20/32–20/40); readers for small fine print [3]',
   },
   {
     title: 'Night Glare & Halos Profile',
@@ -59,14 +59,14 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Contrast Sensitivity in Low Light',
     vivity: 'Statistically comparable to standard monofocal control [2]',
-    panoptix: 'Slight reduction due to diffractive energy splitting',
+    panoptix: 'Slight reduction due to diffractive energy splitting [1]',
     puresee: 'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
   },
   {
     title: 'Neuroadaptation Speed',
-    vivity: 'Fast (1–2 weeks); natural single-wavefront focus',
-    panoptix: '2–8 weeks as visual cortex adapts to 3 simultaneous images',
-    puresee: 'Fast (1–2 weeks); smooth refractive transition',
+    vivity: 'Fast (1–2 weeks); natural single-wavefront focus [2]',
+    panoptix: '2–8 weeks as visual cortex adapts to 3 simultaneous images [1]',
+    puresee: 'Fast (1–2 weeks); smooth refractive transition [3]',
   },
   {
     title: 'Toric Astigmatism Correction',
@@ -80,32 +80,32 @@ const faqs = [
   {
     question: 'How does Clareon Vivity differ from a standard monofocal lens?',
     answer:
-      'A standard Medicare-covered monofocal lens focuses at only one fixed distance—leaving dashboards, computers, and phones blurry without glasses. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare.',
+      'A standard Medicare-covered monofocal lens focuses at only one fixed distance—leaving dashboards, computers, and phones blurry without glasses [4, 8]. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare [2].',
   },
   {
     question: 'Why is Clareon Vivity favored by frequent night drivers?',
     answer:
-      'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping—delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
+      'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights [1]. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping—delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials) [2].',
   },
   {
     question: 'Will I still need reading glasses after Clareon Vivity surgery?',
     answer:
-      'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in dim light.',
+      'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free [2]. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in dim light [2].',
   },
   {
     question: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
     answer:
-      'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether—trading tiny-print magnification for monofocal-like night driving comfort.',
+      'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts [1, 5]. Vivity eliminates diffractive rings altogether—trading tiny-print magnification for monofocal-like night driving comfort [2].',
   },
   {
     question: 'Can Clareon Vivity correct my corneal astigmatism?',
     answer:
-      'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact-degree alignment—and include custom Toric correction at $0 extra upgrade fee.',
+      'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL [2] with LENSAR ALLY® 3D laser iris registration for exact-degree alignment [7]—and include custom Toric correction at $0 extra upgrade fee.',
   },
   {
     question: 'What does Medicare cover, and what is out of pocket?',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision—with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
+      'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia [8]. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision [7]—with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
   },
   {
     question: 'How fast is recovery after Clareon Vivity laser surgery?',
@@ -243,9 +243,9 @@ export default function VivityPageClient() {
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
-                Built for active adults and frequent night drivers. America&apos;s #1 implanted EDOF
-                lens shapes incoming light without diffractive rings—delivering effortless clarity
-                from highway signs to dashboards and laptops with minimal night glare.
+                {renderFootnoteText(
+                  'Built for active adults and frequent night drivers. America’s #1 implanted EDOF lens shapes incoming light without diffractive rings—delivering effortless clarity from highway signs to dashboards and laptops with minimal night glare [2].'
+                )}
               </p>
 
               {/* 4 Clinical Benefit Badges (Double-Bezel Micro-Architecture) */}
@@ -276,7 +276,7 @@ export default function VivityPageClient() {
                         20/20 Intermediate Acuity
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        Dashboard, laptops &amp; tablets
+                        {renderFootnoteText('Dashboard, laptops & tablets (26 in / 66 cm) [2]')}
                       </p>
                     </div>
                   </div>
@@ -482,7 +482,7 @@ export default function VivityPageClient() {
                   </h3>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
-                      'Manufactured from Alcon’s purest hydrophobic acrylic polymer. Tested to yield a 0.0 glistening grade for permanent optical clarity that never degrades over your lifetime [2].'
+                      'Manufactured from Alcon’s purest hydrophobic acrylic polymer. Tested to yield a 0.0 glistening grade for permanent optical clarity that never degrades over your lifetime [6].'
                     )}
                   </p>
                 </div>
@@ -691,10 +691,9 @@ export default function VivityPageClient() {
                       Near Vision: Smartphones, Menus &amp; Daily Tasks
                     </h3>
                     <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
-                      Vivity provides excellent functional near vision for quick glances at your
-                      phone, checking texts, reading menus, and signing receipts. For prolonged
-                      reading of small book font in dim light, lightweight readers remain a helpful
-                      companion.
+                      {renderFootnoteText(
+                        'Vivity provides reliable functional near vision (~20/32–20/40) for quick glances at your phone, checking texts, reading menus, and signing receipts [2]. For prolonged reading of small book font in dim light, lightweight readers remain a helpful companion.'
+                      )}
                     </p>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-foreground/90 font-medium">
                       <li className="flex items-center gap-2.5">
@@ -783,7 +782,9 @@ export default function VivityPageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Intermediate Focus:</span>
-                    <span className="font-bold text-primary font-mono">20/20 to 20/25</span>
+                    <span className="font-bold text-primary font-mono">
+                      {renderFootnoteText('20/20 to 20/25 [2]')}
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Fine Print Readers:</span>
@@ -815,13 +816,13 @@ export default function VivityPageClient() {
                   <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-amber-400 font-mono text-right">
-                      Mild rings (adapts)
+                      {renderFootnoteText('Mild rings (adapts) [1]')}
                     </span>
                   </div>
                   <div className="flex justify-between gap-2 py-1">
                     <span className="text-muted-foreground">Near Reading Focus:</span>
                     <span className="font-bold text-[#a78bfa] font-mono text-right">
-                      20/20 (16&quot; / 40 cm)
+                      {renderFootnoteText('20/20 (16" / 40 cm) [1]')}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3 py-1">
@@ -846,15 +847,17 @@ export default function VivityPageClient() {
                     Latest Refractive Extended Depth
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
-                    Best for patients seeking Johnson &amp; Johnson’s next-generation purely
-                    refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA
-                    contrast loss warning) and crisp night clarity.
+                    {renderFootnoteText(
+                      'Best for patients seeking Johnson & Johnson’s next-generation purely refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA contrast loss warning) and crisp night clarity [3].'
+                    )}
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
-                    <span className="font-bold text-emerald-400 font-mono">Monofocal-like</span>
+                    <span className="font-bold text-emerald-400 font-mono">
+                      {renderFootnoteText('Monofocal-like [3]')}
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
@@ -1113,7 +1116,7 @@ export default function VivityPageClient() {
               </h2>
               <p className="text-base text-slate-100 leading-[1.7] mb-8 font-normal max-w-xl">
                 {renderFootnoteText(
-                  'Corneal astigmatism scatters incoming light and softens even the finest optic if left unaddressed. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric IOL with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens along your eye’s exact steep axis [2].'
+                  'Corneal astigmatism scatters incoming light and softens even the finest optic if left unaddressed. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric IOL [2] with the LENSAR ALLY® Femtosecond Laser to create micro-precise arcuate incisions and align the lens along your eye’s exact steep axis [7].'
                 )}
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-primary/30 to-transparent border border-primary/30 shadow-lg mb-4 max-w-xl">
@@ -1123,8 +1126,9 @@ export default function VivityPageClient() {
                     <strong className="text-primary font-bold">
                       Included Astigmatism Correction:
                     </strong>{' '}
-                    Because over 60% of cataract patients have astigmatism, we include custom Toric
-                    lens technology with every premium IOL at no additional upgrade fee.
+                    {renderFootnoteText(
+                      'Because over 60% of cataract patients have astigmatism [7], we include custom Toric lens technology with every premium IOL at no additional upgrade fee.'
+                    )}
                   </p>
                 </div>
               </div>
@@ -1230,7 +1234,7 @@ export default function VivityPageClient() {
                     >
                       <div className="overflow-hidden">
                         <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-[15.5px] sm:text-base text-slate-100 leading-[1.7] border-t border-white/[0.05] pt-4 font-normal">
-                          {faq.answer}
+                          {renderFootnoteText(faq.answer)}
                         </div>
                       </div>
                     </div>

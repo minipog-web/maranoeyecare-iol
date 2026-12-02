@@ -11,7 +11,7 @@ import {
   type NjOfficeStatus,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
-import { getPreferredScrollBehavior, smoothScrollToElement } from '@/lib/ui';
+import { getPreferredScrollBehavior, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const locations = [
   'Livingston Office (200 South Orange Ave)',
@@ -450,7 +450,7 @@ export default function BookingSection({
                     <strong className="text-primary font-semibold mr-1">
                       {bookingUrgencyTitle}:
                     </strong>
-                    <span>{bookingUrgencyText}</span>
+                    <span>{renderFootnoteText(bookingUrgencyText)}</span>
                   </>
                 ) : (
                   <>

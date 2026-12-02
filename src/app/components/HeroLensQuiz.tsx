@@ -11,6 +11,7 @@ import {
   type QuizOption,
 } from '@/lib/lens-quiz-data';
 import { trackEvent, trackQuizStart, trackQuizComplete } from '@/lib/gtag';
+import { renderFootnoteText } from '@/lib/ui';
 
 interface HeroLensQuizProps {
   onLockInLens: (lens: LensResult, answers: string[]) => void;
@@ -191,7 +192,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
                 {result.name}
               </h3>
               <p className="text-[14px] sm:text-xs text-slate-200 leading-relaxed mt-0.5">
-                {result.tagline}
+                {renderFootnoteText(result.tagline)}
               </p>
             </div>
           </div>
@@ -203,7 +204,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
                 className="flex items-start gap-2 text-[14px] sm:text-xs text-slate-200 leading-relaxed"
               >
                 <Icon name="CheckCircleIcon" size={14} className="text-primary shrink-0 mt-0.5" />
-                <span>{item}</span>
+                <span>{renderFootnoteText(item)}</span>
               </li>
             ))}
           </ul>
@@ -402,7 +403,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
               </span>
               {option.sublabel && (
                 <span className="block text-[13px] sm:text-xs text-slate-200 leading-snug mt-0.5">
-                  {option.sublabel}
+                  {renderFootnoteText(option.sublabel, { withoutLink: true })}
                 </span>
               )}
             </span>

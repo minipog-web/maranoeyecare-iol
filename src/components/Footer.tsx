@@ -71,16 +71,18 @@ export default function Footer() {
             Clinical References &amp; Study Data Disclosures
           </p>
           <div className="grid sm:grid-cols-2 gap-6 sm:gap-10">
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <p id="footnote-1" className="scroll-mt-24">
                 <strong className="text-foreground">
-                  [1] PanOptix Spectacle Independence Meta-Analysis (Zhu et al., 2023):
+                  [1] PanOptix® Trifocal Acuity &amp; Spectacle Independence (Zhu et al., 2023 &amp;
+                  FDA PMA P040020/S087):
                 </strong>{' '}
-                A peer-reviewed meta-analysis of 13 global studies evaluating 513 patients (Zhu et
-                al., <em>Ophthalmol Ther</em> 2023) on the original AcrySof® IQ PanOptix® platform
-                found a 91.6% complete spectacle independence rate (and 89.6% for near vision).
-                Clinical registry evidence comes primarily from the original PanOptix platform while
-                PanOptix® Pro-specific studies mature.{' '}
+                A peer-reviewed meta-analysis of 13 global studies (513 patients; Zhu et al.,{' '}
+                <em>Ophthalmol Ther</em> 2023) on the AcrySof® IQ PanOptix® platform found 91.6%
+                complete spectacle independence (89.6% near). US FDA PMA P040020/S087 confirms 20/20
+                binocular distance, 60 cm (24 in) screen, and 40 cm (16 in) reading focal design
+                with diffractive rings that neuroadapt over weeks. Registry outcomes reflect the
+                original PanOptix platform while PanOptix® Pro studies mature.{' '}
                 <a
                   href="https://pubmed.ncbi.nlm.nih.gov/36745314/"
                   target="_blank"
@@ -91,11 +93,16 @@ export default function Footer() {
                 </a>
               </p>
               <p id="footnote-2" className="scroll-mt-24">
-                <strong className="text-foreground">[2] Clareon Vivity Optical Profiles:</strong>{' '}
-                Based on Alcon FDA Premarket Approval registry data (PMA P930014/S126 &amp;
-                P190018). Confirms extended depth of focus performance utilizing non-diffractive
-                X-WAVE™ wavefront-shaping technology with glare/halo rates matching standard
-                monofocal lenses.{' '}
+                <strong className="text-foreground">
+                  [2] Clareon® Vivity® &amp; X-WAVE™ Non-Diffractive EDOF (Alcon FDA PMA
+                  P930014/S126 &amp; P190018):
+                </strong>{' '}
+                US FDA Premarket Approval clinical trials (approved 2020; #1 implanted EDOF IOL in
+                the US) confirm ring-free X-WAVE™ wavefront-shaping optics (~100% transmitted light
+                utilization), 20/20 binocular distance acuity, continuous 20/20–20/25 intermediate
+                focus (66 cm / 26 in), functional near (~20/32–20/40), monofocal-comparable contrast
+                sensitivity, 94%+ registry satisfaction, and &lt;2% severely bothersome halos on the
+                FDA QUVID questionnaire.{' '}
                 <a
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P930014S126"
                   target="_blank"
@@ -106,17 +113,17 @@ export default function Footer() {
                   [View FDA PMA Registry]
                 </a>
               </p>
-            </div>
-            <div className="space-y-3">
               <p id="footnote-3" className="scroll-mt-24">
                 <strong className="text-foreground">
-                  [3] TECNIS PureSee Clinical Study &amp; FDA Registry:
+                  [3] TECNIS PureSee™ Refractive EDOF &amp; Abbe 55 Optic (J&amp;J FDA PMA
+                  P980040/S176):
                 </strong>{' '}
-                Based on Johnson &amp; Johnson FDA Premarket Approval registry data (PMA
-                P980040/S176) and pivotal clinical study for the TECNIS PureSee™ refractive EDOF
-                IOL. Confirms purely refractive extended depth of focus with zero diffractive rings,
-                zero contrast sensitivity warning, and a dysphotopsia profile comparable to a
-                monofocal control lens.{' '}
+                Johnson &amp; Johnson Surgical Vision US FDA Premarket Approval data (Model DEN00V
+                &amp; Toric II DET150–DET375) confirms purely refractive continuous-power EDOF
+                optics with zero diffractive rings (~100% light transmission), 20/20 distance and
+                20/20–20/25 intermediate acuity, functional near vision, a monofocal-like
+                dysphotopsia profile, no FDA contrast sensitivity loss warning, Abbe 55
+                low-dispersion acrylic, and a 360° posterior square edge to help inhibit PCO.{' '}
                 <a
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P980040S176"
                   target="_blank"
@@ -128,11 +135,13 @@ export default function Footer() {
               </p>
               <p id="footnote-4" className="scroll-mt-24">
                 <strong className="text-foreground">
-                  [4] Clinical IOL Education &amp; Simulation:
+                  [4] Cataract Pathology, Monofocal IOLs &amp; Acrylic Permanence (AAO EyeSmart®):
                 </strong>{' '}
-                Reference standards and clinical education guide for cataract surgery and premium
-                intraocular lenses provided by the American Academy of Ophthalmology (AAO
-                EyeSmart®).{' '}
+                American Academy of Ophthalmology clinical guidelines documenting age-related
+                crystallin protein yellowing/scatter, permanent replacement with medical-grade
+                acrylic IOLs that never develop recurrent cataracts (secondary capsular haze, if it
+                occurs, is cleared via brief YAG laser capsulotomy), and single-focus monofocal IOLs
+                requiring glasses for intermediate and near tasks.{' '}
                 <a
                   href="https://www.aao.org/eye-health/diseases/cataracts-iol-implants"
                   target="_blank"
@@ -142,16 +151,18 @@ export default function Footer() {
                   [View AAO IOL Guide]
                 </a>
               </p>
+            </div>
+            <div className="space-y-3.5">
               <p id="footnote-5" className="scroll-mt-24">
                 <strong className="text-foreground">
-                  [5] PanOptix® Pro Optics &amp; Alcon US FDA PMA Registry:
+                  [5] PanOptix® Pro ENLIGHTEN® NXT Optics &amp; Satisfaction (Alcon DFU &amp; FDA
+                  PMA P040020/S087):
                 </strong>{' '}
-                Clareon® PanOptix® Pro (launched in the US in May 2025) utilizes Alcon ENLIGHTEN®
-                NXT optical technology delivering 94% light utilization (6% light scatter—50% less
-                scatter than the original 88% AcrySof/Clareon PanOptix). Separately, in Alcon’s
-                127-patient US FDA Premarket Approval questionnaire for the original AcrySof
-                PanOptix (PMA P040020/S087), 99.2% of patients reported they would choose the same
-                lens again.{' '}
+                Clareon® PanOptix® Pro (US launch May 2025) utilizes Alcon ENLIGHTEN® NXT optical
+                technology delivering 94% light utilization (6% scatter—50% less scatter than the
+                original 88% PanOptix). Separately, in Alcon’s 127-patient US FDA PMA questionnaire
+                for the original AcrySof® PanOptix® (PMA P040020/S087), 99.2% of patients reported
+                they would choose the same lens again.{' '}
                 <a
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P040020S087"
                   target="_blank"
@@ -162,14 +173,78 @@ export default function Footer() {
                   [View FDA PMA Registry]
                 </a>
               </p>
-              <p className="text-[13.5px] sm:text-xs text-slate-200 border-t border-border/30 pt-3 leading-relaxed">
-                Simulations are for illustrative/educational purposes only. Individual patient
-                visual outcomes, recovery speeds, and clinical experiences may vary. A comprehensive
-                biometric consultation with Dr. Marano or Dr. Raouf is required for medical
-                diagnosis and personalized surgical treatment planning.
+              <p id="footnote-6" className="scroll-mt-24">
+                <strong className="text-foreground">
+                  [6] Clareon® 0.0-Glistening Hydrophobic Acrylic Biomaterial (Nuijts et al., 2023
+                  &amp; FDA PMA P190018):
+                </strong>{' '}
+                A 3-year prospective multinational clinical study (Nuijts et al.,{' '}
+                <em>J Cataract Refract Surg</em> 2023;49(7):672–678) and Alcon FDA PMA P190018 on
+                the Clareon® hydrophobic acrylic IOL platform demonstrated Miyata Grade 0 (0.0
+                glistening-free clarity), lifelong optical stability, and UV/blue-light filtering
+                chromophore protection.{' '}
+                <a
+                  href="https://pubmed.ncbi.nlm.nih.gov/37184457/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  [View PubMed Biomaterial Study]
+                </a>
+              </p>
+              <p id="footnote-7" className="scroll-mt-24">
+                <strong className="text-foreground">
+                  [7] Corneal Astigmatism Prevalence &amp; LENSAR ALLY® Laser (Ferrer-Blasco et al.,
+                  2009 &amp; FDA K220259):
+                </strong>{' '}
+                Biometric analysis of 4,540 cataract surgery eyes (Ferrer-Blasco et al.,{' '}
+                <em>J Cataract Refract Surg</em> 2009;35(1):70–75) confirmed &gt;60% (~72%) have
+                &ge;0.50 D of corneal astigmatism treatable with Toric IOLs or arcuate incisions.
+                LENSAR ALLY® (FDA 510(k) K220259) provides 3D Scheimpflug imaging, iris-registered
+                cyclotorsion alignment, circular laser capsulotomy, and cataract pre-softening.{' '}
+                <a
+                  href="https://pubmed.ncbi.nlm.nih.gov/19101427/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  [View PubMed Study]
+                </a>{' '}
+                <a
+                  href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K220259"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  [FDA K220259]
+                </a>
+              </p>
+              <p id="footnote-8" className="scroll-mt-24">
+                <strong className="text-foreground">
+                  [8] Medicare Part B Cataract &amp; Monofocal IOL Coverage (CMS / Medicare.gov):
+                </strong>{' '}
+                Centers for Medicare &amp; Medicaid Services Part B covers medically necessary
+                cataract removal, ambulatory surgical facility fees, anesthesia, and a conventional
+                single-focus monofocal IOL (subject to Part B deductible and coinsurance).
+                Presbyopia-correcting (EDOF/trifocal) and astigmatism-correcting (Toric) IOLs are
+                elective patient-paid upgrades.{' '}
+                <a
+                  href="https://www.medicare.gov/coverage/cataract-surgery"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  [View Medicare.gov Coverage]
+                </a>
               </p>
             </div>
           </div>
+          <p className="text-[13.5px] sm:text-xs text-slate-200 border-t border-border/30 pt-4 mt-6 leading-relaxed">
+            Simulations are for illustrative/educational purposes only. Individual patient visual
+            outcomes, recovery speeds, and clinical experiences may vary. A comprehensive biometric
+            consultation with Dr. Marano or Dr. Raouf is required for medical diagnosis and
+            personalized surgical treatment planning.
+          </p>
         </div>
       </div>
     </footer>

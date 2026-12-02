@@ -34,11 +34,11 @@ const KEYWORD_MAPS: KeywordMapping[] = [
       heroTitleLine1: 'Clareon Vivity EDOF.',
       heroTitleLine2: 'Seamless Range. Confident Nights.',
       heroDesc:
-        'See road signs, car dashboards, and computer screens effortlessly—with monofocal-like night clarity (<2% severe halos in FDA trials) and $0 extra for Toric astigmatism correction.',
+        'See road signs, car dashboards, and computer screens effortlessly—with monofocal-like night clarity (<2% severe halos in FDA trials) [2] and $0 extra for Toric astigmatism correction.',
       bookingHeadline: 'Evaluate Clareon Vivity With Our Surgeons',
       bookingUrgencyTitle: 'Replaced Once in Your Lifetime',
       bookingUrgencyText:
-        'Your cataract lens is permanent. Discover whether non-diffractive Vivity optics fit your corneal anatomy and night-driving routine.',
+        'Your cataract lens is permanent [4]. Discover whether non-diffractive Vivity optics fit your corneal anatomy and night-driving routine [2].',
       preselectedLens: 'vivity',
     },
   },
@@ -49,7 +49,7 @@ const KEYWORD_MAPS: KeywordMapping[] = [
       heroTitleLine1: 'Clareon PanOptix Pro.',
       heroTitleLine2: 'Leave Reading Glasses Behind.',
       heroDesc:
-        'Read texts, menus, laptops, and highway signs without hunting for readers. Alcon’s 94%-light-utilization trifocal restores crisp clarity across near, screen, and far distances.',
+        'Read texts, menus, laptops, and highway signs without hunting for readers [1]. Alcon’s 94%-light-utilization trifocal restores crisp clarity across near, screen, and far distances [5].',
       bookingHeadline: 'Evaluate PanOptix Pro With Our Surgeons',
       bookingUrgencyTitle: 'Replaced Once in Your Lifetime',
       bookingUrgencyText:
@@ -64,11 +64,11 @@ const KEYWORD_MAPS: KeywordMapping[] = [
       heroTitleLine1: 'TECNIS PureSee IOL.',
       heroTitleLine2: 'Continuous Depth. Pure Contrast.',
       heroDesc:
-        'Johnson & Johnson’s purely refractive EDOF lens delivers seamless vision from open highways to arm’s-length screens—with monofocal-like night clarity and no FDA contrast loss warning.',
+        'Johnson & Johnson’s purely refractive EDOF lens delivers seamless vision from open highways to arm’s-length screens—with monofocal-like night clarity and no FDA contrast loss warning [3].',
       bookingHeadline: 'Evaluate TECNIS PureSee With Our Surgeons',
       bookingUrgencyTitle: 'Zero Diffractive Glare Rings',
       bookingUrgencyText:
-        'PureSee shapes light across a smooth refractive surface—preserving dim-light contrast and minimal glare while reducing daily reliance on glasses.',
+        'PureSee shapes light across a smooth refractive surface—preserving dim-light contrast and minimal glare while reducing daily reliance on glasses [3].',
       preselectedLens: 'puresee',
     },
   },
@@ -79,11 +79,11 @@ const KEYWORD_MAPS: KeywordMapping[] = [
       heroTitleLine1: 'Custom Toric Precision.',
       heroTitleLine2: 'Astigmatism Corrected at $0 Extra.',
       heroDesc:
-        'Over 60% of cataract patients have corneal astigmatism. While most clinics upcharge for Toric lenses, we include LENSAR ALLY® 3D laser alignment and Toric correction with every premium IOL.',
+        'Over 60% of cataract patients have corneal astigmatism [7]. While most clinics upcharge for Toric lenses, we include LENSAR ALLY® 3D laser alignment [7] and Toric correction with every premium IOL.',
       bookingHeadline: 'Schedule Your Astigmatism & Cataract Evaluation',
       bookingUrgencyTitle: 'Correct Both in One 10-Minute Step',
       bookingUrgencyText:
-        'Cataract replacement is your single window to clear cloudy vision and neutralize corneal astigmatism simultaneously.',
+        'Cataract replacement is your single window to clear cloudy vision and neutralize corneal astigmatism simultaneously [4, 7].',
     },
   },
   {

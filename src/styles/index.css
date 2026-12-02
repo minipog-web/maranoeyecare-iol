@@ -129,12 +129,63 @@ p {
 
 /* Footnote target highlight when jumping from in-line citations */
 p[id^='footnote-']:target,
-p[id^='footnote-'][data-footnote-active='true'] {
+p[id^='footnote-'][data-footnote-active='true'],
+div[id^='footnote-']:target,
+div[id^='footnote-'][data-footnote-active='true'] {
   outline: 2px solid var(--primary);
   outline-offset: 4px;
   background-color: rgba(197, 160, 89, 0.08);
   border-radius: 12px;
   transition: all 0.3s ease;
+}
+
+/* Zero-layout-shift inline clinical citation labels ([1]–[8]) */
+sup.inline-citation {
+  display: inline;
+  position: relative;
+  top: -0.34em;
+  vertical-align: baseline;
+  line-height: 0;
+  font-size: clamp(9.5px, 0.68em, 11px);
+  font-weight: 700;
+  font-family: var(--font-sans);
+  font-style: normal;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding-left: 0.14em;
+  color: #f0d493;
+}
+
+sup.inline-citation.inline-citation-flush {
+  padding-left: 0;
+}
+
+sup.inline-citation a {
+  position: relative;
+  display: inline;
+  color: #f0d493;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 3px;
+  touch-action: manipulation;
+  transition: color 0.15s ease;
+}
+
+sup.inline-citation a::after {
+  content: '';
+  position: absolute;
+  inset: -7px -3px;
+}
+
+sup.inline-citation a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+sup.inline-citation a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  color: #ffffff;
 }
 
 /* ── Utility classes ── */

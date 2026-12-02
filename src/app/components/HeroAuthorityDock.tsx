@@ -5,7 +5,7 @@ import Icon from '@/components/ui/AppIcon';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { HERO_SURGEONS, HERO_TRANSPARENCY_ROWS, HERO_TRUST_METRICS } from '@/lib/hero-data';
 import type { OfficeContext } from '@/lib/tracking-params';
-import { smoothScrollToElement } from '@/lib/ui';
+import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 export default function HeroAuthorityDock({ office }: { office: OfficeContext }) {
   const jumpToSection = (
@@ -34,7 +34,7 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
                 </span>
               </div>
               <span className="block pl-[23px] text-[13px] sm:text-xs font-medium text-slate-200 leading-snug">
-                {item.label}
+                {renderFootnoteText(item.label)}
               </span>
             </div>
           ))}
@@ -57,7 +57,8 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
                 <Icon name={row.icon} size={14} className={row.iconClass} />
               </span>
               <span className="text-slate-200 min-w-0">
-                <strong className="text-white font-semibold">{row.title}</strong> {row.body}
+                <strong className="text-white font-semibold">{row.title}</strong>{' '}
+                {renderFootnoteText(row.body, { withoutLink: true })}
               </span>
             </span>
             <Icon

@@ -1,6 +1,7 @@
 import React from 'react';
 import Icon from '@/components/ui/AppIcon';
 import InsuranceOfficeCallLink from '@/app/components/InsuranceOfficeCallLink';
+import { renderFootnoteText } from '@/lib/ui';
 
 interface CostPillar {
   badge: string;
@@ -22,14 +23,14 @@ const costPillars: CostPillar[] = [
     priceHeadline: '$0 Procedure Out-of-Pocket*',
     priceSub: 'Subject only to your standard medical deductible & copay',
     highlights: [
-      'Board-certified microsurgeon fee (CPT 66984)',
-      'Accredited Ridgedale Surgery Center facility care',
-      'Board-certified anesthesiologist & gentle twilight care',
-      'Standard single-focus monofocal lens (distance only)',
+      'Board-certified microsurgeon fee (CPT 66984) [8]',
+      'Accredited Ridgedale Surgery Center facility care [8]',
+      'Board-certified anesthesiologist & gentle twilight care [8]',
+      'Standard single-focus monofocal lens (distance only) [4, 8]',
       'Full 90-day post-operative surgeon follow-up visits',
     ],
     footerNote:
-      '*Medicare & commercial plans cover the medical surgery, operating suite, and baseline lens.',
+      '*Medicare & commercial plans cover the medical surgery, operating suite, and baseline lens [8].',
   },
   {
     badge: 'Most Popular Upgrade',
@@ -37,16 +38,16 @@ const costPillars: CostPillar[] = [
     title: 'Advanced Lifestyle IOLs',
     subtitle: 'Clareon Vivity · PanOptix Pro · TECNIS PureSee',
     priceHeadline: 'The Lifetime Optical Upgrade',
-    priceSub: 'Insurance covers your surgery; you invest only in the multi-distance optic',
+    priceSub: 'Insurance covers your surgery; you invest only in the multi-distance optic [8]',
     highlights: [
-      'Seamless distance, dashboard, computer & reading focus',
+      'Seamless distance, dashboard, computer & reading focus [1, 2, 3]',
       'Custom Toric astigmatism correction included ($0 extra)',
-      'LENSAR ALLY® 3D laser mapping & micro-precise arcuate incisions',
-      'Medical-grade acrylic that never clouds, yellows, or ages',
-      'Eliminates or dramatically reduces daily reading glasses',
+      'LENSAR ALLY® 3D laser mapping & micro-precise arcuate incisions [7]',
+      'Medical-grade acrylic that never clouds, yellows, or ages [4, 6]',
+      'Eliminates or dramatically reduces daily reading glasses [1, 2, 3]',
     ],
     footerNote:
-      'Replaced once in your lifetime—never requires maintenance, refills, or future upgrades.',
+      'Replaced once in your lifetime—never requires maintenance, refills, or future upgrades [4].',
   },
   {
     badge: 'Flexible & Tax-Advantaged',
@@ -106,9 +107,9 @@ export default function InsuranceCostSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Medicare and major commercial plans cover your cataract surgery, surgical center, and a
-            basic single-focus lens. You only invest if you choose to upgrade to a permanent
-            multi-distance lens.
+            {renderFootnoteText(
+              'Medicare and major commercial plans cover your cataract surgery, surgical center, and a basic single-focus lens [8]. You only invest if you choose to upgrade to a permanent multi-distance lens.'
+            )}
           </p>
         </div>
 
@@ -177,7 +178,7 @@ export default function InsuranceCostSection() {
                       {pillar.priceHeadline}
                     </div>
                     <p className="text-[14px] sm:text-xs text-muted-foreground mt-1">
-                      {pillar.priceSub}
+                      {renderFootnoteText(pillar.priceSub)}
                     </p>
                   </div>
 
@@ -192,7 +193,9 @@ export default function InsuranceCostSection() {
                             isFeatured ? 'text-primary font-bold' : 'text-emerald-400'
                           }`}
                         />
-                        <span className="text-foreground/90 leading-snug">{item}</span>
+                        <span className="text-foreground/90 leading-snug">
+                          {renderFootnoteText(item)}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -206,7 +209,7 @@ export default function InsuranceCostSection() {
                       : 'bg-white/[0.02] border-white/[0.06] text-muted-foreground'
                   }`}
                 >
-                  {pillar.footerNote}
+                  {renderFootnoteText(pillar.footerNote)}
                 </div>
               </div>
             );
@@ -325,8 +328,10 @@ export default function InsuranceCostSection() {
                       className="text-primary mt-0.5 shrink-0"
                     />
                     <span className="text-foreground/90">
-                      <strong>One single procedure:</strong> High-purity acrylic optic never
-                      degrades, clouds, or shifts prescription for life.
+                      <strong>One single procedure:</strong>{' '}
+                      {renderFootnoteText(
+                        'High-purity acrylic optic never degrades, clouds, or shifts prescription for life [4, 6].'
+                      )}
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
