@@ -6,7 +6,7 @@ import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import { GoogleGIcon } from '@/app/components/GoogleReviewPill';
 import styles from './TestimonialsSection.module.css';
-import { handleSpotlightMouseMove, renderFootnoteText } from '@/lib/ui';
+import { handleSpotlightMouseMove } from '@/lib/ui';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { useGoogleReviews } from '@/lib/use-google-reviews';
@@ -136,7 +136,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Insurance-only coverage trade-off',
     quote:
-      'Many patients default to a Medicare-covered monofocal lens [8]—only to realize afterward that checking a text, reading a dashboard, or glancing at a menu requires glasses every single time [4]. Because your lens is replaced only once [4], weighing multi-distance options beforehand prevents decades of reader friction.',
+      'Many patients default to a Medicare-covered monofocal lens—only to realize afterward that checking a text, reading a dashboard, or glancing at a menu requires glasses every single time. Because your lens is replaced only once, weighing multi-distance options beforehand prevents decades of reader friction.',
     name: 'Harvey S.',
     location: 'Illustrative Comparison • Standard Monofocal',
     surgeon: 'Illustrative Scenario',
@@ -310,7 +310,7 @@ export default function TestimonialsSection({
             />
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-200">
               <Icon name="CheckBadgeIcon" size={15} className="text-emerald-400 shrink-0" />
-              <span>{renderFootnoteText('99.2% Would Choose Their Lens Again [5]')}</span>
+              <span>99.2% Would Choose Their Lens Again</span>
             </span>
           </div>
 
@@ -437,11 +437,7 @@ export default function TestimonialsSection({
                             t.isIllustrative ? '' : 'italic'
                           }`}
                         >
-                          {t.isIllustrative ? (
-                            renderFootnoteText(t.quote)
-                          ) : (
-                            <>&ldquo;{t?.quote}&rdquo;</>
-                          )}
+                          {t.isIllustrative ? t.quote : <>&ldquo;{t?.quote}&rdquo;</>}
                         </p>
 
                         <div className="flex items-center gap-3 sm:gap-4 flex-wrap relative z-10 mt-auto">
