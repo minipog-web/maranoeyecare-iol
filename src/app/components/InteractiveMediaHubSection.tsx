@@ -101,7 +101,7 @@ const LENS_CARDS = [
     badge: 'NEXT-GENERATION REFRACTIVE EDOF',
     image: '/assets/images/puresee_hero.jpg',
     alt: 'TECNIS PureSee purely refractive EDOF intraocular lens',
-    tagline: 'Pure refractive optics—engineered for peak dim-light contrast [3].',
+    tagline: 'Pure refractive optics—engineered for superior low-light contrast [3].',
     summary:
       'Johnson & Johnson’s newest purely refractive EDOF lens shapes light across a smooth, ring-free surface—delivering crisp distance-to-screen focus with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
     benefits: [
