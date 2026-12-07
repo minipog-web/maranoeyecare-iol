@@ -2,8 +2,21 @@
 
 import { useEffect, useRef, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { pageview, trackScrollDepth, trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { pageview, trackScrollDepth, trackEvent, trackPhoneClick, GOOGLE_ADS_CONVERSIONS } from '@/lib/gtag';
 import { captureTrackingParams, sanitizeBrowserUrl } from '@/lib/tracking-params';
+
+const GOOGLE_FORWARDING_NUMBER = '(973) 322-0100';
+
+function triggerGoogleForwardingSwap() {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  try {
+    window.gtag('config', GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING, {
+      phone_conversion_number: GOOGLE_FORWARDING_NUMBER,
+    });
+  } catch {
+    // Ignore swap errors
+  }
+}
 
 function AnalyticsNavigationObserver() {
   const pathname = usePathname();
@@ -15,39 +28,18 @@ function AnalyticsNavigationObserver() {
     sanitizeBrowserUrl();
     captureTrackingParams();
 
-    // Eagerly load CallRail swap.js on paid clicks instead of waiting for lazyOnload
-    if (
-      typeof window !== 'undefined' &&
-      /(?:gclid|wbraid|gbraid|utm_medium=cpc)/i.test(window.location.search) &&
-      !window.CallTrk &&
-      !document.querySelector('script[src*="cdn.callrail.com"]')
-    ) {
-      const s = document.createElement('script');
-      s.src = 'https://cdn.callrail.com/companies/570973368/3348eb3c5c72e54f1c23/12/swap.js';
-      s.async = true;
-      document.body.appendChild(s);
-    }
-
     if (pathname && pathname !== lastTrackedPath.current) {
       lastTrackedPath.current = pathname;
       pageview(pathname);
-
-      // Re-trigger CallRail dynamic number swap on client-side route transitions
-      if (typeof window !== 'undefined' && window.CallTrk?.swap) {
-        try {
-          window.CallTrk.swap();
-        } catch {
-          // Ignore swap errors
-        }
-      }
+      triggerGoogleForwardingSwap();
     }
   }, [pathname, searchParams]);
 
-  // Re-trigger CallRail swap when dynamically imported sections mount new tel: links
+  // Re-trigger Google Forwarding Number swap when dynamically imported sections mount new tel: links
   useEffect(() => {
     if (typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
 
-    const rawOfficeDigits = ['9733220100', '9736257970', '9738775534'];
+    const rawOfficeDigits = ['9733220100'];
     let swapTimer: ReturnType<typeof setTimeout> | null = null;
 
     const hasUnswappedOfficeLink = (node: Node): boolean => {
@@ -62,7 +54,6 @@ function AnalyticsNavigationObserver() {
     };
 
     const observer = new MutationObserver((mutations) => {
-      if (!window.CallTrk?.swap) return;
       const addedOfficeLink = mutations.some((m) =>
         Array.from(m.addedNodes).some(hasUnswappedOfficeLink)
       );
@@ -70,13 +61,7 @@ function AnalyticsNavigationObserver() {
 
       if (swapTimer) clearTimeout(swapTimer);
       swapTimer = setTimeout(() => {
-        if (window.CallTrk?.swap) {
-          try {
-            window.CallTrk.swap();
-          } catch {
-            // Ignore swap errors
-          }
-        }
+        triggerGoogleForwardingSwap();
       }, 250);
     });
 

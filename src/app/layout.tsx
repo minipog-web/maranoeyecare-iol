@@ -457,10 +457,8 @@ gtag('consent', 'default', {
         />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://cdn.callrail.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://cdn.callrail.com" />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         {/* Google tag (gtag.js) - GA4 & Google Ads with Enhanced Conversions */}
@@ -486,6 +484,9 @@ window.gtag('config', '${GA_MEASUREMENT_ID}', {
 });
 window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
   allow_enhanced_conversions: true
+});
+window.gtag('config', 'AW-17962563730/8E1qCMvivMcdEJLxm_VC', {
+  phone_conversion_number: '(973) 322-0100'
 });
 window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', {
   allow_enhanced_conversions: true,
@@ -534,12 +535,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <AnalyticsTracker />
         <HashScrollHandler />
         {children}
-        {/* CallRail Dynamic Number Swap & Attribution */}
-        <Script
-          id="callrail-swap"
-          src="https://cdn.callrail.com/companies/570973368/3348eb3c5c72e54f1c23/12/swap.js"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );

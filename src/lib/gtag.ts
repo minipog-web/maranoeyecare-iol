@@ -408,6 +408,7 @@ export const GOOGLE_ADS_CONVERSIONS = {
   BOOK_APPOINTMENT: 'AW-17962563730/Fy7LCKnX_4sdEJLxm_VC',
   BOOK_APPOINTMENT_SECONDARY: 'AW-17962563730/IsEZCL66_dscEJLxm_VC',
   PHONE_CALL: 'AW-17962563730/VQnXCPyTnI4dEJLxm_VC',
+  PHONE_CALL_FORWARDING: 'AW-17962563730/8E1qCMvivMcdEJLxm_VC',
 } as const;
 
 // ─── Track Google Ads conversion via gtag and GTM dataLayer ──────────────────
