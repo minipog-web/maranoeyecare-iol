@@ -284,7 +284,7 @@ export default function StickyCTABar({
 
       {/* Desktop & Tablet Floating Conversion Bar */}
       <div
-        className={`hidden md:block fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-4xl transition-all duration-300 ease-out ${
+        className={`hidden md:block fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-[68rem] transition-all duration-300 ease-out ${
           visible
             ? 'translate-y-0 opacity-100 pointer-events-auto visible'
             : 'translate-y-8 opacity-0 pointer-events-none invisible'
@@ -300,7 +300,7 @@ export default function StickyCTABar({
               <p className="text-sm font-bold text-white truncate">
                 Replaced Once in Your Lifetime
               </p>
-              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300 truncate tabular-nums">
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300 whitespace-nowrap tabular-nums">
                 <GoogleGIcon className="w-3 h-3 shrink-0" />
                 <strong className="font-bold text-white">{reviews.ratingFormatted}</strong>
                 <Icon
@@ -312,16 +312,18 @@ export default function StickyCTABar({
                 <span className="text-slate-200 font-medium">
                   ({reviews.displayCount} Google Reviews)
                 </span>
+                <span className="hidden xl:inline text-white/25" aria-hidden="true">
+                  ·
+                </span>
+                <span className="hidden xl:inline whitespace-nowrap">
+                  {office.heroLocationText.replace(', NJ', '')}
+                </span>
                 <span className="hidden lg:inline text-white/25" aria-hidden="true">
                   ·
                 </span>
-                <span className="hidden lg:inline truncate">
-                  {office.heroLocationText.replace(', NJ', '')}
+                <span className="hidden lg:inline whitespace-nowrap text-slate-200">
+                  Medicare Accepted
                 </span>
-                <span className="text-white/25" aria-hidden="true">
-                  ·
-                </span>
-                <span className="text-slate-200">Medicare Accepted</span>
               </p>
             </div>
           </div>

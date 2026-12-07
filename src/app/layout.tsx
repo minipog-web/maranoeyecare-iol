@@ -441,6 +441,20 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Google Consent Mode v2 (Default Granted) */}
+        <script
+          id="google-consent-mode"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+'ad_storage': 'granted',
+'ad_user_data': 'granted',
+'ad_personalization': 'granted',
+'analytics_storage': 'granted'
+});`,
+          }}
+        />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://cdn.callrail.com" crossOrigin="anonymous" />
@@ -449,26 +463,6 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://cdn.callrail.com" />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {/* Google Consent Mode v2 & Google Tag Manager */}
-        <Script id="google-consent-mode" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('consent', 'default', {
-  'ad_storage': 'denied',
-  'ad_user_data': 'denied',
-  'ad_personalization': 'denied',
-  'analytics_storage': 'granted',
-  'region': ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH']
-});
-gtag('consent', 'default', {
-  'ad_storage': 'granted',
-  'ad_user_data': 'granted',
-  'ad_personalization': 'granted',
-  'analytics_storage': 'granted'
-});`}
-        </Script>
-
         {/* Google tag (gtag.js) - GA4 & Google Ads with Enhanced Conversions */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
