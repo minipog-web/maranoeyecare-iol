@@ -2,17 +2,25 @@
 
 import { useEffect, useRef, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { pageview, trackScrollDepth, trackEvent, trackPhoneClick, GOOGLE_ADS_CONVERSIONS } from '@/lib/gtag';
+import {
+  pageview,
+  trackScrollDepth,
+  trackEvent,
+  trackPhoneClick,
+  GOOGLE_ADS_CONVERSIONS,
+} from '@/lib/gtag';
 import { captureTrackingParams, sanitizeBrowserUrl } from '@/lib/tracking-params';
 
-const GOOGLE_FORWARDING_NUMBER = '(973) 322-0100';
+const GOOGLE_FORWARDING_NUMBERS = ['(973) 322-0100', '(973) 625-7970', '(973) 877-5534'];
 
 function triggerGoogleForwardingSwap() {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   try {
-    window.gtag('config', GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING, {
-      phone_conversion_number: GOOGLE_FORWARDING_NUMBER,
-    });
+    for (const num of GOOGLE_FORWARDING_NUMBERS) {
+      window.gtag('config', GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING, {
+        phone_conversion_number: num,
+      });
+    }
   } catch {
     // Ignore swap errors
   }
@@ -39,7 +47,7 @@ function AnalyticsNavigationObserver() {
   useEffect(() => {
     if (typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
 
-    const rawOfficeDigits = ['9733220100'];
+    const rawOfficeDigits = ['9733220100', '9736257970', '9738775534'];
     let swapTimer: ReturnType<typeof setTimeout> | null = null;
 
     const hasUnswappedOfficeLink = (node: Node): boolean => {
