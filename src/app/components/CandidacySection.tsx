@@ -65,7 +65,7 @@ export default function CandidacySection() {
                 },
                 {
                   title: 'Realistic Visual Expectations',
-                  desc: 'Expect functional freedom after a brief adjustment period; fine print in dim light may still need low-power readers.',
+                  desc: 'Expect functional freedom after a brief adjustment period; fine print in low light may still need low-power readers.',
                 },
               ]?.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3">

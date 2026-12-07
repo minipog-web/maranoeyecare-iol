@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
+import { updateUrlHash } from '@/lib/tracking-params';
 
 const LAZY_HASHES = new Set([
   'lenses',
@@ -113,7 +114,7 @@ export default function HashScrollHandler() {
         e.preventDefault();
         e.stopPropagation();
         smoothScrollToElement(hashId);
-        window.history.pushState(null, '', `#${hashId}`);
+        updateUrlHash(hashId);
       }
     };
 
@@ -152,7 +153,7 @@ export default function HashScrollHandler() {
         if (resolveScrollTarget(hashId)) {
           e.preventDefault();
           smoothScrollToElement(hashId);
-          window.history.pushState(null, '', url.hash);
+          updateUrlHash(url.hash);
         }
       }
     };

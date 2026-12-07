@@ -61,7 +61,7 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
     key: 'puresee',
     name: 'TECNIS PureSee™',
     formLabel: 'TECNIS PureSee (Refractive EDOF)',
-    tagline: 'Purely Refractive EDOF · Uncompromised dim-light contrast [3]',
+    tagline: 'Purely Refractive EDOF · Uncompromised low-light contrast [3]',
     highlights: [
       'Continuous distance, screen & everyday phone clarity [3]',
       'Zero diffractive rings for monofocal-like night driving [3]',
@@ -130,7 +130,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
     id: 'q_reading_priority',
     text: 'How important is reading tiny print without readers?',
     shortText: 'How important is reading tiny print without glasses?',
-    subtext: 'Think pill labels, dim restaurant menus, and novels in bed.',
+    subtext: 'Think medication labels, dimmed restaurant menus, and novels in bed.',
     options: [
       {
         label: 'Essential — I want maximum freedom from readers all day',
@@ -184,7 +184,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
         next: 'result:vivity',
       },
       {
-        label: 'Night commutes, dim dining & multi-monitor desk work',
+        label: 'Night commutes, low-light dining & multi-monitor desk work',
         shortLabel: 'Night commutes & multi-monitor work',
         sublabel: 'TECNIS PureSee — purely refractive with peak contrast [3]',
         icon: 'ComputerDesktopIcon',
@@ -206,7 +206,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
     subtext: 'Both Vivity and PureSee avoid light-splitting diffractive rings.',
     options: [
       {
-        label: 'Uncompromised dim-light contrast (no FDA contrast loss warning)',
+        label: 'Uncompromised low-light contrast (no FDA contrast loss warning)',
         shortLabel: 'Pure refractive optics & peak contrast',
         sublabel: 'TECNIS PureSee — no FDA contrast loss warning [3]',
         icon: 'BeakerIcon',

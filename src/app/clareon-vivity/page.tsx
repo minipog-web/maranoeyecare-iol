@@ -126,7 +126,7 @@ const vivitySchemas = [
         name: 'Will I still need reading glasses after Clareon Vivity surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in dim light.',
+          text: 'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in low light.',
         },
       },
       {

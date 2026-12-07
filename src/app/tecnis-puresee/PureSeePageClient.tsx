@@ -91,7 +91,7 @@ const faqs = [
   {
     question: 'Will I still need reading glasses with TECNIS PureSee?',
     answer:
-      'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus [3]. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in dim light [3].',
+      'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus [3]. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in low light [3].',
   },
   {
     question: 'Does TECNIS PureSee correct astigmatism at no extra Toric fee?',
@@ -101,7 +101,7 @@ const faqs = [
   {
     question: 'What is Abbe 55, and why does it improve contrast?',
     answer:
-      'The Abbe number measures how cleanly a lens focuses colors without rainbow fringing (chromatic aberration). PureSee’s proprietary Abbe 55 biomaterial preserves crisp edge contrast and vivid color fidelity in both bright sunlight and dim restaurants [3].',
+      'The Abbe number measures how cleanly a lens focuses colors without rainbow fringing (chromatic aberration). PureSee’s proprietary Abbe 55 biomaterial preserves crisp edge contrast and vivid color fidelity in both bright sunlight and dimmed restaurants [3].',
   },
   {
     question: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
@@ -449,7 +449,7 @@ export default function PureSeePageClient() {
                   </h3>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
-                      'Engineered with Johnson & Johnson’s patented hydrophobic acrylic material featuring an industry-leading Abbe number of 55 for minimum chromatic aberration and superior edge contrast in dim lighting [3].'
+                      'Engineered with Johnson & Johnson’s patented hydrophobic acrylic material featuring an industry-leading Abbe number of 55 for minimum chromatic aberration and superior edge contrast in low-light settings [3].'
                     )}
                   </p>
                 </div>
@@ -701,7 +701,7 @@ export default function PureSeePageClient() {
                     </h3>
                     <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
-                        'PureSee provides solid functional near vision (~20/32–20/40) for quick glances at your phone, checking text messages, smartwatches, restaurant menus, and receipts [3]. For prolonged reading of fine novel print in dim lighting, lightweight readers remain helpful.'
+                        'PureSee provides solid functional near vision (~20/32–20/40) for quick glances at your phone, checking text messages, smartwatches, restaurant menus, and receipts [3]. For prolonged reading of fine novel print in dimmed lighting, lightweight readers remain helpful.'
                       )}
                     </p>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-foreground/90 font-medium">
@@ -718,7 +718,7 @@ export default function PureSeePageClient() {
                           className="text-muted-foreground shrink-0"
                         />
                         <span className="text-muted-foreground">
-                          Optional lightweight readers for prolonged fine novel reading in dim light
+                          Optional lightweight readers for prolonged fine novel reading in low light
                         </span>
                       </li>
                     </ul>
@@ -777,7 +777,7 @@ export default function PureSeePageClient() {
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     {renderFootnoteText(
-                      'Johnson & Johnson’s next-generation purely refractive EDOF lens—ideal for patients who prize uncompromised dim-light contrast, zero diffractive rings, and effortless clarity from dashboards to dark highways [3].'
+                      'Johnson & Johnson’s next-generation purely refractive EDOF lens—ideal for patients who prize uncompromised low-light contrast, zero diffractive rings, and effortless clarity from dashboards to dark highways [3].'
                     )}
                   </p>
                 </div>
@@ -1016,7 +1016,7 @@ export default function PureSeePageClient() {
                       <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] mt-2 shrink-0" />
                       <span>
                         <strong className="text-white font-medium">
-                          Demand Peak Contrast in Dim Light:
+                          Demand Superior Low-Light Contrast:
                         </strong>{' '}
                         You enjoy restaurants, stargazing, twilight walks, and want maximum contrast
                         sensitivity.

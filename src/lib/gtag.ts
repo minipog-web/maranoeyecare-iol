@@ -1,6 +1,8 @@
 // Google Tag Manager & Google Analytics (GA4) helper functions
 // Optimized for Google Analytics 4 standard events, Consent Mode v2, and Next.js App Router
 
+import { buildCleanUrl } from '@/lib/tracking-params';
+
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID &&
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID !== 'your-google-analytics-id-here'
@@ -57,13 +59,16 @@ export const pageview = (url: string, title?: string) => {
   if (typeof window === 'undefined') return;
 
   const pageTitle = title || document.title;
-  const pageLocation = window.location.href;
+  const cleanLocation = buildCleanUrl(window.location.href, window.location.origin);
+  const parsedTarget = buildCleanUrl(url || cleanLocation.pathname, window.location.origin);
+  const pagePath = parsedTarget.pathname || '/';
+  const pageLocation = `${cleanLocation.origin}${pagePath}${cleanLocation.search}`;
 
   // 1. Push to dataLayer for GTM GA4 Configuration Tag
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event: 'page_view',
-    page_path: url,
+    page_path: pagePath,
     page_location: pageLocation,
     page_title: pageTitle,
     send_to: GA_MEASUREMENT_ID,
@@ -72,7 +77,7 @@ export const pageview = (url: string, title?: string) => {
   // 2. Direct gtag page_view event (send_page_view is false in layout config, so fire once here)
   if (typeof window.gtag === 'function') {
     window.gtag('event', 'page_view', {
-      page_path: url,
+      page_path: pagePath,
       page_location: pageLocation,
       page_title: pageTitle,
       send_to: GA_MEASUREMENT_ID,

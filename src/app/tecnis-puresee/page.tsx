@@ -126,7 +126,7 @@ const pureseeSchemas = [
         name: 'Will I still need reading glasses with TECNIS PureSee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in dim light.',
+          text: 'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in low light.',
         },
       },
       {
@@ -142,7 +142,7 @@ const pureseeSchemas = [
         name: 'What is Abbe 55, and why does it improve contrast?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The Abbe number measures how cleanly a lens focuses colors without rainbow fringing (chromatic aberration). PureSee’s proprietary Abbe 55 biomaterial preserves crisp edge contrast and vivid color fidelity in both bright sunlight and dim restaurants.',
+          text: 'The Abbe number measures how cleanly a lens focuses colors without rainbow fringing (chromatic aberration). PureSee’s proprietary Abbe 55 biomaterial preserves crisp edge contrast and vivid color fidelity in both bright sunlight and dimmed restaurants.',
         },
       },
       {

@@ -120,7 +120,7 @@ const cataractSchemas = [
         name: 'At what stage should I have cataract surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, dim reading, or muted colors begin interfering with your daily life—requiring up to 50% less ultrasound energy.',
+          text: 'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, low-light reading, or muted colors begin interfering with your daily life—requiring up to 50% less ultrasound energy.',
         },
       },
       {

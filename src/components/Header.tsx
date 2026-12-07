@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
+import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 const lensGuideLinks = [
@@ -131,7 +131,7 @@ export default function Header() {
         e.preventDefault();
         setMenuOpen(false);
         smoothScrollToElement(hash);
-        window.history.pushState(null, '', `#${hash}`);
+        updateUrlHash(hash);
         return;
       }
 
@@ -146,7 +146,7 @@ export default function Header() {
       e.preventDefault();
       setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
-      window.history.pushState(null, '', pathname);
+      updateUrlHash(null);
     }
   };
 
@@ -172,7 +172,7 @@ export default function Header() {
     if (bookingEl) {
       e.preventDefault();
       smoothScrollToElement(bookingEl.id);
-      window.history.pushState(null, '', `#${bookingEl.id}`);
+      updateUrlHash(bookingEl.id);
     } else {
       try {
         sessionStorage.setItem('pending-scroll-hash', 'booking');
@@ -202,7 +202,7 @@ export default function Header() {
               if (pathname === '/') {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: getPreferredScrollBehavior() });
-                window.history.pushState(null, '', '/');
+                updateUrlHash(null);
               }
             }}
             aria-label="Marano Eye Care: return to homepage"

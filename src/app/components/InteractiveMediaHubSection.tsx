@@ -41,7 +41,7 @@ const LENS_CARDS = [
       },
       {
         label: 'Near Vision:',
-        text: 'Checks texts and menus easily; low-power readers for tiny print in dim light [2].',
+        text: 'Checks texts and menus easily; low-power readers for tiny print in low light [2].',
       },
       {
         label: 'Night Driving:',

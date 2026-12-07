@@ -68,7 +68,7 @@ const KEYWORD_MAPS: KeywordMapping[] = [
       bookingHeadline: 'Evaluate TECNIS PureSee With Our Surgeons',
       bookingUrgencyTitle: 'Zero Diffractive Glare Rings',
       bookingUrgencyText:
-        'PureSee shapes light across a smooth refractive surface—preserving dim-light contrast and minimal glare while reducing daily reliance on glasses [3].',
+        'PureSee shapes light across a smooth refractive surface—preserving low-light contrast and minimal glare while reducing daily reliance on glasses [3].',
       preselectedLens: 'puresee',
     },
   },

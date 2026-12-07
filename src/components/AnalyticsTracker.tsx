@@ -3,7 +3,7 @@
 import { useEffect, useRef, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { pageview, trackScrollDepth, trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { captureTrackingParams } from '@/lib/tracking-params';
+import { captureTrackingParams, sanitizeBrowserUrl } from '@/lib/tracking-params';
 
 function AnalyticsNavigationObserver() {
   const pathname = usePathname();
@@ -12,6 +12,7 @@ function AnalyticsNavigationObserver() {
 
   // Capture Google Ads Click IDs and UTM params, and track page views
   useEffect(() => {
+    sanitizeBrowserUrl();
     captureTrackingParams();
 
     // Eagerly load CallRail swap.js on paid clicks instead of waiting for lazyOnload
@@ -27,12 +28,9 @@ function AnalyticsNavigationObserver() {
       document.body.appendChild(s);
     }
 
-    const searchString = searchParams?.toString();
-    const url = searchString ? `${pathname}?${searchString}` : pathname;
-
-    if (url && url !== lastTrackedPath.current) {
-      lastTrackedPath.current = url;
-      pageview(url);
+    if (pathname && pathname !== lastTrackedPath.current) {
+      lastTrackedPath.current = pathname;
+      pageview(pathname);
 
       // Re-trigger CallRail dynamic number swap on client-side route transitions
       if (typeof window !== 'undefined' && window.CallTrk?.swap) {

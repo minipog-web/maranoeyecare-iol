@@ -8,6 +8,7 @@ import {
   getNjOfficeStatus,
   getOfficeContext,
   getTrackingParams,
+  setUrlLocationParam,
   type NjOfficeStatus,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
@@ -598,6 +599,7 @@ export default function HeroConsultationForm({
                           const nextIdx = (idx + step + OFFICES.length) % OFFICES.length;
                           const nextOffice = OFFICES[nextIdx];
                           setForm((prev) => ({ ...prev, location: nextOffice.value }));
+                          setUrlLocationParam(nextOffice.label);
                           setOfficePhone({
                             display: nextOffice.phoneDisplay,
                             href: nextOffice.phoneHref,
@@ -610,6 +612,7 @@ export default function HeroConsultationForm({
                       }}
                       onClick={() => {
                         setForm((prev) => ({ ...prev, location: office.value }));
+                        setUrlLocationParam(office.label);
                         setOfficePhone({ display: office.phoneDisplay, href: office.phoneHref });
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}

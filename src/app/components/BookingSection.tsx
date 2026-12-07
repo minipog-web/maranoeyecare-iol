@@ -8,6 +8,7 @@ import {
   getNjOfficeStatus,
   getOfficeContext,
   getTrackingParams,
+  setUrlLocationParam,
   type NjOfficeStatus,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
@@ -646,7 +647,10 @@ export default function BookingSection({
                       role="tab"
                       aria-selected={isActive}
                       aria-controls="active-office-panel"
-                      onClick={() => setActiveOfficeTab(idx)}
+                      onClick={() => {
+                        setActiveOfficeTab(idx);
+                        setUrlLocationParam(loc.city);
+                      }}
                       className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm md:text-base text-center !rounded-xl transition-all duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         isActive
                           ? 'btn-premium-primary !rounded-xl text-black font-extrabold scale-[1.02] z-10'
@@ -1123,6 +1127,7 @@ export default function BookingSection({
                                 const nextVal = locations[nextIdx];
                                 const nextOffice = offices[nextIdx];
                                 setForm((prev) => ({ ...prev, location: nextVal }));
+                                setUrlLocationParam(nextVal);
                                 if (nextOffice) {
                                   setOfficePhone({
                                     display: nextOffice.phone,
@@ -1139,6 +1144,7 @@ export default function BookingSection({
                             }}
                             onClick={() => {
                               setForm((prev) => ({ ...prev, location: loc.value }));
+                              setUrlLocationParam(loc.label);
                               if (matchedOffice) {
                                 setOfficePhone({
                                   display: matchedOffice.phone,

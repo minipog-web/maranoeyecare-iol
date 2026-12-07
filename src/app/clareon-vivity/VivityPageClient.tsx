@@ -90,7 +90,7 @@ const faqs = [
   {
     question: 'Will I still need reading glasses after Clareon Vivity surgery?',
     answer:
-      'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free [2]. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in dim light [2].',
+      'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free [2]. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in low light [2].',
   },
   {
     question: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
@@ -692,7 +692,7 @@ export default function VivityPageClient() {
                     </h3>
                     <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base mb-6 font-normal">
                       {renderFootnoteText(
-                        'Vivity provides reliable functional near vision (~20/32–20/40) for quick glances at your phone, checking texts, reading menus, and signing receipts [2]. For prolonged reading of small book font in dim light, lightweight readers remain a helpful companion.'
+                        'Vivity provides reliable functional near vision (~20/32–20/40) for quick glances at your phone, checking texts, reading menus, and signing receipts [2]. For prolonged reading of small book font in low light, lightweight readers remain a helpful companion.'
                       )}
                     </p>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-foreground/90 font-medium">

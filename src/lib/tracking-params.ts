@@ -33,6 +33,8 @@ export interface NjOfficeStatus {
 }
 
 const STORAGE_KEY = 'mec_tracking_params';
+const SINGLETON_TRACKING_PARAM_RE =
+  /^(gclid|gbraid|wbraid|utm_[a-z_]+|crdbg|cr-do-retry|keyword)$/i;
 
 function normalizeOfficeLoc(rawLoc: string | null): OfficeCity | undefined {
   if (!rawLoc) return undefined;
@@ -43,11 +45,132 @@ function normalizeOfficeLoc(rawLoc: string | null): OfficeCity | undefined {
   return undefined;
 }
 
+/**
+ * Parses a URL (or relative path) and normalizes malformed query strings:
+ * - Repairs stray `?` characters inside the query string (e.g., `?loc=Livingston?loc=Livingston`)
+ * - Deduplicates `loc` (canonicalized via `normalizeOfficeLoc`) and attribution/CallRail params
+ * - Preserves pathname, other query params, and `#hash` fragments
+ */
+export function buildCleanUrl(rawHref: string, baseOrigin?: string): URL {
+  const fallbackOrigin =
+    baseOrigin ||
+    (typeof window !== 'undefined' ? window.location.origin : 'https://premium-iol.maranoeye.com');
+  const url = new URL(rawHref, fallbackOrigin);
+
+  if (url.search) {
+    const normalizedQuery = url.search.slice(1).replace(/\?/g, '&');
+    const rawParams = new URLSearchParams(normalizedQuery);
+    const cleanParams = new URLSearchParams();
+
+    rawParams.forEach((value, key) => {
+      const trimmedKey = key.trim();
+      if (!trimmedKey) return;
+
+      if (trimmedKey.toLowerCase() === 'loc') {
+        const canonicalLoc = normalizeOfficeLoc(value) ?? value.trim();
+        if (canonicalLoc) {
+          cleanParams.set('loc', canonicalLoc);
+        }
+        return;
+      }
+
+      if (SINGLETON_TRACKING_PARAM_RE.test(trimmedKey)) {
+        cleanParams.set(trimmedKey, value);
+        return;
+      }
+
+      if (!cleanParams.getAll(trimmedKey).includes(value)) {
+        cleanParams.append(trimmedKey, value);
+      }
+    });
+
+    url.search = cleanParams.toString();
+  }
+
+  return url;
+}
+
+/**
+ * Normalizes `window.location` in place using `URL` / `URLSearchParams` if malformed
+ * query syntax or duplicate `loc` / tracking parameters are detected.
+ */
+export function sanitizeBrowserUrl(): URL | null {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    const url = buildCleanUrl(window.location.href, window.location.origin);
+    const nextRelative = `${url.pathname}${url.search}${url.hash}`;
+    const currentRelative = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+    if (nextRelative !== currentRelative) {
+      window.history.replaceState(window.history.state ?? {}, '', nextRelative);
+    }
+
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Safely updates `?loc=` in the browser URL and persisted storage using `URLSearchParams`,
+ * preserving existing UTM/GCLID/CallRail params and `#hash` fragments.
+ */
+export function setUrlLocationParam(selectedLocation: string): void {
+  const canonicalLoc = normalizeOfficeLoc(selectedLocation);
+  if (!canonicalLoc || typeof window === 'undefined') return;
+
+  try {
+    const stored = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+    const existingParams: TrackingParams = stored ? JSON.parse(stored) : {};
+    const nextParams: TrackingParams = { ...existingParams, loc: canonicalLoc };
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(nextParams));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextParams));
+  } catch {
+    // Ignore storage restrictions
+  }
+
+  try {
+    const url = buildCleanUrl(window.location.href, window.location.origin);
+    url.searchParams.set('loc', canonicalLoc);
+    window.history.replaceState(
+      window.history.state ?? {},
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
+  } catch {
+    // Ignore history API restrictions
+  }
+}
+
+/**
+ * Updates the URL `#hash` fragment (or clears it when `null`) while preserving
+ * the current pathname and all query parameters.
+ */
+export function updateUrlHash(hash: string | null): void {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const url = buildCleanUrl(window.location.href, window.location.origin);
+    url.hash = hash ? `#${hash.replace(/^#/, '')}` : '';
+    window.history.pushState(
+      window.history.state ?? {},
+      '',
+      `${url.pathname}${url.search}${url.hash}`
+    );
+  } catch {
+    // Ignore history API restrictions
+  }
+}
+
 export function captureTrackingParams(): TrackingParams {
   if (typeof window === 'undefined') return {};
 
   try {
-    const urlParams = new URLSearchParams(window.location.search);
+    const cleanUrl = sanitizeBrowserUrl();
+    const urlParams = cleanUrl
+      ? cleanUrl.searchParams
+      : new URLSearchParams(window.location.search);
     const currentParams: TrackingParams = {};
 
     const gclid = urlParams.get('gclid');
