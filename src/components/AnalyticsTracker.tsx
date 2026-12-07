@@ -20,6 +20,10 @@ const GOOGLE_FORWARDING_TARGETS = [
     sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_DENVILLE,
     number: '(973) 625-7970',
   },
+  {
+    sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_NEWARK,
+    number: '(973) 877-5534',
+  },
 ];
 
 function triggerGoogleForwardingSwap() {
@@ -56,7 +60,7 @@ function AnalyticsNavigationObserver() {
   useEffect(() => {
     if (typeof window === 'undefined' || typeof MutationObserver === 'undefined') return;
 
-    const rawOfficeDigits = ['9733220100', '9736257970'];
+    const rawOfficeDigits = ['9733220100', '9736257970', '9738775534'];
     let swapTimer: ReturnType<typeof setTimeout> | null = null;
 
     const hasUnswappedOfficeLink = (node: Node): boolean => {

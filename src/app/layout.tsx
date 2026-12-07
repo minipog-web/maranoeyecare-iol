@@ -491,6 +491,9 @@ window.gtag('config', 'AW-17962563730/8E1qCMvivMcdEJLxm_VC', {
 window.gtag('config', 'AW-17962563730/Fl3yCJP3vMcdEJLxm_VC', {
   phone_conversion_number: '(973) 625-7970'
 });
+window.gtag('config', 'AW-17962563730/jY2ECKjlvscdEJLxm_VC', {
+  phone_conversion_number: '(973) 877-5534'
+});
 window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', {
   allow_enhanced_conversions: true,
   send_page_view: false
