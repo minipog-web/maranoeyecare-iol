@@ -341,7 +341,6 @@ export const trackLeadStep1 = (
       ...(lens ? { selected_lens: lens } : {}),
     },
   });
-  trackAdsConversion(GOOGLE_ADS_CONVERSIONS.LEAD_FORM, 150, 'USD', transactionId);
 };
 
 export const trackScrollDepth = (percent: number) => {
@@ -373,12 +372,6 @@ export const trackQuizComplete = (lensName: string, lensKey: string) => {
       recommended_lens_name: lensName,
     },
   });
-  trackAdsConversion(
-    GOOGLE_ADS_CONVERSIONS.LEAD_FORM,
-    150,
-    'USD',
-    `mec_quiz_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
-  );
 };
 
 export const trackSimulatorInteraction = (lensKey: string, lighting: string, distance: string) => {

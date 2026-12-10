@@ -44,14 +44,20 @@ function AnalyticsNavigationObserver() {
   const searchParams = useSearchParams();
   const lastTrackedPath = useRef<string | null>(null);
 
-  // Capture Google Ads Click IDs and UTM params, and track page views
+  // Capture Google Ads Click IDs and UTM params, and track SPA route page views
+  // Initial page_view is sent directly by gtag('config', GA_MEASUREMENT_ID) in layout.tsx
+  // to prevent GA4 "(not set)" landing pages on fast mobile bounces before React hydration.
   useEffect(() => {
     sanitizeBrowserUrl();
     captureTrackingParams();
 
-    if (pathname && pathname !== lastTrackedPath.current) {
-      lastTrackedPath.current = pathname;
-      pageview(pathname);
+    if (pathname) {
+      if (lastTrackedPath.current === null) {
+        lastTrackedPath.current = pathname;
+      } else if (pathname !== lastTrackedPath.current) {
+        lastTrackedPath.current = pathname;
+        pageview(pathname);
+      }
       triggerGoogleForwardingSwap();
     }
   }, [pathname, searchParams]);

@@ -501,7 +501,7 @@ window.gtag('set', 'linker', {
 var isProdHost = window.location.hostname === 'premium-iol.maranoeye.com';
 var isHttps = window.location.protocol === 'https:';
 window.gtag('config', '${GA_MEASUREMENT_ID}', {
-  send_page_view: false,
+  send_page_view: true,
   anonymize_ip: true,
   cookie_domain: isProdHost ? 'premium-iol.maranoeye.com' : 'auto',
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
