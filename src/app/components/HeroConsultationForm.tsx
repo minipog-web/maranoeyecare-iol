@@ -293,7 +293,7 @@ export default function HeroConsultationForm({
       };
 
       const [netlifyRes, apiRes] = await Promise.allSettled([
-        fetch('/', {
+        fetch('/__forms.html', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           signal: controller.signal,
