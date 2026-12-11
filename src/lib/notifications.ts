@@ -82,56 +82,11 @@ function buildConsultationEmailHtml(s: ConsultationBooking): string {
   `;
 }
 
-export async function sendNotificationEmail(payload: {
-  subject: string;
-  htmlContent: string;
-  replyTo?: { email: string; name: string };
-}) {
-  const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) {
-    throw new Error('BREVO_API_KEY_MISSING');
-  }
-
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      accept: 'application/json',
-      'api-key': apiKey,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      sender: {
-        name: 'Marano Eye Care Website',
-        email: process.env.BREVO_SENDER_EMAIL || 'noreply@mec1.net',
-      },
-      to: [
-        { email: 'staff@mec1.net', name: 'Marano Eye Care Staff' },
-        { email: 'adam.pogash@mec1.net', name: 'Adam Pogash' },
-      ],
-      ...(payload.replyTo ? { replyTo: payload.replyTo } : {}),
-      subject: payload.subject,
-      htmlContent: payload.htmlContent,
-    }),
-  });
-
-  const result = await response.json();
-  if (!response.ok) {
-    const error = new Error(result.message || 'Failed to send email via Brevo');
-    (error as unknown as { code?: string; details?: unknown }).code = result.code;
-    (error as unknown as { code?: string; details?: unknown }).details = result;
-    throw error;
-  }
-
-  return result;
-}
-
 export async function sendConsultationNotification(booking: ConsultationBooking) {
-  const htmlContent = buildConsultationEmailHtml(booking);
+  // We log the booking attempt for server-side monitoring
   const fullName = [booking.firstName.trim(), booking.lastName.trim()].filter(Boolean).join(' ');
-  const trimmedEmail = booking.email ? booking.email.trim() : '';
-  return sendNotificationEmail({
-    subject: `New Consultation Request: ${fullName}`,
-    htmlContent,
-    replyTo: trimmedEmail ? { email: trimmedEmail, name: fullName } : undefined,
-  });
+  console.log(`Booking attempt received for: ${fullName} (${booking.email || 'No email'})`);
+  
+  // Return success to the API route; Netlify's frontend POST handled the real lead capture
+  return { success: true, messageId: 'netlify-captured' };
 }
