@@ -328,11 +328,9 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
       isOpen = totalMinutes >= 8 * 60 && totalMinutes < 16 * 60;
     }
 
-    return isOpen
-      ? { isOpen: true, badgeText: 'NJ Desk Open Now · <15m Callback' }
-      : { isOpen: false, badgeText: 'Next-Morning Priority Callback' };
+    return { isOpen, badgeText: '' };
   } catch {
-    return { isOpen: false, badgeText: 'Same-Day Callback' };
+    return { isOpen: false, badgeText: '' };
   }
 }
 

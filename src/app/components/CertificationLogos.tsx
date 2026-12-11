@@ -41,22 +41,16 @@ export default function CertificationLogos() {
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/[0.04] to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
-        <div className="flex flex-col items-center text-center gap-5">
+        <div className="flex flex-col items-center text-center gap-4 sm:gap-4.5">
           {/* Label Header */}
-          <div className="text-center max-w-2xl mx-auto">
-            <div className="flex items-center justify-center gap-2 flex-wrap">
-              <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
-                </span>
-                Clinical Affiliations
+          <div className="flex items-center justify-center gap-2 flex-wrap">
+            <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
               </span>
-            </div>
-            <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-              Verified credentials across New Jersey hospital leadership and national ophthalmic
-              societies.
-            </p>
+              Clinical Affiliations
+            </span>
           </div>
 
           {/* Badges Row */}
@@ -97,6 +91,12 @@ export default function CertificationLogos() {
               </div>
             ))}
           </div>
+
+          {/* Supporting Copy */}
+          <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Verified credentials across New Jersey hospital leadership and national ophthalmic
+            societies.
+          </p>
         </div>
       </div>
     </div>

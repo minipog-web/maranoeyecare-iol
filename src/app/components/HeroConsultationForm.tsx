@@ -96,7 +96,7 @@ export default function HeroConsultationForm({
   });
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
-    badgeText: 'Same-Day Callback',
+    badgeText: '',
   });
   const [officePhone, setOfficePhone] = useState({
     display: '(973) 322-0100',
@@ -293,7 +293,7 @@ export default function HeroConsultationForm({
       };
 
       const [netlifyRes, apiRes] = await Promise.allSettled([
-        fetch('/__forms.html', {
+        fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           signal: controller.signal,
@@ -393,29 +393,13 @@ export default function HeroConsultationForm({
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap items-start justify-between gap-2 mb-3.5">
-            <div className="min-w-0">
-              <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight">
-                Reserve Your 1-on-1 Surgeon Evaluation
-              </h2>
-              <p className="text-[13.5px] sm:text-xs text-slate-200 mt-0.5">
-                Direct 3D corneal scan with Dr. Marano or Dr. Raouf · Medicare Accepted
-              </p>
-            </div>
-            <span
-              className={`inline-flex items-center gap-1.5 text-[10.5px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 border ${
-                officeStatus.isOpen
-                  ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30'
-                  : 'text-[#F5E4C3] bg-primary/15 border-primary/35'
-              }`}
-            >
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  officeStatus.isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-primary'
-                }`}
-              />
-              {officeStatus.badgeText}
-            </span>
+          <div className="mb-3.5">
+            <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight">
+              Reserve Your 1-on-1 Surgeon Evaluation
+            </h2>
+            <p className="text-[13.5px] sm:text-xs text-slate-200 mt-0.5">
+              Direct 3D corneal scan with Dr. Marano or Dr. Raouf · Medicare Accepted
+            </p>
           </div>
 
           {form.lens && (

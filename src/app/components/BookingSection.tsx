@@ -143,7 +143,7 @@ export default function BookingSection({
   const [activeOfficeTab, setActiveOfficeTab] = useState(0);
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
-    badgeText: 'Same-Day Callback',
+    badgeText: '',
   });
   const [officePhone, setOfficePhone] = useState({
     display: '(973) 322-0100',
@@ -354,7 +354,7 @@ export default function BookingSection({
       };
 
       const [netlifyRes, apiRes] = await Promise.allSettled([
-        fetch('/__forms.html', {
+        fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           signal: controller.signal,
@@ -849,26 +849,12 @@ export default function BookingSection({
                       </a>
                     </div>
                   )}
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="mb-3">
                     <h3
                       className={`font-display text-xl sm:text-2xl font-medium text-foreground ${styles.formHeader}`}
                     >
                       Reserve Your 1-on-1 Surgeon Evaluation
                     </h3>
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap shrink-0 border ${
-                        officeStatus.isOpen
-                          ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25'
-                          : 'text-[#F5E4C3] bg-primary/15 border-primary/35'
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          officeStatus.isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-primary'
-                        }`}
-                      />
-                      {officeStatus.badgeText}
-                    </span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
                     <p className="text-xs text-muted-foreground">

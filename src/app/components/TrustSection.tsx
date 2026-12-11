@@ -77,7 +77,7 @@ export default function TrustSection() {
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-foreground font-normal max-w-3xl mx-auto leading-relaxed">
             High-volume clinics hand your exam to optometrists or trainees. Here, Matthew Marano
-            Jr., MD and Sherief Raouf, MD personally scan your eyes, match your lens, and perform
+            Jr., MD and Sherief Raouf, MD personally examine your eyes, match your lens, and perform
             your LENSAR ALLY® surgery.
           </p>
         </div>
