@@ -296,7 +296,7 @@ export default function InteractiveMediaHubSection() {
                   <button
                     type="button"
                     onClick={() => handleBookWithLens(lens.key, `Compare Card: ${lens.name}`)}
-                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-sm font-extrabold leading-none whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
+                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-4 sm:pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-sm font-extrabold leading-snug whitespace-normal touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
                   >
                     <span className="text-left">Evaluate {lens.shortName}</span>
                     <span

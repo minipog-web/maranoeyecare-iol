@@ -10,7 +10,7 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#039;');
 }
 
-function buildConsultationEmailHtml(s: ConsultationBooking): string {
+export function buildConsultationEmailHtml(s: ConsultationBooking): string {
   const safe = {
     firstName: escapeHtml(s.firstName),
     lastName: escapeHtml(s.lastName),
@@ -85,8 +85,8 @@ function buildConsultationEmailHtml(s: ConsultationBooking): string {
 export async function sendConsultationNotification(booking: ConsultationBooking) {
   // We log the booking attempt for server-side monitoring
   const fullName = [booking.firstName.trim(), booking.lastName.trim()].filter(Boolean).join(' ');
-  console.log(`Booking attempt received for: ${fullName} (${booking.email || 'No email'})`);
-  
+  console.info(`Booking attempt received for: ${fullName} (${booking.email || 'No email'})`);
+
   // Return success to the API route; Netlify's frontend POST handled the real lead capture
   return { success: true, messageId: 'netlify-captured' };
 }

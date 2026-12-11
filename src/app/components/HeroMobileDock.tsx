@@ -25,7 +25,7 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
         <a
           href="#hero-quiz"
           onClick={(e) => handleMobileAction(e, 'quiz', 'hero-quiz', 'Match My Ideal Lens')}
-          className="btn-premium-primary rounded-full pl-6 pr-2.5 py-2.5 min-h-[52px] flex items-center justify-between gap-3 whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
+          className="btn-premium-primary rounded-full pl-4 xs:pl-5 sm:pl-6 pr-2.5 py-2.5 min-h-[52px] flex items-center justify-between gap-2.5 whitespace-normal text-left touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
         >
           <span className="text-[15px] font-extrabold tracking-tight">
             Match My Ideal Lens (60s)
@@ -41,7 +41,7 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
         <a
           href="#booking"
           onClick={(e) => handleMobileAction(e, 'booking', 'booking', 'Reserve Surgeon Evaluation')}
-          className="btn-premium-secondary rounded-full min-h-[52px] px-5 flex items-center justify-center gap-2 text-[15px] sm:text-sm font-bold whitespace-normal text-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          className="btn-premium-secondary rounded-full min-h-[52px] px-4 sm:px-5 flex items-center justify-center gap-2 text-[15px] sm:text-sm font-bold whitespace-normal text-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="CalendarDaysIcon" size={15} className="text-[#F6E6C4] shrink-0" />
           <span>Reserve Surgeon Evaluation</span>
@@ -63,7 +63,7 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
             const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
             trackPhoneClick('Hero Mobile Call', dialed);
           }}
-          className="w-full rounded-full min-h-[50px] px-4 bg-[#121622] hover:bg-[#191f30] border border-primary/45 text-white font-bold text-[15px] tabular-nums flex items-center justify-center gap-2 transition-colors active:scale-[0.98] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          className="btn-premium-secondary w-full rounded-full min-h-[50px] px-4 text-[15px] tabular-nums flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="PhoneIcon" variant="solid" size={15} className="text-[#F6E6C4] shrink-0" />
           <span suppressHydrationWarning>Call {office.phoneDisplay}</span>

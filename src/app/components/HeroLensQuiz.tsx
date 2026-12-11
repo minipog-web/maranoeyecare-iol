@@ -380,7 +380,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
             key={option.shortLabel}
             type="button"
             onClick={() => handleSelect(option)}
-            className="relative w-full text-left px-3.5 py-3 rounded-2xl bg-gradient-to-b from-[#1b2235] to-[#131827] hover:from-[#222b42] hover:to-[#171e30] border border-white/[0.11] hover:border-primary/60 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group flex items-center gap-3.5 min-h-[58px] touch-manipulation hover:-translate-y-[1px] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_16px_rgba(0,0,0,0.32)] hover:shadow-[inset_0_1px_0_rgba(255,240,205,0.16),0_10px_24px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none overflow-hidden"
+            className="relative w-full text-left px-3.5 py-3 rounded-2xl bg-gradient-to-b from-[#1b2235] to-[#131827] hover:from-[#222b42] hover:to-[#171e30] border border-white/[0.11] hover:border-primary/60 active:border-primary/60 active:scale-[0.985] [-webkit-tap-highlight-color:transparent] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group flex items-center gap-3.5 min-h-[58px] touch-manipulation hover:-translate-y-[1px] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_6px_16px_rgba(0,0,0,0.32)] hover:shadow-[inset_0_1px_0_rgba(255,240,205,0.16),0_10px_24px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none overflow-hidden"
           >
             {/* Left gold accent bar on hover */}
             <span

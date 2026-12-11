@@ -157,12 +157,12 @@ export class CataractEyeScene {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.renderer = new THREE.WebGLRenderer({
-      antialias: !this.isMobile,
+      antialias: true,
       alpha: true,
-      powerPreference: this.isMobile ? 'default' : 'high-performance',
+      powerPreference: 'high-performance',
     });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(width, height);
-    this.renderer.setPixelRatio(this.isMobile ? 1.0 : Math.min(window.devicePixelRatio, 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.25;
     // Enable GPU-accelerated local clipping plane
@@ -179,13 +179,11 @@ export class CataractEyeScene {
   }
 
   private setupEnvironment() {
-    const scale = this.isMobile ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(512 * scale);
-    canvas.height = Math.round(256 * scale);
+    canvas.width = 512;
+    canvas.height = 256;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      if (scale !== 1) ctx.scale(scale, scale);
       // 1. Clinical dark studio ambient gradient (deep navy-slate to obsidian)
       const grad = ctx.createLinearGradient(0, 0, 0, 256);
       grad.addColorStop(0, '#111827');
@@ -277,13 +275,11 @@ export class CataractEyeScene {
   }
 
   private createScleraTexture(): THREE.CanvasTexture {
-    const scale = this.isMobile ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(512 * scale);
-    canvas.height = Math.round(512 * scale);
+    canvas.width = 512;
+    canvas.height = 512;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      if (scale !== 1) ctx.scale(scale, scale);
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, 512, 512);
 
@@ -316,13 +312,11 @@ export class CataractEyeScene {
   }
 
   private createRetinaTexture(): THREE.CanvasTexture {
-    const scale = this.isMobile ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(512 * scale);
-    canvas.height = Math.round(512 * scale);
+    canvas.width = 512;
+    canvas.height = 512;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      if (scale !== 1) ctx.scale(scale, scale);
       // Warm, deep, uniform retinal pigment epithelium & choroidal fundus base
       const grad = ctx.createRadialGradient(256, 256, 10, 256, 256, 256);
       grad.addColorStop(0, '#be3a12');
@@ -524,9 +518,9 @@ export class CataractEyeScene {
     const scleraR = 1.6;
     const limbusX = -1.274;
     const limbusR = 0.968;
-    const sphereW = this.isMobile ? 36 : 64;
-    const sphereH = this.isMobile ? 24 : 48;
-    const ringSegs = this.isMobile ? 36 : 64;
+    const sphereW = this.isMobile ? 56 : 64;
+    const sphereH = this.isMobile ? 40 : 48;
+    const ringSegs = this.isMobile ? 56 : 64;
 
     // ── 1. SCLERA (Outer White Eye Globe, Clipped at Z = 0) ──
     const scleraGeo = new THREE.SphereGeometry(
@@ -1009,8 +1003,8 @@ export class CataractEyeScene {
       segments = 32
     ) => {
       const curve = new THREE.CatmullRomCurve3(points);
-      const tubularSegs = this.isMobile ? Math.max(12, Math.round(segments * 0.6)) : segments;
-      const radialSegs = this.isMobile ? 5 : 8;
+      const tubularSegs = this.isMobile ? Math.max(16, Math.round(segments * 0.8)) : segments;
+      const radialSegs = 8;
       const geo = new THREE.TubeGeometry(curve, tubularSegs, radius, radialSegs, false);
       vesselGroup.add(new THREE.Mesh(geo, mat));
     };
@@ -1154,16 +1148,16 @@ export class CataractEyeScene {
     this.iolGroup.visible = false;
     this.eyeGroup.add(this.iolGroup);
 
-    const ringSegs = this.isMobile ? 36 : 64;
-    const hapticTubularSegs = this.isMobile ? 24 : 48;
-    const hapticRadialSegs = this.isMobile ? 6 : 12;
+    const ringSegs = this.isMobile ? 56 : 64;
+    const hapticTubularSegs = this.isMobile ? 40 : 48;
+    const hapticRadialSegs = this.isMobile ? 10 : 12;
 
     // Central Optic (6mm foldable medical-grade hydrophobic acrylic disc)
     const opticGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.08, ringSegs);
     opticGeo.rotateZ(Math.PI * 0.5);
     const opticMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      transmission: this.isMobile ? 0 : 0.97,
+      transmission: 0.97,
       thickness: 0.85,
       attenuationColor: new THREE.Color(0xf0fdfa),
       attenuationDistance: 2.2,
@@ -1174,7 +1168,7 @@ export class CataractEyeScene {
       specularIntensity: 1.8,
       clearcoat: 1.0,
       clearcoatRoughness: 0.015,
-      envMapIntensity: this.isMobile ? 1.8 : 1.0,
+      envMapIntensity: 1.0,
       depthWrite: false,
     });
     this.iolOpticMesh = new THREE.Mesh(opticGeo, opticMat);
@@ -1513,13 +1507,8 @@ export class CataractEyeScene {
 
       // Optic material fade & transmission
       const opticMat = this.iolOpticMesh.material as THREE.MeshPhysicalMaterial;
-      if (this.isMobile) {
-        opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.54, easeIOL);
-        opticMat.transmission = 0;
-      } else {
-        opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.98, easeIOL);
-        opticMat.transmission = THREE.MathUtils.lerp(0.75, 0.99, easeIOL);
-      }
+      opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.98, easeIOL);
+      opticMat.transmission = THREE.MathUtils.lerp(0.75, 0.99, easeIOL);
 
       // Clear diffractive optics rings fade (transparent crystalline refraction)
       const ringMat = this.iolRingMesh.material as THREE.MeshBasicMaterial;
@@ -1699,11 +1688,6 @@ export class CataractEyeScene {
       this.lastFrameTime = now;
     }
     const elapsedSinceLastFrame = now - this.lastFrameTime;
-    // On mobile screens, throttle to ~30 FPS (32ms) to eliminate mobile thermal throttling and stutter
-    if (this.isMobile && elapsedSinceLastFrame < 0.032) {
-      this.animFrameId = requestAnimationFrame(this.renderLoop);
-      return;
-    }
     const dt = Math.min(elapsedSinceLastFrame, 1.0);
     this.lastFrameTime = now;
 
@@ -1846,6 +1830,7 @@ export class CataractEyeScene {
     this.viewportHeight = height;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(width, height);
   }
 

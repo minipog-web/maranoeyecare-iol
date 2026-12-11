@@ -597,8 +597,8 @@ h3 .font-display strong {
     line-height: 1.38 !important;
   }
 
-  .text-\[11px\]:not(sup):not(sub),
-  .text-\[11\.5px\]:not(sup):not(sub) {
+  .text-\[11px\]:not(sup):not(sub):not(button):not(button *):not([role='tab']):not([role='tab'] *),
+  .text-\[11\.5px\]:not(sup):not(sub):not(button):not(button *):not([role='tab']):not([role='tab'] *) {
     font-size: 0.8125rem !important;
     line-height: 1.42 !important;
   }
@@ -819,6 +819,8 @@ a.bg-primary {
   position: relative !important;
   overflow: hidden !important;
   isolation: isolate !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   background: linear-gradient(180deg, #ffd984 0%, #d8a63e 48%, #b8821f 100%) !important;
   color: #050608 !important;
   font-weight: 800 !important;
@@ -939,6 +941,8 @@ button.bg-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-
 .btn-neumorphic-secondary {
   position: relative !important;
   overflow: hidden !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   background: linear-gradient(180deg, #1b212e 0%, #10141f 100%) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
@@ -1331,6 +1335,8 @@ textarea:focus {
 
 /* Premium Button Glow & Scale Interaction */
 .btn-premium-chic {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
     box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
