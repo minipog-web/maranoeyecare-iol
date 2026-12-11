@@ -32,6 +32,12 @@ export interface NjOfficeStatus {
   badgeText: string;
 }
 
+export interface HeroMessageMatch {
+  badgeText: string;
+  intentTag: 'cost' | 'astigmatism' | 'laser' | 'livingston' | 'denville' | 'newark' | 'default';
+  contextCallout?: string;
+}
+
 const STORAGE_KEY = 'mec_tracking_params';
 const SINGLETON_TRACKING_PARAM_RE = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword)$/i;
 
@@ -283,7 +289,7 @@ export function getOfficeContext(): OfficeContext {
       phoneDisplay: '(973) 322-0100',
       phoneHref: 'tel:9733220100',
       conciergeLabel: 'Livingston Office',
-      heroLocationText: 'Livingston & Short Hills, NJ',
+      heroLocationText: 'Livingston & Denville, NJ',
       isPaid,
     };
   }
@@ -328,4 +334,73 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
   } catch {
     return { isOpen: false, badgeText: 'Same-Day Callback' };
   }
+}
+
+export function getHeroMessageMatch(
+  params: TrackingParams,
+  office: OfficeContext
+): HeroMessageMatch {
+  const term = (params.utm_term || '').toLowerCase();
+  const cityLabel = office.city ? `${office.city.toUpperCase()}, NJ` : 'LIVINGSTON & DENVILLE, NJ';
+
+  if (
+    /\b(cost|price|pricing|financing|carecredit|medicare|insurance|afford|payment)\b/.test(term)
+  ) {
+    return {
+      intentTag: 'cost',
+      badgeText: `MEDICARE & 0% APR FINANCING · ${cityLabel}`,
+      contextCallout:
+        'Standard cataract removal is covered by Medicare and major plans, with 0% APR CareCredit financing for premium lens upgrades.',
+    };
+  }
+
+  if (/\b(astigmatism|toric)\b/.test(term)) {
+    return {
+      intentTag: 'astigmatism',
+      badgeText: `ASTIGMATISM-CORRECTING TORIC IOLS · ${cityLabel}`,
+      contextCallout:
+        'LENSAR ALLY® 3D laser precision paired with Toric Vivity®, PanOptix® Pro, and PureSee™ lenses to correct astigmatism in one procedure.',
+    };
+  }
+
+  if (/\b(laser|bladeless|femto|lensar|robotic)\b/.test(term)) {
+    return {
+      intentTag: 'laser',
+      badgeText: `BLADELESS LENSAR ALLY® 3D LASER · ${cityLabel}`,
+      contextCallout:
+        'Sub-micron 3D iris-registration laser precision for gentler cataract removal and exact premium lens alignment.',
+    };
+  }
+
+  if (
+    office.city === 'Livingston' ||
+    /\b(livingston|millburn|short hills|summit|west orange|essex)\b/.test(term)
+  ) {
+    return {
+      intentTag: 'livingston',
+      badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & ESSEX COUNTY, NJ',
+    };
+  }
+
+  if (
+    office.city === 'Denville' ||
+    /\b(denville|morris|morristown|randolph|rockaway|parsippany)\b/.test(term)
+  ) {
+    return {
+      intentTag: 'denville',
+      badgeText: 'LASER CATARACT SURGERY · DENVILLE & MORRIS COUNTY, NJ',
+    };
+  }
+
+  if (office.city === 'Newark') {
+    return {
+      intentTag: 'newark',
+      badgeText: 'LASER CATARACT SURGERY · NEWARK & ESSEX COUNTY, NJ',
+    };
+  }
+
+  return {
+    intentTag: 'default',
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
+  };
 }

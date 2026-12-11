@@ -113,13 +113,13 @@ export default function CataractEducation3DViewer({
     }
     sceneRef.current = scene;
 
-    const handleResize = () => {
-      scene.resize();
-    };
-    window.addEventListener('resize', handleResize);
-
+    let resizeRafId: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
-      scene.resize();
+      if (resizeRafId !== null) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        scene.resize();
+      });
     });
     resizeObserver.observe(containerRef.current);
 
@@ -139,13 +139,27 @@ export default function CataractEducation3DViewer({
     visibilityObserver.observe(containerRef.current);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      if (resizeRafId !== null) {
+        cancelAnimationFrame(resizeRafId);
+      }
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       scene.dispose();
       sceneRef.current = null;
     };
   }, []);
+
+  // Sync landmark projection gating with showLabels and desktop viewport
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const sync = () => {
+      sceneRef.current?.setLandmarksEnabled(showLabels && desktopQuery.matches);
+    };
+    sync();
+    desktopQuery.addEventListener?.('change', sync);
+    return () => desktopQuery.removeEventListener?.('change', sync);
+  }, [showLabels]);
 
   // Sync external stage prop changes
   useEffect(() => {
@@ -533,10 +547,10 @@ export default function CataractEducation3DViewer({
                     const cardTop = Math.max(5, Math.min(24, py - 28));
                     return (
                       <div
-                        className="absolute pointer-events-auto transition-all duration-150"
+                        className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-cyan-500/35 text-[11px] shadow-2xl flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3 py-1.5 rounded-xl border border-cyan-500/35 text-[11px] shadow-2xl flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                             <span className="text-[9px] uppercase tracking-wider font-semibold text-cyan-400">
@@ -563,10 +577,10 @@ export default function CataractEducation3DViewer({
                     const cardTop = Math.max(4, Math.min(18, py - 32));
                     return (
                       <div
-                        className="absolute pointer-events-auto transition-all duration-150"
+                        className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-primary/50 text-[11px] shadow-[0_0_20px_rgba(197,160,89,0.25)] flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3.5 py-1.5 rounded-xl border border-primary/50 text-[11px] shadow-[0_0_20px_rgba(197,160,89,0.25)] flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             <span className="text-[9px] uppercase tracking-wider font-bold text-primary">
@@ -597,10 +611,10 @@ export default function CataractEducation3DViewer({
                     const cardTop = Math.max(16, Math.min(28, py - 20));
                     return (
                       <div
-                        className="absolute pointer-events-auto transition-all duration-150"
+                        className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-rose-500/35 text-[11px] shadow-2xl flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3 py-1.5 rounded-xl border border-rose-500/35 text-[11px] shadow-2xl flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse" />
                             <span className="text-[9px] uppercase tracking-wider font-semibold text-rose-400">
@@ -627,10 +641,10 @@ export default function CataractEducation3DViewer({
                     const cardTop = Math.min(82, Math.max(64, py + 12));
                     return (
                       <div
-                        className="absolute pointer-events-auto transition-all duration-150"
+                        className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-amber-500/40 text-[11px] shadow-[0_0_20px_rgba(251,191,36,0.2)] flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3.5 py-1.5 rounded-xl border border-amber-500/40 text-[11px] shadow-[0_0_20px_rgba(251,191,36,0.2)] flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
                             <span className="text-[9px] uppercase tracking-wider font-bold text-amber-400">

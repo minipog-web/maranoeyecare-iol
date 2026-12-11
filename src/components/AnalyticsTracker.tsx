@@ -42,20 +42,39 @@ function AnalyticsNavigationObserver() {
     let swapTimer: ReturnType<typeof setTimeout> | null = null;
 
     const hasUnswappedOfficeLink = (node: Node): boolean => {
-      if (!(node instanceof Element)) return false;
-      const links = node.matches('a[href^="tel:"]')
-        ? [node]
-        : Array.from(node.querySelectorAll('a[href^="tel:"]'));
-      return links.some((el) => {
-        const digits = (el.getAttribute('href') || '').replace(/\D/g, '');
+      if (node.nodeType !== 1) return false;
+      const el = node as Element;
+      if (el.tagName === 'A') {
+        const href = el.getAttribute('href') || '';
+        if (!href.startsWith('tel:')) return false;
+        const digits = href.replace(/\D/g, '');
         return rawOfficeDigits.some((raw) => digits.endsWith(raw));
-      });
+      }
+      const links = el.getElementsByTagName('a');
+      for (let i = 0; i < links.length; i++) {
+        const href = links[i].getAttribute('href') || '';
+        if (!href.startsWith('tel:')) continue;
+        const digits = href.replace(/\D/g, '');
+        if (rawOfficeDigits.some((raw) => digits.endsWith(raw))) {
+          return true;
+        }
+      }
+      return false;
     };
 
     const observer = new MutationObserver((mutations) => {
-      const addedOfficeLink = mutations.some((m) =>
-        Array.from(m.addedNodes).some(hasUnswappedOfficeLink)
-      );
+      let addedOfficeLink = false;
+      for (let i = 0; i < mutations.length; i++) {
+        const addedNodes = mutations[i].addedNodes;
+        if (addedNodes.length === 0) continue;
+        for (let j = 0; j < addedNodes.length; j++) {
+          if (hasUnswappedOfficeLink(addedNodes[j])) {
+            addedOfficeLink = true;
+            break;
+          }
+        }
+        if (addedOfficeLink) break;
+      }
       if (!addedOfficeLink) return;
 
       if (swapTimer) clearTimeout(swapTimer);

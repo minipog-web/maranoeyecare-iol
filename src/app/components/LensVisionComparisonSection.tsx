@@ -363,28 +363,38 @@ export default function LensVisionComparisonSection() {
   const ambientGlowRef = useRef<HTMLDivElement>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const mouseMoveRafRef = useRef<number | null>(null);
+  const reducedMotionRef = useRef<boolean | null>(null);
 
   const [visitedLenses, setVisitedLenses] = useState<string[]>(['panoptix', 'monofocal']);
   const [visitedStates, setVisitedStates] = useState<string[]>(['day-distance']);
 
   useEffect(() => {
-    if (!visitedLenses.includes(activePremiumLensId)) {
-      setVisitedLenses((prev) => [...prev, activePremiumLensId]);
-    }
-  }, [activePremiumLensId, visitedLenses]);
+    return () => {
+      if (mouseMoveRafRef.current !== null) {
+        cancelAnimationFrame(mouseMoveRafRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
-    if (!visitedLenses.includes(activeMobileLensId)) {
-      setVisitedLenses((prev) => [...prev, activeMobileLensId]);
-    }
-  }, [activeMobileLensId, visitedLenses]);
+    setVisitedLenses((prev) =>
+      prev.includes(activePremiumLensId) ? prev : [...prev, activePremiumLensId]
+    );
+  }, [activePremiumLensId]);
+
+  useEffect(() => {
+    setVisitedLenses((prev) =>
+      prev.includes(activeMobileLensId) ? prev : [...prev, activeMobileLensId]
+    );
+  }, [activeMobileLensId]);
 
   useEffect(() => {
     const currentStateKey = `${timeOfDay}-${activeDistance}`;
-    if (!visitedStates.includes(currentStateKey)) {
-      setVisitedStates((prev) => [...prev, currentStateKey]);
-    }
-  }, [timeOfDay, activeDistance, visitedStates]);
+    setVisitedStates((prev) =>
+      prev.includes(currentStateKey) ? prev : [...prev, currentStateKey]
+    );
+  }, [timeOfDay, activeDistance]);
 
   const selectPremiumLens = (id: string) => {
     setActivePremiumLensId(id);
@@ -471,6 +481,10 @@ export default function LensVisionComparisonSection() {
   };
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (mouseMoveRafRef.current !== null) {
+      cancelAnimationFrame(mouseMoveRafRef.current);
+      mouseMoveRafRef.current = null;
+    }
     setHoveredLensId(null);
     setGlowPosition(null);
     delete (e.currentTarget as unknown as { _cachedRect?: DOMRect })._cachedRect;
@@ -479,31 +493,40 @@ export default function LensVisionComparisonSection() {
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (reducedMotionRef.current === null && typeof window !== 'undefined') {
+      reducedMotionRef.current =
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    }
+    if (reducedMotionRef.current) {
       return;
     }
     const target = e.currentTarget;
-    let rect = (target as unknown as { _cachedRect?: DOMRect })._cachedRect;
-    if (!rect) {
-      rect = target.getBoundingClientRect();
-      (target as unknown as { _cachedRect?: DOMRect })._cachedRect = rect;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (mouseMoveRafRef.current !== null) {
+      cancelAnimationFrame(mouseMoveRafRef.current);
     }
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    let spotlight = (target as unknown as { _cachedSpotlight?: HTMLDivElement | null })
-      ._cachedSpotlight;
-    if (spotlight === undefined) {
-      spotlight = target.querySelector(`.${styles.spotlightGlow}`) as HTMLDivElement | null;
-      (target as unknown as { _cachedSpotlight?: HTMLDivElement | null })._cachedSpotlight =
-        spotlight;
-    }
-    if (spotlight) {
-      spotlight.style.setProperty('--mouse-x', `${x}px`);
-      spotlight.style.setProperty('--mouse-y', `${y}px`);
-    }
+    mouseMoveRafRef.current = requestAnimationFrame(() => {
+      mouseMoveRafRef.current = null;
+      let rect = (target as unknown as { _cachedRect?: DOMRect })._cachedRect;
+      if (!rect) {
+        rect = target.getBoundingClientRect();
+        (target as unknown as { _cachedRect?: DOMRect })._cachedRect = rect;
+      }
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      let spotlight = (target as unknown as { _cachedSpotlight?: HTMLDivElement | null })
+        ._cachedSpotlight;
+      if (spotlight === undefined) {
+        spotlight = target.querySelector(`.${styles.spotlightGlow}`) as HTMLDivElement | null;
+        (target as unknown as { _cachedSpotlight?: HTMLDivElement | null })._cachedSpotlight =
+          spotlight;
+      }
+      if (spotlight) {
+        spotlight.style.setProperty('--mouse-x', `${x}px`);
+        spotlight.style.setProperty('--mouse-y', `${y}px`);
+      }
+    });
   };
 
   const renderSimulatorImages = (lensId: string) => {
@@ -699,10 +722,10 @@ export default function LensVisionComparisonSection() {
                     >
                       {/* Sliding background */}
                       <div
-                        className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                           timeOfDay === 'day'
-                            ? 'left-1 bg-amber-500/10 border border-amber-500/20 shadow-[0_2px_8px_rgba(245,158,11,0.15)]'
-                            : 'left-[calc(50%+2px)] bg-blue-500/10 border border-blue-500/20 shadow-[0_2px_8px_rgba(59,130,246,0.15)]'
+                            ? 'translate-x-0 bg-amber-500/10 border border-amber-500/20 shadow-[0_2px_8px_rgba(245,158,11,0.15)]'
+                            : 'translate-x-[calc(100%+4px)] bg-blue-500/10 border border-blue-500/20 shadow-[0_2px_8px_rgba(59,130,246,0.15)]'
                         }`}
                       />
                       {(['day', 'night'] as TimeOfDay[]).map((t) => (

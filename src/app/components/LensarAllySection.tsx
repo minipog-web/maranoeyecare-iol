@@ -7,6 +7,48 @@ import styles from './LensarAllySection.module.css';
 import { trackEvent } from '@/lib/gtag';
 import { handleHorizontalTabKeyDown, handleSpotlightMouseMove, renderFootnoteText } from '@/lib/ui';
 
+const PATIENT_BENEFITS = [
+  {
+    icon: 'HeartIcon',
+    title: 'Gentler on Delicate Tissue',
+    desc: 'Cool femtosecond laser pulses pre-soften the cataract before removal—cutting ultrasound energy by up to 50% for calmer eyes and faster 24–48 hour clarity [7].',
+    metric: 'Up to 50% less energy',
+  },
+  {
+    icon: 'SparklesIcon',
+    title: 'Sub-Micron Lens Centration',
+    desc: 'Handheld incisions vary by touch. ALLY creates a computer-guided circular opening so your multi-distance lens locks into exact optical center [7].',
+    metric: 'Computer-guided centration',
+  },
+  {
+    icon: 'BuildingOfficeIcon',
+    title: 'Seamless Single-Suite Comfort',
+    desc: 'No transferring between rooms or surgical beds. Imaging, laser softening, and lens placement happen smoothly in one quiet Ridgedale suite in ~10 minutes.',
+    metric: 'Zero room transfers',
+  },
+];
+
+const SURGEON_BENEFITS = [
+  {
+    icon: 'EyeIcon',
+    title: 'Augmented Reality™ 3D Biometry',
+    desc: 'Builds a live 3D reconstruction of your anterior chamber, giving Dr. Marano and Dr. Raouf micron-level depth guidance throughout every second of surgery [7].',
+    metric: 'Live 3D anatomy map',
+  },
+  {
+    icon: 'BoltIcon',
+    title: 'Adaptive Cataract Density Profiling',
+    desc: 'Quantifies cataract hardness in real time and tailors laser fragmentation patterns automatically for the gentlest possible removal [7].',
+    metric: 'Real-time density scan',
+  },
+  {
+    icon: 'ScaleIcon',
+    title: 'Digital Toric Axis Lock',
+    desc: 'Projects digital alignment guides directly onto your iris—compensating for natural eye rotation when you lie down so astigmatism correction lands on the exact degree [7].',
+    metric: 'Exact-degree orientation',
+  },
+];
+
 export default function LensarAllySection() {
   const [activeTab, setActiveTab] = useState<'patient' | 'surgeon'>('patient');
 
@@ -19,49 +61,7 @@ export default function LensarAllySection() {
     });
   };
 
-  const patientBenefits = [
-    {
-      icon: 'HeartIcon',
-      title: 'Gentler on Delicate Tissue',
-      desc: 'Cool femtosecond laser pulses pre-soften the cataract before removal—cutting ultrasound energy by up to 50% for calmer eyes and faster 24–48 hour clarity [7].',
-      metric: 'Up to 50% less energy',
-    },
-    {
-      icon: 'SparklesIcon',
-      title: 'Sub-Micron Lens Centration',
-      desc: 'Handheld incisions vary by touch. ALLY creates a computer-guided circular opening so your multi-distance lens locks into exact optical center [7].',
-      metric: 'Computer-guided centration',
-    },
-    {
-      icon: 'BuildingOfficeIcon',
-      title: 'Seamless Single-Suite Comfort',
-      desc: 'No transferring between rooms or surgical beds. Imaging, laser softening, and lens placement happen smoothly in one quiet Ridgedale suite in ~10 minutes.',
-      metric: 'Zero room transfers',
-    },
-  ];
-
-  const surgeonBenefits = [
-    {
-      icon: 'EyeIcon',
-      title: 'Augmented Reality™ 3D Biometry',
-      desc: 'Builds a live 3D reconstruction of your anterior chamber, giving Dr. Marano and Dr. Raouf micron-level depth guidance throughout every second of surgery [7].',
-      metric: 'Live 3D anatomy map',
-    },
-    {
-      icon: 'BoltIcon',
-      title: 'Adaptive Cataract Density Profiling',
-      desc: 'Quantifies cataract hardness in real time and tailors laser fragmentation patterns automatically for the gentlest possible removal [7].',
-      metric: 'Real-time density scan',
-    },
-    {
-      icon: 'ScaleIcon',
-      title: 'Digital Toric Axis Lock',
-      desc: 'Projects digital alignment guides directly onto your iris—compensating for natural eye rotation when you lie down so astigmatism correction lands on the exact degree [7].',
-      metric: 'Exact-degree orientation',
-    },
-  ];
-
-  const activeBenefits = activeTab === 'patient' ? patientBenefits : surgeonBenefits;
+  const activeBenefits = activeTab === 'patient' ? PATIENT_BENEFITS : SURGEON_BENEFITS;
 
   return (
     <section

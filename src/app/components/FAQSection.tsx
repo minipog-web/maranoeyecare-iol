@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback, memo } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
@@ -187,14 +187,29 @@ const categoryTabs: { label: FAQCategory; count: number }[] = [
   },
 ];
 
-function FAQItemCard({
+const FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFAQs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: stripFootnoteMarkers(faq.answer),
+    },
+  })),
+};
+
+const FAQ_SCHEMA_JSON = JSON.stringify(FAQ_SCHEMA);
+
+const FAQItemCard = memo(function FAQItemCard({
   item,
   isOpen,
   onToggle,
 }: {
   item: FAQItem;
   isOpen: boolean;
-  onToggle: () => void;
+  onToggle: (id: string, question: string) => void;
 }) {
   return (
     <div
@@ -212,18 +227,16 @@ function FAQItemCard({
         <div className="absolute left-0 top-3 bottom-3 w-[3.5px] rounded-r-full bg-gradient-to-b from-primary via-accent to-primary shadow-[0_0_14px_rgba(197,160,89,0.9)]" />
       )}
 
-      {/* Ambient Glow Orb */}
+      {/* Ambient Glow Orb (zero-blur radial gradient) */}
       <div
-        className={`absolute -top-20 -right-20 w-44 h-44 rounded-full pointer-events-none blur-3xl transition-opacity duration-500 ${
-          isOpen
-            ? 'bg-primary/[0.14] opacity-100'
-            : 'bg-primary/[0.04] opacity-0 group-hover:opacity-100'
+        className={`absolute -top-24 -right-24 w-56 h-56 rounded-full pointer-events-none bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.16)_0%,transparent_70%)] transition-opacity duration-500 ${
+          isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-40'
         }`}
       />
 
       <button
         type="button"
-        onClick={onToggle}
+        onClick={() => onToggle(item.id, item.question)}
         id={`faq-btn-${item.id}`}
         aria-expanded={isOpen}
         aria-controls={`faq-ans-${item.id}`}
@@ -311,7 +324,7 @@ function FAQItemCard({
       </div>
     </div>
   );
-}
+});
 
 const INITIAL_VISIBLE_COUNT = 4;
 
@@ -336,17 +349,19 @@ export default function FAQSection() {
   const hasMore = extraFAQs.length > 0;
   const remainingCount = extraFAQs.length;
 
-  const handleToggle = (id: string, question: string) => {
-    const isOpening = openFAQId !== id;
-    setOpenFAQId(isOpening ? id : null);
-    if (isOpening) {
-      trackEvent({
-        action: 'faq_expand',
-        category: 'Engagement',
-        label: question,
-      });
-    }
-  };
+  const handleToggle = useCallback((id: string, question: string) => {
+    setOpenFAQId((prev) => {
+      const isOpening = prev !== id;
+      if (isOpening) {
+        trackEvent({
+          action: 'faq_expand',
+          category: 'Engagement',
+          label: question,
+        });
+      }
+      return isOpening ? id : null;
+    });
+  }, []);
 
   const handleCategoryChange = (category: FAQCategory) => {
     setActiveCategory(category);
@@ -358,30 +373,13 @@ export default function FAQSection() {
     });
   };
 
-  // Dynamically generate FAQ Schema Markup for Google Rich Results
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: allFAQs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: stripFootnoteMarkers(faq.answer),
-      },
-    })),
-  };
-
   return (
     <section
       id="faq"
       className="py-12 sm:py-20 lg:py-24 relative overflow-hidden bg-section-faq border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
     >
       {/* FAQ Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_SCHEMA_JSON }} />
 
       {/* Architectural archive column texture */}
       <div className="absolute inset-0 texture-architectural-columns opacity-60 pointer-events-none" />
@@ -512,7 +510,7 @@ export default function FAQSection() {
                   key={faq.id}
                   item={faq}
                   isOpen={openFAQId === faq.id}
-                  onToggle={() => handleToggle(faq.id, faq.question)}
+                  onToggle={handleToggle}
                 />
               ))}
             </div>
@@ -524,7 +522,7 @@ export default function FAQSection() {
                     key={faq.id}
                     item={faq}
                     isOpen={openFAQId === faq.id}
-                    onToggle={() => handleToggle(faq.id, faq.question)}
+                    onToggle={handleToggle}
                   />
                 ))}
               </div>

@@ -1,13 +1,74 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import { getPreferredScrollBehavior } from '@/lib/ui';
+
+const RECOVERY_STEPS = [
+  {
+    phase: '01',
+    title: '3D Biometric Scan',
+    timeframe: '1–2 Weeks Prior',
+    icon: 'DocumentTextIcon',
+    description:
+      'Your surgeon maps your cornea and retina in 3D, programming your exact optical power into the LENSAR ALLY® laser.',
+    color: '#00A3FF',
+    rgb: '0, 163, 255',
+  },
+  {
+    phase: '02',
+    title: '10-Minute Procedure',
+    timeframe: '~10 Minutes',
+    icon: 'ClockIcon',
+    description:
+      'Gentle numbing eye drops and light relaxation keep you completely comfortable. Zero needles, zero stitches, and home the same morning.',
+    color: '#8B5CF6',
+    rgb: '139, 92, 246',
+  },
+  {
+    phase: '03',
+    title: 'Rapid Brightening',
+    timeframe: '24–48 Hours',
+    icon: 'EyeIcon',
+    description:
+      'Colors immediately brighten and cataract haze lifts. Most patients drive, use screens, and resume normal routines the very next day.',
+    color: '#10B981',
+    rgb: '16, 185, 129',
+  },
+  {
+    phase: '04',
+    title: 'Crisp Stabilization',
+    timeframe: 'Days 2–7',
+    icon: 'SparklesIcon',
+    description:
+      'Prescribed eye drops calm the eye as distance sharpness locks in and contrast deepens.',
+    color: '#EC4899',
+    rgb: '236, 72, 153',
+  },
+  {
+    phase: '05',
+    title: 'Full Visual Sync',
+    timeframe: '4–6 Weeks',
+    icon: 'BrainIcon',
+    description:
+      'Your brain adapts smoothly across near, screen, and distance focus for lasting visual clarity.',
+    color: '#C5A059',
+    rgb: '197, 160, 89',
+  },
+];
 
 export default function RecoveryTimelineSection() {
   const [activeStep, setActiveStep] = useState<number>(0);
   const carouselRef = useRef<HTMLDivElement>(null);
   const scrollRafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) {
+        cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, []);
 
   const handleCarouselScroll = () => {
     if (scrollRafRef.current !== null) return;
@@ -18,15 +79,16 @@ export default function RecoveryTimelineSection() {
       const center = container.scrollLeft + container.clientWidth / 2;
       let closestIdx = 0;
       let minDistance = Number.POSITIVE_INFINITY;
-      Array.from(container.children).forEach((child, idx) => {
-        const el = child as HTMLElement;
+      const children = container.children;
+      for (let idx = 0; idx < children.length; idx++) {
+        const el = children[idx] as HTMLElement;
         const cardCenter = el.offsetLeft + el.clientWidth / 2;
         const dist = Math.abs(cardCenter - center);
         if (dist < minDistance) {
           minDistance = dist;
           closestIdx = idx;
         }
-      });
+      }
       setActiveStep((prev) => (prev !== closestIdx ? closestIdx : prev));
     });
   };
@@ -43,59 +105,6 @@ export default function RecoveryTimelineSection() {
       });
     }
   };
-
-  const steps = [
-    {
-      phase: '01',
-      title: '3D Biometric Scan',
-      timeframe: '1–2 Weeks Prior',
-      icon: 'DocumentTextIcon',
-      description:
-        'Your surgeon maps your cornea and retina in 3D, programming your exact optical power into the LENSAR ALLY® laser.',
-      color: '#00A3FF',
-      rgb: '0, 163, 255',
-    },
-    {
-      phase: '02',
-      title: '10-Minute Procedure',
-      timeframe: '~10 Minutes',
-      icon: 'ClockIcon',
-      description:
-        'Gentle numbing eye drops and light relaxation keep you completely comfortable. Zero needles, zero stitches, and home the same morning.',
-      color: '#8B5CF6',
-      rgb: '139, 92, 246',
-    },
-    {
-      phase: '03',
-      title: 'Rapid Brightening',
-      timeframe: '24–48 Hours',
-      icon: 'EyeIcon',
-      description:
-        'Colors immediately brighten and cataract haze lifts. Most patients drive, use screens, and resume normal routines the very next day.',
-      color: '#10B981',
-      rgb: '16, 185, 129',
-    },
-    {
-      phase: '04',
-      title: 'Crisp Stabilization',
-      timeframe: 'Days 2–7',
-      icon: 'SparklesIcon',
-      description:
-        'Prescribed eye drops calm the eye as distance sharpness locks in and contrast deepens.',
-      color: '#EC4899',
-      rgb: '236, 72, 153',
-    },
-    {
-      phase: '05',
-      title: 'Full Visual Sync',
-      timeframe: '4–6 Weeks',
-      icon: 'BrainIcon',
-      description:
-        'Your brain adapts smoothly across near, screen, and distance focus for lasting visual clarity.',
-      color: '#C5A059',
-      rgb: '197, 160, 89',
-    },
-  ];
 
   return (
     <section
@@ -130,15 +139,15 @@ export default function RecoveryTimelineSection() {
           <div className="hidden md:block relative w-[calc(100%-24px)] mx-auto h-[2px] bg-white/10 mb-12">
             {/* Active connecting line with color-gradient interpolation */}
             <div
-              className="absolute h-full transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
+              className="absolute inset-0 origin-left transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
               style={{
-                width: `${(activeStep / (steps.length - 1)) * 100}%`,
-                background: `linear-gradient(to right, #00A3FF, ${steps[activeStep].color})`,
+                transform: `scaleX(${activeStep / (RECOVERY_STEPS.length - 1)})`,
+                background: `linear-gradient(to right, #00A3FF, ${RECOVERY_STEPS[activeStep].color})`,
               }}
             />
             {/* Connection nodes */}
             <div className="absolute inset-0 flex justify-between items-center -mx-[12px]">
-              {steps.map((step, idx) => (
+              {RECOVERY_STEPS.map((step, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -163,7 +172,7 @@ export default function RecoveryTimelineSection() {
           <div className="md:hidden mb-4">
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-1.5" role="group" aria-label="Recovery steps">
-                {steps.map((step, idx) => (
+                {RECOVERY_STEPS.map((step, idx) => (
                   <button
                     key={step.phase}
                     type="button"
@@ -190,7 +199,7 @@ export default function RecoveryTimelineSection() {
             onScroll={handleCarouselScroll}
             className="flex items-stretch md:grid md:grid-cols-5 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-6 md:pb-6 scrollbar-none -mx-4 px-4 md:mx-0 md:px-0"
           >
-            {steps.map((step, idx) => {
+            {RECOVERY_STEPS.map((step, idx) => {
               const isActive = idx === activeStep;
               return (
                 <div
@@ -214,11 +223,11 @@ export default function RecoveryTimelineSection() {
                   >
                     {/* Inner Core */}
                     <div className="bg-[#0e1017] rounded-[calc(2rem-6px)] p-6 min-h-[300px] md:min-h-0 h-full flex flex-col justify-between border border-white/[0.03] shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] relative overflow-hidden">
-                      {/* Sub-bezel glow overlay using dynamic step color */}
+                      {/* Sub-bezel glow overlay using dynamic step color (zero-blur radial gradient) */}
                       <div
-                        className="absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl pointer-events-none transition-opacity duration-700"
+                        className="absolute -top-6 -right-6 w-36 h-36 rounded-full pointer-events-none transition-opacity duration-700"
                         style={{
-                          background: `rgba(${step.rgb}, 0.08)`,
+                          background: `radial-gradient(circle, rgba(${step.rgb}, 0.14) 0%, transparent 70%)`,
                           opacity: isActive ? 1 : 0,
                         }}
                       />

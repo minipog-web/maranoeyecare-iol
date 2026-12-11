@@ -303,7 +303,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
                   src={lens.src}
                   alt={lens.alt}
                   fill
-                  priority
+                  loading="eager"
                   sizes="(max-width: 640px) 104px, 136px"
                   className="object-cover scale-[1.08] brightness-[1.12] contrast-[1.06]"
                 />

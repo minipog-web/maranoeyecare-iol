@@ -29,6 +29,12 @@ export class CataractEyeScene {
   private onLandmarksUpdate?: (landmarks: LandmarkMap) => void;
   private lastLandmarkEmit = 0;
   private lastEmittedStage = -1;
+  private viewportWidth = 600;
+  private viewportHeight = 450;
+  private landmarksEnabled = true;
+  private lastEmittedProgress = -1;
+  private lastProgressEmitMs = 0;
+  private lastEmittedLandmarks: LandmarkMap | null = null;
 
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
@@ -36,6 +42,14 @@ export class CataractEyeScene {
   private animFrameId: number | null = null;
   private isDisposed = false;
   private isPaused = false;
+  private isExternallyPaused = false;
+  private isTabHidden = false;
+  private boundVisibilityChange?: () => void;
+
+  private readonly _projVec = new THREE.Vector3();
+  private readonly _corneaPos = new THREE.Vector3(-1.58, 0.16, 0.0);
+  private readonly _lensPos = new THREE.Vector3(-0.95, 0.2, 0.0);
+  private readonly _opticNervePos = new THREE.Vector3(1.404, 0.28, -0.58);
 
   // Master Sagittal Clipping Plane: Clips foreground Z > 0, keeping Z <= 0.
   // This leaves the crystalline lens, cornea, iris, retina, and optic nerve 100% UNBLOCKED
@@ -92,6 +106,7 @@ export class CataractEyeScene {
   private iolRingMesh!: THREE.Mesh;
   private iolHaptic1Mesh!: THREE.Mesh;
   private iolHaptic2Mesh!: THREE.Mesh;
+  private iolHapticMat!: THREE.MeshPhysicalMaterial;
 
   // Optical Ray Meshes
   private rayGroup!: THREE.Group;
@@ -126,6 +141,8 @@ export class CataractEyeScene {
   private init() {
     const width = this.container.clientWidth || 600;
     const height = this.container.clientHeight || 450;
+    this.viewportWidth = width;
+    this.viewportHeight = height;
 
     this.scene = new THREE.Scene();
 
@@ -133,6 +150,7 @@ export class CataractEyeScene {
     this.updateCameraPosition();
 
     this.isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    this.landmarksEnabled = !this.isMinimal && !this.isMobile;
     this.reducedMotion =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
@@ -161,11 +179,13 @@ export class CataractEyeScene {
   }
 
   private setupEnvironment() {
+    const scale = this.isMobile ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 256;
+    canvas.width = Math.round(512 * scale);
+    canvas.height = Math.round(256 * scale);
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      if (scale !== 1) ctx.scale(scale, scale);
       // 1. Clinical dark studio ambient gradient (deep navy-slate to obsidian)
       const grad = ctx.createLinearGradient(0, 0, 0, 256);
       grad.addColorStop(0, '#111827');
@@ -257,11 +277,13 @@ export class CataractEyeScene {
   }
 
   private createScleraTexture(): THREE.CanvasTexture {
+    const scale = this.isMobile ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 512;
+    canvas.width = Math.round(512 * scale);
+    canvas.height = Math.round(512 * scale);
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      if (scale !== 1) ctx.scale(scale, scale);
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, 512, 512);
 
@@ -294,11 +316,13 @@ export class CataractEyeScene {
   }
 
   private createRetinaTexture(): THREE.CanvasTexture {
+    const scale = this.isMobile ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 512;
+    canvas.width = Math.round(512 * scale);
+    canvas.height = Math.round(512 * scale);
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      if (scale !== 1) ctx.scale(scale, scale);
       // Warm, deep, uniform retinal pigment epithelium & choroidal fundus base
       const grad = ctx.createRadialGradient(256, 256, 10, 256, 256, 256);
       grad.addColorStop(0, '#be3a12');
@@ -433,38 +457,51 @@ export class CataractEyeScene {
   }
 
   private createIrisTexture(): THREE.CanvasTexture {
+    const scale = this.isMobile ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 512;
+    canvas.width = Math.round(512 * scale);
+    canvas.height = Math.round(512 * scale);
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      if (scale !== 1) ctx.scale(scale, scale);
       ctx.fillStyle = '#090d16';
       ctx.fillRect(0, 0, 512, 512);
 
       const cx = 256;
       const cy = 256;
-      for (let i = 0; i < 360; i += 0.8) {
+      const baseGrad = ctx.createRadialGradient(cx, cy, 80, cx, cy, 246);
+      baseGrad.addColorStop(0, '#000000');
+      baseGrad.addColorStop(0.28, '#2563eb');
+      baseGrad.addColorStop(0.72, '#1e3a8a');
+      baseGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = baseGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 246, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(147, 197, 253, 0.14)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i < 360; i += 2) {
         const rad = (i * Math.PI) / 180;
         const r1 = 80;
         const r2 = 246 + Math.sin(i * 12) * 6;
-        const grad = ctx.createLinearGradient(
-          cx + Math.cos(rad) * r1,
-          cy + Math.sin(rad) * r1,
-          cx + Math.cos(rad) * r2,
-          cy + Math.sin(rad) * r2
-        );
-        grad.addColorStop(0, '#000000');
-        grad.addColorStop(0.28, '#2563eb');
-        grad.addColorStop(0.72, '#1e3a8a');
-        grad.addColorStop(1, '#0f172a');
-
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
         ctx.moveTo(cx + Math.cos(rad) * r1, cy + Math.sin(rad) * r1);
         ctx.lineTo(cx + Math.cos(rad) * r2, cy + Math.sin(rad) * r2);
-        ctx.stroke();
       }
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let i = 1; i < 360; i += 3) {
+        const rad = (i * Math.PI) / 180;
+        const r1 = 84;
+        const r2 = 240 + Math.cos(i * 9) * 5;
+        ctx.moveTo(cx + Math.cos(rad) * r1, cy + Math.sin(rad) * r1);
+        ctx.lineTo(cx + Math.cos(rad) * r2, cy + Math.sin(rad) * r2);
+      }
+      ctx.stroke();
     }
     return new THREE.CanvasTexture(canvas);
   }
@@ -487,12 +524,15 @@ export class CataractEyeScene {
     const scleraR = 1.6;
     const limbusX = -1.274;
     const limbusR = 0.968;
+    const sphereW = this.isMobile ? 36 : 64;
+    const sphereH = this.isMobile ? 24 : 48;
+    const ringSegs = this.isMobile ? 36 : 64;
 
     // ── 1. SCLERA (Outer White Eye Globe, Clipped at Z = 0) ──
     const scleraGeo = new THREE.SphereGeometry(
       scleraR,
-      64,
-      48,
+      sphereW,
+      sphereH,
       0,
       Math.PI * 2,
       0.65,
@@ -513,8 +553,8 @@ export class CataractEyeScene {
     const retinaR = scleraR * 0.968;
     const retinaGeo = new THREE.SphereGeometry(
       retinaR,
-      64,
-      48,
+      sphereW,
+      sphereH,
       0,
       Math.PI * 2,
       0.72,
@@ -536,7 +576,7 @@ export class CataractEyeScene {
     cutWallGroup.position.set(0, 0, 0);
 
     // Sclera layer cut rim
-    const cutScleraGeo = new THREE.RingGeometry(scleraR * 0.968, scleraR, 64, 1, 0, Math.PI);
+    const cutScleraGeo = new THREE.RingGeometry(scleraR * 0.968, scleraR, ringSegs, 1, 0, Math.PI);
     cutScleraGeo.rotateZ(Math.PI * 0.5);
     const cutScleraMat = new THREE.MeshStandardMaterial({
       color: 0xf1f5f9,
@@ -550,7 +590,7 @@ export class CataractEyeScene {
     const cutChoroidGeo = new THREE.RingGeometry(
       scleraR * 0.94,
       scleraR * 0.968,
-      64,
+      ringSegs,
       1,
       0,
       Math.PI
@@ -568,20 +608,27 @@ export class CataractEyeScene {
 
     // ── 4. CORNEA (Crystal Clear Anterior Dome with Tear-Film Specular Sheen) ──
     const corneaR = 1.15;
-    const corneaGeo = new THREE.SphereGeometry(corneaR, 64, 36, 0, Math.PI * 2, 0, 1.0);
+    const corneaGeo = new THREE.SphereGeometry(
+      corneaR,
+      sphereW,
+      Math.round(sphereH * 0.75),
+      0,
+      Math.PI * 2,
+      0,
+      1.0
+    );
     corneaGeo.rotateZ(Math.PI * 0.5);
     const corneaMat = new THREE.MeshPhysicalMaterial({
       color: 0xf8fafc,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.2,
       roughness: 0.015,
       metalness: 0.0,
       ior: 1.376, // Anatomical human corneal refractive index
       specularIntensity: 2.0,
       clearcoat: 1.0,
       clearcoatRoughness: 0.015,
-      transmission: 0.88,
-      thickness: 0.55,
+      envMapIntensity: 1.5,
       side: THREE.DoubleSide,
       depthWrite: false,
       clippingPlanes: [this.clipPlane],
@@ -604,12 +651,12 @@ export class CataractEyeScene {
       side: THREE.DoubleSide,
       depthWrite: false,
     });
-    const ghostCornea = new THREE.Mesh(corneaGeo.clone(), ghostCorneaMat);
+    const ghostCornea = new THREE.Mesh(corneaGeo, ghostCorneaMat);
     ghostCornea.position.set(-0.653, 0.0, 0.0);
     this.eyeGroup.add(ghostCornea);
 
     // Corneal Limbus Ring (Corneo-scleral junction ring)
-    const limbusGeo = new THREE.TorusGeometry(limbusR, 0.035, 16, 64);
+    const limbusGeo = new THREE.TorusGeometry(limbusR, 0.035, 16, ringSegs);
     limbusGeo.rotateY(Math.PI * 0.5);
     const limbusMat = new THREE.MeshStandardMaterial({
       color: 0x94a3b8,
@@ -625,7 +672,7 @@ export class CataractEyeScene {
     // ── 5. IRIS & PUPIL (In Coronal Plane X = -1.16, Clipped at Z = 0) ──
     const irisOuterR = 0.94;
     const irisInnerR = 0.44; // Pupil aperture
-    const irisGeo = new THREE.RingGeometry(irisInnerR, irisOuterR, 64);
+    const irisGeo = new THREE.RingGeometry(irisInnerR, irisOuterR, ringSegs);
     irisGeo.rotateY(Math.PI * 0.5);
     const irisMat = new THREE.MeshStandardMaterial({
       map: this.createIrisTexture(),
@@ -655,7 +702,7 @@ export class CataractEyeScene {
     this.eyeGroup.add(ciliaryGroup);
 
     // Ciliary body base ring (Pars Plicata / Ciliary Ring)
-    const ciliaryGeo = new THREE.TorusGeometry(0.88, 0.075, 16, 64);
+    const ciliaryGeo = new THREE.TorusGeometry(0.88, 0.075, 16, ringSegs);
     ciliaryGeo.rotateY(Math.PI * 0.5);
     const ciliaryMat = new THREE.MeshStandardMaterial({
       color: 0x3d1708,
@@ -668,7 +715,7 @@ export class CataractEyeScene {
     ciliaryGroup.add(ciliary);
 
     // Corona Ciliaris: 72 Anatomical Ciliary Processes (Radial uveal crests)
-    const numProcesses = 72;
+    const numProcesses = this.isMobile ? 48 : 72;
     const processGeo = new THREE.CylinderGeometry(0.012, 0.024, 0.11, 8);
     const processMat = new THREE.MeshStandardMaterial({
       color: 0x2b1006,
@@ -691,7 +738,7 @@ export class CataractEyeScene {
     // Suspensory Zonules of Zinn (Apparatus suspensorius lentis)
     // Clear, taut straight radial suspension fibers connecting the ciliary body directly to the lens
     const zonuleLines: number[] = [];
-    const numZonules = 96;
+    const numZonules = this.isMobile ? 56 : 96;
 
     for (let i = 0; i < numZonules; i++) {
       const angle = (i / numZonules) * Math.PI * 2;
@@ -743,7 +790,7 @@ export class CataractEyeScene {
 
     // Biconvex optical profile: Equatorial R = 0.65, axial thickness = 0.46 (scaled X = 0.35)
     // Seamless single anatomical body matching zonular insertion at R = 0.65
-    const lensGeo = new THREE.SphereGeometry(0.65, 64, 48);
+    const lensGeo = new THREE.SphereGeometry(0.65, sphereW, sphereH);
     lensGeo.scale(0.35, 1.0, 1.0);
 
     // Anatomically authentic crystalline lens material (pristine biological refractive index 1.406)
@@ -765,7 +812,13 @@ export class CataractEyeScene {
     this.lensGroup.add(this.lensMesh);
 
     // ── 8. VOLUMETRIC PROTEIN PARTICLES (Cortical & Nuclear Opacities) ──
-    const particleCount = this.isMinimal ? 700 : 1500;
+    const particleCount = this.isMobile
+      ? this.isMinimal
+        ? 350
+        : 650
+      : this.isMinimal
+        ? 700
+        : 1500;
     this.proteinPositions = new Float32Array(particleCount * 3);
     this.proteinColors = new Float32Array(particleCount * 3);
 
@@ -956,7 +1009,9 @@ export class CataractEyeScene {
       segments = 32
     ) => {
       const curve = new THREE.CatmullRomCurve3(points);
-      const geo = new THREE.TubeGeometry(curve, segments, radius, 8, false);
+      const tubularSegs = this.isMobile ? Math.max(12, Math.round(segments * 0.6)) : segments;
+      const radialSegs = this.isMobile ? 5 : 8;
+      const geo = new THREE.TubeGeometry(curve, tubularSegs, radius, radialSegs, false);
       vesselGroup.add(new THREE.Mesh(geo, mat));
     };
 
@@ -1099,12 +1154,16 @@ export class CataractEyeScene {
     this.iolGroup.visible = false;
     this.eyeGroup.add(this.iolGroup);
 
+    const ringSegs = this.isMobile ? 36 : 64;
+    const hapticTubularSegs = this.isMobile ? 24 : 48;
+    const hapticRadialSegs = this.isMobile ? 6 : 12;
+
     // Central Optic (6mm foldable medical-grade hydrophobic acrylic disc)
-    const opticGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.08, 64);
+    const opticGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.08, ringSegs);
     opticGeo.rotateZ(Math.PI * 0.5);
     const opticMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      transmission: 0.97,
+      transmission: this.isMobile ? 0 : 0.97,
       thickness: 0.85,
       attenuationColor: new THREE.Color(0xf0fdfa),
       attenuationDistance: 2.2,
@@ -1115,13 +1174,14 @@ export class CataractEyeScene {
       specularIntensity: 1.8,
       clearcoat: 1.0,
       clearcoatRoughness: 0.015,
+      envMapIntensity: this.isMobile ? 1.8 : 1.0,
       depthWrite: false,
     });
     this.iolOpticMesh = new THREE.Mesh(opticGeo, opticMat);
     this.iolGroup.add(this.iolOpticMesh);
 
     // Clear Diffractive Optics Rings (Presbyopia / EDOF optical micro-grooves)
-    const ringGeo = new THREE.RingGeometry(0.2, 0.44, 64);
+    const ringGeo = new THREE.RingGeometry(0.2, 0.44, ringSegs);
     ringGeo.rotateY(Math.PI * 0.5);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
@@ -1135,18 +1195,10 @@ export class CataractEyeScene {
     this.iolGroup.add(this.iolRingMesh);
 
     // Dual Flexible Open-Loop C-Haptics (Translucent surgical PMMA / acrylic memory polymer)
-    const curve1 = new THREE.CubicBezierCurve3(
-      new THREE.Vector3(0.0, 0.52, 0.0),
-      new THREE.Vector3(0.0, 0.82, 0.3),
-      new THREE.Vector3(0.0, 0.82, 0.75),
-      new THREE.Vector3(0.0, 0.4, 0.88)
-    );
-    const haptic1Mat = new THREE.MeshPhysicalMaterial({
+    this.iolHapticMat = new THREE.MeshPhysicalMaterial({
       color: 0xf0f9ff,
-      transmission: 0.78,
-      thickness: 0.35,
       roughness: 0.04,
-      metalness: 0.0,
+      metalness: 0.05,
       ior: 1.49,
       clearcoat: 0.85,
       clearcoatRoughness: 0.02,
@@ -1154,9 +1206,16 @@ export class CataractEyeScene {
       opacity: 0.0,
       depthWrite: false,
     });
+
+    const curve1 = new THREE.CubicBezierCurve3(
+      new THREE.Vector3(0.0, 0.52, 0.0),
+      new THREE.Vector3(0.0, 0.82, 0.3),
+      new THREE.Vector3(0.0, 0.82, 0.75),
+      new THREE.Vector3(0.0, 0.4, 0.88)
+    );
     this.iolHaptic1Mesh = new THREE.Mesh(
-      new THREE.TubeGeometry(curve1, 48, 0.024, 12, false),
-      haptic1Mat
+      new THREE.TubeGeometry(curve1, hapticTubularSegs, 0.024, hapticRadialSegs, false),
+      this.iolHapticMat
     );
     this.iolGroup.add(this.iolHaptic1Mesh);
 
@@ -1166,22 +1225,9 @@ export class CataractEyeScene {
       new THREE.Vector3(0.0, -0.82, -0.75),
       new THREE.Vector3(0.0, -0.4, -0.88)
     );
-    const haptic2Mat = new THREE.MeshPhysicalMaterial({
-      color: 0xf0f9ff,
-      transmission: 0.78,
-      thickness: 0.35,
-      roughness: 0.04,
-      metalness: 0.0,
-      ior: 1.49,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.02,
-      transparent: true,
-      opacity: 0.0,
-      depthWrite: false,
-    });
     this.iolHaptic2Mesh = new THREE.Mesh(
-      new THREE.TubeGeometry(curve2, 48, 0.024, 12, false),
-      haptic2Mat
+      new THREE.TubeGeometry(curve2, hapticTubularSegs, 0.024, hapticRadialSegs, false),
+      this.iolHapticMat
     );
     this.iolGroup.add(this.iolHaptic2Mesh);
   }
@@ -1326,6 +1372,13 @@ export class CataractEyeScene {
     this.playSpeed = speed;
   }
 
+  public setLandmarksEnabled(enabled: boolean) {
+    this.landmarksEnabled = enabled;
+    if (enabled) {
+      this.lastEmittedLandmarks = null;
+    }
+  }
+
   // Camera View Presets
   public setCameraView(view: CameraViewMode) {
     this.currentViewMode = view;
@@ -1460,18 +1513,20 @@ export class CataractEyeScene {
 
       // Optic material fade & transmission
       const opticMat = this.iolOpticMesh.material as THREE.MeshPhysicalMaterial;
-      opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.98, easeIOL);
-      opticMat.transmission = THREE.MathUtils.lerp(0.75, 0.99, easeIOL);
+      if (this.isMobile) {
+        opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.54, easeIOL);
+        opticMat.transmission = 0;
+      } else {
+        opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.98, easeIOL);
+        opticMat.transmission = THREE.MathUtils.lerp(0.75, 0.99, easeIOL);
+      }
 
       // Clear diffractive optics rings fade (transparent crystalline refraction)
       const ringMat = this.iolRingMesh.material as THREE.MeshBasicMaterial;
       ringMat.opacity = THREE.MathUtils.lerp(0.0, 0.28, easeIOL);
 
       // C-loop haptics fade & anchoring
-      const haptic1Mat = this.iolHaptic1Mesh.material as THREE.MeshStandardMaterial;
-      const haptic2Mat = this.iolHaptic2Mesh.material as THREE.MeshStandardMaterial;
-      haptic1Mat.opacity = THREE.MathUtils.lerp(0.0, 1.0, easeIOL);
-      haptic2Mat.opacity = THREE.MathUtils.lerp(0.0, 1.0, easeIOL);
+      this.iolHapticMat.opacity = THREE.MathUtils.lerp(0.0, 0.9, easeIOL);
     } else {
       this.iolGroup.visible = false;
     }
@@ -1521,8 +1576,16 @@ export class CataractEyeScene {
           this.onProgressUpdate(p, stage);
         }
       } else {
-        this.lastEmittedStage = stage;
-        this.onProgressUpdate(p, stage);
+        const nowMs = performance.now();
+        const stageChanged = stage !== this.lastEmittedStage;
+        const progressChanged =
+          Math.abs(p - this.lastEmittedProgress) >= 0.005 && nowMs - this.lastProgressEmitMs >= 50;
+        if (stageChanged || progressChanged) {
+          this.lastEmittedStage = stage;
+          this.lastEmittedProgress = p;
+          this.lastProgressEmitMs = nowMs;
+          this.onProgressUpdate(p, stage);
+        }
       }
     }
   }
@@ -1601,6 +1664,17 @@ export class CataractEyeScene {
     window.addEventListener('touchmove', onPointerMove, { passive: true });
     window.addEventListener('touchend', onPointerUp);
     window.addEventListener('touchcancel', onPointerUp);
+
+    this.boundVisibilityChange = () => {
+      if (typeof document === 'undefined') return;
+      this.isTabHidden = document.hidden;
+      if (this.isTabHidden) {
+        this.stopLoop();
+      } else if (!this.isExternallyPaused) {
+        this.startLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', this.boundVisibilityChange);
   }
 
   private updateCameraPosition() {
@@ -1697,9 +1771,33 @@ export class CataractEyeScene {
 
     // Periodically emit 3D projected anatomical landmark coordinates
     const nowMs = now * 1000;
-    if (this.onLandmarksUpdate && !this.isMinimal && nowMs - this.lastLandmarkEmit > 32) {
+    if (
+      this.onLandmarksUpdate &&
+      !this.isMinimal &&
+      this.landmarksEnabled &&
+      nowMs - this.lastLandmarkEmit > 32
+    ) {
       this.lastLandmarkEmit = nowMs;
-      this.onLandmarksUpdate(this.getLandmarks());
+      const next = this.getLandmarks();
+      const prev = this.lastEmittedLandmarks;
+      const changed =
+        prev === null ||
+        prev.cornea.visible !== next.cornea.visible ||
+        prev.lens.visible !== next.lens.visible ||
+        prev.macula.visible !== next.macula.visible ||
+        prev.opticNerve.visible !== next.opticNerve.visible ||
+        Math.abs(prev.cornea.x - next.cornea.x) >= 0.15 ||
+        Math.abs(prev.cornea.y - next.cornea.y) >= 0.15 ||
+        Math.abs(prev.lens.x - next.lens.x) >= 0.15 ||
+        Math.abs(prev.lens.y - next.lens.y) >= 0.15 ||
+        Math.abs(prev.macula.x - next.macula.x) >= 0.15 ||
+        Math.abs(prev.macula.y - next.macula.y) >= 0.15 ||
+        Math.abs(prev.opticNerve.x - next.opticNerve.x) >= 0.15 ||
+        Math.abs(prev.opticNerve.y - next.opticNerve.y) >= 0.15;
+      if (changed) {
+        this.lastEmittedLandmarks = next;
+        this.onLandmarksUpdate(next);
+      }
     }
 
     this.animFrameId = requestAnimationFrame(this.renderLoop);
@@ -1714,11 +1812,9 @@ export class CataractEyeScene {
     };
 
     if (!this.renderer || !this.camera || !this.container) return defaultRes;
-    const w = this.container.clientWidth;
-    const h = this.container.clientHeight;
-    if (w <= 0 || h <= 0) return defaultRes;
+    if (this.viewportWidth <= 0 || this.viewportHeight <= 0) return defaultRes;
 
-    const v = new THREE.Vector3();
+    const v = this._projVec;
     const project = (localPos: THREE.Vector3): LandmarkScreenCoord => {
       v.copy(localPos);
       v.applyMatrix4(this.eyeGroup.matrixWorld);
@@ -1733,10 +1829,10 @@ export class CataractEyeScene {
     };
 
     return {
-      cornea: project(new THREE.Vector3(-1.58, 0.16, 0.0)),
-      lens: project(new THREE.Vector3(-0.95, 0.2, 0.0)),
+      cornea: project(this._corneaPos),
+      lens: project(this._lensPos),
       macula: project(this.maculaPos),
-      opticNerve: project(new THREE.Vector3(1.404, 0.28, -0.58)),
+      opticNerve: project(this._opticNervePos),
     };
   }
 
@@ -1746,12 +1842,14 @@ export class CataractEyeScene {
     const height = this.container.clientHeight;
     if (width === 0 || height === 0) return;
 
+    this.viewportWidth = width;
+    this.viewportHeight = height;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
   }
 
-  public pause() {
+  private stopLoop() {
     this.isPaused = true;
     if (this.animFrameId !== null) {
       cancelAnimationFrame(this.animFrameId);
@@ -1759,13 +1857,23 @@ export class CataractEyeScene {
     }
   }
 
-  public resume() {
-    if (!this.isPaused || this.isDisposed) return;
+  private startLoop() {
+    if (!this.isPaused || this.isDisposed || this.isExternallyPaused || this.isTabHidden) return;
     this.isPaused = false;
     this.lastFrameTime = performance.now() * 0.001;
     if (this.animFrameId === null) {
       this.animFrameId = requestAnimationFrame(this.renderLoop);
     }
+  }
+
+  public pause() {
+    this.isExternallyPaused = true;
+    this.stopLoop();
+  }
+
+  public resume() {
+    this.isExternallyPaused = false;
+    this.startLoop();
   }
 
   public dispose() {
@@ -1789,34 +1897,45 @@ export class CataractEyeScene {
       window.removeEventListener('touchend', this.boundPointerUp);
       window.removeEventListener('touchcancel', this.boundPointerUp);
     }
+    if (this.boundVisibilityChange) {
+      document.removeEventListener('visibilitychange', this.boundVisibilityChange);
+    }
 
     if (this.scene) {
       if (this.scene.environment) {
         this.scene.environment.dispose();
         this.scene.environment = null;
       }
+      const geometries = new Set<THREE.BufferGeometry>();
+      const materials = new Set<THREE.Material>();
+      const textures = new Set<THREE.Texture>();
+
       this.scene.traverse((obj) => {
         const renderable = obj as THREE.Object3D & {
           geometry?: THREE.BufferGeometry;
           material?: THREE.Material | THREE.Material[];
         };
         if (renderable.geometry) {
-          renderable.geometry.dispose();
+          geometries.add(renderable.geometry);
         }
         if (renderable.material) {
-          const materials = Array.isArray(renderable.material)
+          const mats = Array.isArray(renderable.material)
             ? renderable.material
             : [renderable.material];
-          for (const mat of materials) {
+          for (const mat of mats) {
+            materials.add(mat);
             for (const value of Object.values(mat)) {
               if (value && typeof value === 'object' && 'isTexture' in value) {
-                (value as THREE.Texture).dispose();
+                textures.add(value as THREE.Texture);
               }
             }
-            mat.dispose();
           }
         }
       });
+
+      geometries.forEach((geo) => geo.dispose());
+      textures.forEach((tex) => tex.dispose());
+      materials.forEach((mat) => mat.dispose());
     }
 
     if (this.renderer && this.renderer.domElement) {

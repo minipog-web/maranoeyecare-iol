@@ -7,7 +7,13 @@ import HeroInteractiveCard from '@/app/components/HeroInteractiveCard';
 import HeroMobileDock from '@/app/components/HeroMobileDock';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { triggerGoogleForwardingSwap } from '@/lib/gtag';
-import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
+import {
+  getHeroMessageMatch,
+  getOfficeContext,
+  getTrackingParams,
+  type HeroMessageMatch,
+  type OfficeContext,
+} from '@/lib/tracking-params';
 
 interface HeroSectionProps {
   badgeText?: string;
@@ -33,9 +39,15 @@ export default function HeroSection({
     isPaid: false,
   });
 
+  const [heroMatch, setHeroMatch] = useState<HeroMessageMatch>({
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
+    intentTag: 'default',
+  });
+
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
+    setHeroMatch(getHeroMessageMatch(getTrackingParams(), nextOffice));
     if (nextOffice.phoneHref !== 'tel:9733220100') {
       triggerGoogleForwardingSwap();
     }
@@ -66,9 +78,7 @@ export default function HeroSection({
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)]" />
                   </span>
                   <span className="min-w-0 break-words sm:whitespace-nowrap text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.15em] text-[#FFF3D6] leading-snug">
-                    {office.city === 'Newark'
-                      ? 'LASER CATARACT SURGERY · NEWARK & ESSEX COUNTY, NJ'
-                      : 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ'}
+                    {heroMatch.badgeText}
                   </span>
                 </div>
               </div>
@@ -95,6 +105,12 @@ export default function HeroSection({
                 </>
               )}
             </p>
+
+            {!heroDesc && heroMatch.contextCallout && (
+              <p className="text-sm sm:text-[0.95rem] text-[#FFF3D6] bg-[#111623]/80 border border-primary/35 rounded-xl px-4 py-2.5 max-w-xl leading-relaxed mb-6">
+                {heroMatch.contextCallout}
+              </p>
+            )}
 
             <HeroMobileDock office={office} />
             <HeroAuthorityDock office={office} />

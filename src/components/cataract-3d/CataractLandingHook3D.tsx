@@ -11,6 +11,64 @@ interface CataractLandingHook3DProps {
   onStageChange?: (stageIdx: number) => void;
 }
 
+const STAGES_DATA = [
+  {
+    num: '01',
+    stageLabel: 'Stage 01',
+    ageRange: 'Ages 20–39',
+    name: 'Youthful Crystalline Lens',
+    metric: '99% Light Transmission',
+    metricColor: 'text-cyan-400',
+    finding: 'Clear lens proteins focus incoming light sharply onto the macula',
+    dotColor: 'bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.75)]',
+    isCure: false,
+  },
+  {
+    num: '02',
+    stageLabel: 'Stage 02',
+    ageRange: 'Ages 40–54',
+    name: 'Early Protein Denaturation',
+    metric: '85% Light Transmission',
+    metricColor: 'text-amber-200',
+    finding: 'Protein clumping scatters incoming light, causing early night glare',
+    dotColor: 'bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.7)]',
+    isCure: false,
+  },
+  {
+    num: '03',
+    stageLabel: 'Stage 03',
+    ageRange: 'Ages 55–69',
+    name: 'Progressive Nuclear Sclerosis',
+    metric: '65% Light Transmission',
+    metricColor: 'text-amber-400',
+    finding: 'Lens core yellows and hardens, dulling colors and lowering contrast',
+    dotColor: 'bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.7)]',
+    isCure: false,
+  },
+  {
+    num: '04',
+    stageLabel: 'Stage 04',
+    ageRange: 'Ages 70+',
+    name: 'Mature Dense Cataract',
+    metric: '<30% Retinal Starvation',
+    metricColor: 'text-rose-400',
+    finding: 'Dense lens clouding blocks focused light from reaching the retina',
+    dotColor: 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.75)]',
+    isCure: false,
+  },
+  {
+    num: '05',
+    stageLabel: 'Stage 05',
+    ageRange: 'Lifelong Post-Op',
+    name: 'Foldable Acrylic IOL',
+    metric: '100% Optical Restoration',
+    metricColor: 'text-primary',
+    finding: 'Clear medical-grade acrylic restores focus and never forms a cataract again',
+    dotColor: 'bg-primary shadow-[0_0_10px_rgba(197,160,89,0.9)]',
+    isCure: true,
+  },
+];
+
 export default function CataractLandingHook3D({
   externalStage,
   onStageChange,
@@ -60,13 +118,13 @@ export default function CataractLandingHook3D({
     }
     sceneRef.current = scene;
 
-    const handleResize = () => {
-      scene.resize();
-    };
-    window.addEventListener('resize', handleResize);
-
+    let resizeRafId: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
-      scene.resize();
+      if (resizeRafId !== null) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        scene.resize();
+      });
     });
     resizeObserver.observe(containerRef.current);
 
@@ -86,7 +144,9 @@ export default function CataractLandingHook3D({
     visibilityObserver.observe(containerRef.current);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      if (resizeRafId !== null) {
+        cancelAnimationFrame(resizeRafId);
+      }
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       scene.dispose();
@@ -125,64 +185,6 @@ export default function CataractLandingHook3D({
     if (!sceneRef.current) return;
     sceneRef.current.resetCamera();
   };
-
-  const STAGES_DATA = [
-    {
-      num: '01',
-      stageLabel: 'Stage 01',
-      ageRange: 'Ages 20–39',
-      name: 'Youthful Crystalline Lens',
-      metric: '99% Light Transmission',
-      metricColor: 'text-cyan-400',
-      finding: 'Clear lens proteins focus incoming light sharply onto the macula',
-      dotColor: 'bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.75)]',
-      isCure: false,
-    },
-    {
-      num: '02',
-      stageLabel: 'Stage 02',
-      ageRange: 'Ages 40–54',
-      name: 'Early Protein Denaturation',
-      metric: '85% Light Transmission',
-      metricColor: 'text-amber-200',
-      finding: 'Protein clumping scatters incoming light, causing early night glare',
-      dotColor: 'bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.7)]',
-      isCure: false,
-    },
-    {
-      num: '03',
-      stageLabel: 'Stage 03',
-      ageRange: 'Ages 55–69',
-      name: 'Progressive Nuclear Sclerosis',
-      metric: '65% Light Transmission',
-      metricColor: 'text-amber-400',
-      finding: 'Lens core yellows and hardens, dulling colors and lowering contrast',
-      dotColor: 'bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.7)]',
-      isCure: false,
-    },
-    {
-      num: '04',
-      stageLabel: 'Stage 04',
-      ageRange: 'Ages 70+',
-      name: 'Mature Dense Cataract',
-      metric: '<30% Retinal Starvation',
-      metricColor: 'text-rose-400',
-      finding: 'Dense lens clouding blocks focused light from reaching the retina',
-      dotColor: 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.75)]',
-      isCure: false,
-    },
-    {
-      num: '05',
-      stageLabel: 'Stage 05',
-      ageRange: 'Lifelong Post-Op',
-      name: 'Foldable Acrylic IOL',
-      metric: '100% Optical Restoration',
-      metricColor: 'text-primary',
-      finding: 'Clear medical-grade acrylic restores focus and never forms a cataract again',
-      dotColor: 'bg-primary shadow-[0_0_10px_rgba(197,160,89,0.9)]',
-      isCure: true,
-    },
-  ];
 
   const current = STAGES_DATA[activeStageIdx] || STAGES_DATA[0];
 

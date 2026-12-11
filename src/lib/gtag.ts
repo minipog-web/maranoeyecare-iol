@@ -1,7 +1,7 @@
 // Google Tag Manager & Google Analytics (GA4) helper functions
 // Optimized for Google Analytics 4 standard events, Consent Mode v2, and Next.js App Router
 
-import { buildCleanUrl } from '@/lib/tracking-params';
+import { buildCleanUrl, getTrackingParams } from '@/lib/tracking-params';
 
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID &&
@@ -91,6 +91,18 @@ export const trackEvent = ({
 }) => {
   if (typeof window === 'undefined') return;
 
+  const tracking = getTrackingParams();
+  const attributionParams: Record<string, unknown> = {
+    ...(tracking.utm_term ? { utm_term: tracking.utm_term } : {}),
+    ...(tracking.utm_content ? { utm_content: tracking.utm_content } : {}),
+    ...(tracking.utm_campaign ? { utm_campaign: tracking.utm_campaign } : {}),
+    ...(tracking.loc ? { office_location: tracking.loc } : {}),
+  };
+  const mergedCustomParams = {
+    ...attributionParams,
+    ...customParams,
+  };
+
   // Primary: push to GTM dataLayer
   window.dataLayer = window.dataLayer || [];
   const eventPayload: Record<string, unknown> = {
@@ -99,7 +111,7 @@ export const trackEvent = ({
     eventLabel: label,
     eventValue: value,
     measurement_id: GA_MEASUREMENT_ID,
-    ...customParams,
+    ...mergedCustomParams,
   };
   window.dataLayer.push(eventPayload);
 
@@ -110,7 +122,7 @@ export const trackEvent = ({
       event_label: label,
       value: value,
       send_to: GA_MEASUREMENT_ID,
-      ...customParams,
+      ...mergedCustomParams,
     });
 
     // Automatically map to GA4 Recommended Standard Events
@@ -122,7 +134,7 @@ export const trackEvent = ({
         value: value ?? 500,
         appointment_type: 'cataract_iol_consultation',
         send_to: GA_MEASUREMENT_ID,
-        ...customParams,
+        ...mergedCustomParams,
       });
       window.gtag('event', 'generate_lead', {
         event_category: category,
@@ -131,7 +143,7 @@ export const trackEvent = ({
         value: value ?? 500,
         lead_type: 'consultation_complete',
         send_to: GA_MEASUREMENT_ID,
-        ...customParams,
+        ...mergedCustomParams,
       });
     } else if (action === CONVERSION_EVENTS.PHONE_CLICK) {
       window.gtag('event', 'contact', {
@@ -142,27 +154,27 @@ export const trackEvent = ({
         currency: 'USD',
         value: value ?? 200,
         send_to: GA_MEASUREMENT_ID,
-        ...customParams,
+        ...mergedCustomParams,
       });
     } else if (action === CONVERSION_EVENTS.LENS_QUIZ_COMPLETE || action === 'quiz_complete') {
       window.gtag('event', 'select_content', {
         content_type: 'lens_quiz_recommendation',
         item_id: label,
         send_to: GA_MEASUREMENT_ID,
-        ...customParams,
+        ...mergedCustomParams,
       });
     } else if (action === CONVERSION_EVENTS.LENS_QUIZ_START) {
       window.gtag('event', 'tutorial_begin', {
         tutorial_id: 'lens_selection_quiz',
         send_to: GA_MEASUREMENT_ID,
-        ...customParams,
+        ...mergedCustomParams,
       });
     } else if (action === CONVERSION_EVENTS.SIMULATOR_INTERACTION) {
       window.gtag('event', 'select_content', {
         content_type: 'vision_simulator',
         item_id: label,
         send_to: GA_MEASUREMENT_ID,
-        ...customParams,
+        ...mergedCustomParams,
       });
     }
   }
