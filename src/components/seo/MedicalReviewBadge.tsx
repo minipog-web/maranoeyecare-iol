@@ -31,7 +31,7 @@ export default function MedicalReviewBadge({
           rel="noopener noreferrer"
           className="font-semibold text-white hover:text-primary underline decoration-primary/40 underline-offset-2 transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
-          Matthew J. Marano Jr., MD
+          Matthew Marano Jr., MD
         </a>{' '}
         &amp;{' '}
         <a

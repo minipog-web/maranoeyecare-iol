@@ -7,37 +7,9 @@ import {
   trackScrollDepth,
   trackEvent,
   trackPhoneClick,
-  GOOGLE_ADS_CONVERSIONS,
+  triggerGoogleForwardingSwap,
 } from '@/lib/gtag';
 import { captureTrackingParams, sanitizeBrowserUrl } from '@/lib/tracking-params';
-
-const GOOGLE_FORWARDING_TARGETS = [
-  {
-    sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_LIVINGSTON,
-    number: '(973) 322-0100',
-  },
-  {
-    sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_DENVILLE,
-    number: '(973) 625-7970',
-  },
-  {
-    sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_NEWARK,
-    number: '(973) 877-5534',
-  },
-];
-
-function triggerGoogleForwardingSwap() {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-  try {
-    for (const target of GOOGLE_FORWARDING_TARGETS) {
-      window.gtag('config', target.sendTo, {
-        phone_conversion_number: target.number,
-      });
-    }
-  } catch {
-    // Ignore swap errors
-  }
-}
 
 function AnalyticsNavigationObserver() {
   const pathname = usePathname();

@@ -24,7 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [
         `${baseUrl}/assets/images/vivity_iol_real.jpg`,
-        `${baseUrl}/assets/images/vivity_hero.jpg`,
+        `${baseUrl}/assets/images/day_driving_pro.jpg`,
+        `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
       ],
     },
     {
@@ -34,7 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [
         `${baseUrl}/assets/images/panoptix_iol_real.jpg`,
-        `${baseUrl}/assets/images/panoptix_hero.jpg`,
+        `${baseUrl}/assets/images/day_driving_pro.jpg`,
+        `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
       ],
     },
     {
@@ -44,7 +46,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [
         `${baseUrl}/assets/images/puresee_iol_real.jpg`,
-        `${baseUrl}/assets/images/puresee_hero.jpg`,
+        `${baseUrl}/assets/images/day_driving_pro.jpg`,
+        `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
       ],
     },
     {
@@ -52,7 +55,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
-      images: [`${baseUrl}/assets/images/vivity_hero.jpg`],
+      images: [
+        `${baseUrl}/assets/images/day_driving_pro.jpg`,
+        `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
+      ],
     },
   ];
 }

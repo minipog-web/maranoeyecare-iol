@@ -8,7 +8,8 @@ import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { Cataract3DPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
-import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
+import { updateUrlHash } from '@/lib/tracking-params';
+import { handleHorizontalTabKeyDown, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const CataractEducation3DViewer = dynamic(
   () => import('@/components/cataract-3d/CataractEducation3DViewer'),
@@ -196,6 +197,12 @@ export default function CataractEducationClient() {
   const [force3DActivate, setForce3DActivate] = useState<boolean>(false);
 
   useEffect(() => {
+    trackEvent({
+      action: 'lens_guide_view',
+      category: 'Lens Guide',
+      label: 'cataract_education',
+    });
+
     if (window.location.hash === '#cataract-3d-simulator') {
       setForce3DActivate(true);
     }
@@ -237,7 +244,7 @@ export default function CataractEducationClient() {
 
         {/* Breadcrumbs */}
         <nav
-          aria-label="Breadcrumbs"
+          aria-label="Breadcrumb"
           className="mb-6 sm:mb-8 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground max-w-5xl mx-auto"
         >
           <Link
@@ -247,7 +254,7 @@ export default function CataractEducationClient() {
             <Icon name="HomeIcon" size={13} />
             <span>Home</span>
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span className="text-foreground font-medium">
             Cataract Education &amp; Lens Permanence
           </span>
@@ -398,7 +405,7 @@ export default function CataractEducationClient() {
               aria-label="Lens clarity progression stages"
               className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-2 lg:gap-3.5 relative"
             >
-              {progressionStages.map((stage) => {
+              {progressionStages.map((stage, idx) => {
                 const isSelected = stage.id === activeStageId;
                 const isPermanentSolution = stage.id === 5;
 
@@ -411,6 +418,19 @@ export default function CataractEducationClient() {
                     aria-selected={isSelected}
                     aria-controls={`stage-panel-${stage.id}`}
                     id={`stage-tab-${stage.id}`}
+                    tabIndex={isSelected ? 0 : -1}
+                    onKeyDown={(e) =>
+                      handleHorizontalTabKeyDown(
+                        e,
+                        idx,
+                        progressionStages.length,
+                        (nextIdx) => {
+                          const nextStage = progressionStages[nextIdx];
+                          handleStageSelect(nextStage.id, nextStage.stageName);
+                        },
+                        (i) => `stage-tab-${progressionStages[i].id}`
+                      )
+                    }
                     className={`relative flex flex-col items-center text-center p-3 sm:p-3 lg:p-4 rounded-2xl transition-all duration-300 touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer ${
                       isPermanentSolution ? 'col-span-2 sm:col-span-1' : ''
                     } ${
@@ -878,8 +898,18 @@ export default function CataractEducationClient() {
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                    className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
+                    onClick={() => {
+                      const nextIdx = isOpen ? null : index;
+                      setOpenFaqIndex(nextIdx);
+                      if (nextIdx !== null) {
+                        trackEvent({
+                          action: 'cataract_faq_expand',
+                          category: 'Engagement',
+                          label: faq.question.slice(0, 60),
+                        });
+                      }
+                    }}
+                    className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
                     aria-expanded={isOpen}
                     aria-controls={`cataract-faq-answer-${index}`}
                     id={`cataract-faq-button-${index}`}
@@ -902,8 +932,11 @@ export default function CataractEducationClient() {
                     id={`cataract-faq-answer-${index}`}
                     role="region"
                     aria-labelledby={`cataract-faq-button-${index}`}
+                    aria-hidden={!isOpen}
                     className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      isOpen
+                        ? 'grid-rows-[1fr] opacity-100 visible'
+                        : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
                     }`}
                   >
                     <div className="overflow-hidden">
@@ -927,9 +960,9 @@ export default function CataractEducationClient() {
               <Icon name="SparklesIcon" size={15} />
               <span>Ready for Clear Sight?</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground">
               Evaluate Your Cataracts With High-Definition 3D Biometry
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-xl leading-relaxed">
               Schedule your comprehensive, unhurried evaluation. We measure your cornea down to the
               sub-micron level and help you choose the ideal lens for your eyes and lifestyle.
@@ -951,14 +984,14 @@ export default function CataractEducationClient() {
               Compare Lens Options
             </Link>
             <Link
-              href="/#booking"
+              href="#consultation"
               onClick={(e) => {
                 const bookingEl =
                   document.getElementById('booking') || document.getElementById('consultation');
                 if (bookingEl) {
                   e.preventDefault();
                   smoothScrollToElement(bookingEl.id);
-                  window.history.pushState(null, '', `#${bookingEl.id}`);
+                  updateUrlHash(bookingEl.id);
                 } else {
                   try {
                     sessionStorage.setItem('pending-scroll-hash', 'booking');

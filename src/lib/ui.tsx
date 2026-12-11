@@ -218,6 +218,32 @@ export function getPreferredScrollBehavior(): ScrollBehavior {
   return 'smooth';
 }
 
+export function handleHorizontalTabKeyDown(
+  e: React.KeyboardEvent,
+  currentIndex: number,
+  count: number,
+  onSelect: (nextIndex: number) => void,
+  getTabId: (index: number) => string
+) {
+  if (count <= 0) return;
+  let nextIndex: number | null = null;
+  if (e.key === 'ArrowRight') {
+    nextIndex = (currentIndex + 1) % count;
+  } else if (e.key === 'ArrowLeft') {
+    nextIndex = (currentIndex - 1 + count) % count;
+  } else if (e.key === 'Home') {
+    nextIndex = 0;
+  } else if (e.key === 'End') {
+    nextIndex = count - 1;
+  }
+  if (nextIndex === null) return;
+  e.preventDefault();
+  onSelect(nextIndex);
+  requestAnimationFrame(() => {
+    document.getElementById(getTabId(nextIndex))?.focus({ preventScroll: true });
+  });
+}
+
 let cancelActiveScroll: (() => void) | null = null;
 let footnoteHighlightTimer: number | null = null;
 

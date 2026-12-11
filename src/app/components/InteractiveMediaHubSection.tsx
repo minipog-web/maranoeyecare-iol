@@ -8,6 +8,7 @@ import LensComparisonMatrix from '@/app/components/LensComparisonMatrix';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import { VisionSimulatorPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
+import { updateUrlHash } from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const LensVisionComparisonSection = dynamic(
@@ -29,7 +30,7 @@ const LENS_CARDS = [
     alt: 'Clareon Vivity extended depth of focus intraocular lens',
     tagline: 'Effortless road-to-screen clarity—with monofocal-like night vision [2].',
     summary:
-      'Built without light-splitting rings, Clareon® Vivity® stretches incoming light into one smooth, continuous range. Move seamlessly from highway signs to your dashboard and laptop with minimal night glare [2].',
+      'Ring-free X-WAVE™ optics stretch light into one continuous range—from highway signs to dashboards and laptops—with minimal night glare [2].',
     benefits: [
       {
         label: 'Best For:',
@@ -66,7 +67,7 @@ const LENS_CARDS = [
     alt: 'Clareon PanOptix Pro trifocal intraocular lens',
     tagline: 'Complete visual freedom—from distant horizons to fine print [1].',
     summary:
-      'Engineered for patients ready to retire reading glasses for good [1]. PanOptix® Pro channels 94% of incoming light—cutting light scatter in half vs. original trifocals—for vivid clarity at every distance [5].',
+      'Built for maximum freedom from glasses [1]. PanOptix® Pro transmits 94% of light—cutting scatter by 50% vs. original trifocals—for sharp near, screen, and distance vision [5].',
     benefits: [
       {
         label: 'Best For:',
@@ -167,7 +168,7 @@ export default function InteractiveMediaHubSection() {
       label,
     });
     smoothScrollToElement('booking');
-    window.history.pushState(null, '', '#booking');
+    updateUrlHash('booking');
   };
 
   return (
@@ -185,7 +186,7 @@ export default function InteractiveMediaHubSection() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2.5">
-            FDA-Approved Lifestyle Optics
+            FDA-Approved Premium Lenses
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-white leading-tight mb-3">
             Choose How You Want to See{' '}
@@ -193,7 +194,7 @@ export default function InteractiveMediaHubSection() {
           </h2>
           <p className="text-base text-slate-200 leading-relaxed">
             {renderFootnoteText(
-              'Every lens below never clouds or ages [4, 6]. Compare how each optic handles night highways, computer screens, and fine print—then test them live in our vision simulator.'
+              'Each permanent acrylic lens resists clouding for life [4, 6]. Compare night driving, screen clarity, and reading range below—then test them side-by-side.'
             )}
           </p>
         </div>
@@ -353,7 +354,7 @@ export default function InteractiveMediaHubSection() {
               <Icon name="SparklesIcon" size={16} className="text-primary" />
             </span>
             <p className="text-sm sm:text-base font-semibold text-white">
-              Not sure which optic suits your anatomy?{' '}
+              Not sure which lens fits your eyes?{' '}
               <span className="text-primary">
                 Have Dr. Marano or Dr. Raouf map your cornea in 3D.
               </span>

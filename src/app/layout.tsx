@@ -460,6 +460,7 @@ gtag('consent', 'default', {
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         {/* Google Tag Manager */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga */}
         <script
           id="gtm-script"
           dangerouslySetInnerHTML={{

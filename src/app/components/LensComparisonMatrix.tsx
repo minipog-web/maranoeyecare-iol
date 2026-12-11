@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
-import { renderFootnoteText } from '@/lib/ui';
+import { handleHorizontalTabKeyDown, renderFootnoteText } from '@/lib/ui';
 
 interface LensComparisonMatrixProps {
   onSelectLens: (lensKey: string, label: string) => void;
@@ -46,7 +46,7 @@ const COLUMNS: LensColumn[] = [
     badge: 'Max Reading Freedom',
     accentClass: 'text-purple-200',
     headerBg: 'bg-purple-500/[0.08] border-purple-400/30',
-    ctaLabel: 'Evaluate PanOptix',
+    ctaLabel: 'Evaluate PanOptix Pro',
   },
   {
     key: 'puresee',
@@ -96,7 +96,7 @@ const ROWS: MatrixRow[] = [
     sublabel: 'Close-up reading (14–16 in)',
     values: {
       vivity: { text: 'Functional (Readers for tiny print) [2]', tone: 'gold' },
-      panoptix: { text: 'Full Near · Zero Readers [1]', tone: 'purple' },
+      panoptix: { text: 'Full Near · 91.6% Glasses-Free [1]', tone: 'purple' },
       puresee: { text: 'Strong Functional Near [3]', tone: 'sky' },
       monofocal: { text: 'Reading Glasses Required [4]', tone: 'muted' },
     },
@@ -106,7 +106,7 @@ const ROWS: MatrixRow[] = [
     sublabel: 'Headlights & dark highways',
     values: {
       vivity: { text: 'Monofocal-Like Night Clarity [2]', tone: 'emerald' },
-      panoptix: { text: 'Mild Halos (Neuroadapts) [1]', tone: 'gold' },
+      panoptix: { text: 'Mild Halos (Fade in Weeks) [1]', tone: 'gold' },
       puresee: { text: 'Zero Rings · Max Contrast [3]', tone: 'sky' },
       monofocal: { text: 'Minimal Glare [4]', tone: 'emerald' },
     },
@@ -128,7 +128,7 @@ const ROWS: MatrixRow[] = [
       vivity: { text: 'Upgrade · 0% APR / HSA', tone: 'gold' },
       panoptix: { text: 'Upgrade · 0% APR / HSA', tone: 'gold' },
       puresee: { text: 'Upgrade · 0% APR / HSA', tone: 'gold' },
-      monofocal: { text: '100% Covered by Medicare* [8]', tone: 'muted' },
+      monofocal: { text: 'Covered by Medicare Part B* [8]', tone: 'muted' },
     },
   },
 ];
@@ -248,7 +248,7 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
             <tfoot>
               <tr className="border-t border-white/[0.08] bg-white/[0.02]">
                 <td className="py-4 px-6 text-[11px] text-slate-300 leading-snug">
-                  *Subject to standard Medicare deductible &amp; copay.
+                  *Standard Medicare Part B deductible &amp; coinsurance apply.
                 </td>
                 {COLUMNS.map((col) => (
                   <td
@@ -283,14 +283,26 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
             aria-label="Select lens to view specifications"
             className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-[#06080e]/95 border border-white/10 mb-4"
           >
-            {COLUMNS.map((col) => {
+            {COLUMNS.map((col, idx) => {
               const selected = mobileLens === col.key;
               return (
                 <button
                   key={col.key}
+                  id={`matrix-tab-${col.key}`}
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  aria-controls="matrix-mobile-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onKeyDown={(e) =>
+                    handleHorizontalTabKeyDown(
+                      e,
+                      idx,
+                      COLUMNS.length,
+                      (nextIdx) => setMobileLens(COLUMNS[nextIdx].key),
+                      (i) => `matrix-tab-${COLUMNS[i].key}`
+                    )
+                  }
                   onClick={() => setMobileLens(col.key)}
                   className={`min-h-[44px] px-2.5 py-2 rounded-xl text-[13.5px] sm:text-xs font-bold text-center leading-tight whitespace-normal transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selected
@@ -304,7 +316,12 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
             })}
           </div>
 
-          <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
+          <div
+            id="matrix-mobile-panel"
+            role="tabpanel"
+            aria-labelledby={`matrix-tab-${activeMobileCol.key}`}
+            className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/[0.08]">
               <div>
                 <h4 className="font-display text-lg font-semibold text-white">

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
-import { trackPhoneClick } from '@/lib/gtag';
+import { extractDialedPhone, trackPhoneClick, triggerGoogleForwardingSwap } from '@/lib/gtag';
 import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import {
   getBottomBookingTargetId,
@@ -38,12 +38,8 @@ export default function FooterTopBar() {
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100' && window.CallTrk?.swap) {
-      try {
-        window.CallTrk.swap();
-      } catch {
-        // Ignore swap errors
-      }
+    if (nextOffice.phoneHref !== 'tel:9733220100') {
+      triggerGoogleForwardingSwap();
     }
   }, []);
 
@@ -85,7 +81,7 @@ export default function FooterTopBar() {
             }
           }}
           aria-label="Marano Eye Care: return to homepage"
-          className="hover:opacity-80 transition-opacity block rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+          className="hover:opacity-80 transition-opacity min-h-[44px] inline-flex items-center rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           <AppLogo
             src="/assets/images/marano_logo.png"
@@ -118,12 +114,8 @@ export default function FooterTopBar() {
           href={office.phoneHref}
           suppressHydrationWarning
           onClick={(e) => {
-            const rawHref = e.currentTarget.getAttribute('href') || office.phoneHref;
-            const dialed = rawHref.replace(/^tel:/i, '').trim() || office.phoneDisplay;
-            trackPhoneClick(
-              'Footer Call',
-              dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
-            );
+            const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
+            trackPhoneClick('Footer Call', dialed);
           }}
           aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
           className="flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-muted-foreground hover:text-primary transition-colors touch-manipulation py-2 px-3 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"

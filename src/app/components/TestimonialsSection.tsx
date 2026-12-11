@@ -136,7 +136,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Insurance-only coverage trade-off',
     quote:
-      'Many patients default to a Medicare-covered monofocal lens—only to realize afterward that checking a text, reading a dashboard, or glancing at a menu requires glasses every single time. Because your lens is replaced only once, weighing multi-distance options beforehand prevents decades of reader friction.',
+      'Many patients choose a basic Medicare monofocal lens—then realize every text, dashboard dial, and menu now demands reading glasses. Because your natural lens is replaced only once, comparing multi-distance options upfront prevents decades of reader dependence.',
     name: 'Harvey S.',
     location: 'Illustrative Comparison • Standard Monofocal',
     surgeon: 'Illustrative Scenario',
@@ -226,9 +226,13 @@ export default function TestimonialsSection({
     }
   };
 
-  // Auto-advance every 7s, paused on hover or when offscreen
+  // Auto-advance every 7s, paused on hover, offscreen, or prefers-reduced-motion
   useEffect(() => {
-    if (!isInView || isPaused || visibleTestimonials.length <= 1) {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isInView || isPaused || prefersReducedMotion || visibleTestimonials.length <= 1) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       return;
     }
@@ -310,13 +314,13 @@ export default function TestimonialsSection({
             />
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-200">
               <Icon name="CheckBadgeIcon" size={15} className="text-emerald-400 shrink-0" />
-              <span>99.2% Would Choose Their Lens Again</span>
+              <span>40,000+ NJ Eye Surgeries</span>
             </span>
           </div>
 
           {/* Peer-Similarity Lens Filter Pills (Single-row horizontal swipe on mobile) */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter patient stories by intraocular lens"
             className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 mb-8 sm:mb-10 overflow-x-auto sm:overflow-visible scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 py-1"
           >
@@ -326,8 +330,7 @@ export default function TestimonialsSection({
                 <button
                   key={f.value}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   onClick={() => handleFilterChange(f.value)}
                   className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     isSelected
@@ -553,12 +556,12 @@ export default function TestimonialsSection({
 
                 <div className="flex-1">
                   <p className="text-base sm:text-lg text-foreground/90 leading-relaxed italic mb-5 sm:mb-6">
-                    &ldquo;After 40,000 surgeries, nothing rivals hearing a patient say they drove
-                    home after dark with total confidence—or read a grandchild’s birthday card
-                    without reaching for glasses. If I were choosing for my own family, I would pair
-                    Clareon Vivity or TECNIS PureSee with the LENSAR ALLY® laser. Still, no single
-                    lens fits every eye. That is why Dr. Raouf and I sit down with you personally
-                    first. Your anatomy and your daily life guide every recommendation.&rdquo;
+                    &ldquo;After 40,000 surgeries, nothing beats hearing a patient drove home after
+                    dark with confidence—or read a grandchild’s birthday card without reaching for
+                    glasses. For my own family, I would pair a custom EDOF or trifocal lens with the
+                    LENSAR ALLY® laser. Still, no single lens fits every eye—which is why Dr. Raouf
+                    and I personally examine your scans first and let your anatomy guide the
+                    plan.&rdquo;
                   </p>
 
                   <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-white/[0.08]">

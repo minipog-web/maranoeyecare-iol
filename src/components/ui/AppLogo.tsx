@@ -28,7 +28,11 @@ const AppLogo = memo(function AppLogo({
   // Memoize className calculation
   const containerClassName = useMemo(() => {
     const classes = ['flex items-center'];
-    if (onClick) classes.push('cursor-pointer hover:opacity-80 transition-opacity');
+    if (onClick) {
+      classes.push(
+        'cursor-pointer hover:opacity-80 transition-opacity rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none'
+      );
+    }
     if (className) classes.push(className);
     return classes.join(' ');
   }, [onClick, className]);

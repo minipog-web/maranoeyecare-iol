@@ -3,7 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import styles from './BookingSection.module.css';
-import { trackConsultationBooking, trackPhoneClick } from '@/lib/gtag';
+import {
+  extractDialedPhone,
+  trackConsultationBooking,
+  trackPhoneClick,
+  triggerGoogleForwardingSwap,
+} from '@/lib/gtag';
 import {
   getNjOfficeStatus,
   getOfficeContext,
@@ -108,6 +113,9 @@ export default function HeroConsultationForm({
     const officeCtx = getOfficeContext();
     setOfficeStatus(getNjOfficeStatus());
     setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
+    if (officeCtx.phoneHref !== 'tel:9733220100') {
+      triggerGoogleForwardingSwap();
+    }
 
     if (officeCtx.city === 'Denville') {
       setForm((prev) => ({ ...prev, location: OFFICES[1].value }));
@@ -368,7 +376,12 @@ export default function HeroConsultationForm({
             key={officePhone.href}
             href={officePhone.href}
             suppressHydrationWarning
-            onClick={() => trackPhoneClick('Hero Form Confirmation Call', officePhone.display)}
+            onClick={(e) =>
+              trackPhoneClick(
+                'Hero Form Confirmation Call',
+                extractDialedPhone(e.currentTarget, officePhone.display)
+              )
+            }
             className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline min-h-[44px] px-3 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           >
             <Icon name="PhoneIcon" size={15} />
@@ -575,6 +588,8 @@ export default function HeroConsultationForm({
               <div
                 role="radiogroup"
                 aria-labelledby="hero-office-label"
+                aria-invalid={errors.location ? 'true' : 'false'}
+                aria-describedby={errors.location ? 'hero-location-error' : undefined}
                 className="grid grid-cols-3 gap-2"
               >
                 {OFFICES.map((office, idx) => {
@@ -604,6 +619,7 @@ export default function HeroConsultationForm({
                             display: nextOffice.phoneDisplay,
                             href: nextOffice.phoneHref,
                           });
+                          triggerGoogleForwardingSwap();
                           if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                           requestAnimationFrame(() =>
                             document.getElementById(`hero-office-${nextIdx}`)?.focus()
@@ -614,6 +630,7 @@ export default function HeroConsultationForm({
                         setForm((prev) => ({ ...prev, location: office.value }));
                         setUrlLocationParam(office.label);
                         setOfficePhone({ display: office.phoneDisplay, href: office.phoneHref });
+                        triggerGoogleForwardingSwap();
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}
                       className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
@@ -633,7 +650,7 @@ export default function HeroConsultationForm({
                 })}
               </div>
               {errors.location && (
-                <p role="alert" className="text-red-400 text-[11px] mt-1">
+                <p id="hero-location-error" role="alert" className="text-red-400 text-[11px] mt-1">
                   {errors.location}
                 </p>
               )}
@@ -707,7 +724,12 @@ export default function HeroConsultationForm({
                 key={officePhone.href}
                 href={officePhone.href}
                 suppressHydrationWarning
-                onClick={() => trackPhoneClick('Hero Form Direct Call', officePhone.display)}
+                onClick={(e) =>
+                  trackPhoneClick(
+                    'Hero Form Direct Call',
+                    extractDialedPhone(e.currentTarget, officePhone.display)
+                  )
+                }
                 className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs font-semibold text-primary hover:text-accent hover:underline transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <Icon name="PhoneIcon" size={13} className="shrink-0" />
@@ -725,16 +747,5 @@ export default function HeroConsultationForm({
     </>
   );
 
-  if (embedded) {
-    return content;
-  }
-
-  return (
-    <div
-      id="booking"
-      className={`relative rounded-3xl p-5 sm:p-6 scroll-mt-20 sm:scroll-mt-24 ${styles.formCard} border border-primary/35 shadow-[0_24px_70px_rgba(0,0,0,0.75),0_0_40px_rgba(197,160,89,0.14)]`}
-    >
-      {content}
-    </div>
-  );
+  return content;
 }

@@ -72,14 +72,13 @@ export default function TrustSection() {
             Your Surgeons
           </p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal sm:font-medium text-foreground mb-5 sm:mb-6 leading-tight">
-            New Jersey&apos;s{' '}
-            <span className="font-semibold text-gradient-primary">Most Awarded</span> Cataract
-            Surgeons
+            40,000+ Surgeries.{' '}
+            <span className="font-semibold text-gradient-primary">Zero Delegation.</span>
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-foreground font-normal max-w-3xl mx-auto leading-relaxed">
-            High-volume clinics delegate your exams to optometrists or trainees. At Marano Eye Care,
-            Matthew Marano Jr., MD and Sherief Raouf, MD personally examine your eyes, analyze your
-            3D corneal biometry, and perform your LENSAR ALLY® laser microsurgery.
+            High-volume clinics hand your exam to optometrists or trainees. Here, Matthew Marano
+            Jr., MD and Sherief Raouf, MD personally scan your eyes, match your lens, and perform
+            your LENSAR ALLY® surgery.
           </p>
         </div>
 
@@ -144,10 +143,10 @@ export default function TrustSection() {
                   Matthew Marano Jr., MD
                 </h3>
                 <p className="text-muted-foreground leading-relaxed text-[15.5px] sm:text-base">
-                  Across more than 40,000 surgeries and 15 consecutive years as an NJ Monthly Top
-                  Doctor, Dr. Marano has helped generations of New Jersey families see clearly
-                  without glasses. As Chief of Ophthalmology at two premier medical centers, he
-                  specializes in complex cataracts and custom lifestyle optics.
+                  With 40,000+ eye surgeries and 15 consecutive NJ Monthly Top Doctor honors, Dr.
+                  Matthew Marano Jr. serves as Chief of Ophthalmology at Cooperman Barnabas and St.
+                  Michael&apos;s Medical Centers—specializing in complex cataracts and custom
+                  lifestyle lenses.
                 </p>
               </div>
 
@@ -304,11 +303,10 @@ export default function TrustSection() {
                   Sherief Raouf, MD
                 </h3>
                 <p className="text-muted-foreground leading-relaxed text-[15.5px] sm:text-base">
-                  Raised in Bergen County, NJ, Dr. Sherief Raouf earned his MD with honors (Alpha
-                  Omega Alpha), trained at Manhattan Eye, Ear &amp; Throat Hospital, and completed
-                  an elite Cornea &amp; Refractive Surgery fellowship at UIC Eye and Ear Infirmary.
-                  He pairs corneal subspecialty mastery with LENSAR ALLY® laser precision to tailor
-                  every lens.
+                  Raised in Bergen County, NJ, Dr. Sherief Raouf earned his MD with Alpha Omega
+                  Alpha honors, trained at Manhattan Eye, Ear &amp; Throat Hospital, and completed
+                  Cornea &amp; Refractive Surgery fellowship training at UIC Eye and Ear Infirmary.
+                  He brings corneal subspecialty precision to every LENSAR ALLY® lens plan.
                 </p>
               </div>
 
@@ -383,7 +381,7 @@ export default function TrustSection() {
             data-track-label="Reserve Consult With Dr. Marano or Dr. Raouf"
             className="group inline-flex items-center justify-center gap-3 px-7 py-4 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-extrabold hover:bg-accent transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[54px] touch-manipulation shadow-[0_8px_28px_rgba(197,160,89,0.32)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
-            <span>Reserve Consult With Dr. Marano or Dr. Raouf</span>
+            <span>Reserve Evaluation With Dr. Marano or Dr. Raouf</span>
             <Icon
               name="ArrowRightIcon"
               size={17}

@@ -81,7 +81,7 @@ export default function RecoveryTimelineSection() {
       timeframe: 'Days 2–7',
       icon: 'SparklesIcon',
       description:
-        'Soothing eye drops calm delicate tissue as distance clarity locks in sharp and contrast deepens.',
+        'Prescribed eye drops calm the eye as distance sharpness locks in and contrast deepens.',
       color: '#EC4899',
       rgb: '236, 72, 153',
     },
@@ -91,7 +91,7 @@ export default function RecoveryTimelineSection() {
       timeframe: '4–6 Weeks',
       icon: 'BrainIcon',
       description:
-        'Your brain effortlessly syncs near, screen, and distance focus—completing your permanent transition beyond cataracts.',
+        'Your brain adapts smoothly across near, screen, and distance focus for lasting visual clarity.',
       color: '#C5A059',
       rgb: '197, 160, 89',
     },
@@ -118,9 +118,9 @@ export default function RecoveryTimelineSection() {
             <span className="font-semibold text-gradient-primary">Visual Freedom</span>
           </h2>
           <p className="text-foreground font-normal leading-relaxed text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
-            Feeling nervous about eye surgery is completely natural. Modern laser cataract care
-            takes ~10 minutes with gentle numbing drops—zero needles, zero stitches, and clear sight
-            within 48 hours.
+            Feeling nervous about eye surgery is completely natural. Laser cataract care takes ~10
+            minutes with gentle numbing drops—zero needles, zero stitches, and most patients see
+            clearly within 24–48 hours.
           </p>
         </div>
 
@@ -142,6 +142,7 @@ export default function RecoveryTimelineSection() {
                 <button
                   key={idx}
                   type="button"
+                  aria-current={idx === activeStep ? 'step' : undefined}
                   onClick={() => setActiveStep(idx)}
                   className="relative after:content-[''] after:absolute after:-inset-2.5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a14]"
                   style={{
@@ -161,13 +162,12 @@ export default function RecoveryTimelineSection() {
           {/* Mobile Step Selector & Swipe Cue */}
           <div className="md:hidden mb-4">
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Recovery steps">
+              <div className="flex items-center gap-1.5" role="group" aria-label="Recovery steps">
                 {steps.map((step, idx) => (
                   <button
                     key={step.phase}
                     type="button"
-                    role="tab"
-                    aria-selected={idx === activeStep}
+                    aria-pressed={idx === activeStep}
                     onClick={() => handleMobileStepSelect(idx)}
                     className={`min-w-[44px] min-h-[44px] rounded-xl text-xs font-bold font-mono border transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                       idx === activeStep
@@ -197,10 +197,8 @@ export default function RecoveryTimelineSection() {
                   key={idx}
                   onMouseEnter={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
-                  className={`flex-none w-[280px] sm:w-[320px] md:w-auto snap-center group relative transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] h-full flex flex-col ${
-                    isActive
-                      ? 'md:scale-[1.02] md:translate-y-[-4px]'
-                      : 'opacity-100 md:opacity-70 md:hover:opacity-100'
+                  className={`flex-none w-[280px] sm:w-[320px] md:w-auto md:cursor-pointer snap-center group relative transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] h-full flex flex-col ${
+                    isActive ? 'md:scale-[1.02] md:translate-y-[-4px]' : 'opacity-100'
                   }`}
                 >
                   {/* Outer Bezel (Doppelrand) with dynamic color border & glow */}
@@ -269,7 +267,7 @@ export default function RecoveryTimelineSection() {
                         <span
                           className="text-sm font-semibold font-mono transition-colors duration-500"
                           style={{
-                            color: isActive ? step.color : 'rgba(148, 163, 184, 0.6)',
+                            color: isActive ? step.color : '#cbd5e1',
                           }}
                         >
                           {step.phase}

@@ -872,9 +872,9 @@ a.bg-primary > * {
 }
 
 @media (hover: hover) {
-  .btn-premium-primary:hover,
-  button.bg-primary:hover,
-  a.bg-primary:hover {
+  .btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover,
+  button.bg-primary:not(:disabled):not([aria-disabled='true']):hover,
+  a.bg-primary:not([aria-disabled='true']):hover {
     background: linear-gradient(180deg, #ffe08e 0%, #e2b248 48%, #c58d24 100%) !important;
     color: #000000 !important;
     border-color: #946517 !important;
@@ -886,16 +886,16 @@ a.bg-primary > * {
     transform: translateY(-2px) scale(1.015) !important;
   }
 
-  .btn-premium-primary:hover::after,
-  button.bg-primary:hover::after,
-  a.bg-primary:hover::after {
+  .btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover::after,
+  button.bg-primary:not(:disabled):not([aria-disabled='true']):hover::after,
+  a.bg-primary:not([aria-disabled='true']):hover::after {
     left: 140%;
   }
 }
 
-.btn-premium-primary:active,
-button.bg-primary:active,
-a.bg-primary:active {
+.btn-premium-primary:not(:disabled):not([aria-disabled='true']):active,
+button.bg-primary:not(:disabled):not([aria-disabled='true']):active,
+a.bg-primary:not([aria-disabled='true']):active {
   background: linear-gradient(180deg, #d8a63e 0%, #b8821f 100%) !important;
   border-color: #6a460d !important;
   transform: translateY(0px) scale(0.985) !important;
@@ -920,12 +920,12 @@ button.bg-primary span.rounded-full {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-.btn-premium-primary:hover div.rounded-full,
-.btn-premium-primary:hover span.rounded-full,
-a.bg-primary:hover div.rounded-full,
-a.bg-primary:hover span.rounded-full,
-button.bg-primary:hover div.rounded-full,
-button.bg-primary:hover span.rounded-full {
+.btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover div.rounded-full,
+.btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-full,
+a.bg-primary:not([aria-disabled='true']):hover div.rounded-full,
+a.bg-primary:not([aria-disabled='true']):hover span.rounded-full,
+button.bg-primary:not(:disabled):not([aria-disabled='true']):hover div.rounded-full,
+button.bg-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-full {
   background: rgba(5, 6, 8, 0.22) !important;
   border-color: rgba(5, 6, 8, 0.35) !important;
   transform: scale(1.05);
@@ -956,8 +956,8 @@ button.bg-primary:hover span.rounded-full {
 }
 
 @media (hover: hover) {
-  .btn-premium-secondary:hover,
-  .btn-neumorphic-secondary:hover {
+  .btn-premium-secondary:not(:disabled):not([aria-disabled='true']):hover,
+  .btn-neumorphic-secondary:not(:disabled):not([aria-disabled='true']):hover {
     background: linear-gradient(180deg, #242c3d 0%, #151b27 100%) !important;
     color: #ffffff !important;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
@@ -971,8 +971,8 @@ button.bg-primary:hover span.rounded-full {
   }
 }
 
-.btn-premium-secondary:active,
-.btn-neumorphic-secondary:active {
+.btn-premium-secondary:not(:disabled):not([aria-disabled='true']):active,
+.btn-neumorphic-secondary:not(:disabled):not([aria-disabled='true']):active {
   transform: translateY(0px) scale(0.985) !important;
   box-shadow:
     inset 0 2px 4px rgba(0, 0, 0, 0.5),
@@ -1131,6 +1131,12 @@ textarea:focus {
 }
 .text-white\/50 {
   color: rgba(255, 255, 255, 0.72) !important;
+}
+.text-white\/60 {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+.text-white\/65 {
+  color: rgba(255, 255, 255, 0.8) !important;
 }
 .text-foreground\/85 {
   color: rgba(255, 255, 255, 0.92) !important;
@@ -1330,7 +1336,7 @@ textarea:focus {
 }
 
 @media (hover: hover) {
-  .btn-premium-chic:hover {
+  .btn-premium-chic:not(:disabled):not([aria-disabled='true']):hover {
     transform: scale(1.02) !important;
     box-shadow:
       0 0 25px rgba(255, 255, 255, 0.25),
@@ -1338,7 +1344,7 @@ textarea:focus {
   }
 }
 
-.btn-premium-chic:active {
+.btn-premium-chic:not(:disabled):not([aria-disabled='true']):active {
   transform: scale(0.98) !important;
 }
 

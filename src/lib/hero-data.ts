@@ -2,22 +2,22 @@ export const HERO_TRUST_METRICS = [
   {
     icon: 'CpuChipIcon',
     value: 'LENSAR ALLY® Robotic Laser',
-    label: '100% blade-free 3D micro-precision',
+    label: 'Blade-free 3D laser precision',
   },
   {
     icon: 'CheckBadgeIcon',
     value: '$0 Toric Astigmatism Upgrade',
-    label: 'Included at no extra fee on premium IOLs',
+    label: 'Included on every premium lens',
   },
   {
     icon: 'TrophyIcon',
-    value: '40,000+ Procedures Performed',
-    label: '15× NJ Top Doc & Cornea Fellowship care',
+    value: '40,000+ Eye Surgeries',
+    label: '15× NJ Top Doc · Cornea Fellowship',
   },
   {
     icon: 'SparklesIcon',
-    value: 'Permanent Lifetime Clarity',
-    label: 'Medical acrylic never clouds or ages',
+    value: 'Permanent Acrylic Optics',
+    label: 'Never clouds or forms cataracts again',
   },
 ] as const;
 
@@ -40,7 +40,7 @@ export const HERO_TRANSPARENCY_ROWS = [
     badgeClass: 'bg-emerald-500/10 border-emerald-500/25',
     iconClass: 'text-emerald-400',
     title: '20% Surgeon Candor Pledge:',
-    body: 'We advise standard lenses whenever safer for your eyes',
+    body: 'We recommend standard lenses whenever safer for your eyes',
   },
 ] as const;
 

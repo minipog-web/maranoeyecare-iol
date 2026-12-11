@@ -16,12 +16,13 @@ interface CostPillar {
 
 const costPillars: CostPillar[] = [
   {
-    badge: '100% Medically Covered',
+    badge: 'Covered by Insurance',
     badgeType: 'covered',
     title: 'Core Cataract Surgery',
     subtitle: 'Medicare Part B & Major Commercial Plans',
-    priceHeadline: '$0 Procedure Out-of-Pocket*',
-    priceSub: 'Subject only to your standard medical deductible & copay',
+    priceHeadline: 'Covered by Medicare Part B*',
+    priceSub:
+      'Standard deductible & coinsurance apply (supplemental plans often cover the balance)',
     highlights: [
       'Board-certified microsurgeon fee (CPT 66984) [8]',
       'Accredited Ridgedale Surgery Center facility care [8]',
@@ -44,7 +45,7 @@ const costPillars: CostPillar[] = [
       'Custom Toric astigmatism correction included ($0 extra)',
       'LENSAR ALLY® 3D laser mapping & micro-precise arcuate incisions [7]',
       'Medical-grade acrylic that never clouds, yellows, or ages [4, 6]',
-      'Eliminates or dramatically reduces daily reading glasses [1, 2, 3]',
+      'Dramatically reduces or eliminates daily reading glasses [1, 2, 3]',
     ],
     footerNote:
       'Replaced once in your lifetime—never requires maintenance, refills, or future upgrades [4].',
@@ -57,11 +58,11 @@ const costPillars: CostPillar[] = [
     priceHeadline: 'From ~$170 / Month',
     priceSub: '~$5.60/day over 24 months at 0% APR (or ~$66/mo for laser-only)',
     highlights: [
-      '24-month 0% APR financing from ~$170/mo (~$5.60/day) for premium IOLs',
-      'Laser-only precision option from ~$66/mo over 24 months',
-      '100% HSA & FSA eligible—save 20%–35% instantly using pre-tax dollars',
-      'Zero pre-payment penalties or hidden administrative fees',
-      '2-minute soft credit check with dedicated coordinator support',
+      '24-month 0% APR CareCredit® plans (~$5.60/day for premium IOLs)',
+      'Laser-only precision & astigmatism option from ~$66/mo',
+      '100% HSA & FSA eligible—save 20%–35% using pre-tax dollars',
+      'Zero prepayment penalties or hidden administrative fees',
+      '2-minute soft credit check with zero impact to your credit score',
     ],
     footerNote:
       'Combine pre-tax HSA/FSA dollars with 24-month 0% APR financing for effortless monthly comfort.',
@@ -222,7 +223,7 @@ export default function InsuranceCostSection() {
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20">
               The Economics of Visual Freedom
             </span>
-            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 lg:whitespace-nowrap">
+            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2">
               One-Time Lens Upgrade vs. 20 Years of Glasses
             </h3>
             <p className="text-[15px] sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -373,14 +374,14 @@ export default function InsuranceCostSection() {
               <div className="p-4 rounded-xl bg-primary/15 border border-primary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                 <div className="min-w-0">
                   <div className="text-[11px] uppercase tracking-wider text-primary font-bold">
-                    Future Glasses Expense
+                    Ongoing Rx Eyewear Cost
                   </div>
                   <div className="text-xs text-primary/80 mt-0.5">
-                    Permanent daily visual freedom
+                    One-time lifetime optical upgrade
                   </div>
                 </div>
                 <div className="text-xl sm:text-2xl font-bold font-mono text-primary text-left sm:text-right shrink-0">
-                  $0 Recurring
+                  $0 Recurring Rx
                 </div>
               </div>
             </div>
@@ -402,13 +403,13 @@ export default function InsuranceCostSection() {
                   Zero Surprise Billing
                 </span>
               </div>
-              <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2 xl:whitespace-nowrap">
+              <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2">
                 Written Benefit Breakdown Before Every Procedure
               </h4>
               <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
-                Before you ever schedule a surgery date, our coordinators verify your exact Medicare
-                or commercial coverage and hand you a clear, printed cost summary. Zero surprise
-                medical bills—ever.
+                Before you pick a surgery date, our coordinators verify your exact Medicare or
+                commercial benefits and hand you a written cost breakdown. Zero surprise medical
+                bills—ever.
               </p>
             </div>
           </div>

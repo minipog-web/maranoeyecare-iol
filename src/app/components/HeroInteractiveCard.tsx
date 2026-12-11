@@ -178,7 +178,7 @@ export default function HeroInteractiveCard() {
                 className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
                 aria-hidden="true"
               />
-              <span>Interactive Optical Concierge</span>
+              <span>Match Your Lens · Reserve Your Visit</span>
             </span>
             <span className="text-[10.5px] font-semibold text-slate-300 whitespace-nowrap">
               Livingston · Denville · Newark

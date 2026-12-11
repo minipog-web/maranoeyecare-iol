@@ -2,9 +2,9 @@
 
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
-import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { HERO_SURGEONS, HERO_TRANSPARENCY_ROWS, HERO_TRUST_METRICS } from '@/lib/hero-data';
-import type { OfficeContext } from '@/lib/tracking-params';
+import { updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 export default function HeroAuthorityDock({ office }: { office: OfficeContext }) {
@@ -16,7 +16,7 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
   ) => {
     e.preventDefault();
     smoothScrollToElement(id);
-    window.history.pushState(null, '', `#${id}`);
+    updateUrlHash(id);
     trackEvent({ action, category: 'Engagement', label });
   };
 
@@ -103,12 +103,8 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
           suppressHydrationWarning
           aria-label={`Call Marano Eye Care ${office.conciergeLabel} at ${office.phoneDisplay}`}
           onClick={(e) => {
-            const rawHref = e.currentTarget.getAttribute('href') || office.phoneHref;
-            const dialed = rawHref.replace(/^tel:/i, '').trim() || office.phoneDisplay;
-            trackPhoneClick(
-              'Hero Secondary Call',
-              dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
-            );
+            const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
+            trackPhoneClick('Hero Secondary Call', dialed);
           }}
           className="hidden sm:inline-flex group relative overflow-hidden items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-gradient-to-b from-[#171c2b]/95 via-[#101420]/95 to-[#0a0d15] hover:from-[#1d2437] hover:via-[#141a29] hover:to-[#0d111c] border border-white/[0.13] border-t-primary/50 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,243,214,0.22),inset_0_-1px_0_rgba(0,0,0,0.6),0_10px_26px_-6px_rgba(0,0,0,0.68)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.38),0_14px_32px_-6px_rgba(0,0,0,0.82),0_0_26px_rgba(197,160,89,0.2)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] min-h-[52px] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
         >

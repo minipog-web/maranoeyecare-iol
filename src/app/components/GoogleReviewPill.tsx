@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
 import { trackEvent } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
+import { updateUrlHash } from '@/lib/tracking-params';
 import { smoothScrollToElement } from '@/lib/ui';
 import { useGoogleReviews } from '@/lib/use-google-reviews';
 
@@ -46,7 +47,7 @@ export default function GoogleReviewPill({
     if (target) {
       e.preventDefault();
       smoothScrollToElement('testimonials');
-      window.history.pushState(null, '', '#testimonials');
+      updateUrlHash('testimonials');
     } else {
       try {
         sessionStorage.setItem('pending-scroll-hash', 'testimonials');

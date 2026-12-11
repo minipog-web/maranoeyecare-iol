@@ -87,7 +87,7 @@ export default function Footer() {
                   href="https://pubmed.ncbi.nlm.nih.gov/36745314/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View PubMed Meta-Analysis]
                 </a>
@@ -108,7 +108,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View Clareon Vivity FDA PMA Registry"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View FDA PMA Registry]
                 </a>
@@ -128,7 +128,7 @@ export default function Footer() {
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P980040S176"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View FDA PMA Approval]
                 </a>
@@ -146,7 +146,7 @@ export default function Footer() {
                   href="https://www.aao.org/eye-health/diseases/cataracts-iol-implants"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View AAO IOL Guide]
                 </a>
@@ -168,7 +168,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="View PanOptix FDA PMA Registry"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View FDA PMA Registry]
                 </a>
@@ -187,7 +187,7 @@ export default function Footer() {
                   href="https://pubmed.ncbi.nlm.nih.gov/37184457/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View PubMed Biomaterial Study]
                 </a>
@@ -206,7 +206,8 @@ export default function Footer() {
                   href="https://pubmed.ncbi.nlm.nih.gov/19101427/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  aria-label="View Ferrer-Blasco Corneal Astigmatism PubMed Study"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View PubMed Study]
                 </a>{' '}
@@ -214,7 +215,8 @@ export default function Footer() {
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K220259"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  aria-label="View LENSAR ALLY FDA 510(k) K220259 Clearance"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [FDA K220259]
                 </a>
@@ -232,7 +234,7 @@ export default function Footer() {
                   href="https://www.medicare.gov/coverage/cataract-surgery"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View Medicare.gov Coverage]
                 </a>

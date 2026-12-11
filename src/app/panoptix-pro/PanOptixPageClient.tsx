@@ -8,7 +8,13 @@ import VivityPureSeeCallout from '@/components/VivityPureSeeCallout';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import SubpageHeroConversionStrip from '@/components/SubpageHeroConversionStrip';
 import { trackEvent } from '@/lib/gtag';
-import { handleSpotlightMouseMove, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
+import { updateUrlHash } from '@/lib/tracking-params';
+import {
+  handleHorizontalTabKeyDown,
+  handleSpotlightMouseMove,
+  renderFootnoteText,
+  smoothScrollToElement,
+} from '@/lib/ui';
 
 interface ComparisonMetric {
   title: string;
@@ -144,7 +150,7 @@ export default function PanOptixPageClient() {
     e.preventDefault();
     handleNavClick(label);
     smoothScrollToElement(targetId);
-    window.history.pushState(null, '', `#${targetId}`);
+    updateUrlHash(targetId);
   };
 
   const handleFaqClick = (index: number, question: string) => {
@@ -160,7 +166,7 @@ export default function PanOptixPageClient() {
   };
 
   return (
-    <div className="flex flex-col w-full pt-20 sm:pt-24 lg:pt-28 pb-20">
+    <div className="flex flex-col w-full pt-20 sm:pt-24 lg:pt-28">
       {/* ── Top Breadcrumb & Back Navigation ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-6 sm:mb-10 w-full">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-white/[0.06]">
@@ -170,12 +176,14 @@ export default function PanOptixPageClient() {
           >
             <Link
               href="/"
-              className="hover:text-primary transition-colors inline-flex items-center gap-1.5 min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary rounded-full px-3.5 py-2 bg-white/[0.04] border border-white/10 touch-manipulation"
+              className="hover:text-primary transition-colors inline-flex items-center gap-1.5 min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-full px-3.5 py-2 bg-white/[0.04] border border-white/10 touch-manipulation"
             >
               <Icon name="ArrowLeftIcon" size={13} className="shrink-0" />
               <span>All Premium Lens Options</span>
             </Link>
-            <span className="text-white/20">/</span>
+            <span className="text-white/20" aria-hidden="true">
+              /
+            </span>
             <span className="text-[#ddd6fe] font-medium tracking-wide">
               Clareon® PanOptix® Pro Clinical Guide
             </span>
@@ -196,7 +204,7 @@ export default function PanOptixPageClient() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleAnchorClick(e, item.id, item.key)}
-                className="inline-flex items-center min-h-[44px] md:min-h-[36px] whitespace-nowrap shrink-0 text-slate-200 md:text-white/70 hover:text-primary transition-colors px-3.5 py-2 md:px-2.5 md:py-1.5 rounded-full md:rounded-lg bg-white/[0.04] md:bg-transparent border border-white/10 md:border-transparent hover:bg-white/[0.06] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="inline-flex items-center min-h-[44px] whitespace-nowrap shrink-0 text-slate-200 md:text-white/75 hover:text-primary transition-colors px-3.5 py-2 md:px-2.5 md:py-1.5 rounded-full md:rounded-lg bg-white/[0.04] md:bg-transparent border border-white/10 md:border-transparent hover:bg-white/[0.06] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 {item.label}
               </a>
@@ -310,7 +318,7 @@ export default function PanOptixPageClient() {
               {/* Action Buttons (Button-in-Button Island Architecture) */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
                 <Link
-                  href="/#booking"
+                  href="#consultation"
                   onClick={(e) => {
                     handleNavClick('hero_book_cta');
                     window.dispatchEvent(new CustomEvent('select-lens', { detail: 'panoptix' }));
@@ -324,7 +332,7 @@ export default function PanOptixPageClient() {
                     if (bookingEl) {
                       e.preventDefault();
                       smoothScrollToElement(bookingEl.id);
-                      window.history.pushState(null, '', `#${bookingEl.id}`);
+                      updateUrlHash(bookingEl.id);
                     } else {
                       try {
                         sessionStorage.setItem('pending-scroll-hash', 'booking');
@@ -410,7 +418,7 @@ export default function PanOptixPageClient() {
             {/* Pillar 1 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-[#8b5cf6]/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-[#8b5cf6]/40 transition-all duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="w-12 h-12 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center mb-6 text-[#a78bfa]">
@@ -436,7 +444,7 @@ export default function PanOptixPageClient() {
             {/* Pillar 2 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-primary/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-primary/40 transition-all duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 text-primary">
@@ -462,7 +470,7 @@ export default function PanOptixPageClient() {
             {/* Pillar 3 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-emerald-500/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-emerald-500/40 transition-all duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 text-emerald-400">
@@ -522,6 +530,24 @@ export default function PanOptixPageClient() {
                   role="tab"
                   aria-selected={selectedDistanceTab === 'near'}
                   aria-controls="panoptix-panel-near"
+                  tabIndex={selectedDistanceTab === 'near' ? 0 : -1}
+                  onKeyDown={(e) =>
+                    handleHorizontalTabKeyDown(
+                      e,
+                      0,
+                      3,
+                      (nextIdx) => {
+                        const nextTab = (['near', 'intermediate', 'distance'] as const)[nextIdx];
+                        setSelectedDistanceTab(nextTab);
+                        trackEvent({
+                          action: 'panoptix_simulator_tab',
+                          category: 'Engagement',
+                          label: nextTab,
+                        });
+                      },
+                      (i) => `panoptix-tab-${(['near', 'intermediate', 'distance'] as const)[i]}`
+                    )
+                  }
                   onClick={() => {
                     setSelectedDistanceTab('near');
                     trackEvent({
@@ -545,6 +571,24 @@ export default function PanOptixPageClient() {
                   role="tab"
                   aria-selected={selectedDistanceTab === 'intermediate'}
                   aria-controls="panoptix-panel-intermediate"
+                  tabIndex={selectedDistanceTab === 'intermediate' ? 0 : -1}
+                  onKeyDown={(e) =>
+                    handleHorizontalTabKeyDown(
+                      e,
+                      1,
+                      3,
+                      (nextIdx) => {
+                        const nextTab = (['near', 'intermediate', 'distance'] as const)[nextIdx];
+                        setSelectedDistanceTab(nextTab);
+                        trackEvent({
+                          action: 'panoptix_simulator_tab',
+                          category: 'Engagement',
+                          label: nextTab,
+                        });
+                      },
+                      (i) => `panoptix-tab-${(['near', 'intermediate', 'distance'] as const)[i]}`
+                    )
+                  }
                   onClick={() => {
                     setSelectedDistanceTab('intermediate');
                     trackEvent({
@@ -568,6 +612,24 @@ export default function PanOptixPageClient() {
                   role="tab"
                   aria-selected={selectedDistanceTab === 'distance'}
                   aria-controls="panoptix-panel-distance"
+                  tabIndex={selectedDistanceTab === 'distance' ? 0 : -1}
+                  onKeyDown={(e) =>
+                    handleHorizontalTabKeyDown(
+                      e,
+                      2,
+                      3,
+                      (nextIdx) => {
+                        const nextTab = (['near', 'intermediate', 'distance'] as const)[nextIdx];
+                        setSelectedDistanceTab(nextTab);
+                        trackEvent({
+                          action: 'panoptix_simulator_tab',
+                          category: 'Engagement',
+                          label: nextTab,
+                        });
+                      },
+                      (i) => `panoptix-tab-${(['near', 'intermediate', 'distance'] as const)[i]}`
+                    )
+                  }
                   onClick={() => {
                     setSelectedDistanceTab('distance');
                     trackEvent({
@@ -765,7 +827,7 @@ export default function PanOptixPageClient() {
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-14 pt-4">
             {/* PanOptix Card (Featured Spotlight) */}
             <div className="p-1.5 rounded-[2rem] bg-gradient-to-b from-[#8b5cf6]/30 via-[#8b5cf6]/10 to-transparent border border-[#8b5cf6]/40 shadow-[0_0_50px_rgba(139,92,246,0.2)] relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#8b5cf6] text-white text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#c4b5fd] text-[#090714] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Full Trifocal Range
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#090a12] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
@@ -789,7 +851,7 @@ export default function PanOptixPageClient() {
                   <div className="flex justify-between gap-3 py-1">
                     <span className="text-muted-foreground shrink-0">Spectacle Freedom:</span>
                     <span className="font-bold text-[#a78bfa] font-mono text-right">
-                      {renderFootnoteText('91.6% Complete Glasses Freedom (Meta-analysis) [1, 5]')}
+                      {renderFootnoteText('91.6% Complete Glasses Freedom (Meta-analysis) [1]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -841,7 +903,7 @@ export default function PanOptixPageClient() {
 
             {/* PureSee Card */}
             <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-[#00a3ff]/30 shadow-lg relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#00a3ff] text-white text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#38bdf8] text-[#04080e] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Latest EDOF
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
@@ -1142,9 +1204,9 @@ export default function PanOptixPageClient() {
                     3D
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white mb-1">
+                    <h3 className="text-sm font-bold text-white mb-1">
                       3D High-Res Corneal Reconstruction
-                    </h4>
+                    </h3>
                     <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Automated Iris Registration and Streamline IV cyclotorsion tracking ensure
                       exact-degree rotational alignment.
@@ -1159,9 +1221,9 @@ export default function PanOptixPageClient() {
                     0N
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white mb-1">
+                    <h3 className="text-sm font-bold text-white mb-1">
                       Zero-Needle Topical Comfort
-                    </h4>
+                    </h3>
                     <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
                       Gentle numbing eye drops make the 10-minute outpatient procedure completely
                       comfortable without injections.
@@ -1217,7 +1279,7 @@ export default function PanOptixPageClient() {
                       <div
                         className={`w-8 h-8 rounded-full border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-300 ${
                           isOpen
-                            ? 'rotate-180 bg-[#8b5cf6] text-white font-bold border-[#8b5cf6]'
+                            ? 'rotate-180 bg-[#c4b5fd] text-[#090714] font-bold border-[#c4b5fd]'
                             : 'text-muted-foreground bg-white/[0.03]'
                         }`}
                       >
@@ -1229,8 +1291,11 @@ export default function PanOptixPageClient() {
                       id={`panoptix-faq-answer-${index}`}
                       role="region"
                       aria-labelledby={`panoptix-faq-button-${index}`}
+                      aria-hidden={!isOpen}
                       className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        isOpen
+                          ? 'grid-rows-[1fr] opacity-100 visible'
+                          : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
                       }`}
                     >
                       <div className="overflow-hidden">

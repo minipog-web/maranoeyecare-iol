@@ -94,7 +94,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
     id: 'q1',
     text: 'What matters most for your vision after cataract surgery?',
     shortText: 'What matters most for your vision after surgery?',
-    subtext: 'Answer 3 quick questions to match your eyes with the right FDA-approved lens.',
+    subtext: '3 quick questions to match your routine with the right FDA-approved lens.',
     options: [
       {
         label: 'Leave reading glasses behind across near, screen & far distances',
@@ -133,9 +133,9 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
     subtext: 'Think medication labels, dimmed restaurant menus, and novels in bed.',
     options: [
       {
-        label: 'Essential — I want maximum freedom from readers all day',
-        shortLabel: 'Essential — zero reading glasses all day',
-        sublabel: 'Dedicated trifocal focus from 16 inches to the horizon [1]',
+        label: 'Essential — I want maximum freedom from reading glasses',
+        shortLabel: 'Essential — maximum reading freedom',
+        sublabel: 'Trifocal focus from 16 in to the horizon (91.6% glasses-free) [1]',
         icon: 'DevicePhoneMobileIcon',
         next: 'result:panoptix',
       },
@@ -156,7 +156,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
     options: [
       {
         label: 'Mild temporary halos in exchange for all-day reading freedom',
-        shortLabel: '100% glasses-free reading all day',
+        shortLabel: 'All-day reading freedom (mild early halos)',
         sublabel: '99.2% of PanOptix patients would choose it again [5]',
         icon: 'EyeIcon',
         next: 'result:panoptix',
@@ -174,7 +174,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
     id: 'q_active_routine',
     text: 'Which daily routine sounds most like yours?',
     shortText: 'Which daily routine sounds most like yours?',
-    subtext: 'Pinpoints your ideal Extended Depth of Focus (EDOF) architecture.',
+    subtext: 'Matches your daily routine to the right lens design.',
     options: [
       {
         label: 'Golf, outdoor sports, driving & daily dashboard/laptop screens',
@@ -191,9 +191,9 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
         next: 'result:puresee',
       },
       {
-        label: 'Hours of close reading — I want zero reading glasses',
-        shortLabel: 'Heavy close-up reading (zero readers)',
-        sublabel: 'Clareon PanOptix Pro — full near, screen & far focus [1]',
+        label: 'Hours of close reading — maximum freedom from readers',
+        shortLabel: 'Frequent close reading (books & phones)',
+        sublabel: 'Clareon PanOptix Pro — near, screen & distance focus [1]',
         icon: 'BookOpenIcon',
         next: 'result:panoptix',
       },

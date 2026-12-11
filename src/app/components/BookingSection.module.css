@@ -50,6 +50,18 @@
     0 0 20px rgba(var(--primary-rgb), 0.14) !important;
 }
 
+.premiumInput[aria-invalid='true'] {
+  border-color: rgba(239, 68, 68, 0.75) !important;
+}
+
+.premiumInput[aria-invalid='true']:focus,
+.premiumInput[aria-invalid='true']:focus-visible {
+  border-color: rgba(248, 113, 113, 0.9) !important;
+  box-shadow:
+    0 0 0 2px rgba(239, 68, 68, 0.45),
+    0 0 18px rgba(239, 68, 68, 0.16) !important;
+}
+
 .premiumInput option {
   background: #0e1018;
   color: #eeedf0;

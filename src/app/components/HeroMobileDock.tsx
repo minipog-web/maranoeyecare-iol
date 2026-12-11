@@ -1,8 +1,8 @@
 'use client';
 
 import Icon from '@/components/ui/AppIcon';
-import { trackEvent, trackPhoneClick } from '@/lib/gtag';
-import type { OfficeContext } from '@/lib/tracking-params';
+import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { smoothScrollToElement } from '@/lib/ui';
 
 export default function HeroMobileDock({ office }: { office: OfficeContext }) {
@@ -15,7 +15,7 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
     e.preventDefault();
     window.dispatchEvent(new CustomEvent('hero-switch-tab', { detail: tab }));
     smoothScrollToElement(targetId);
-    window.history.pushState(null, '', `#${targetId}`);
+    updateUrlHash(targetId);
     trackEvent({ action: 'hero_mobile_cta_click', category: 'Conversion', label });
   };
 
@@ -49,8 +49,8 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
       </div>
 
       <p className="mt-2.5 text-[14px] sm:text-xs text-slate-200 leading-relaxed max-w-xl">
-        Includes a complimentary 15-minute lens candidacy review. Medical cataract evaluations are
-        billed to Medicare or insurance.
+        Includes a complimentary 15-minute lens review. Medical cataract exams are billed to
+        Medicare or insurance.
       </p>
 
       <div className="mt-2.5 sm:hidden">
@@ -60,12 +60,8 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
           suppressHydrationWarning
           aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
           onClick={(e) => {
-            const rawHref = e.currentTarget.getAttribute('href') || office.phoneHref;
-            const dialed = rawHref.replace(/^tel:/i, '').trim() || office.phoneDisplay;
-            trackPhoneClick(
-              'Hero Mobile Call',
-              dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
-            );
+            const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
+            trackPhoneClick('Hero Mobile Call', dialed);
           }}
           className="w-full rounded-full min-h-[50px] px-4 bg-[#121622] hover:bg-[#191f30] border border-primary/45 text-white font-bold text-[15px] tabular-nums flex items-center justify-center gap-2 transition-colors active:scale-[0.98] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >

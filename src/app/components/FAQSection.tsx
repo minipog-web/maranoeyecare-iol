@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, OfficeContext } from '@/lib/tracking-params';
+import { getOfficeContext, OfficeContext, updateUrlHash } from '@/lib/tracking-params';
 import {
   getBottomBookingTargetId,
   renderFootnoteText,
@@ -45,7 +45,7 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'SparklesIcon',
     answer:
-      'Your natural lens is replaced only once in your life [4]. Standard lenses leave you dependent on glasses for dashboards, computers, and phones (~18,000 reaches a year) [4], whereas advanced IOLs bundle multi-distance clarity, LENSAR ALLY® 3D laser precision [7], and $0 Toric astigmatism correction.',
+      'Your natural lens is replaced only once [4]. A standard lens leaves you reaching for glasses ~18,000 times a year for dashboards, screens, and phones [4]. A premium IOL bundles multi-distance clarity, LENSAR ALLY® 3D laser precision [7], and $0 Toric astigmatism correction.',
     takeaway:
       'A one-time lifetime upgrade that ends decades of swapping reading and computer glasses [4].',
   },
@@ -113,7 +113,7 @@ const allFAQs: FAQItem[] = [
     category: 'Procedure & Recovery',
     icon: 'HeartIcon',
     answer:
-      'No. We use gentle numbing eye drops and light twilight relaxation—zero needles, zero injections, and zero stitches. Patients feel only brief, mild hydration for a few minutes and head home comfortably the same morning.',
+      'No. We use gentle numbing eye drops and light twilight relaxation—zero needles, zero injections, and zero stitches. Patients feel only cool water drops for a few minutes and head home comfortably the same morning.',
     takeaway:
       'Topical numbing drops only: zero needles, zero stitches, and zero general anesthesia.',
   },
@@ -152,7 +152,7 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'SparklesIcon',
     answer:
-      'Never. Your clouded biological lens is permanently replaced with medical-grade hydrophobic acrylic that never ages, yellows, or develops a cataract again—keeping its optical power stable for life [4, 6].',
+      'Never. Your clouded natural lens is permanently replaced with medical-grade acrylic that never ages, yellows, or develops a cataract again—holding its optical power for life [4, 6].',
     takeaway:
       'Medical-grade acrylic never clouds or wears out—your clarity is built to last a lifetime [4, 6].',
   },
@@ -275,8 +275,11 @@ function FAQItemCard({
         id={`faq-ans-${item.id}`}
         role="region"
         aria-labelledby={`faq-btn-${item.id}`}
+        aria-hidden={!isOpen}
         className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          isOpen
+            ? 'grid-rows-[1fr] opacity-100 visible'
+            : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
         }`}
       >
         <div className="overflow-hidden">
@@ -406,9 +409,8 @@ export default function FAQSection() {
               </span>
             </h2>
             <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-5">
-              These are the candid questions our surgeons hear every week. We believe you should
-              arrive at your consultation empowered with clarity, not burdened with unanswered
-              fears.
+              The exact questions our surgeons answer every week—so you arrive at your evaluation
+              informed, not guessing.
             </p>
             <div className="mb-7">
               <MedicalReviewBadge compact />
@@ -426,8 +428,8 @@ export default function FAQSection() {
                 </p>
               </div>
               <p className="text-sm text-slate-200/90 leading-relaxed mb-5">
-                Every eye anatomy and lifestyle is unique. Have your corneal topography evaluated
-                directly by Dr. Marano or Dr. Raouf with zero high-pressure sales.
+                Every eye and daily routine is different. Have Dr. Marano or Dr. Raouf review your
+                3D corneal scan directly—with zero sales pressure.
               </p>
               <a
                 href="#bottom-booking"
@@ -435,7 +437,7 @@ export default function FAQSection() {
                   e.preventDefault();
                   const targetId = getBottomBookingTargetId();
                   smoothScrollToElement(targetId);
-                  window.history.pushState(null, '', `#${targetId}`);
+                  updateUrlHash(targetId);
                   trackEvent({
                     action: 'faq_booking_click',
                     category: 'Engagement',
@@ -444,7 +446,7 @@ export default function FAQSection() {
                 }}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-primary text-[#000000] rounded-xl text-sm font-bold hover:bg-accent transition-all hover:scale-[1.01] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25),0_2px_4px_rgba(0,0,0,0.15)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
-                Schedule Personal Consultation
+                Reserve 1-on-1 Evaluation
                 <Icon name="ArrowRightIcon" size={16} />
               </a>
             </div>
@@ -473,7 +475,7 @@ export default function FAQSection() {
             {/* Category Filter Buttons (Single-row horizontal swipe on mobile) */}
             <div
               className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-6 py-1 overflow-x-auto sm:overflow-visible scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
-              role="tablist"
+              role="group"
               aria-label="FAQ Categories"
             >
               {categoryTabs.map((tab) => {
@@ -482,8 +484,7 @@ export default function FAQSection() {
                   <button
                     key={tab.label}
                     type="button"
-                    role="tab"
-                    aria-selected={isSelected}
+                    aria-pressed={isSelected}
                     onClick={() => handleCategoryChange(tab.label)}
                     className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                       isSelected
@@ -566,9 +567,7 @@ export default function FAQSection() {
             {/* Final Consultation CTA Banner */}
             <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-primary/[0.12] via-[#10131e] to-primary/[0.06] border border-primary/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_12px_32px_rgba(0,0,0,0.4)]">
               <div>
-                <p className="text-base font-bold text-foreground">
-                  Still weighing Vivity, PanOptix Pro, or PureSee?
-                </p>
+                <p className="text-base font-bold text-foreground">Still weighing lens options?</p>
                 <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                   Meet 1-on-1 with Dr. Marano or Dr. Raouf in Livingston, Denville, or
                   Newark—same-day callback.
@@ -581,7 +580,7 @@ export default function FAQSection() {
                     e.preventDefault();
                     const targetId = getBottomBookingTargetId();
                     smoothScrollToElement(targetId);
-                    window.history.pushState(null, '', `#${targetId}`);
+                    updateUrlHash(targetId);
                     trackEvent({
                       action: 'faq_final_cta_click',
                       category: 'Conversion',

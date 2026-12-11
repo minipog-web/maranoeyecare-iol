@@ -3,7 +3,12 @@
 import React, { useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import styles from './BookingSection.module.css';
-import { trackConsultationBooking, trackPhoneClick } from '@/lib/gtag';
+import {
+  extractDialedPhone,
+  trackConsultationBooking,
+  trackPhoneClick,
+  triggerGoogleForwardingSwap,
+} from '@/lib/gtag';
 import {
   getNjOfficeStatus,
   getOfficeContext,
@@ -12,7 +17,12 @@ import {
   type NjOfficeStatus,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
-import { getPreferredScrollBehavior, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
+import {
+  getPreferredScrollBehavior,
+  handleHorizontalTabKeyDown,
+  renderFootnoteText,
+  smoothScrollToElement,
+} from '@/lib/ui';
 
 const locations = [
   'Livingston Office (200 South Orange Ave)',
@@ -92,7 +102,7 @@ const whatHappensNext = [
   {
     step: '3',
     icon: 'ChatBubbleLeftRightIcon',
-    title: '1-on-1 Surgeon Biometry',
+    title: '1-on-1 Surgeon Exam & 3D Scan',
     desc: 'Dr. Marano or Dr. Raouf maps your cornea in 3D and gives candid, zero-pressure guidance.',
   },
 ];
@@ -186,17 +196,8 @@ export default function BookingSection({
   }, []);
 
   React.useEffect(() => {
-    // Re-trigger CallRail dynamic number swap when switching office locations
-    if (typeof window !== 'undefined') {
-      const w = window as unknown as { CallTrk?: { swap?: () => void } };
-      if (w.CallTrk?.swap) {
-        try {
-          w.CallTrk.swap();
-        } catch {
-          // Ignore swap errors
-        }
-      }
-    }
+    // Re-trigger Google Forwarding Number swap when switching office locations
+    triggerGoogleForwardingSwap();
   }, [activeOfficeTab]);
 
   const handleRadioKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
@@ -431,7 +432,7 @@ export default function BookingSection({
         {/* Mobile-First Header (so tapping Book Consultation lands immediately on the form) */}
         <div className="lg:hidden mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2">
-            {`IOL Consultation`}
+            {`1-on-1 Surgeon Evaluation`}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-normal sm:font-medium text-foreground leading-tight mb-4">
             {bookingHeadline === 'Reclaim Clear Vision' || !bookingHeadline ? (
@@ -528,7 +529,7 @@ export default function BookingSection({
                         <strong className="text-primary font-semibold mr-1">
                           {bookingUrgencyTitle}:
                         </strong>
-                        <span>{bookingUrgencyText}</span>
+                        <span>{renderFootnoteText(bookingUrgencyText)}</span>
                       </>
                     ) : (
                       <>
@@ -610,10 +611,10 @@ export default function BookingSection({
                     </span>
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-[14.5px] sm:text-xs">
-                    Every surgical evaluation is conducted personally by Dr. Matthew Marano Jr. or
-                    Dr. Sherief Raouf—never delegated. If an advanced lifestyle lens won&apos;t
-                    meaningfully outperform a Medicare-covered monofocal in your eyes, they will
-                    advise you not to spend a dollar extra.
+                    Dr. Matthew Marano Jr. or Dr. Sherief Raouf personally conducts every
+                    evaluation—never delegated. If an advanced lens won&apos;t clearly outperform a
+                    Medicare-covered monofocal in your eyes, they will tell you not to spend a
+                    dollar extra.
                   </p>
                 </div>
               </div>
@@ -646,7 +647,20 @@ export default function BookingSection({
                       type="button"
                       role="tab"
                       aria-selected={isActive}
+                      tabIndex={isActive ? 0 : -1}
                       aria-controls="active-office-panel"
+                      onKeyDown={(e) =>
+                        handleHorizontalTabKeyDown(
+                          e,
+                          idx,
+                          offices.length,
+                          (nextIdx) => {
+                            setActiveOfficeTab(nextIdx);
+                            setUrlLocationParam(offices[nextIdx].city);
+                          },
+                          (i) => `office-tab-${i}`
+                        )
+                      }
                       onClick={() => {
                         setActiveOfficeTab(idx);
                         setUrlLocationParam(loc.city);
@@ -698,10 +712,10 @@ export default function BookingSection({
                     key={offices[activeOfficeTab].city}
                     href={`tel:${offices[activeOfficeTab].phone.replace(/[^\d]/g, '')}`}
                     suppressHydrationWarning
-                    onClick={() =>
+                    onClick={(e) =>
                       trackPhoneClick(
                         `Booking Office Card: ${offices[activeOfficeTab].city}`,
-                        offices[activeOfficeTab].phone
+                        extractDialedPhone(e.currentTarget, offices[activeOfficeTab].phone)
                       )
                     }
                     className="btn-premium-primary inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-black font-extrabold text-xs sm:text-sm transition-all shrink-0 active:scale-95 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
@@ -767,12 +781,12 @@ export default function BookingSection({
                   {`You're All Set!`}
                 </h3>
                 <p className="text-muted-foreground leading-relaxed max-w-sm">
-                  We have received your request. Our patient care coordinator will call you back{' '}
+                  Request received. Our New Jersey surgical coordinator will reach out{' '}
                   {officeStatus.isOpen
                     ? 'the same business day'
                     : 'first thing next business morning'}{' '}
-                  to confirm your preferred office location and time, and answer any initial
-                  questions.
+                  to confirm your preferred office, verify your Medicare or insurance benefits, and
+                  answer any initial questions.
                 </p>
                 <p className="text-sm text-primary/90 mt-3 font-medium italic max-w-sm">
                   {`Most patients say their only regret is not doing this sooner.`}
@@ -781,8 +795,11 @@ export default function BookingSection({
                   key={`confirm-${officePhone.href}`}
                   href={officePhone.href}
                   suppressHydrationWarning
-                  onClick={() =>
-                    trackPhoneClick('Booking Confirmation Screen', officePhone.display)
+                  onClick={(e) =>
+                    trackPhoneClick(
+                      'Booking Confirmation Screen',
+                      extractDialedPhone(e.currentTarget, officePhone.display)
+                    )
                   }
                   className="inline-flex items-center justify-center min-h-[44px] px-3 text-sm text-primary mt-6 font-semibold hover:underline touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
@@ -819,7 +836,12 @@ export default function BookingSection({
                         key={`err-${officePhone.href}`}
                         href={officePhone.href}
                         suppressHydrationWarning
-                        onClick={() => trackPhoneClick('Booking Error Banner', officePhone.display)}
+                        onClick={(e) =>
+                          trackPhoneClick(
+                            'Booking Error Banner',
+                            extractDialedPhone(e.currentTarget, officePhone.display)
+                          )
+                        }
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-xs font-bold text-red-200 border border-red-500/30 shrink-0 whitespace-nowrap transition-colors touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:outline-none"
                       >
                         <Icon name="PhoneIcon" size={13} />
@@ -880,8 +902,8 @@ export default function BookingSection({
                             {form.lens}
                           </h4>
                           <p className="text-xs text-muted-foreground mt-0.5">
-                            Dr. Marano &amp; Dr. Raouf will evaluate your custom 3D corneal biometry
-                            for this lens profile.
+                            Your surgeon will evaluate your 3D corneal scan specifically for this
+                            lens option.
                           </p>
                         </div>
                       </div>
@@ -947,11 +969,7 @@ export default function BookingSection({
                         required
                         aria-invalid={errors.firstName ? 'true' : 'false'}
                         aria-describedby={errors.firstName ? 'firstName-error' : undefined}
-                        className={`${inputClass} ${
-                          errors.firstName
-                            ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                            : ''
-                        }`}
+                        className={inputClass}
                       />
                       {errors.firstName && (
                         <p
@@ -984,11 +1002,7 @@ export default function BookingSection({
                         required
                         aria-invalid={errors.lastName ? 'true' : 'false'}
                         aria-describedby={errors.lastName ? 'lastName-error' : undefined}
-                        className={`${inputClass} ${
-                          errors.lastName
-                            ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                            : ''
-                        }`}
+                        className={inputClass}
                       />
                       {errors.lastName && (
                         <p
@@ -1025,11 +1039,7 @@ export default function BookingSection({
                         required
                         aria-invalid={errors.phone ? 'true' : 'false'}
                         aria-describedby={errors.phone ? 'phone-error' : undefined}
-                        className={`${inputClass} ${
-                          errors.phone
-                            ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                            : ''
-                        }`}
+                        className={inputClass}
                       />
                       {errors.phone && (
                         <p
@@ -1095,6 +1105,8 @@ export default function BookingSection({
                     <div
                       role="radiogroup"
                       aria-labelledby="location-group-label"
+                      aria-invalid={errors.location ? 'true' : 'false'}
+                      aria-describedby={errors.location ? 'location-error' : undefined}
                       className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3"
                     >
                       {[
@@ -1265,11 +1277,7 @@ export default function BookingSection({
                               maxLength={100}
                               aria-invalid={errors.email ? 'true' : 'false'}
                               aria-describedby={errors.email ? 'email-error' : undefined}
-                              className={`${inputClass} ${
-                                errors.email
-                                  ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                                  : ''
-                              }`}
+                              className={inputClass}
                             />
                             {errors.email && (
                               <p
@@ -1325,11 +1333,7 @@ export default function BookingSection({
                             maxLength={1000}
                             aria-invalid={errors.message ? 'true' : 'false'}
                             aria-describedby={errors.message ? 'message-error' : undefined}
-                            className={`${inputClass} resize-none ${
-                              errors.message
-                                ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                                : ''
-                            }`}
+                            className={`${inputClass} resize-none`}
                           />
                           {errors.message && (
                             <p
@@ -1377,8 +1381,11 @@ export default function BookingSection({
                       key={`form-direct-${officePhone.href}`}
                       href={officePhone.href}
                       suppressHydrationWarning
-                      onClick={() =>
-                        trackPhoneClick('Booking Form Direct Call', officePhone.display)
+                      onClick={(e) =>
+                        trackPhoneClick(
+                          'Booking Form Direct Call',
+                          extractDialedPhone(e.currentTarget, officePhone.display)
+                        )
                       }
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary font-bold transition-colors min-h-[44px] whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                     >

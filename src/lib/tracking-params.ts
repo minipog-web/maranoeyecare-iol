@@ -33,8 +33,7 @@ export interface NjOfficeStatus {
 }
 
 const STORAGE_KEY = 'mec_tracking_params';
-const SINGLETON_TRACKING_PARAM_RE =
-  /^(gclid|gbraid|wbraid|utm_[a-z_]+|crdbg|cr-do-retry|keyword)$/i;
+const SINGLETON_TRACKING_PARAM_RE = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword)$/i;
 
 function normalizeOfficeLoc(rawLoc: string | null): OfficeCity | undefined {
   if (!rawLoc) return undefined;
@@ -48,7 +47,7 @@ function normalizeOfficeLoc(rawLoc: string | null): OfficeCity | undefined {
 /**
  * Parses a URL (or relative path) and normalizes malformed query strings:
  * - Repairs stray `?` characters inside the query string (e.g., `?loc=Livingston?loc=Livingston`)
- * - Deduplicates `loc` (canonicalized via `normalizeOfficeLoc`) and attribution/CallRail params
+ * - Deduplicates `loc` (canonicalized via `normalizeOfficeLoc`) and attribution params
  * - Preserves pathname, other query params, and `#hash` fragments
  */
 export function buildCleanUrl(rawHref: string, baseOrigin?: string): URL {
@@ -114,7 +113,7 @@ export function sanitizeBrowserUrl(): URL | null {
 
 /**
  * Safely updates `?loc=` in the browser URL and persisted storage using `URLSearchParams`,
- * preserving existing UTM/GCLID/CallRail params and `#hash` fragments.
+ * preserving existing UTM/GCLID params and `#hash` fragments.
  */
 export function setUrlLocationParam(selectedLocation: string): void {
   const canonicalLoc = normalizeOfficeLoc(selectedLocation);

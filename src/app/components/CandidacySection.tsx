@@ -52,7 +52,7 @@ export default function CandidacySection() {
             <ul className="space-y-4 flex-1">
               {[
                 {
-                  title: 'Desire for Spectacle Independence',
+                  title: 'Want Less Dependence on Glasses',
                   desc: 'Want to read, drive, and use screens without daily glasses.',
                 },
                 {

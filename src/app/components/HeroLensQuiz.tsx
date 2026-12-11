@@ -20,19 +20,19 @@ interface HeroLensQuizProps {
 const STUDIO_LENS_SHOWCASE = [
   {
     name: 'Vivity®',
-    tag: 'EDOF · Low Halo',
+    tag: 'EDOF · Night Clarity',
     src: '/assets/images/vivity_iol_real.jpg',
     alt: 'Clareon Vivity extended depth of focus lens',
   },
   {
     name: 'PanOptix® Pro',
-    tag: 'Full Trifocal',
+    tag: 'Near-to-Far Trifocal',
     src: '/assets/images/panoptix_iol_real.jpg',
     alt: 'Clareon PanOptix Pro trifocal lens',
   },
   {
     name: 'PureSee™',
-    tag: 'Pure Refractive',
+    tag: 'Peak Contrast EDOF',
     src: '/assets/images/puresee_iol_real.jpg',
     alt: 'TECNIS PureSee refractive EDOF lens',
   },

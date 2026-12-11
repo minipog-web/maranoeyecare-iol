@@ -86,7 +86,9 @@ export function Cataract3DPreviewPlaceholder({
 
         <button
           type="button"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs sm:text-sm font-semibold hover:bg-primary hover:text-black transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          disabled={isLoading}
+          aria-busy={isLoading}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs sm:text-sm font-semibold hover:bg-primary hover:text-black disabled:opacity-80 disabled:cursor-wait transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           {isLoading ? (
             <>
@@ -139,7 +141,7 @@ export function VisionSimulatorPreviewPlaceholder({
           <div className="rounded-[1.6rem] p-6 sm:p-10 bg-[#090b11]/95 border border-white/[0.06] flex flex-col items-center justify-center min-h-[380px] sm:min-h-[460px] text-center">
             <div className="grid grid-cols-2 gap-3 sm:gap-5 w-full max-w-2xl mb-8">
               <div className="rounded-2xl border border-white/[0.08] bg-black/50 p-4 sm:p-5 text-left">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-slate-200">
                   Standard Baseline
                 </span>
                 <p className="text-sm sm:text-base font-semibold text-slate-200 mt-1">
@@ -152,7 +154,7 @@ export function VisionSimulatorPreviewPlaceholder({
                   Premium Upgrade
                 </span>
                 <p className="text-sm sm:text-base font-semibold text-white mt-1">
-                  Vivity · PanOptix · PureSee
+                  Vivity · PanOptix Pro · PureSee
                 </p>
                 <div className="mt-3 h-2 w-full rounded-full bg-primary/50" />
               </div>
@@ -160,7 +162,9 @@ export function VisionSimulatorPreviewPlaceholder({
 
             <button
               type="button"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-xl bg-primary text-black text-sm sm:text-base font-bold hover:bg-accent transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              disabled={isLoading}
+              aria-busy={isLoading}
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-xl bg-primary text-black text-sm sm:text-base font-bold hover:bg-accent disabled:opacity-80 disabled:cursor-wait transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               {isLoading ? (
                 <>

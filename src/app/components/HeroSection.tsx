@@ -6,6 +6,7 @@ import HeroAuthorityDock from '@/app/components/HeroAuthorityDock';
 import HeroInteractiveCard from '@/app/components/HeroInteractiveCard';
 import HeroMobileDock from '@/app/components/HeroMobileDock';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
+import { triggerGoogleForwardingSwap } from '@/lib/gtag';
 import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 
 interface HeroSectionProps {
@@ -35,12 +36,8 @@ export default function HeroSection({
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100' && window.CallTrk?.swap) {
-      try {
-        window.CallTrk.swap();
-      } catch {
-        // Ignore swap errors
-      }
+    if (nextOffice.phoneHref !== 'tel:9733220100') {
+      triggerGoogleForwardingSwap();
     }
   }, []);
 
@@ -70,19 +67,17 @@ export default function HeroSection({
                   </span>
                   <span className="min-w-0 break-words sm:whitespace-nowrap text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.15em] text-[#FFF3D6] leading-snug">
                     {office.city === 'Newark'
-                      ? 'MARANO EYE CARE · NEWARK & ESSEX COUNTY, NJ'
-                      : 'MARANO EYE CARE · LIVINGSTON, DENVILLE & NEWARK, NJ'}
+                      ? 'LASER CATARACT SURGERY · NEWARK & ESSEX COUNTY, NJ'
+                      : 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ'}
                   </span>
                 </div>
               </div>
             )}
 
             <h1 className="font-display text-[2rem] xs:text-[2.25rem] sm:text-5xl lg:text-[3.35rem] xl:text-[3.95rem] 2xl:text-[4.2rem] font-medium leading-[1.15] sm:leading-[1.06] tracking-display-tight text-white mb-4 sm:mb-5 max-w-2xl">
-              <span className="block text-white">
-                {heroTitleLine1 || 'One Surgery. One Decision.'}
-              </span>
+              <span className="block text-white">{heroTitleLine1 || 'One Cataract Surgery.'}</span>
               <span className="block hero-display-gold font-semibold mt-1.5 pb-0.5 sm:pb-1">
-                {heroTitleLine2 || 'A Lifetime of Effortless Vision.'}
+                {heroTitleLine2 || 'A Lifetime of Clear Vision.'}
               </span>
             </h1>
 
@@ -91,12 +86,12 @@ export default function HeroSection({
                 heroDesc.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
               ) : (
                 <>
-                  Your natural lens is replaced only once. Combining{' '}
-                  <span className="text-white font-medium">LENSAR ALLY®</span> robotic laser
-                  precision with custom-matched optics,{' '}
+                  Your natural lens is replaced only once.{' '}
                   <span className="text-white font-medium">Matthew Marano Jr., MD</span> and{' '}
-                  <span className="text-white font-medium">Sherief Raouf, MD</span> restore crisp,
-                  confident vision—built for how you drive, read, and live.
+                  <span className="text-white font-medium">Sherief Raouf, MD</span> pair blade-free{' '}
+                  <span className="text-white font-medium">LENSAR ALLY®</span> laser precision with
+                  FDA-approved Vivity®, PanOptix® Pro, and PureSee™ lenses—matched to how you drive,
+                  work, and read.
                 </>
               )}
             </p>

@@ -5,7 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
-import { trackEvent, trackPhoneClick } from '@/lib/gtag';
+import {
+  extractDialedPhone,
+  trackEvent,
+  trackPhoneClick,
+  triggerGoogleForwardingSwap,
+} from '@/lib/gtag';
 import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
@@ -35,6 +40,7 @@ const lensGuideLinks = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownDismissed, setDropdownDismissed] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const lensMenuTriggerRef = useRef<HTMLAnchorElement>(null);
   const [office, setOffice] = useState<OfficeContext>({
@@ -50,12 +56,8 @@ export default function Header() {
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100' && window.CallTrk?.swap) {
-      try {
-        window.CallTrk.swap();
-      } catch {
-        // Ignore swap errors
-      }
+    if (nextOffice.phoneHref !== 'tel:9733220100') {
+      triggerGoogleForwardingSwap();
     }
   }, []);
 
@@ -151,12 +153,8 @@ export default function Header() {
   };
 
   const handlePhoneClick = (source: string, e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rawHref = e.currentTarget.getAttribute('href') || office.phoneHref;
-    const dialed = rawHref.replace(/^tel:/i, '').trim() || office.phoneDisplay;
-    trackPhoneClick(
-      `Header Call: ${source}`,
-      dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
-    );
+    const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
+    trackPhoneClick(`Header Call: ${source}`, dialed);
   };
 
   const handleBookingClick = (e: React.MouseEvent<HTMLAnchorElement>, source: string) => {
@@ -206,14 +204,14 @@ export default function Header() {
               }
             }}
             aria-label="Marano Eye Care: return to homepage"
-            className="hover:opacity-80 transition-opacity block shrink-0 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="hover:opacity-80 transition-opacity min-h-[44px] inline-flex items-center shrink-0 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <AppLogo
               src="/assets/images/marano_logo.png"
               width={200}
               height={50}
               priority
-              className="w-[112px] xs:w-[130px] sm:w-[150px] lg:w-[160px] xl:w-[195px] 2xl:w-[220px] h-auto shrink-0"
+              className="w-[112px] xs:w-[130px] sm:w-[150px] lg:w-[144px] xl:w-[195px] 2xl:w-[220px] h-auto shrink-0"
             />
           </Link>
         </div>
@@ -234,9 +232,16 @@ export default function Header() {
                 <div
                   key={link.href}
                   className="relative group"
+                  onMouseEnter={() => setDropdownDismissed(false)}
+                  onMouseLeave={() => setDropdownDismissed(false)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                      setDropdownDismissed(false);
+                    }
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Escape') {
-                      (document.activeElement as HTMLElement | null)?.blur?.();
+                      setDropdownDismissed(true);
                       lensMenuTriggerRef.current?.focus();
                     }
                   }}
@@ -244,10 +249,9 @@ export default function Header() {
                   <Link
                     ref={lensMenuTriggerRef}
                     href={link.href}
-                    aria-haspopup="true"
                     aria-current={link.href === pathname ? 'page' : undefined}
                     onClick={(e) => handleNavClick(e, link.href, link.label)}
-                    className={`relative inline-flex items-center gap-1 px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                    className={`relative inline-flex items-center gap-1 px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                       isActive
                         ? 'text-primary bg-white/[0.08]'
                         : 'text-white hover:text-primary hover:bg-white/[0.08]'
@@ -262,7 +266,13 @@ export default function Header() {
                   </Link>
 
                   {/* Crawlable Lens Guides Submenu */}
-                  <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+                  <div
+                    className={`transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50 ${
+                      dropdownDismissed
+                        ? 'invisible opacity-0 pointer-events-none translate-y-1'
+                        : 'invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0'
+                    }`}
+                  >
                     <div className="rounded-2xl border border-white/10 bg-[#0b0d13]/95 backdrop-blur-2xl p-2 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
                       {lensGuideLinks.map((sublink) => (
                         <Link
@@ -279,7 +289,7 @@ export default function Header() {
                           <span className="block text-xs font-bold tracking-wide">
                             {sublink.label}
                           </span>
-                          <span className="block text-[10px] text-white/60 mt-0.5">
+                          <span className="block text-[10px] text-slate-300 mt-0.5">
                             {sublink.sublabel}
                           </span>
                         </Link>
@@ -296,7 +306,7 @@ export default function Header() {
                 href={link.href}
                 aria-current={link.href === pathname ? 'page' : undefined}
                 onClick={(e) => handleNavClick(e, link.href, link.label)}
-                className={`relative px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                className={`relative px-2 xl:px-3 py-1 xl:py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 rounded-full whitespace-nowrap after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                   isActive
                     ? 'text-primary bg-white/[0.08]'
                     : 'text-white hover:text-primary hover:bg-white/[0.08]'
@@ -308,7 +318,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* CTA: Always visible CallRail phone + Book Evaluation pill */}
+        {/* CTA: Always visible Google Forwarding phone + Book Evaluation pill */}
         <div className="hidden sm:flex items-center gap-2.5 lg:gap-3 xl:gap-4 shrink-0">
           <a
             key={office.phoneHref}
@@ -334,7 +344,7 @@ export default function Header() {
           <Link
             href="/#booking"
             onClick={(e) => handleBookingClick(e, 'desktop')}
-            className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs sm:text-sm font-bold px-4 py-2.5 xl:px-6 xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0"
+            className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 lg:px-4 py-2.5 xl:px-6 xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0"
           >
             Reserve Evaluation
           </Link>
@@ -453,7 +463,7 @@ export default function Header() {
                   <Icon name="PhoneIcon" size={13} className="text-primary" />
                 </div>
                 <span>
-                  Call Desk: <span suppressHydrationWarning>{office.phoneDisplay}</span>
+                  Call Office: <span suppressHydrationWarning>{office.phoneDisplay}</span>
                 </span>
               </a>
 
@@ -465,7 +475,7 @@ export default function Header() {
                   setMenuOpen(false);
                 }}
               >
-                <span>Reserve 1-on-1 Consultation</span>
+                <span>Reserve 1-on-1 Evaluation</span>
                 <Icon name="ArrowRightIcon" size={15} className="text-black shrink-0" />
               </Link>
             </div>

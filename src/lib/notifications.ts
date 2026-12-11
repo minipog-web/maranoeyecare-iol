@@ -1,4 +1,4 @@
-import { ConsultationBooking, QuizRecommendation } from './validation';
+import { ConsultationBooking } from './validation';
 
 function escapeHtml(str: string): string {
   if (typeof str !== 'string') return '';
@@ -25,10 +25,12 @@ function buildConsultationEmailHtml(s: ConsultationBooking): string {
     wbraid: s.wbraid ? escapeHtml(s.wbraid) : undefined,
     gbraid: s.gbraid ? escapeHtml(s.gbraid) : undefined,
     utmSource: s.utmSource ? escapeHtml(s.utmSource) : undefined,
+    utmMedium: s.utmMedium ? escapeHtml(s.utmMedium) : undefined,
     utmCampaign: s.utmCampaign ? escapeHtml(s.utmCampaign) : undefined,
     utmTerm: s.utmTerm ? escapeHtml(s.utmTerm) : undefined,
     utmContent: s.utmContent ? escapeHtml(s.utmContent) : undefined,
     landingPage: s.landingPage ? escapeHtml(s.landingPage) : undefined,
+    referrer: s.referrer ? escapeHtml(s.referrer) : undefined,
   };
 
   const fullNameDisplay = [safe.firstName, safe.lastName].filter(Boolean).join(' ');
@@ -51,10 +53,12 @@ function buildConsultationEmailHtml(s: ConsultationBooking): string {
   const trackingRows = `
     <p style="margin:4px 0;"><strong>Google Click ID (GCLID):</strong> ${safe.gclid || safe.wbraid || safe.gbraid || 'Direct / Organic (None)'}</p>
     ${safe.utmSource ? `<p style="margin:4px 0;"><strong>UTM Source:</strong> ${safe.utmSource}</p>` : ''}
+    ${safe.utmMedium ? `<p style="margin:4px 0;"><strong>UTM Medium:</strong> ${safe.utmMedium}</p>` : ''}
     ${safe.utmCampaign ? `<p style="margin:4px 0;"><strong>UTM Campaign:</strong> ${safe.utmCampaign}</p>` : ''}
     ${safe.utmTerm ? `<p style="margin:4px 0;"><strong>Search Keyword (utm_term):</strong> ${safe.utmTerm}</p>` : ''}
     ${safe.utmContent ? `<p style="margin:4px 0;"><strong>Ad Group / Content:</strong> ${safe.utmContent}</p>` : ''}
     ${safe.landingPage ? `<p style="margin:4px 0;"><strong>Landing Page:</strong> ${safe.landingPage}</p>` : ''}
+    ${safe.referrer ? `<p style="margin:4px 0;"><strong>Referrer:</strong> ${safe.referrer}</p>` : ''}
   `;
 
   return `
@@ -72,32 +76,6 @@ function buildConsultationEmailHtml(s: ConsultationBooking): string {
       <div style="background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:16px;margin:16px 0;">
         <h3 style="margin-top:0;color:#1a1a2e;">Marketing & Attribution</h3>
         ${trackingRows}
-      </div>
-      <p style="color:#888;font-size:12px;margin-top:24px;">This notification was sent automatically from the Marano Eye Care website.</p>
-    </div>
-  `;
-}
-
-function buildQuizEmailHtml(q: QuizRecommendation): string {
-  const safeName = escapeHtml(q.lensName);
-  const safeTagline = escapeHtml(q.lensTagline);
-  const answersHtml =
-    Array.isArray(q.answers) && q.answers.length > 0
-      ? `<ul style="margin:8px 0;padding-left:20px;">${q.answers.map((a: string) => `<li style="margin-bottom:4px;">${escapeHtml(a)}</li>`).join('')}</ul>`
-      : '<p style="color:#888;">No answer details captured.</p>';
-
-  return `
-    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#f9f9f9;padding:24px;border-radius:8px;">
-      <h2 style="color:#1a1a2e;margin-top:0;">New Lens Recommendation Completed</h2>
-      <p style="color:#444;">A patient has completed the IOL Lens Recommendation Quiz on the Marano Eye Care website.</p>
-      <div style="background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:16px;margin:16px 0;">
-        <h3 style="margin-top:0;color:#c5a059;">Recommended Lens</h3>
-        <p style="font-size:18px;font-weight:bold;color:#1a1a2e;margin:4px 0;">${safeName}</p>
-        <p style="color:#666;margin:4px 0;">${safeTagline}</p>
-      </div>
-      <div style="background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:16px;margin:16px 0;">
-        <h3 style="margin-top:0;color:#1a1a2e;">Patient Answers</h3>
-        ${answersHtml}
       </div>
       <p style="color:#888;font-size:12px;margin-top:24px;">This notification was sent automatically from the Marano Eye Care website.</p>
     </div>
@@ -155,13 +133,5 @@ export async function sendConsultationNotification(booking: ConsultationBooking)
     subject: `New Consultation Request: ${fullName}`,
     htmlContent,
     replyTo: trimmedEmail ? { email: trimmedEmail, name: fullName } : undefined,
-  });
-}
-
-export async function sendQuizNotification(quiz: QuizRecommendation) {
-  const htmlContent = buildQuizEmailHtml(quiz);
-  return sendNotificationEmail({
-    subject: `New Lens Quiz Result: ${quiz.lensName}`,
-    htmlContent,
   });
 }

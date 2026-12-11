@@ -14,14 +14,9 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PB9D9RHS';
 export const GOOGLE_ADS_PRIMARY_ID = 'AW-17962563730';
 export const GOOGLE_ADS_SECONDARY_ID = 'AW-18197167741';
 
-// Google Tag Gateway / Server-Side Tagging first-party endpoint configuration
-export const TAG_GATEWAY_URL =
-  process.env.NEXT_PUBLIC_TAG_GATEWAY_URL || 'https://www.googletagmanager.com';
-
 // ─── Named conversion event names (used as GTM trigger event names) ──────────
 export const CONVERSION_EVENTS = {
   PHONE_CLICK: 'phone_click',
-  BOOKING_STEP_1: 'booking_step_1_complete',
   BOOKING_COMPLETE: 'booking_complete',
   CONSULTATION_FORM_SUBMIT: 'consultation_form_submit',
   STICKY_BOOKING_CLICK: 'sticky_booking_click',
@@ -46,11 +41,6 @@ declare global {
     ) => void;
     dataLayer?: object[];
     __lastMecTransactionId?: string;
-    CallRail?: unknown;
-    CallTrk?: {
-      swap?: (element?: HTMLElement) => void;
-      [key: string]: unknown;
-    };
   }
 }
 
@@ -74,7 +64,7 @@ export const pageview = (url: string, title?: string) => {
     send_to: GA_MEASUREMENT_ID,
   });
 
-  // 2. Direct gtag page_view event (send_page_view is false in layout config, so fire once here)
+  // 2. Direct gtag page_view event on SPA route transitions (initial page_view fires in layout.tsx)
   if (typeof window.gtag === 'function') {
     window.gtag('event', 'page_view', {
       page_path: pagePath,
@@ -124,18 +114,7 @@ export const trackEvent = ({
     });
 
     // Automatically map to GA4 Recommended Standard Events
-    if (action === CONVERSION_EVENTS.BOOKING_STEP_1) {
-      window.gtag('event', 'generate_lead', {
-        event_category: category,
-        event_label: label,
-        currency: 'USD',
-        value: value ?? 150,
-        lead_type: 'consultation_step1',
-        preferred_location: label,
-        send_to: GA_MEASUREMENT_ID,
-        ...customParams,
-      });
-    } else if (action === CONVERSION_EVENTS.BOOKING_COMPLETE) {
+    if (action === CONVERSION_EVENTS.BOOKING_COMPLETE) {
       window.gtag('event', 'schedule_appointment', {
         event_category: category,
         event_label: label,
@@ -270,8 +249,51 @@ export const trackPhoneClick = (source: string, phoneNumber?: string) => {
       navigator.maxTouchPoints > 1);
 
   if (isDialerDevice) {
-    // Keep PHONE_CALL as Secondary in Google Ads UI while CallRail is Primary
+    // Fire click-to-call conversion on mobile/touch dialer devices alongside Google Forwarding Numbers
     trackAdsConversion(GOOGLE_ADS_CONVERSIONS.PHONE_CALL, 200, 'USD', transactionId);
+  }
+};
+
+const RAW_OFFICE_PHONE_DIGITS = ['9733220100', '9736257970', '9738775534'] as const;
+
+export const extractDialedPhone = (
+  anchor: HTMLAnchorElement | null,
+  fallbackDisplay: string
+): string => {
+  const rawHref = anchor?.getAttribute('href') || '';
+  const dialed = rawHref.replace(/^tel:/i, '').trim();
+  if (!dialed) return fallbackDisplay;
+  const digits = dialed.replace(/\D/g, '');
+  if (RAW_OFFICE_PHONE_DIGITS.some((officeDigits) => digits.endsWith(officeDigits))) {
+    return fallbackDisplay;
+  }
+  return dialed;
+};
+
+export const triggerGoogleForwardingSwap = () => {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  try {
+    const targets = [
+      {
+        sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_LIVINGSTON,
+        number: '(973) 322-0100',
+      },
+      {
+        sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_DENVILLE,
+        number: '(973) 625-7970',
+      },
+      {
+        sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_NEWARK,
+        number: '(973) 877-5534',
+      },
+    ];
+    for (const target of targets) {
+      window.gtag('config', target.sendTo, {
+        phone_conversion_number: target.number,
+      });
+    }
+  } catch {
+    // Ignore Google Forwarding Number swap errors
   }
 };
 
@@ -317,30 +339,6 @@ export const trackConsultationBooking = (
     },
   });
   trackAdsConversion(GOOGLE_ADS_CONVERSIONS.BOOK_APPOINTMENT, 500, 'USD', transactionId);
-};
-
-export const trackLeadStep1 = (
-  location: string,
-  lens?: string,
-  userData?: UserDataForConversions
-) => {
-  if (userData) {
-    setEnhancedConversionsUserData(userData);
-  }
-
-  const transactionId = `mec_lead1_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-
-  trackEvent({
-    action: CONVERSION_EVENTS.BOOKING_STEP_1,
-    category: 'Engagement',
-    label: location,
-    value: 150,
-    customParams: {
-      location,
-      transaction_id: transactionId,
-      ...(lens ? { selected_lens: lens } : {}),
-    },
-  });
 };
 
 export const trackScrollDepth = (percent: number) => {
@@ -397,9 +395,7 @@ export const trackCandidacyClick = (source: string) => {
 
 // ─── Google Ads Conversion Labels & Triggers ─────────────────────────────────
 export const GOOGLE_ADS_CONVERSIONS = {
-  LEAD_FORM: 'AW-17962563730/P12NCJ6IgdwcEJLxm_VC',
   BOOK_APPOINTMENT: 'AW-17962563730/Fy7LCKnX_4sdEJLxm_VC',
-  BOOK_APPOINTMENT_SECONDARY: 'AW-17962563730/IsEZCL66_dscEJLxm_VC',
   PHONE_CALL: 'AW-17962563730/VQnXCPyTnI4dEJLxm_VC',
   PHONE_CALL_FORWARDING_LIVINGSTON: 'AW-17962563730/8E1qCMvivMcdEJLxm_VC',
   PHONE_CALL_FORWARDING_DENVILLE: 'AW-17962563730/Fl3yCJP3vMcdEJLxm_VC',

@@ -5,7 +5,7 @@ import Icon from '@/components/ui/AppIcon';
 import AppImage from '@/components/ui/AppImage';
 import styles from './LensarAllySection.module.css';
 import { trackEvent } from '@/lib/gtag';
-import { handleSpotlightMouseMove, renderFootnoteText } from '@/lib/ui';
+import { handleHorizontalTabKeyDown, handleSpotlightMouseMove, renderFootnoteText } from '@/lib/ui';
 
 export default function LensarAllySection() {
   const [activeTab, setActiveTab] = useState<'patient' | 'surgeon'>('patient');
@@ -29,8 +29,8 @@ export default function LensarAllySection() {
     {
       icon: 'SparklesIcon',
       title: 'Sub-Micron Lens Centration',
-      desc: 'Handheld blade incisions vary slightly by touch. ALLY sculpts a 99.8% circular opening so your multi-distance lens locks into exact optical center [7].',
-      metric: '99.8% circular precision',
+      desc: 'Handheld incisions vary by touch. ALLY creates a computer-guided circular opening so your multi-distance lens locks into exact optical center [7].',
+      metric: 'Computer-guided centration',
     },
     {
       icon: 'BuildingOfficeIcon',
@@ -91,11 +91,11 @@ export default function LensarAllySection() {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Conventional surgery relies on handheld blades. LENSAR ALLY® replaces manual incisions
-            with 3D Augmented Reality mapping and sub-micron femtosecond laser pulses—
+            Standard surgery relies on handheld blades. LENSAR ALLY® replaces manual incisions with
+            3D imaging and cool femtosecond laser pulses—
             <strong className="text-foreground">
-              included by Dr. Marano and Dr. Raouf on every premium lens procedure to lock your
-              optic into exact focal center.
+              included on every premium lens procedure so Dr. Marano and Dr. Raouf lock your optic
+              into exact focal center.
             </strong>
           </p>
         </div>
@@ -108,9 +108,21 @@ export default function LensarAllySection() {
             className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] backdrop-blur-md gap-1"
           >
             <button
+              id="lensar-tab-patient"
               type="button"
               role="tab"
               aria-selected={activeTab === 'patient'}
+              aria-controls="lensar-benefits-panel"
+              tabIndex={activeTab === 'patient' ? 0 : -1}
+              onKeyDown={(e) =>
+                handleHorizontalTabKeyDown(
+                  e,
+                  0,
+                  2,
+                  (nextIdx) => handleTabChange(nextIdx === 0 ? 'patient' : 'surgeon'),
+                  (i) => (i === 0 ? 'lensar-tab-patient' : 'lensar-tab-surgeon')
+                )
+              }
               onClick={() => handleTabChange('patient')}
               className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'patient'
@@ -129,9 +141,21 @@ export default function LensarAllySection() {
               <span>Patient Experience</span>
             </button>
             <button
+              id="lensar-tab-surgeon"
               type="button"
               role="tab"
               aria-selected={activeTab === 'surgeon'}
+              aria-controls="lensar-benefits-panel"
+              tabIndex={activeTab === 'surgeon' ? 0 : -1}
+              onKeyDown={(e) =>
+                handleHorizontalTabKeyDown(
+                  e,
+                  1,
+                  2,
+                  (nextIdx) => handleTabChange(nextIdx === 0 ? 'patient' : 'surgeon'),
+                  (i) => (i === 0 ? 'lensar-tab-patient' : 'lensar-tab-surgeon')
+                )
+              }
               onClick={() => handleTabChange('surgeon')}
               className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'surgeon'
@@ -154,11 +178,16 @@ export default function LensarAllySection() {
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           {/* Left: Dynamic interactive benefits grid */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+          <div
+            id="lensar-benefits-panel"
+            role="tabpanel"
+            aria-labelledby={activeTab === 'patient' ? 'lensar-tab-patient' : 'lensar-tab-surgeon'}
+            className="lg:col-span-7 space-y-4 sm:space-y-6"
+          >
             <h3 className="font-display text-xl sm:text-3xl font-semibold text-foreground mb-4">
               {activeTab === 'patient'
                 ? 'Designed for Comfort and Faster Recovery'
-                : 'Empowering Our Surgeons with Sub-Micron Precision'}
+                : 'Sub-Micron Guidance for Every Step of Surgery'}
             </h3>
 
             <div className="grid gap-4 sm:gap-6">
@@ -241,7 +270,7 @@ export default function LensarAllySection() {
                     aria-hidden="true"
                   />
                   <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#F5E4C3]">
-                    FDA-Cleared Robotic FLACS
+                    FDA-Cleared Laser Cataract System
                   </span>
                 </div>
 

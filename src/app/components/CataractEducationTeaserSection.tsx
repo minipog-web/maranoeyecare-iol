@@ -7,6 +7,7 @@ import Icon from '@/components/ui/AppIcon';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import { Cataract3DPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
+import { updateUrlHash } from '@/lib/tracking-params';
 import { getPreferredScrollBehavior, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const CataractLandingHook3D = dynamic(
@@ -81,9 +82,9 @@ export default function CataractEducationTeaserSection() {
                   </h2>
 
                   <p className="mt-3.5 text-sm sm:text-base text-slate-200/95 leading-relaxed">
-                    New glasses cannot clear a cataract because your eye&apos;s natural proteins
-                    physically yellow and scatter light from within. Replacing that clouded lens
-                    with a medical-grade acrylic optic restores vivid, high-contrast clarity—and{' '}
+                    New glasses cannot clear a cataract—proteins inside your natural lens physically
+                    yellow and scatter light. Replacing that clouded lens with medical-grade acrylic
+                    restores vivid clarity, and the new optic{' '}
                     <strong className="text-white font-semibold">
                       {renderFootnoteText('can never cloud or form a cataract again [4, 6].')}
                     </strong>
@@ -97,10 +98,10 @@ export default function CataractEducationTeaserSection() {
                     className="mt-5"
                   >
                     <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-300 mb-2">
-                      Tap Any Stage to Inspect the 3D Eye Model:
+                      Select Any Stage to Inspect the 3D Eye:
                     </p>
                     <div
-                      role="tablist"
+                      role="group"
                       aria-label="Cataract progression stages"
                       className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible scrollbar-none -mx-1 px-1 py-0.5"
                     >
@@ -110,8 +111,7 @@ export default function CataractEducationTeaserSection() {
                           <button
                             key={stage.code}
                             type="button"
-                            role="tab"
-                            aria-selected={selected}
+                            aria-pressed={selected}
                             onClick={() => {
                               setActiveStage(stage.idx);
                               setUserRequested3D(true);
@@ -180,7 +180,7 @@ export default function CataractEducationTeaserSection() {
                     onClick={(e) => {
                       e.preventDefault();
                       smoothScrollToElement('vision');
-                      window.history.pushState(null, '', '#vision');
+                      updateUrlHash('vision');
                     }}
                     className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-primary/45 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition-colors min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >

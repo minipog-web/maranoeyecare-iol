@@ -75,6 +75,10 @@ export class CataractEyeScene {
   private touchStartY = 0;
   private isTouchIntentDecided = false;
   private isTouchOrbit = false;
+  private reducedMotion = false;
+  private boundPointerDown?: (e: MouseEvent | TouchEvent) => void;
+  private boundPointerMove?: (e: MouseEvent | TouchEvent) => void;
+  private boundPointerUp?: () => void;
 
   // Meshes & Groups
   private eyeGroup!: THREE.Group;
@@ -129,6 +133,10 @@ export class CataractEyeScene {
     this.updateCameraPosition();
 
     this.isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    this.reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: !this.isMobile,
@@ -1581,6 +1589,10 @@ export class CataractEyeScene {
       this.isTouchOrbit = false;
     };
 
+    this.boundPointerDown = onPointerDown;
+    this.boundPointerMove = onPointerMove;
+    this.boundPointerUp = onPointerUp;
+
     el.addEventListener('mousedown', onPointerDown);
     window.addEventListener('mousemove', onPointerMove);
     window.addEventListener('mouseup', onPointerUp);
@@ -1588,6 +1600,7 @@ export class CataractEyeScene {
     el.addEventListener('touchstart', onPointerDown, { passive: true });
     window.addEventListener('touchmove', onPointerMove, { passive: true });
     window.addEventListener('touchend', onPointerUp);
+    window.addEventListener('touchcancel', onPointerUp);
   }
 
   private updateCameraPosition() {
@@ -1671,12 +1684,13 @@ export class CataractEyeScene {
 
     this.updateCameraPosition();
 
-    // Subtle breathing micro-motion
-    this.eyeGroup.position.y = Math.sin(now * 0.8) * 0.025;
+    // Subtle breathing micro-motion (disabled when user prefers reduced motion)
+    this.eyeGroup.position.y = this.reducedMotion ? 0 : Math.sin(now * 0.8) * 0.025;
 
     if (this.incomingRays) {
-      (this.incomingRays.material as THREE.LineBasicMaterial).opacity =
-        0.8 + Math.sin(now * 2.5) * 0.15;
+      (this.incomingRays.material as THREE.LineBasicMaterial).opacity = this.reducedMotion
+        ? 0.85
+        : 0.8 + Math.sin(now * 2.5) * 0.15;
     }
 
     this.renderer.render(this.scene, this.camera);
@@ -1756,9 +1770,55 @@ export class CataractEyeScene {
 
   public dispose() {
     this.isDisposed = true;
-    if (this.animFrameId) {
+    if (this.animFrameId !== null) {
       cancelAnimationFrame(this.animFrameId);
+      this.animFrameId = null;
     }
+
+    const el = this.renderer?.domElement;
+    if (el && this.boundPointerDown) {
+      el.removeEventListener('mousedown', this.boundPointerDown);
+      el.removeEventListener('touchstart', this.boundPointerDown);
+    }
+    if (this.boundPointerMove) {
+      window.removeEventListener('mousemove', this.boundPointerMove);
+      window.removeEventListener('touchmove', this.boundPointerMove);
+    }
+    if (this.boundPointerUp) {
+      window.removeEventListener('mouseup', this.boundPointerUp);
+      window.removeEventListener('touchend', this.boundPointerUp);
+      window.removeEventListener('touchcancel', this.boundPointerUp);
+    }
+
+    if (this.scene) {
+      if (this.scene.environment) {
+        this.scene.environment.dispose();
+        this.scene.environment = null;
+      }
+      this.scene.traverse((obj) => {
+        const renderable = obj as THREE.Object3D & {
+          geometry?: THREE.BufferGeometry;
+          material?: THREE.Material | THREE.Material[];
+        };
+        if (renderable.geometry) {
+          renderable.geometry.dispose();
+        }
+        if (renderable.material) {
+          const materials = Array.isArray(renderable.material)
+            ? renderable.material
+            : [renderable.material];
+          for (const mat of materials) {
+            for (const value of Object.values(mat)) {
+              if (value && typeof value === 'object' && 'isTexture' in value) {
+                (value as THREE.Texture).dispose();
+              }
+            }
+            mat.dispose();
+          }
+        }
+      });
+    }
+
     if (this.renderer && this.renderer.domElement) {
       this.renderer.domElement.remove();
       this.renderer.dispose();

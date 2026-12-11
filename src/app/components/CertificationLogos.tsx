@@ -54,8 +54,8 @@ export default function CertificationLogos() {
               </span>
             </div>
             <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-              15 consecutive NJ Monthly Top Doctor honors, national Castle Connolly recognition, and
-              board-certified fellowship credentials.
+              Verified credentials across New Jersey hospital leadership and national ophthalmic
+              societies.
             </p>
           </div>
 

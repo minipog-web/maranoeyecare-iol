@@ -7,6 +7,7 @@ import AppIcon from '@/components/ui/AppIcon';
 import Image from 'next/image';
 import styles from './LensVisionComparisonSection.module.css';
 import { trackEvent } from '@/lib/gtag';
+import { updateUrlHash } from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 const lenses = [
@@ -44,7 +45,7 @@ const lenses = [
       { label: 'Night Vision Quality', value: 'Mild Halos', score: 72 },
     ],
     highlights: [
-      'Complete freedom from glasses and contacts [1]',
+      '91.6% complete glasses independence in clinical studies [1]',
       '99.2% of patients would choose this lens again [5]',
       'Full visual spectrum (Near, Intermediate, Distance) [1]',
       '94% light utilization (50% less scatter vs. original) [5]',
@@ -115,8 +116,7 @@ const lenses = [
     name: 'TECNIS PureSee',
     manufacturer: 'J&J MedTech',
     type: 'Latest Refractive EDOF',
-    tagline:
-      'Johnson & Johnson’s next-generation purely refractive EDOF lens—uncompromised contrast sensitivity (no FDA contrast loss warning).',
+    tagline: 'Purely refractive EDOF with uncompromised low-light contrast [3].',
     color: '#00A3FF',
     featured: false,
     badge: 'Latest EDOF',
@@ -257,14 +257,14 @@ const visualStatusOverlays: Record<
     day: {
       distance: { text: 'Distance Vision: Clear (Glasses-Free)', status: 'clear' },
       intermediate: {
-        text: 'Intermediate (Dashboard): Blurry (Spectacles Required)',
+        text: 'Intermediate (Dashboard): Blurry (Glasses Needed)',
         status: 'warning',
       },
       near: { text: 'Near (Reading): Blurry (Reading Glasses Required)', status: 'warning' },
     },
     night: {
       distance: { text: 'Distance: Clear Driving (Baseline Safety)', status: 'clear' },
-      intermediate: { text: 'Intermediate: Blurry (Spectacles Required)', status: 'warning' },
+      intermediate: { text: 'Intermediate: Blurry (Glasses Needed)', status: 'warning' },
       near: { text: 'Near: Blurry (Reading Glasses Required)', status: 'warning' },
     },
   },
@@ -272,7 +272,7 @@ const visualStatusOverlays: Record<
     day: {
       distance: { text: 'Distance Vision: Pristine Clear (Glasses-Free)', status: 'clear' },
       intermediate: { text: 'Intermediate: Clear Computer & Dashboard', status: 'clear' },
-      near: { text: 'Near (Reading): Functional (Cellphone & Menus)', status: 'info' },
+      near: { text: 'Near (Reading): Functional (Phones & Menus)', status: 'info' },
     },
     night: {
       distance: {
@@ -280,7 +280,7 @@ const visualStatusOverlays: Record<
         status: 'clear',
       },
       intermediate: { text: 'Intermediate: Clear Computer & Dashboard', status: 'clear' },
-      near: { text: 'Near: Functional (Reading in Car)', status: 'info' },
+      near: { text: 'Near: Functional (Dashboard & Phone)', status: 'info' },
     },
   },
   vivity: {
@@ -315,7 +315,7 @@ const visionDescriptions: Record<string, Record<Distance, string>> = {
       'Clear distance vision for driving and watching TV. Requires glasses for intermediate and reading ranges [4].',
     intermediate:
       'Screens and dashboard dials are blurry. Reading glasses or computer-specific lenses are required [4].',
-    near: 'Fine print, smartphones, and reading materials are highly blurred. Reading glasses are strictly necessary [4].',
+    near: 'Fine print, smartphones, and menus stay blurred—reading glasses are needed for all close tasks [4].',
   },
   puresee: {
     distance:
@@ -326,7 +326,7 @@ const visionDescriptions: Record<string, Record<Distance, string>> = {
   },
   vivity: {
     distance:
-      'Superb distance vision for driving, golf, and active outdoor living with minimal glare (<2% severe halos in FDA trials) [2].',
+      'Sharp distance vision for driving, golf, and outdoors with minimal glare (<2% severe halos in FDA trials) [2].',
     intermediate:
       'Seamless intermediate vision. Effortless computer work, cooking, and viewing dashboard indicators [2].',
     near: 'Functional near vision. Easily check text messages and read menus, though low-power readers may assist prolonged fine-print reading [2].',
@@ -336,7 +336,7 @@ const visionDescriptions: Record<string, Record<Distance, string>> = {
       'Excellent distance vision. Sharp, clear 20/20 view for driving, movies, and everyday outdoor activities [1].',
     intermediate:
       'Exceptional intermediate focus tuned for natural screen reach (24 in / 60 cm), dashboard dials, and store shelves [1].',
-    near: 'Full reading independence with crisp focus at natural reading distance (16 inches / 40 cm). Read books, text messages, and menus without reading glasses [1].',
+    near: 'Crisp near focus at natural reading distance (16 in / 40 cm) for books, phones, and menus—91.6% glasses-free in clinical studies [1].',
   },
 };
 
@@ -693,7 +693,7 @@ export default function LensVisionComparisonSection() {
                       Lighting Environment
                     </span>
                     <div
-                      role="tablist"
+                      role="group"
                       aria-label="Simulated lighting environment"
                       className="relative flex p-1 bg-black/40 border border-white/[0.06] rounded-2xl w-full"
                     >
@@ -709,8 +709,7 @@ export default function LensVisionComparisonSection() {
                         <button
                           key={t}
                           type="button"
-                          role="tab"
-                          aria-selected={timeOfDay === t}
+                          aria-pressed={timeOfDay === t}
                           onClick={() => handleTimeOfDayChange(t)}
                           className={`relative z-10 flex-1 flex items-center justify-center gap-2 min-h-[48px] py-3 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                             timeOfDay === t
@@ -745,7 +744,7 @@ export default function LensVisionComparisonSection() {
                     </span>
                     {timeOfDay === 'day' ? (
                       <div
-                        role="tablist"
+                        role="group"
                         aria-label="Simulated focus distance"
                         className="relative p-1 bg-black/40 border border-white/[0.06] rounded-2xl w-full grid grid-cols-3 gap-1 shadow-inner"
                       >
@@ -758,8 +757,7 @@ export default function LensVisionComparisonSection() {
                             <button
                               key={d}
                               type="button"
-                              role="tab"
-                              aria-selected={isActive}
+                              aria-pressed={isActive}
                               onClick={() => {
                                 setActiveDistance(d);
                                 trackEvent({
@@ -832,8 +830,8 @@ export default function LensVisionComparisonSection() {
               </div>
 
               {/* Right Header */}
-              <div className="flex items-center justify-between px-5 py-2 bg-white/[0.02] border border-white/[0.06] rounded-t-2xl border-b-0">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-center 2xl:justify-between px-3 lg:px-5 py-2 bg-white/[0.02] border border-white/[0.06] rounded-t-2xl border-b-0 min-w-0">
+                <div className="hidden 2xl:flex items-center gap-2 shrink-0">
                   <span
                     data-lens={activePremiumLens.id}
                     className={`w-2 h-2 rounded-full transition-all duration-500 animate-pulse ${styles.indicatorDot}`}
@@ -843,9 +841,9 @@ export default function LensVisionComparisonSection() {
                   </span>
                 </div>
                 <div
-                  role="tablist"
+                  role="group"
                   aria-label="Premium comparison lens selector"
-                  className="flex p-1 bg-black/60 rounded-full border border-white/[0.08] gap-1 shadow-inner"
+                  className="flex p-1 bg-black/60 rounded-full border border-white/[0.08] gap-1 shadow-inner max-w-full overflow-x-auto scrollbar-none"
                 >
                   {lenses
                     .filter((l) => l.id !== 'monofocal')
@@ -855,11 +853,10 @@ export default function LensVisionComparisonSection() {
                         <button
                           key={lens.id}
                           type="button"
-                          role="tab"
-                          aria-selected={isActive}
+                          aria-pressed={isActive}
                           onClick={() => selectPremiumLens(lens.id)}
                           data-lens={lens.id}
-                          className={`px-4 py-2 md:min-h-[44px] rounded-full text-xs font-bold transition-all duration-300 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none flex items-center gap-1.5 border ${
+                          className={`px-2.5 lg:px-3.5 py-2 md:min-h-[44px] rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-300 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none flex items-center gap-1.5 border ${
                             isActive
                               ? `scale-[1.02] ${styles.activePremiumBtn}`
                               : 'text-slate-200 hover:text-white border-transparent'
@@ -899,7 +896,7 @@ export default function LensVisionComparisonSection() {
                   </span>
                 </div>
                 {/* Spec Stamp */}
-                <div className="absolute top-3 right-3 pointer-events-none z-20 hidden sm:block">
+                <div className="absolute top-3 right-3 pointer-events-none z-20 hidden xl:block">
                   <span className="text-[9px] font-mono text-white/50 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 uppercase tracking-wider">
                     MONOFOCAL · 13.0MM · FIXED 1-PLANE
                   </span>
@@ -960,7 +957,7 @@ export default function LensVisionComparisonSection() {
                   </span>
                 </div>
                 {/* Spec Stamp */}
-                <div className="absolute top-4 right-4 pointer-events-none z-20 hidden sm:block">
+                <div className="absolute top-4 right-4 pointer-events-none z-20 hidden xl:block">
                   <span className="text-[9px] font-mono text-primary/90 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded border border-primary/30 uppercase tracking-wider">
                     {activePremiumLens.id === 'panoptix'
                       ? 'PANOPTIX PRO · TRIPLE FOCI · 4.5MM DIFFRACTIVE'
@@ -1036,7 +1033,7 @@ export default function LensVisionComparisonSection() {
                   Select Lens to Simulate
                 </span>
                 <div
-                  role="tablist"
+                  role="group"
                   aria-label="Lens comparison selector"
                   className="grid grid-cols-2 p-1.5 bg-black/60 rounded-2xl border border-white/[0.08] w-full gap-1.5 shadow-inner"
                 >
@@ -1046,8 +1043,7 @@ export default function LensVisionComparisonSection() {
                       <button
                         key={lens.id}
                         type="button"
-                        role="tab"
-                        aria-selected={isActive}
+                        aria-pressed={isActive}
                         onClick={() => selectMobileLens(lens.id)}
                         data-lens={lens.id}
                         className={`min-w-0 flex flex-col items-center justify-center px-2 py-2.5 min-h-[56px] rounded-xl text-center transition-all duration-300 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none border ${
@@ -1104,10 +1100,23 @@ export default function LensVisionComparisonSection() {
                 {activeMobileLensId !== 'monofocal' && (
                   <button
                     type="button"
+                    aria-pressed={isPeekingBaseline}
                     onPointerDown={() => setIsPeekingBaseline(true)}
                     onPointerUp={() => setIsPeekingBaseline(false)}
                     onPointerCancel={() => setIsPeekingBaseline(false)}
                     onPointerLeave={() => setIsPeekingBaseline(false)}
+                    onKeyDown={(e) => {
+                      if (e.key === ' ' || e.key === 'Enter') {
+                        e.preventDefault();
+                        setIsPeekingBaseline(true);
+                      }
+                    }}
+                    onKeyUp={(e) => {
+                      if (e.key === ' ' || e.key === 'Enter') {
+                        setIsPeekingBaseline(false);
+                      }
+                    }}
+                    onBlur={() => setIsPeekingBaseline(false)}
                     onContextMenu={(e) => e.preventDefault()}
                     className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-30 min-h-[44px] px-3.5 py-2 bg-black/85 hover:bg-black/95 active:bg-primary active:text-black text-xs font-bold text-white rounded-xl border border-white/25 transition-all shadow-lg active:scale-95 touch-none select-none flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                     aria-label="Press and hold to compare with standard Monofocal lens"
@@ -1194,7 +1203,7 @@ export default function LensVisionComparisonSection() {
 
         {/* Detailed Specs Grid (Below Simulator) */}
         <div id="lenses" className="scroll-mt-24 sm:scroll-mt-28 pt-6 sm:pt-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 items-stretch relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 items-stretch relative z-10">
             {lenses.map((lens, i) => {
               const isHovered = hoveredLensId === lens.id;
               const isActive = hoveredLensId ? isHovered : lens.id === activeMobileLensId;
@@ -1418,7 +1427,7 @@ export default function LensVisionComparisonSection() {
                               // ignore in SSR or restricted storage
                             }
                             smoothScrollToElement('booking');
-                            window.history.pushState(null, '', '#booking');
+                            updateUrlHash('booking');
                           }}
                           className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-all duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
                         >
@@ -1496,13 +1505,13 @@ export default function LensVisionComparisonSection() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[60px] pointer-events-none" />
           <div className="space-y-4 max-w-full w-full">
             <h4 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-foreground text-center">
-              Included Astigmatism Correction:{' '}
-              <span className="text-primary font-bold">Custom Toric Optics</span> at{' '}
-              <span className="text-primary font-bold">$0 Extra Upgrade Fee</span>
+              Laser-Aligned Astigmatism Correction:{' '}
+              <span className="text-primary font-bold">Digital Toric Optics</span> Included at{' '}
+              <span className="text-primary font-bold">$0 Extra</span>
             </h4>
             <p className="text-base sm:text-lg text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
               {renderFootnoteText(
-                'Over 60% of cataract patients have corneal astigmatism [7]—yet most practices bill extra per eye to correct it. Marano Eye Care includes custom Toric lens technology with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ IOL at no additional upgrade fee. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
+                'Because LENSAR ALLY® maps your iris in 3D before surgery [7], Dr. Marano and Dr. Raouf align custom Toric optics to the exact degree—included at $0 additional upgrade fee with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
               )}
             </p>
           </div>
@@ -1531,7 +1540,7 @@ export default function LensVisionComparisonSection() {
               const quizEl = document.getElementById('lens-quiz');
               if (quizEl) {
                 smoothScrollToElement('lens-quiz');
-                window.history.pushState(null, '', '#lens-quiz');
+                updateUrlHash('lens-quiz');
               } else {
                 router.push('/#lens-quiz');
               }
@@ -1541,7 +1550,7 @@ export default function LensVisionComparisonSection() {
                 label: 'Bridge CTA - Interactive Quiz',
               });
             }}
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-primary text-[#000000] font-bold text-sm hover:bg-accent transition-all duration-300 shadow-md hover:shadow-primary/20 shrink-0 min-h-[48px] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-primary text-[#000000] font-bold text-sm hover:bg-accent transition-all duration-300 shadow-md hover:shadow-primary/20 shrink-0 min-h-[48px] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <span>Start Lens Quiz</span>
             <AppIcon name="ArrowRightIcon" size={16} />
@@ -1549,14 +1558,11 @@ export default function LensVisionComparisonSection() {
         </div>
 
         <p className="text-center text-xs sm:text-sm text-white/90 mt-8 sm:mt-10 max-w-4xl mx-auto px-4 uppercase tracking-[0.08em] leading-relaxed font-medium">
-          Simulations are for illustrative purposes only. Specifications displayed in charts above
-          represent spectacle independence rates from published clinical data (PanOptix Pro:
-          clinical registry data comes primarily from the original PanOptix platform—meta-analysis
-          of 13 studies with 513 patients—while Pro-specific studies mature; Vivity: Alcon clinical
-          data; PureSee: J&J MedTech FDA registry clinical study data). Individual patient
-          experiences and clinical results may vary significantly. A comprehensive consultation with
-          Dr. Marano or Dr. Raouf is required for medical diagnosis and personalized treatment
-          planning.
+          Simulations are for educational purposes only. Chart ratings reflect published clinical
+          data (PanOptix: 13-study meta-analysis of 513 patients on the original PanOptix platform
+          while Pro studies mature; Vivity: Alcon FDA data; PureSee: J&amp;J MedTech FDA data).
+          Individual outcomes vary; a 3D surgeon evaluation with Dr. Marano or Dr. Raouf is required
+          for diagnosis and treatment planning.
         </p>
       </div>
     </section>

@@ -2,8 +2,13 @@
 
 import React, { useEffect, useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
-import { trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
+import {
+  extractDialedPhone,
+  trackEvent,
+  trackPhoneClick,
+  triggerGoogleForwardingSwap,
+} from '@/lib/gtag';
+import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { smoothScrollToElement } from '@/lib/ui';
 
 interface SubpageHeroConversionStripProps {
@@ -23,12 +28,8 @@ export default function SubpageHeroConversionStrip({ lensName }: SubpageHeroConv
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100' && window.CallTrk?.swap) {
-      try {
-        window.CallTrk.swap();
-      } catch {
-        // Ignore swap errors
-      }
+    if (nextOffice.phoneHref !== 'tel:9733220100') {
+      triggerGoogleForwardingSwap();
     }
   }, []);
 
@@ -37,7 +38,7 @@ export default function SubpageHeroConversionStrip({ lensName }: SubpageHeroConv
     if (!targetEl) return;
     e.preventDefault();
     smoothScrollToElement(targetEl.id);
-    window.history.pushState(null, '', `#${targetEl.id}`);
+    updateUrlHash(targetEl.id);
     trackEvent({
       action: 'subpage_cost_strip_click',
       category: 'Conversion',
@@ -62,12 +63,8 @@ export default function SubpageHeroConversionStrip({ lensName }: SubpageHeroConv
         suppressHydrationWarning
         aria-label={`Call Marano Eye Care ${office.conciergeLabel} at ${office.phoneDisplay}`}
         onClick={(e) => {
-          const rawHref = e.currentTarget.getAttribute('href') || office.phoneHref;
-          const dialed = rawHref.replace(/^tel:/i, '').trim() || office.phoneDisplay;
-          trackPhoneClick(
-            `${lensName} Hero Call`,
-            dialed === office.phoneHref.replace(/^tel:/i, '') ? office.phoneDisplay : dialed
-          );
+          const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
+          trackPhoneClick(`${lensName} Hero Call`, dialed);
         }}
         className="inline-flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-2 rounded-full bg-[#131724] hover:bg-[#1a2033] border border-primary/45 hover:border-primary/75 text-white font-semibold text-xs transition-all min-h-[44px] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
       >

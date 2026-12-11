@@ -20,12 +20,6 @@ export interface ConsultationBooking {
   referrer?: string;
 }
 
-export interface QuizRecommendation {
-  lensName: string;
-  lensTagline: string;
-  answers?: string[];
-}
-
 export interface ValidateBookingOptions {
   requireEmail?: boolean;
   requireLastName?: boolean;
@@ -70,12 +64,13 @@ export function validateConsultationBooking(
   }
 
   const phone = (data.phone || '').trim();
+  const phoneDigits = phone.replace(/\D/g, '');
   if (!phone) {
     errors.phone = 'Please enter a phone number where we can reach you.';
   } else if (phone.length > 25) {
     errors.phone = 'Phone number must be 25 characters or fewer.';
-  } else if (!/^[\d\s()+-]{7,25}$/.test(phone)) {
-    errors.phone = 'Please enter a valid phone number (e.g., 973-555-0123).';
+  } else if (!/^[\d\s()+-]{7,25}$/.test(phone) || phoneDigits.length < 10) {
+    errors.phone = 'Please enter a valid 10-digit phone number (e.g., 973-555-0123).';
   }
 
   const location = (data.location || '').trim();
@@ -84,42 +79,11 @@ export function validateConsultationBooking(
   }
 
   if (data.preferredContact && !['email', 'phone', 'text'].includes(data.preferredContact)) {
-    errors.preferredContact = 'Please select a valid contact method';
+    errors.preferredContact = 'Please select a valid contact method.';
   }
 
   if (data.message && data.message.trim().length > 1000) {
     errors.message = 'Your message is too long (maximum 1,000 characters).';
-  }
-
-  return errors;
-}
-
-export function validateQuizPayload(data: Partial<QuizRecommendation>): Record<string, string> {
-  const errors: Record<string, string> = {};
-
-  const lensName = (data.lensName || '').trim();
-  if (!lensName) {
-    errors.lensName = 'Lens name is required';
-  } else if (lensName.length > 100) {
-    errors.lensName = 'Lens name is too long';
-  }
-
-  const lensTagline = (data.lensTagline || '').trim();
-  if (lensTagline.length > 200) {
-    errors.lensTagline = 'Lens tagline is too long';
-  }
-
-  if (data.answers !== undefined) {
-    if (!Array.isArray(data.answers) || data.answers.length > 20) {
-      errors.answers = 'Invalid answers list';
-    } else {
-      for (const ans of data.answers) {
-        if (typeof ans !== 'string' || ans.length > 200) {
-          errors.answers = 'One or more answer strings are too long';
-          break;
-        }
-      }
-    }
   }
 
   return errors;

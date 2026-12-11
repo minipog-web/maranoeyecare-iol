@@ -71,19 +71,12 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await sendConsultationNotification(bookingData);
-    console.info('Email sent successfully:', result.messageId);
     return NextResponse.json({ success: true, messageId: result.messageId });
   } catch (error: unknown) {
     console.error('Booking submission error:', error);
-    const err = error as { message?: string; code?: string; details?: unknown };
-    if (err.message === 'BREVO_API_KEY_MISSING') {
-      return NextResponse.json({ error: 'Brevo API key not configured' }, { status: 500 });
-    }
     return NextResponse.json(
       {
-        error: err.message || 'Failed to send email',
-        code: err.code,
-        details: err.details,
+        error: 'Unable to process your request right now. Please call our office directly.',
       },
       { status: 500 }
     );
