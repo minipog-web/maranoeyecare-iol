@@ -107,7 +107,6 @@ export async function sendNotificationEmail(payload: {
       to: [
         { email: 'staff@mec1.net', name: 'Marano Eye Care Staff' },
         { email: 'adam.pogash@mec1.net', name: 'Adam Pogash' },
-        { email: 'adam.pogash@gmail.com', name: 'Adam Pogash (Gmail)' },
       ],
       ...(payload.replyTo ? { replyTo: payload.replyTo } : {}),
       subject: payload.subject,
