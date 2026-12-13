@@ -51,7 +51,7 @@ const lenses = [
       '94% light utilization (50% less scatter vs. original) [5]',
     ],
     bestFor:
-      'Patients who want maximum freedom from glasses—for reading, phone screens, and driving.',
+      'Patients who want maximum freedom from glasses for reading, phone screens, and driving.',
     blur: {
       day: { distance: 0, intermediate: 0, near: 0 },
       night: { distance: 0, intermediate: 0, near: 0 },
@@ -166,7 +166,8 @@ const lenses = [
     name: 'Standard Monofocal',
     manufacturer: 'Various',
     type: 'Single Vision IOL',
-    tagline: 'Traditional coverage. Single focus point—glasses required for near and intermediate.',
+    tagline:
+      'Traditional coverage. Single focus point; glasses required for near and intermediate.',
     color: '#64748B',
     featured: false,
     badge: 'Baseline',
@@ -315,7 +316,7 @@ const visionDescriptions: Record<string, Record<Distance, string>> = {
       'Clear distance vision for driving and watching TV. Requires glasses for intermediate and reading ranges [4].',
     intermediate:
       'Screens and dashboard dials are blurry. Reading glasses or computer-specific lenses are required [4].',
-    near: 'Fine print, smartphones, and menus stay blurred—reading glasses are needed for all close tasks [4].',
+    near: 'Fine print, smartphones, and menus stay blurred, so reading glasses are needed for all close tasks [4].',
   },
   puresee: {
     distance:
@@ -336,7 +337,7 @@ const visionDescriptions: Record<string, Record<Distance, string>> = {
       'Excellent distance vision. Sharp, clear 20/20 view for driving, movies, and everyday outdoor activities [1].',
     intermediate:
       'Exceptional intermediate focus tuned for natural screen reach (24 in / 60 cm), dashboard dials, and store shelves [1].',
-    near: 'Crisp near focus at natural reading distance (16 in / 40 cm) for books, phones, and menus—91.6% glasses-free in clinical studies [1].',
+    near: 'Crisp near focus at natural reading distance (16 in / 40 cm) for books, phones, and menus, with 91.6% glasses-free in clinical studies [1].',
   },
 };
 
@@ -696,7 +697,7 @@ export default function LensVisionComparisonSection() {
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Toggle between daytime tasks and night driving to see what a basic Medicare lens leaves
-            blurry—and what advanced optics bring into focus.
+            blurry, and what advanced optics bring into focus.
           </p>
         </div>
 
@@ -1494,7 +1495,7 @@ export default function LensVisionComparisonSection() {
             },
             {
               title: 'Verified by 3D Biometry',
-              desc: 'Dr. Marano and Dr. Raouf map your cornea and macula first—recommending an upgrade only when your eyes will thrive.',
+              desc: 'Dr. Marano and Dr. Raouf map your cornea and macula first, recommending an upgrade only when your eyes will thrive.',
               icon: 'SparklesIcon',
             },
           ].map((item, i) => (
@@ -1534,7 +1535,7 @@ export default function LensVisionComparisonSection() {
             </h4>
             <p className="text-base sm:text-lg text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
               {renderFootnoteText(
-                'Because LENSAR ALLY® maps your iris in 3D before surgery [7], Dr. Marano and Dr. Raouf align custom Toric optics to the exact degree—included at $0 additional upgrade fee with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
+                'Because LENSAR ALLY® maps your iris in 3D before surgery [7], Dr. Marano and Dr. Raouf align custom Toric optics to the exact degree, included at $0 additional upgrade fee with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
               )}
             </p>
           </div>

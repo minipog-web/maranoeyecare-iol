@@ -128,8 +128,8 @@ export default function RecoveryTimelineSection() {
           </h2>
           <p className="text-foreground font-normal leading-relaxed text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
             Feeling nervous about eye surgery is completely natural. Laser cataract care takes ~10
-            minutes with gentle numbing drops—zero needles, zero stitches, and most patients see
-            clearly within 24–48 hours.
+            minutes with gentle numbing drops, with zero needles, zero stitches, and most patients
+            see clearly within 24–48 hours.
           </p>
         </div>
 

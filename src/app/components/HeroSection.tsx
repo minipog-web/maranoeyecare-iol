@@ -100,8 +100,8 @@ export default function HeroSection({
                   <span className="text-white font-medium">Matthew Marano Jr., MD</span> and{' '}
                   <span className="text-white font-medium">Sherief Raouf, MD</span> pair blade-free{' '}
                   <span className="text-white font-medium">LENSAR ALLY®</span> laser precision with
-                  FDA-approved Vivity®, PanOptix® Pro, and PureSee™ lenses—matched to how you drive,
-                  work, and read.
+                  FDA-approved Vivity®, PanOptix® Pro, and PureSee™ lenses, matched to how you
+                  drive, work, and read.
                 </>
               )}
             </p>

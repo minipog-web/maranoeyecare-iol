@@ -28,9 +28,9 @@ const LENS_CARDS = [
     badge: 'MOST POPULAR FOR NIGHT DRIVERS',
     image: '/assets/images/vivity_hero.jpg',
     alt: 'Clareon Vivity extended depth of focus intraocular lens',
-    tagline: 'Effortless road-to-screen clarity—with monofocal-like night vision [2].',
+    tagline: 'Effortless road-to-screen clarity, with monofocal-like night vision [2].',
     summary:
-      'Ring-free X-WAVE™ optics stretch light into one continuous range—from highway signs to dashboards and laptops—with minimal night glare [2].',
+      'Ring-free X-WAVE™ optics stretch light into one continuous range from highway signs to dashboards and laptops, with minimal night glare [2].',
     benefits: [
       {
         label: 'Best For:',
@@ -65,9 +65,9 @@ const LENS_CARDS = [
     badge: 'MAXIMUM FREEDOM FROM GLASSES',
     image: '/assets/images/panoptix_hero.jpg',
     alt: 'Clareon PanOptix Pro trifocal intraocular lens',
-    tagline: 'Complete visual freedom—from distant horizons to fine print [1].',
+    tagline: 'Complete visual freedom, from distant horizons to fine print [1].',
     summary:
-      'Built for maximum freedom from glasses [1]. PanOptix® Pro transmits 94% of light—cutting scatter by 50% vs. original trifocals—for sharp near, screen, and distance vision [5].',
+      'Built for maximum freedom from glasses [1]. PanOptix® Pro transmits 94% of light (cutting scatter by 50% vs. original trifocals) for sharp near, screen, and distance vision [5].',
     benefits: [
       {
         label: 'Best For:',
@@ -102,9 +102,9 @@ const LENS_CARDS = [
     badge: 'NEXT-GENERATION REFRACTIVE EDOF',
     image: '/assets/images/puresee_hero.jpg',
     alt: 'TECNIS PureSee purely refractive EDOF intraocular lens',
-    tagline: 'Pure refractive optics—engineered for superior low-light contrast [3].',
+    tagline: 'Pure refractive optics, engineered for superior low-light contrast [3].',
     summary:
-      'Johnson & Johnson’s newest purely refractive EDOF lens shapes light across a smooth, ring-free surface—delivering crisp distance-to-screen focus with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
+      'Johnson & Johnson’s newest purely refractive EDOF lens shapes light across a smooth, ring-free surface, delivering crisp distance-to-screen focus with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
     benefits: [
       {
         label: 'Best For:',
@@ -194,7 +194,7 @@ export default function InteractiveMediaHubSection() {
           </h2>
           <p className="text-base text-slate-200 leading-relaxed">
             {renderFootnoteText(
-              'Each permanent acrylic lens resists clouding for life [4, 6]. Compare night driving, screen clarity, and reading range below—then test them side-by-side.'
+              'Each permanent acrylic lens resists clouding for life [4, 6]. Compare night driving, screen clarity, and reading range below, then test them side-by-side.'
             )}
           </p>
         </div>

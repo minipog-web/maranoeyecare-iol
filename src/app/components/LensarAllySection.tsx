@@ -11,7 +11,7 @@ const PATIENT_BENEFITS = [
   {
     icon: 'HeartIcon',
     title: 'Gentler on Delicate Tissue',
-    desc: 'Cool femtosecond laser pulses pre-soften the cataract before removal—cutting ultrasound energy by up to 50% for calmer eyes and faster 24–48 hour clarity [7].',
+    desc: 'Cool femtosecond laser pulses pre-soften the cataract before removal, cutting ultrasound energy by up to 50% for calmer eyes and faster 24–48 hour clarity [7].',
     metric: 'Up to 50% less energy',
   },
   {
@@ -44,7 +44,7 @@ const SURGEON_BENEFITS = [
   {
     icon: 'ScaleIcon',
     title: 'Digital Toric Axis Lock',
-    desc: 'Projects digital alignment guides directly onto your iris—compensating for natural eye rotation when you lie down so astigmatism correction lands on the exact degree [7].',
+    desc: 'Projects digital alignment guides directly onto your iris, compensating for natural eye rotation when you lie down so astigmatism correction lands on the exact degree [7].',
     metric: 'Exact-degree orientation',
   },
 ];
@@ -92,7 +92,7 @@ export default function LensarAllySection() {
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Standard surgery relies on handheld blades. LENSAR ALLY® replaces manual incisions with
-            3D imaging and cool femtosecond laser pulses—
+            3D imaging and cool femtosecond laser pulses,
             <strong className="text-foreground">
               included on every premium lens procedure so Dr. Marano and Dr. Raouf lock your optic
               into exact focal center.

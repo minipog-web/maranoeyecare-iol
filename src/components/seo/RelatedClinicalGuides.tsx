@@ -47,7 +47,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Pathology & Permanence',
     title: '5 Stages of Cataracts & IOL Guide',
     summary:
-      'Why updated glasses fail as natural lenses yellow—and why medical-grade acrylic replacement never clouds again [4, 6].',
+      'Why updated glasses fail as natural lenses yellow, and why medical-grade acrylic replacement never clouds again [4, 6].',
     href: '/cataract-education',
     accentClass: 'border-emerald-400/35 hover:border-emerald-400/70 text-emerald-300',
   },

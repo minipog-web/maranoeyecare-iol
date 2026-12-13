@@ -37,7 +37,7 @@ const comparisonMetrics: ComparisonMetric[] = [
     vivity:
       '~100% transmitted light utilization (Non-diffractive wavefront shaping, zero light splitting) [2]',
     panoptix:
-      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [5]',
+      '94% light utilization (6% light scatter, or 50% less scatter than original 88% PanOptix) [5]',
   },
   {
     title: 'FDA Contrast Sensitivity Status',
@@ -87,12 +87,12 @@ const faqs = [
   {
     question: 'What makes TECNIS PureSee different from other EDOF lenses?',
     answer:
-      'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light—making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
+      'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
   },
   {
     question: 'How does night driving feel with TECNIS PureSee?',
     answer:
-      'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens—giving you crisp confidence against oncoming headlights and rainy highways [3].',
+      'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens, giving you crisp confidence against oncoming headlights and rainy highways [3].',
   },
   {
     question: 'Will I still need reading glasses with TECNIS PureSee?',
@@ -102,7 +102,7 @@ const faqs = [
   {
     question: 'Does TECNIS PureSee correct astigmatism at no extra Toric fee?',
     answer:
-      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL [3] with LENSAR ALLY® 3D laser iris registration for exact rotational stability [7]—included at $0 extra upgrade fee.',
+      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL [3] with LENSAR ALLY® 3D laser iris registration for exact rotational stability [7], included at $0 extra upgrade fee.',
   },
   {
     question: 'What is Abbe 55, and why does it improve contrast?',
@@ -112,7 +112,7 @@ const faqs = [
   {
     question: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
     answer:
-      'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again—locking in stable optical clarity for life [3, 4].',
+      'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again, locking in stable optical clarity for life [3, 4].',
   },
   {
     question: 'How fast is recovery after TECNIS PureSee laser surgery?',
@@ -245,7 +245,7 @@ export default function PureSeePageClient() {
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Johnson & Johnson’s next-generation purely refractive EDOF lens—engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity with monofocal-like night vision [3].'
+                  'Johnson & Johnson’s next-generation purely refractive EDOF lens, engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity with monofocal-like night vision [3].'
                 )}
               </p>
 
@@ -839,7 +839,7 @@ export default function PureSeePageClient() {
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     {renderFootnoteText(
-                      'Johnson & Johnson’s next-generation purely refractive EDOF lens—ideal for patients who prize uncompromised low-light contrast, zero diffractive rings, and effortless clarity from dashboards to dark highways [3].'
+                      'Johnson & Johnson’s next-generation purely refractive EDOF lens, ideal for patients who prize uncompromised low-light contrast, zero diffractive rings, and effortless clarity from dashboards to dark highways [3].'
                     )}
                   </p>
                 </div>

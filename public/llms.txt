@@ -19,7 +19,7 @@
 
 ## Laser Cataract Technology & Recovery Protocol
 - **Femtosecond Laser Platform:** LENSAR ALLY® Adaptive Cataract Treatment System (FDA 510(k) K220259) with Augmented Reality™ 3D corneal biometry, cyclotorsion iris registration, and up to 50% lower ultrasound energy.
-- **Anesthesia:** 100% topical numbing eye drops with light twilight relaxation — zero needles, zero retrobulbar injections, zero stitches, zero general anesthesia.
+- **Anesthesia:** 100% topical numbing eye drops with light twilight relaxation, with zero needles, zero retrobulbar injections, zero stitches, and zero general anesthesia.
 - **Procedure Time & Recovery:** ~10-minute single-suite outpatient microsurgery; most patients resume light daily routines and driving within 24–48 hours.
 
 ## FDA-Approved Premium Intraocular Lens (IOL) Guides

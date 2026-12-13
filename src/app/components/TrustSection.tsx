@@ -145,7 +145,7 @@ export default function TrustSection() {
                 <p className="text-muted-foreground leading-relaxed text-[15.5px] sm:text-base">
                   With 40,000+ eye surgeries and 15 consecutive NJ Monthly Top Doctor honors, Dr.
                   Matthew Marano Jr. serves as Chief of Ophthalmology at Cooperman Barnabas and St.
-                  Michael&apos;s Medical Centers—specializing in complex cataracts and custom
+                  Michael&apos;s Medical Centers, specializing in complex cataracts and custom
                   lifestyle lenses.
                 </p>
               </div>

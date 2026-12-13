@@ -35,7 +35,7 @@ const comparisonMetrics: ComparisonMetric[] = [
     vivity:
       '~100% transmitted light utilization (Non-diffractive wavefront shaping, zero light splitting) [2]',
     panoptix:
-      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [5]',
+      '94% light utilization (6% light scatter, or 50% less scatter than original 88% PanOptix) [5]',
     puresee: '~100% transmitted light (Pure refractive focus, zero diffractive loss) [3]',
   },
   {
@@ -86,12 +86,12 @@ const faqs = [
   {
     question: 'How does Clareon Vivity differ from a standard monofocal lens?',
     answer:
-      'A standard Medicare-covered monofocal lens focuses at only one fixed distance—leaving dashboards, computers, and phones blurry without glasses [4, 8]. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare [2].',
+      'A standard Medicare-covered monofocal lens focuses at only one fixed distance, leaving dashboards, computers, and phones blurry without glasses [4, 8]. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare [2].',
   },
   {
     question: 'Why is Clareon Vivity favored by frequent night drivers?',
     answer:
-      'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights [1]. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping—delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials) [2].',
+      'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights [1]. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping, delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials) [2].',
   },
   {
     question: 'Will I still need reading glasses after Clareon Vivity surgery?',
@@ -101,17 +101,17 @@ const faqs = [
   {
     question: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
     answer:
-      'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts [1, 5]. Vivity eliminates diffractive rings altogether—trading tiny-print magnification for monofocal-like night driving comfort [2].',
+      'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts [1, 5]. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for monofocal-like night driving comfort [2].',
   },
   {
     question: 'Can Clareon Vivity correct my corneal astigmatism?',
     answer:
-      'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL [2] with LENSAR ALLY® 3D laser iris registration for exact-degree alignment [7]—and include custom Toric correction at $0 extra upgrade fee.',
+      'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL [2] with LENSAR ALLY® 3D laser iris registration for exact-degree alignment [7], and include custom Toric correction at $0 extra upgrade fee.',
   },
   {
     question: 'What does Medicare cover, and what is out of pocket?',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia [8]. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision [7]—with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
+      'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia [8]. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision [7], with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
   },
   {
     question: 'How fast is recovery after Clareon Vivity laser surgery?',
@@ -252,7 +252,7 @@ export default function VivityPageClient() {
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Built for active adults and frequent night drivers. America’s #1 implanted EDOF lens shapes incoming light without diffractive rings—delivering effortless clarity from highway signs to dashboards and laptops with minimal night glare [2].'
+                  'Built for active adults and frequent night drivers. America’s #1 implanted EDOF lens shapes incoming light without diffractive rings, delivering effortless clarity from highway signs to dashboards and laptops with minimal night glare [2].'
                 )}
               </p>
 
@@ -438,7 +438,7 @@ export default function VivityPageClient() {
                   </h3>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
-                      'A microscopic surface contour gently stretches incoming light into one continuous range of focus—bridging distance and arm’s-length vision without splitting light into harsh rings [2].'
+                      'A microscopic surface contour gently stretches incoming light into one continuous range of focus, bridging distance and arm’s-length vision without splitting light into harsh rings [2].'
                     )}
                   </p>
                 </div>
@@ -464,7 +464,7 @@ export default function VivityPageClient() {
                   </h3>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
-                      'A second smooth curvature transition gently extends sharp focus across arm’s-length computer, dashboard, and kitchen distances (26 inches / 66 cm)—without sacrificing crisp distance vision [2].'
+                      'A second smooth curvature transition gently extends sharp focus across arm’s-length computer, dashboard, and kitchen distances (26 inches / 66 cm), without sacrificing crisp distance vision [2].'
                     )}
                   </p>
                 </div>
@@ -895,7 +895,7 @@ export default function VivityPageClient() {
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     {renderFootnoteText(
-                      'Best for patients seeking Johnson & Johnson’s next-generation purely refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA contrast loss warning) and crisp night clarity [3].'
+                      'Best for patients seeking Johnson & Johnson’s next-generation purely refractive EDOF lens, offering uncompromised contrast sensitivity (no FDA contrast loss warning) and crisp night clarity [3].'
                     )}
                   </p>
                 </div>

@@ -29,6 +29,7 @@ export interface OfficeContext {
 
 export interface NjOfficeStatus {
   isOpen: boolean;
+  isSameDayCallback: boolean;
   badgeText: string;
 }
 
@@ -328,16 +329,27 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
       isOpen = totalMinutes >= 8 * 60 && totalMinutes < 16 * 60;
     }
 
+    const isSameDayCallback = isOpen && totalMinutes < 15 * 60;
+
+    let badgeText: string;
+    if (isSameDayCallback) {
+      badgeText = 'Coordinators On Desk · Same-Day Callback (Before 3 PM EST)';
+    } else if (isOpen) {
+      badgeText = 'Coordinators On Desk · Next-Morning Callback (After 3 PM EST)';
+    } else {
+      badgeText = 'After Hours · Next-Business-Morning Callback';
+    }
+
     return {
       isOpen,
-      badgeText: isOpen
-        ? 'Coordinators On Desk · Same-Day Callback'
-        : 'After Hours · First-Morning Callback Guaranteed',
+      isSameDayCallback,
+      badgeText,
     };
   } catch {
     return {
       isOpen: false,
-      badgeText: 'Same-Business-Day Coordinator Callback',
+      isSameDayCallback: false,
+      badgeText: 'Same-Day Callback Before 3 PM EST',
     };
   }
 }

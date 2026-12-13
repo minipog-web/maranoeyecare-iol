@@ -159,10 +159,10 @@ export default function Footer() {
                   PMA P040020/S087):
                 </strong>{' '}
                 Clareon® PanOptix® Pro (US launch May 2025) utilizes Alcon ENLIGHTEN® NXT optical
-                technology delivering 94% light utilization (6% scatter—50% less scatter than the
-                original 88% PanOptix). Separately, in Alcon’s 127-patient US FDA PMA questionnaire
-                for the original AcrySof® PanOptix® (PMA P040020/S087), 99.2% of patients reported
-                they would choose the same lens again.{' '}
+                technology delivering 94% light utilization (6% scatter, or 50% less scatter than
+                the original 88% PanOptix). Separately, in Alcon’s 127-patient US FDA PMA
+                questionnaire for the original AcrySof® PanOptix® (PMA P040020/S087), 99.2% of
+                patients reported they would choose the same lens again.{' '}
                 <a
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P040020S087"
                   target="_blank"

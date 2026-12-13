@@ -133,7 +133,7 @@ export function VisionSimulatorPreviewPlaceholder({
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Toggle between daytime tasks and night driving to see what a basic Medicare lens leaves
-            blurry—and what advanced optics bring into focus.
+            blurry, and what advanced optics bring into focus.
           </p>
         </div>
 

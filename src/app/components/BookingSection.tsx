@@ -96,8 +96,8 @@ const whatHappensNext = [
   {
     step: '2',
     icon: 'PhoneIcon',
-    title: 'Same-Day Coordinator Call',
-    desc: 'Our NJ coordinator calls to lock in a convenient time and verify your Medicare or insurance benefits.',
+    title: 'Same-Day Call (Before 3 PM EST)',
+    desc: 'Our NJ coordinator calls the same day for requests submitted before 3 PM EST (or first thing next business morning) to lock in a time and verify benefits.',
   },
   {
     step: '3',
@@ -143,6 +143,7 @@ export default function BookingSection({
   const [activeOfficeTab, setActiveOfficeTab] = useState(0);
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
+    isSameDayCallback: false,
     badgeText: '',
   });
   const [officePhone, setOfficePhone] = useState({
@@ -560,7 +561,7 @@ export default function BookingSection({
             </div>
 
             <p className="text-base sm:text-lg text-white font-medium leading-relaxed mb-6">
-              Call Livingston, Denville, or Newark directly—or request a callback in 30 seconds and
+              Call Livingston, Denville, or Newark directly, or request a callback in 30 seconds and
               let our surgical coordinator verify your Medicare or insurance benefits in advance.
             </p>
 
@@ -626,7 +627,7 @@ export default function BookingSection({
                   </div>
                   <p className="text-muted-foreground leading-relaxed text-[14.5px] sm:text-xs">
                     Dr. Matthew Marano Jr. or Dr. Sherief Raouf personally conducts every
-                    evaluation—never delegated. If an advanced lens won&apos;t clearly outperform a
+                    evaluation, never delegated. If an advanced lens won&apos;t clearly outperform a
                     Medicare-covered monofocal in your eyes, they will tell you not to spend a
                     dollar extra.
                   </p>
@@ -796,7 +797,7 @@ export default function BookingSection({
                 </h3>
                 <p className="text-muted-foreground leading-relaxed max-w-sm">
                   Request received. Our New Jersey surgical coordinator will reach out{' '}
-                  {officeStatus.isOpen
+                  {officeStatus.isSameDayCallback
                     ? 'the same business day'
                     : 'first thing next business morning'}{' '}
                   to confirm your preferred office, verify your Medicare or insurance benefits, and

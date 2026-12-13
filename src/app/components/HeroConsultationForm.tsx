@@ -98,6 +98,7 @@ export default function HeroConsultationForm({
   });
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
+    isSameDayCallback: false,
     badgeText: '',
   });
   const [officePhone, setOfficePhone] = useState({
@@ -386,8 +387,8 @@ export default function HeroConsultationForm({
           </h2>
           <p className="text-sm text-slate-200/90 leading-relaxed max-w-sm">
             Our New Jersey surgical coordinator will reach out{' '}
-            {officeStatus.isOpen ? 'shortly' : 'first thing next business morning'} to confirm your
-            preferred time with Dr. Marano or Dr. Raouf.
+            {officeStatus.isSameDayCallback ? 'shortly' : 'first thing next business morning'} to
+            confirm your preferred time with Dr. Marano or Dr. Raouf.
           </p>
           <a
             key={officePhone.href}

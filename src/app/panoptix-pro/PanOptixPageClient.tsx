@@ -33,7 +33,7 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Light Transmission Efficiency',
     panoptix:
-      '94% light utilization (6% light scatter—50% less scatter than original 88% PanOptix) [5]',
+      '94% light utilization (6% light scatter, or 50% less scatter than original 88% PanOptix) [5]',
     vivity: '~100% transmitted light utilization (Non-diffractive, zero light splitting) [2]',
     puresee: '~100% transmitted light (Pure refractive focus, zero diffractive loss) [3]',
   },
@@ -86,12 +86,12 @@ const faqs = [
   {
     question: 'What makes Clareon PanOptix Pro unique among trifocal lenses?',
     answer:
-      'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original PanOptix) [5] tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance [1].',
+      'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization, 50% less scatter than original PanOptix) [5] tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance [1].',
   },
   {
     question: 'Will I be able to read books, menus, and phones without glasses?',
     answer:
-      'Yes. PanOptix Pro delivers the highest reading independence among FDA-approved IOLs—over 91% of patients in global meta-analyses achieved complete freedom from glasses across books, menus, labels, and phones (registry data primarily reflects the original PanOptix platform while Pro studies mature) [1].',
+      'Yes. PanOptix Pro delivers the highest reading independence among FDA-approved IOLs. Over 91% of patients in global meta-analyses achieved complete freedom from glasses across books, menus, labels, and phones (registry data primarily reflects the original PanOptix platform while Pro studies mature) [1].',
   },
   {
     question: 'What is neuroadaptation, and how quickly do night halos fade?',
@@ -101,7 +101,7 @@ const faqs = [
   {
     question: 'Does PanOptix Pro correct astigmatism without an extra Toric fee?',
     answer:
-      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL [1] using LENSAR ALLY® 3D laser iris registration [7]—and include custom Toric correction at $0 extra upgrade fee.',
+      'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL [1] using LENSAR ALLY® 3D laser iris registration [7], and include custom Toric correction at $0 extra upgrade fee.',
   },
   {
     question: 'How do I choose between PanOptix Pro and Clareon Vivity?',
@@ -111,7 +111,7 @@ const faqs = [
   {
     question: 'Can a cataract return, or will my PanOptix Pro prescription ever shift?',
     answer:
-      'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic—an optical polymer that never yellows, clouds, or shifts power for the rest of your life [4, 6].',
+      'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic, an optical polymer that never yellows, clouds, or shifts power for the rest of your life [4, 6].',
   },
   {
     question: 'How fast is recovery after PanOptix Pro laser surgery?',
@@ -244,7 +244,7 @@ export default function PanOptixPageClient() {
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization—cutting scatter in half [5] while putting natural reading distance (16 in / 40 cm), arm’s-length screens (24 in / 60 cm), and distant horizons sharply in focus [1].'
+                  'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization, cutting scatter in half [5] while putting natural reading distance (16 in / 40 cm), arm’s-length screens (24 in / 60 cm), and distant horizons sharply in focus [1].'
                 )}
               </p>
 
@@ -408,7 +408,7 @@ export default function PanOptixPageClient() {
             </h2>
             <p className="text-slate-100 leading-[1.7] text-[15.5px] sm:text-base max-w-2xl mx-auto font-normal">
               {renderFootnoteText(
-                'While purely refractive lenses like TECNIS PureSee transmit ~100% of light by avoiding diffractive rings, the original AcrySof/Clareon PanOptix delivered 88% light utilization (12% scatter). Launched in the US in May 2025, Alcon’s proprietary ENLIGHTEN® NXT optical system delivers 94% light utilization with just 6% light scatter—50% less scatter than the original PanOptix—while distributing sharp focus seamlessly across distance, arm’s-length screens (24 inches / 60 cm), and natural reading distance (16 inches / 40 cm) [5].'
+                'While purely refractive lenses like TECNIS PureSee transmit ~100% of light by avoiding diffractive rings, the original AcrySof/Clareon PanOptix delivered 88% light utilization (12% scatter). Launched in the US in May 2025, Alcon’s proprietary ENLIGHTEN® NXT optical system delivers 94% light utilization with just 6% light scatter (50% less scatter than the original PanOptix) while distributing sharp focus seamlessly across distance, arm’s-length screens (24 inches / 60 cm), and natural reading distance (16 inches / 40 cm) [5].'
               )}
             </p>
           </div>
@@ -430,7 +430,7 @@ export default function PanOptixPageClient() {
                   </h3>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
-                      'Unlike older trifocals set for an awkward 32-inch (80 cm) reach, PanOptix Pro places intermediate focus at natural arm’s-length screen distance (24 inches / 60 cm)—ideal for computer monitors, tablets, and car instrument panels [1].'
+                      'Unlike older trifocals set for an awkward 32-inch (80 cm) reach, PanOptix Pro places intermediate focus at natural arm’s-length screen distance (24 inches / 60 cm), ideal for computer monitors, tablets, and car instrument panels [1].'
                     )}
                   </p>
                 </div>
@@ -914,7 +914,7 @@ export default function PanOptixPageClient() {
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     {renderFootnoteText(
-                      'Best for patients seeking Johnson & Johnson’s next-generation purely refractive EDOF lens—offering uncompromised contrast sensitivity (no FDA contrast loss warning) and crisp night clarity [3].'
+                      'Best for patients seeking Johnson & Johnson’s next-generation purely refractive EDOF lens, offering uncompromised contrast sensitivity (no FDA contrast loss warning) and crisp night clarity [3].'
                     )}
                   </p>
                 </div>

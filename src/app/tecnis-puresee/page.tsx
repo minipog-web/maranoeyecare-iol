@@ -110,7 +110,7 @@ const pureseeSchemas = [
         name: 'What makes TECNIS PureSee different from other EDOF lenses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light—making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning).',
+          text: 'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning).',
         },
       },
       {
@@ -118,7 +118,7 @@ const pureseeSchemas = [
         name: 'How does night driving feel with TECNIS PureSee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens—giving you crisp confidence against oncoming headlights and rainy highways.',
+          text: 'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens, giving you crisp confidence against oncoming headlights and rainy highways.',
         },
       },
       {
@@ -134,7 +134,7 @@ const pureseeSchemas = [
         name: 'Does TECNIS PureSee correct astigmatism at no extra Toric fee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact rotational stability—included at $0 extra upgrade fee.',
+          text: 'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact rotational stability, included at $0 extra upgrade fee.',
         },
       },
       {
@@ -150,7 +150,7 @@ const pureseeSchemas = [
         name: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again—locking in stable optical clarity for life.',
+          text: 'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again, locking in stable optical clarity for life.',
         },
       },
       {
@@ -194,7 +194,7 @@ export default async function TecnisPureSeePage() {
               preselectedLens="puresee"
               bookingHeadline="Schedule Your TECNIS PureSee™ Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"
-              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry—with custom Toric astigmatism correction included at $0 extra upgrade fee."
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

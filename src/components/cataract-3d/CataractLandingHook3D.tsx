@@ -206,7 +206,7 @@ export default function CataractLandingHook3D({
             </p>
             <p className="text-xs text-slate-200 max-w-sm leading-relaxed mb-4">
               Crystallin proteins cloud from 99% transmission in youth to below 30% in mature
-              cataracts—then a clear acrylic IOL restores 100% focused light permanently.
+              cataracts, then a clear acrylic IOL restores 100% focused light permanently.
             </p>
             <Link
               href="/cataract-education"

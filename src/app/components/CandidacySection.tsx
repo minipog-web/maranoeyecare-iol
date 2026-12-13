@@ -29,7 +29,7 @@ export default function CandidacySection() {
           <p className="text-muted-foreground leading-relaxed text-base">
             Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade
             won&apos;t outperform a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr.
-            Raouf will tell you—plainly and upfront.
+            Raouf will tell you, plainly and upfront.
           </p>
         </div>
 

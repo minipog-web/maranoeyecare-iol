@@ -110,7 +110,7 @@ const vivitySchemas = [
         name: 'How does Clareon Vivity differ from a standard monofocal lens?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'A standard Medicare-covered monofocal lens focuses at only one fixed distance—leaving dashboards, computers, and phones blurry without glasses. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare.',
+          text: 'A standard Medicare-covered monofocal lens focuses at only one fixed distance, leaving dashboards, computers, and phones blurry without glasses. Clareon Vivity stretches incoming light into one continuous corridor, restoring crisp distance, sharp arm’s-length screen vision, and functional near clarity without adding night glare.',
         },
       },
       {
@@ -118,7 +118,7 @@ const vivitySchemas = [
         name: 'Why is Clareon Vivity favored by frequent night drivers?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping—delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
+          text: 'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping, delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
         },
       },
       {
@@ -134,7 +134,7 @@ const vivitySchemas = [
         name: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether—trading tiny-print magnification for monofocal-like night driving comfort.',
+          text: 'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for monofocal-like night driving comfort.',
         },
       },
       {
@@ -142,7 +142,7 @@ const vivitySchemas = [
         name: 'Can Clareon Vivity correct my corneal astigmatism?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact-degree alignment—and include custom Toric correction at $0 extra upgrade fee.',
+          text: 'Yes. Dr. Marano and Dr. Raouf pair the Clareon Vivity Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact-degree alignment, and include custom Toric correction at $0 extra upgrade fee.',
         },
       },
       {
@@ -150,7 +150,7 @@ const vivitySchemas = [
         name: 'What does Medicare cover, and what is out of pocket?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision—with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
+          text: 'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision, with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
         },
       },
       {
@@ -194,7 +194,7 @@ export default async function ClareonVivityPage() {
               preselectedLens="vivity"
               bookingHeadline="Schedule Your Clareon® Vivity® Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"
-              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry—with custom Toric astigmatism correction included at $0 extra upgrade fee."
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

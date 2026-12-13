@@ -177,17 +177,17 @@ const cataractFaqs = [
   {
     question: 'At what stage should I have cataract surgery?',
     answer:
-      'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, low-light reading, or muted colors begin interfering with your daily life—requiring up to 50% less ultrasound energy [7].',
+      'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, low-light reading, or muted colors begin interfering with your daily life, requiring up to 50% less ultrasound energy [7].',
   },
   {
     question: 'Why don’t updated eyeglasses clear my vision anymore?',
     answer:
-      'Glasses only focus light in front of your eye. Once proteins inside your natural lens clump and turn amber-yellow, light physically scatters before reaching the retina—no matter how strong your eyeglass prescription is [4].',
+      'Glasses only focus light in front of your eye. Once proteins inside your natural lens clump and turn amber-yellow, light physically scatters before reaching the retina, no matter how strong your eyeglass prescription is [4].',
   },
   {
     question: 'Is the cataract surgery procedure painful?',
     answer:
-      'Not at all. We use gentle topical numbing eye drops and light twilight relaxation—zero needles, zero injections, and zero stitches. The ~10-minute procedure is comfortable and you head home the same morning.',
+      'Not at all. We use gentle topical numbing eye drops and light twilight relaxation, with zero needles, zero injections, and zero stitches. The ~10-minute procedure is comfortable and you head home the same morning.',
   },
 ];
 
@@ -281,7 +281,7 @@ export default function CataractEducationClient() {
 
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-3xl mx-auto font-normal">
             {renderFootnoteText(
-              'A cataract isn’t a film on the surface of your eye—it’s the gradual yellowing and clumping of proteins inside your natural lens [4]. Explore all 5 progression stages in 3D below and see why a clear acrylic optic cures cataracts permanently [4, 6].'
+              'A cataract isn’t a film on the surface of your eye. It’s the gradual yellowing and clumping of proteins inside your natural lens [4]. Explore all 5 progression stages in 3D below and see why a clear acrylic optic cures cataracts permanently [4, 6].'
             )}
           </p>
         </div>

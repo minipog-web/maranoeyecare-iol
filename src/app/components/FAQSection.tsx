@@ -35,7 +35,7 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'EyeIcon',
     answer:
-      'For frequent night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older multifocals that split light across rings, both shape light smoothly—delivering monofocal-like night clarity (<2% severe halos in FDA trials) with minimal glare [2, 3].',
+      'For frequent night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older multifocals that split light across rings, both shape light smoothly, delivering monofocal-like night clarity (<2% severe halos in FDA trials) with minimal glare [2, 3].',
     takeaway:
       'Vivity and PureSee deliver night glare and halo rates comparable to standard monofocal lenses [2, 3].',
   },
@@ -55,7 +55,7 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'ArrowPathIcon',
     answer:
-      'Lens exchanges are possible but extraordinarily rare—99.2% of PanOptix patients in FDA trials said they would choose their lens again [5]. Better still, Dr. Marano and Dr. Raouf map your cornea and macula beforehand and decline upgrades for ~20% of inquiries whenever a standard lens is safer.',
+      'Lens exchanges are possible but extraordinarily rare. 99.2% of PanOptix patients in FDA trials said they would choose their lens again [5]. Better still, Dr. Marano and Dr. Raouf map your cornea and macula beforehand and decline upgrades for ~20% of inquiries whenever a standard lens is safer.',
     takeaway:
       '99%+ patient satisfaction [5], protected upfront by 3D topography and our 20% Surgeon Candor Pledge.',
   },
@@ -65,7 +65,7 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'ShieldCheckIcon',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7]—with 0% APR (~$170/mo) and HSA/FSA options.',
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7], with 0% APR (~$170/mo) and HSA/FSA options.',
     takeaway:
       'Medicare covers your medical surgery [8]; you invest only in permanent multi-distance visual freedom.',
   },
@@ -77,7 +77,7 @@ const allFAQs: FAQItem[] = [
     answer:
       'No. It is the exact same gentle, 10-minute outpatient microsurgery performed under numbing eye drops. Only the optical engineering of the clear acrylic lens placed inside your eye changes.',
     takeaway:
-      'Same gentle 10-minute topical-drop procedure—zero added surgical time or complexity.',
+      'Same gentle 10-minute topical-drop procedure, with zero added surgical time or complexity.',
   },
   {
     id: 'surgeon-care',
@@ -86,7 +86,8 @@ const allFAQs: FAQItem[] = [
     icon: 'UserGroupIcon',
     answer:
       'Yes, 100%. Unlike high-volume clinics that hand off exams to optometrists or trainees, Dr. Matthew Marano Jr. and Dr. Sherief Raouf personally evaluate your 3D biometry, help you select your lens, and perform your surgery.',
-    takeaway: '100% direct surgeon care from first 3D scan through final recovery—never delegated.',
+    takeaway:
+      '100% direct surgeon care from first 3D scan through final recovery, never delegated.',
   },
   {
     id: 'surgery-location',
@@ -113,7 +114,7 @@ const allFAQs: FAQItem[] = [
     category: 'Procedure & Recovery',
     icon: 'HeartIcon',
     answer:
-      'No. We use gentle numbing eye drops and light twilight relaxation—zero needles, zero injections, and zero stitches. Patients feel only cool water drops for a few minutes and head home comfortably the same morning.',
+      'No. We use gentle numbing eye drops and light twilight relaxation, with zero needles, zero injections, and zero stitches. Patients feel only cool water drops for a few minutes and head home comfortably the same morning.',
     takeaway:
       'Topical numbing drops only: zero needles, zero stitches, and zero general anesthesia.',
   },
@@ -132,7 +133,7 @@ const allFAQs: FAQItem[] = [
     category: 'Procedure & Recovery',
     icon: 'MagnifyingGlassIcon',
     answer:
-      'Pre-existing dry eye, macular changes, or prior LASIK strongly influence which optic is safest. Dr. Marano and Dr. Raouf analyze your tear film and retina in 3D first—often favoring ring-free EDOF [2, 3] or standard monofocal lenses [4] when diffractive rings aren’t ideal.',
+      'Pre-existing dry eye, macular changes, or prior LASIK strongly influence which optic is safest. Dr. Marano and Dr. Raouf analyze your tear film and retina in 3D first, often favoring ring-free EDOF [2, 3] or standard monofocal lenses [4] when diffractive rings aren’t ideal.',
     takeaway:
       '3D retinal and tear-film screening ensures we only recommend optics your eyes will love.',
   },
@@ -142,7 +143,7 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'AcademicCapIcon',
     answer:
-      'Eyeglasses only bend light in front of the eye. A cataract forms when proteins inside your natural lens clump and turn yellow—physically blocking light from reaching the retina until that clouded lens is replaced [4].',
+      'Eyeglasses only bend light in front of the eye. A cataract forms when proteins inside your natural lens clump and turn yellow, physically blocking light from reaching the retina until that clouded lens is replaced [4].',
     takeaway:
       'New glasses cannot see through a yellowed internal lens; replacement is the only cure [4].',
   },
@@ -152,9 +153,9 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'SparklesIcon',
     answer:
-      'Never. Your clouded natural lens is permanently replaced with medical-grade acrylic that never ages, yellows, or develops a cataract again—holding its optical power for life [4, 6].',
+      'Never. Your clouded natural lens is permanently replaced with medical-grade acrylic that never ages, yellows, or develops a cataract again, holding its optical power for life [4, 6].',
     takeaway:
-      'Medical-grade acrylic never clouds or wears out—your clarity is built to last a lifetime [4, 6].',
+      'Medical-grade acrylic never clouds or wears out, so your clarity is built to last a lifetime [4, 6].',
   },
   {
     id: 'astigmatism-toric',
@@ -407,7 +408,7 @@ export default function FAQSection() {
               </span>
             </h2>
             <p className="text-muted-foreground leading-relaxed text-sm sm:text-base mb-5">
-              The exact questions our surgeons answer every week—so you arrive at your evaluation
+              The exact questions our surgeons answer every week, so you arrive at your evaluation
               informed, not guessing.
             </p>
             <div className="mb-7">
@@ -427,7 +428,7 @@ export default function FAQSection() {
               </div>
               <p className="text-sm text-slate-200/90 leading-relaxed mb-5">
                 Every eye and daily routine is different. Have Dr. Marano or Dr. Raouf review your
-                3D corneal scan directly—with zero sales pressure.
+                3D corneal scan directly, with zero sales pressure.
               </p>
               <a
                 href="#bottom-booking"
@@ -568,7 +569,7 @@ export default function FAQSection() {
                 <p className="text-base font-bold text-foreground">Still weighing lens options?</p>
                 <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                   Meet 1-on-1 with Dr. Marano or Dr. Raouf in Livingston, Denville, or
-                  Newark—same-day callback.
+                  Newark—same-day callback for requests before 3 PM EST.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">

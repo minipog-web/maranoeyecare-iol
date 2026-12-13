@@ -110,7 +110,7 @@ const panoptixSchemas = [
         name: 'What makes Clareon PanOptix Pro unique among trifocal lenses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization—50% less scatter than original PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance.',
+          text: 'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization, 50% less scatter than original PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance.',
         },
       },
       {
@@ -118,7 +118,7 @@ const panoptixSchemas = [
         name: 'Will I be able to read books, menus, and phones without glasses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. PanOptix Pro delivers the highest reading independence among FDA-approved IOLs—over 91% of patients in global meta-analyses achieved complete freedom from glasses across books, menus, labels, and phones (registry data primarily reflects the original PanOptix platform while Pro studies mature).',
+          text: 'Yes. PanOptix Pro delivers the highest reading independence among FDA-approved IOLs. Over 91% of patients in global meta-analyses achieved complete freedom from glasses across books, menus, labels, and phones (registry data primarily reflects the original PanOptix platform while Pro studies mature).',
         },
       },
       {
@@ -134,7 +134,7 @@ const panoptixSchemas = [
         name: 'Does PanOptix Pro correct astigmatism without an extra Toric fee?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL using LENSAR ALLY® 3D laser iris registration—and include custom Toric correction at $0 extra upgrade fee.',
+          text: 'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf align the Clareon PanOptix Toric IOL using LENSAR ALLY® 3D laser iris registration, and include custom Toric correction at $0 extra upgrade fee.',
         },
       },
       {
@@ -150,7 +150,7 @@ const panoptixSchemas = [
         name: 'Can a cataract return, or will my PanOptix Pro prescription ever shift?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic—an optical polymer that never yellows, clouds, or shifts power for the rest of your life.',
+          text: 'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic, an optical polymer that never yellows, clouds, or shifts power for the rest of your life.',
         },
       },
       {
@@ -194,7 +194,7 @@ export default async function ClareonPanOptixPage() {
               preselectedLens="panoptix"
               bookingHeadline="Schedule Your Clareon® PanOptix® Pro Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"
-              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry—with custom Toric astigmatism correction included at $0 extra upgrade fee."
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

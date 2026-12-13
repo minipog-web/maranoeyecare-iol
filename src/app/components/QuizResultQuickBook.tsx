@@ -71,7 +71,11 @@ export default function QuizResultQuickBook({
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [officeIdx, setOfficeIdx] = useState(0);
-  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({ isOpen: true, badgeText: '' });
+  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
+    isOpen: true,
+    isSameDayCallback: false,
+    badgeText: '',
+  });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -234,8 +238,8 @@ export default function QuizResultQuickBook({
         </div>
         <p className="text-xs text-slate-200 leading-relaxed">
           Our {selectedOffice.label} coordinator will call{' '}
-          {officeStatus.isOpen ? 'shortly' : 'first thing next business morning'} to confirm your
-          time and verify Medicare benefits.
+          {officeStatus.isSameDayCallback ? 'shortly' : 'first thing next business morning'} to
+          confirm your time and verify Medicare benefits.
         </p>
         <a
           href={selectedOffice.href}
@@ -269,7 +273,9 @@ export default function QuizResultQuickBook({
               aria-hidden="true"
             />
             <span className="hidden xs:inline">
-              {officeStatus.isOpen ? 'Same-Day Callback' : 'Next-Morning Callback'}
+              {officeStatus.isSameDayCallback
+                ? 'Same-Day Callback (Before 3 PM EST)'
+                : 'Next-Morning Callback'}
             </span>
           </span>
         )}

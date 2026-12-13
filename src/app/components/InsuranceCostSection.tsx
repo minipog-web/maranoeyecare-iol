@@ -48,7 +48,7 @@ const costPillars: CostPillar[] = [
       'Dramatically reduces or eliminates daily reading glasses [1, 2, 3]',
     ],
     footerNote:
-      'Replaced once in your lifetime—never requires maintenance, refills, or future upgrades [4].',
+      'Replaced once in your lifetime. Never requires maintenance, refills, or future upgrades [4].',
   },
   {
     badge: 'Flexible & Tax-Advantaged',
@@ -60,7 +60,7 @@ const costPillars: CostPillar[] = [
     highlights: [
       '24-month 0% APR CareCredit® plans (~$5.60/day for premium IOLs)',
       'Laser-only precision & astigmatism option from ~$66/mo',
-      '100% HSA & FSA eligible—save 20%–35% using pre-tax dollars',
+      '100% HSA & FSA eligible: save 20%–35% using pre-tax dollars',
       'Zero prepayment penalties or hidden administrative fees',
       '2-minute soft credit check with zero impact to your credit score',
     ],
@@ -227,7 +227,7 @@ export default function InsuranceCostSection() {
               One-Time Lens Upgrade vs. 20 Years of Glasses
             </h3>
             <p className="text-[15px] sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              An advanced IOL isn&apos;t an added medical expense—it permanently ends a 20-year
+              An advanced IOL isn&apos;t an added medical expense. It permanently ends a 20-year
               cycle of progressive frames, prescription sunglasses, and 18,000+ yearly reaches for
               readers.
             </p>
@@ -409,7 +409,7 @@ export default function InsuranceCostSection() {
               <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
                 Before you pick a surgery date, our coordinators verify your exact Medicare or
                 commercial benefits and hand you a written cost breakdown. Zero surprise medical
-                bills—ever.
+                bills, ever.
               </p>
             </div>
           </div>

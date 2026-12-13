@@ -28,7 +28,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Needing readers for everything',
     quote:
-      "Dr. Marano has cared for my family's eyes for decades, so when my cataracts got bad I trusted him completely. We went with the PanOptix Pro last summer. Now I'm baking with my grandkids, checking recipes on my iPad, and driving home after dark—and I honestly forget I used to carry readers in every purse.",
+      "Dr. Marano has cared for my family's eyes for decades, so when my cataracts got bad I trusted him completely. We went with the PanOptix Pro last summer. Now I'm baking with my grandkids, checking recipes on my iPad, and driving home after dark, and I honestly forget I used to carry readers in every purse.",
     name: 'Patricia W.',
     location: 'Denville, NJ',
     surgeon: 'Dr. Matthew Marano Jr.',
@@ -52,7 +52,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Night glare on Route 24',
     quote:
-      'Oncoming high beams on Route 24 used to blind me. Dr. Marano recommended the Vivity for its track record with night contrast, and the difference is night and day—minimal headlight glare, and I can actually read my dash.',
+      'Oncoming high beams on Route 24 used to blind me. Dr. Marano recommended the Vivity for its track record with night contrast, and the difference is night and day, with minimal headlight glare, and I can actually read my dash.',
     name: 'Robert D.',
     location: 'Livingston, NJ',
     surgeon: 'Dr. Matthew Marano Jr.',
@@ -100,7 +100,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Tracking golf balls & scorecards',
     quote:
-      "I couldn't follow a tee shot against an overcast sky anymore. After getting the PureSee lens this past summer, I played the rest of the season tracking my drives cleanly and jotting down my scorecard without swapping to bifocals—and the clubhouse lights at dusk don't bother me at all.",
+      "I couldn't follow a tee shot against an overcast sky anymore. After getting the PureSee lens this past summer, I played the rest of the season tracking my drives cleanly and jotting down my scorecard without swapping to bifocals, and the clubhouse lights at dusk don't bother me at all.",
     name: 'Linda M.',
     location: 'Morristown, NJ',
     surgeon: 'Dr. Matthew Marano Jr.',
@@ -136,7 +136,7 @@ const testimonials: Testimonial[] = [
   {
     concern: 'Insurance-only coverage trade-off',
     quote:
-      'Many patients choose a basic Medicare monofocal lens—then realize every text, dashboard dial, and menu now demands reading glasses. Because your natural lens is replaced only once, comparing multi-distance options upfront prevents decades of reader dependence.',
+      'Many patients choose a basic Medicare monofocal lens, then realize every text, dashboard dial, and menu now demands reading glasses. Because your natural lens is replaced only once, comparing multi-distance options upfront prevents decades of reader dependence.',
     name: 'Harvey S.',
     location: 'Illustrative Comparison • Standard Monofocal',
     surgeon: 'Illustrative Scenario',
@@ -557,9 +557,9 @@ export default function TestimonialsSection({
                 <div className="flex-1">
                   <p className="text-base sm:text-lg text-foreground/90 leading-relaxed italic mb-5 sm:mb-6">
                     &ldquo;After 40,000 surgeries, nothing beats hearing a patient drove home after
-                    dark with confidence—or read a grandchild’s birthday card without reaching for
+                    dark with confidence, or read a grandchild’s birthday card without reaching for
                     glasses. For my own family, I would pair a custom EDOF or trifocal lens with the
-                    LENSAR ALLY® laser. Still, no single lens fits every eye—which is why Dr. Raouf
+                    LENSAR ALLY® laser. Still, no single lens fits every eye, which is why Dr. Raouf
                     and I personally examine your scans first and let your anatomy guide the
                     plan.&rdquo;
                   </p>

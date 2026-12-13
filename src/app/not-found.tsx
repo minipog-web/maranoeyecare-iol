@@ -61,7 +61,7 @@ export default function NotFound() {
             <span className="font-semibold text-gradient-primary">in focus</span>
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-10 max-w-sm mx-auto">
-            That link has drifted out of focus—let&apos;s bring you right back to clear ground.
+            That link has drifted out of focus. Let&apos;s bring you right back to clear ground.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

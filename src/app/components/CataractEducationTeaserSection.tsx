@@ -82,9 +82,9 @@ export default function CataractEducationTeaserSection() {
                   </h2>
 
                   <p className="mt-3.5 text-sm sm:text-base text-slate-200/95 leading-relaxed">
-                    New glasses cannot clear a cataract—proteins inside your natural lens physically
-                    yellow and scatter light. Replacing that clouded lens with medical-grade acrylic
-                    restores vivid clarity, and the new optic{' '}
+                    New glasses cannot clear a cataract. Proteins inside your natural lens
+                    physically yellow and scatter light. Replacing that clouded lens with
+                    medical-grade acrylic restores vivid clarity, and the new optic{' '}
                     <strong className="text-white font-semibold">
                       {renderFootnoteText('can never cloud or form a cataract again [4, 6].')}
                     </strong>

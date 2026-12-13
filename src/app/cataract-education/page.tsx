@@ -120,7 +120,7 @@ const cataractSchemas = [
         name: 'At what stage should I have cataract surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, low-light reading, or muted colors begin interfering with your daily life—requiring up to 50% less ultrasound energy.',
+          text: 'You never need to wait for a cataract to turn dark or "ripe." Modern laser removal is safest and fastest as soon as night glare, low-light reading, or muted colors begin interfering with your daily life, requiring up to 50% less ultrasound energy.',
         },
       },
       {
@@ -128,7 +128,7 @@ const cataractSchemas = [
         name: 'Why don’t updated eyeglasses clear my vision anymore?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Glasses only focus light in front of your eye. Once proteins inside your natural lens clump and turn amber-yellow, light physically scatters before reaching the retina—no matter how strong your eyeglass prescription is.',
+          text: 'Glasses only focus light in front of your eye. Once proteins inside your natural lens clump and turn amber-yellow, light physically scatters before reaching the retina, no matter how strong your eyeglass prescription is.',
         },
       },
       {
@@ -136,7 +136,7 @@ const cataractSchemas = [
         name: 'Is the cataract surgery procedure painful?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Not at all. We use gentle topical numbing eye drops and light twilight relaxation—zero needles, zero injections, and zero stitches. The ~10-minute procedure is comfortable and you head home the same morning.',
+          text: 'Not at all. We use gentle topical numbing eye drops and light twilight relaxation, with zero needles, zero injections, and zero stitches. The ~10-minute procedure is comfortable and you head home the same morning.',
         },
       },
     ],
@@ -171,7 +171,7 @@ export default async function CataractEducationPage() {
             <BookingSection
               bookingHeadline="Schedule Your Comprehensive Cataract Evaluation"
               bookingUrgencyTitle="Gentle LENSAR ALLY® Laser Removal"
-              bookingUrgencyText="Treating cataracts before they harden reduces ultrasound energy by up to 50%—and includes custom Toric astigmatism correction at $0 extra on every premium IOL."
+              bookingUrgencyText="Treating cataracts before they harden reduces ultrasound energy by up to 50%, and includes custom Toric astigmatism correction at $0 extra on every premium IOL."
             />
           </div>
         </main>
