@@ -54,9 +54,9 @@ export async function POST(req: NextRequest) {
       referrer: typeof body.referrer === 'string' ? body.referrer.trim() : undefined,
     };
 
-    // Domain validation (allow 2-field hero leads without email or separate lastName)
+    // Domain validation (allow 2-field hero leads without email or separate lastName; require email if user chose Email contact)
     const errors = validateConsultationBooking(bookingData, {
-      requireEmail: false,
+      requireEmail: bookingData.preferredContact === 'email',
       requireLastName: false,
     });
     if (Object.keys(errors).length > 0) {
@@ -71,7 +71,11 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await sendConsultationNotification(bookingData);
-    return NextResponse.json({ success: true, messageId: result.messageId });
+    return NextResponse.json({
+      success: true,
+      delivered: result.delivered,
+      messageId: result.messageId,
+    });
   } catch (error: unknown) {
     console.error('Booking submission error:', error);
     return NextResponse.json(

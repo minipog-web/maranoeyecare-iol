@@ -180,10 +180,11 @@ export class CataractEyeScene {
 
   private setupEnvironment() {
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 256;
+    canvas.width = 256;
+    canvas.height = 128;
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      ctx.scale(0.5, 0.5);
       // 1. Clinical dark studio ambient gradient (deep navy-slate to obsidian)
       const grad = ctx.createLinearGradient(0, 0, 0, 256);
       grad.addColorStop(0, '#111827');
@@ -276,10 +277,11 @@ export class CataractEyeScene {
 
   private createScleraTexture(): THREE.CanvasTexture {
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 512;
+    canvas.width = 256;
+    canvas.height = 256;
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      ctx.scale(0.5, 0.5);
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, 512, 512);
 
@@ -313,10 +315,11 @@ export class CataractEyeScene {
 
   private createRetinaTexture(): THREE.CanvasTexture {
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 512;
+    canvas.width = 256;
+    canvas.height = 256;
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      ctx.scale(0.5, 0.5);
       // Warm, deep, uniform retinal pigment epithelium & choroidal fundus base
       const grad = ctx.createRadialGradient(256, 256, 10, 256, 256, 256);
       grad.addColorStop(0, '#be3a12');
@@ -518,9 +521,9 @@ export class CataractEyeScene {
     const scleraR = 1.6;
     const limbusX = -1.274;
     const limbusR = 0.968;
-    const sphereW = this.isMobile ? 56 : 64;
-    const sphereH = this.isMobile ? 40 : 48;
-    const ringSegs = this.isMobile ? 56 : 64;
+    const sphereW = this.isMobile ? 40 : 48;
+    const sphereH = this.isMobile ? 28 : 36;
+    const ringSegs = this.isMobile ? 40 : 48;
 
     // ── 1. SCLERA (Outer White Eye Globe, Clipped at Z = 0) ──
     const scleraGeo = new THREE.SphereGeometry(

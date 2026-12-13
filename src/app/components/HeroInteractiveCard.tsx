@@ -6,6 +6,7 @@ import Icon from '@/components/ui/AppIcon';
 import HeroLensQuiz from '@/app/components/HeroLensQuiz';
 import type { LensResult } from '@/lib/lens-quiz-data';
 import { trackEvent } from '@/lib/gtag';
+import { getTrackingParams } from '@/lib/tracking-params';
 import { handleSpotlightMouseMove, smoothScrollToElement } from '@/lib/ui';
 
 const HeroConsultationForm = dynamic(() => import('@/app/components/HeroConsultationForm'), {
@@ -45,7 +46,16 @@ export default function HeroInteractiveCard() {
   }, []);
 
   useEffect(() => {
-    if (window.location.hash === '#booking') {
+    const tracking = getTrackingParams();
+    const utmTerm = (tracking.utm_term || '').toLowerCase();
+    const isDirectBookingIntent =
+      Boolean(utmTerm) &&
+      /\b(surgeon|doctor|ophthalmologist|consultation|appointment|schedule|book|marano|livingston|denville|newark)\b/.test(
+        utmTerm
+      ) &&
+      !/\b(vivity|panoptix|puresee|compare|comparison|options|types|quiz)\b/.test(utmTerm);
+
+    if (window.location.hash === '#booking' || isDirectBookingIntent) {
       preloadHeroConsultationForm();
       setActiveTab('booking');
       setHasOpenedBooking(true);

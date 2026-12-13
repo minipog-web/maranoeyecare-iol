@@ -204,17 +204,21 @@ export default function BookingSection({
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
       const nextIndex = (currentIndex + 1) % contactMethods.length;
-      setForm((prev) => ({ ...prev, preferredContact: contactMethods[nextIndex].value }));
+      const nextMethod = contactMethods[nextIndex].value;
+      setForm((prev) => ({ ...prev, preferredContact: nextMethod }));
+      if (nextMethod === 'email') setShowOptionalDetails(true);
       setTimeout(() => {
-        const nextBtn = document.getElementById(`radio-contact-${contactMethods[nextIndex].value}`);
+        const nextBtn = document.getElementById(`radio-contact-${nextMethod}`);
         nextBtn?.focus();
       }, 0);
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       const prevIndex = (currentIndex - 1 + contactMethods.length) % contactMethods.length;
-      setForm((prev) => ({ ...prev, preferredContact: contactMethods[prevIndex].value }));
+      const prevMethod = contactMethods[prevIndex].value;
+      setForm((prev) => ({ ...prev, preferredContact: prevMethod }));
+      if (prevMethod === 'email') setShowOptionalDetails(true);
       setTimeout(() => {
-        const prevBtn = document.getElementById(`radio-contact-${contactMethods[prevIndex].value}`);
+        const prevBtn = document.getElementById(`radio-contact-${prevMethod}`);
         prevBtn?.focus();
       }, 0);
     }
@@ -223,7 +227,7 @@ export default function BookingSection({
   const validateField = (name: string, value: string): string => {
     const singleFieldBooking = { ...form, [name]: value };
     const allErrors = validateConsultationBooking(singleFieldBooking, {
-      requireEmail: false,
+      requireEmail: form.preferredContact === 'email',
     });
     return allErrors[name] || '';
   };
@@ -370,9 +374,19 @@ export default function BookingSection({
 
       clearTimeout(timeoutId);
 
-      const anyOk =
-        (netlifyRes.status === 'fulfilled' && netlifyRes.value.ok) ||
-        (apiRes.status === 'fulfilled' && apiRes.value.ok);
+      const isLocalDev =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const netlifyOk = netlifyRes.status === 'fulfilled' && netlifyRes.value.ok;
+      let apiDelivered = false;
+      if (apiRes.status === 'fulfilled' && apiRes.value.ok) {
+        try {
+          const data = (await apiRes.value.json()) as { delivered?: boolean };
+          apiDelivered = Boolean(data?.delivered) || isLocalDev;
+        } catch {
+          apiDelivered = isLocalDev;
+        }
+      }
+      const anyOk = netlifyOk || apiDelivered;
 
       if (anyOk) {
         setSubmitted(true);
@@ -1058,9 +1072,12 @@ export default function BookingSection({
                               aria-checked={isChecked}
                               tabIndex={isChecked ? 0 : -1}
                               onKeyDown={(e) => handleRadioKeyDown(e, idx)}
-                              onClick={() =>
-                                setForm((prev) => ({ ...prev, preferredContact: method.value }))
-                              }
+                              onClick={() => {
+                                setForm((prev) => ({ ...prev, preferredContact: method.value }));
+                                if (method.value === 'email') {
+                                  setShowOptionalDetails(true);
+                                }
+                              }}
                               className={`px-2 py-3 min-h-[52px] rounded-2xl border text-xs sm:text-sm font-bold transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                                 isChecked
                                   ? 'bg-gradient-to-b from-primary/25 via-primary/15 to-primary/5 border-primary text-white shadow-[0_0_16px_rgba(197,160,89,0.25)] ring-1 ring-primary/50'
@@ -1243,9 +1260,13 @@ export default function BookingSection({
                           <div>
                             <label htmlFor="email" className={labelClass}>
                               Email Address{' '}
-                              <span className="text-muted-foreground normal-case font-normal">
-                                (optional)
-                              </span>
+                              {form.preferredContact === 'email' ? (
+                                '*'
+                              ) : (
+                                <span className="text-muted-foreground normal-case font-normal">
+                                  (optional)
+                                </span>
+                              )}
                             </label>
                             <input
                               id="email"
@@ -1334,6 +1355,20 @@ export default function BookingSection({
                       </div>
                     )}
                   </div>
+
+                  {officeStatus.badgeText && (
+                    <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs font-semibold text-slate-200">
+                      <span
+                        className={`w-2 h-2 rounded-full shrink-0 ${
+                          officeStatus.isOpen
+                            ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]'
+                            : 'bg-primary shadow-[0_0_8px_rgba(197,160,89,0.85)]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span>{officeStatus.badgeText}</span>
+                    </div>
+                  )}
 
                   <button
                     type="submit"

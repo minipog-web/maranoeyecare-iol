@@ -116,7 +116,7 @@ export default function TrustSection() {
               </div>
 
               {/* Floating credential card */}
-              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl animate-float-slow z-40 hidden sm:block">
+              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl z-40 hidden sm:block">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
                     <Icon name="StarIcon" size={12} className="text-primary" />
@@ -230,7 +230,7 @@ export default function TrustSection() {
             <div className="w-full border-t border-border/60" />
           </div>
           <div className="relative flex justify-center">
-            <span className="inline-flex items-center justify-center min-h-[28px] sm:min-h-[30px] px-4 sm:px-6 py-1.5 bg-[#0c0e14] text-[11px] sm:text-xs leading-snug sm:leading-none font-bold uppercase tracking-[0.12em] sm:tracking-[0.25em] text-primary/80 border border-primary/20 rounded-full backdrop-blur-md text-center max-w-full">
+            <span className="inline-flex items-center justify-center min-h-[28px] sm:min-h-[30px] px-4 sm:px-6 py-1.5 bg-[#0c0e14] text-[11px] sm:text-xs leading-snug sm:leading-none font-bold uppercase tracking-[0.12em] sm:tracking-[0.25em] text-primary/80 border border-primary/20 rounded-full text-center max-w-full">
               <span className="-mr-[0.12em] sm:-mr-[0.25em] [text-box:trim-both_cap_alphabetic]">
                 Cornea &amp; Refractive Subspecialist
               </span>
@@ -272,7 +272,7 @@ export default function TrustSection() {
               </div>
 
               {/* Floating credential card */}
-              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl animate-float-delayed z-40 hidden sm:block">
+              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl z-40 hidden sm:block">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
                     <Icon name="SparklesIcon" size={12} className="text-primary" />

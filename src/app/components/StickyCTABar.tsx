@@ -235,9 +235,9 @@ export default function StickyCTABar({
         aria-label="Schedule cataract consultation"
         aria-hidden={!visible}
       >
-        <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0e1017]/95 backdrop-blur-xl border border-primary/35 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_25px_rgba(197,160,89,0.14)]">
+        <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0e1017]/[0.97] border border-primary/35 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_25px_rgba(197,160,89,0.14)]">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
             <div className="min-w-0 overflow-hidden">
               <p className="text-sm font-bold text-white truncate">
                 Your Natural Lens Is Replaced Once

@@ -40,6 +40,7 @@ function AnalyticsNavigationObserver() {
 
     const rawOfficeDigits = ['9733220100', '9736257970', '9738775534'];
     let swapTimer: ReturnType<typeof setTimeout> | null = null;
+    let lastSwapAt = 0;
 
     const hasUnswappedOfficeLink = (node: Node): boolean => {
       if (node.nodeType !== 1) return false;
@@ -50,10 +51,13 @@ function AnalyticsNavigationObserver() {
         const digits = href.replace(/\D/g, '');
         return rawOfficeDigits.some((raw) => digits.endsWith(raw));
       }
-      const links = el.getElementsByTagName('a');
+      // Fast-path: skip tiny leaf elements or non-section nodes that can't contain office links
+      if (!el.firstElementChild) return false;
+      const telLink = el.querySelector('a[href^="tel:"]');
+      if (!telLink) return false;
+      const links = el.querySelectorAll('a[href^="tel:"]');
       for (let i = 0; i < links.length; i++) {
         const href = links[i].getAttribute('href') || '';
-        if (!href.startsWith('tel:')) continue;
         const digits = href.replace(/\D/g, '');
         if (rawOfficeDigits.some((raw) => digits.endsWith(raw))) {
           return true;
@@ -63,6 +67,7 @@ function AnalyticsNavigationObserver() {
     };
 
     const observer = new MutationObserver((mutations) => {
+      if (Date.now() - lastSwapAt < 1000) return;
       let addedOfficeLink = false;
       for (let i = 0; i < mutations.length; i++) {
         const addedNodes = mutations[i].addedNodes;
@@ -79,16 +84,25 @@ function AnalyticsNavigationObserver() {
 
       if (swapTimer) clearTimeout(swapTimer);
       swapTimer = setTimeout(() => {
+        lastSwapAt = Date.now();
         triggerGoogleForwardingSwap();
-      }, 250);
+      }, 400);
     });
 
-    observer.observe(document.body, { childList: true, subtree: true });
+    const root = document.getElementById('main-content') || document.body;
+    observer.observe(root, { childList: true, subtree: true });
+
+    // Disconnect after dynamic sections have hydrated so ongoing UI interactions have zero observer overhead
+    const disconnectTimer = setTimeout(() => {
+      observer.disconnect();
+    }, 15000);
+
     return () => {
       observer.disconnect();
+      clearTimeout(disconnectTimer);
       if (swapTimer) clearTimeout(swapTimer);
     };
-  }, []);
+  }, [pathname]);
 
   // Track engagement milestones: scroll depth (25%, 50%, 75%, 90%)
   useEffect(() => {

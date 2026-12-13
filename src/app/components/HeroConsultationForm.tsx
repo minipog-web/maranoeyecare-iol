@@ -55,6 +55,7 @@ const LENS_KEY_TO_LABEL: Record<string, string> = {
 
 interface FormState {
   fullName: string;
+  email: string;
   phone: string;
   preferredContact: string;
   location: string;
@@ -88,6 +89,7 @@ export default function HeroConsultationForm({
 }: HeroConsultationFormProps) {
   const [form, setForm] = useState<FormState>({
     fullName: '',
+    email: '',
     phone: '',
     preferredContact: 'phone',
     location: OFFICES[0].value,
@@ -194,6 +196,7 @@ export default function HeroConsultationForm({
     if (loading) return;
 
     const { firstName, lastName } = splitFullName(form.fullName);
+    const isEmailPreferred = form.preferredContact === 'email';
     const validationErrors = validateConsultationBooking(
       {
         firstName,
@@ -203,9 +206,9 @@ export default function HeroConsultationForm({
         location: form.location,
         lens: form.lens,
         message: form.message,
-        email: '',
+        email: form.email,
       },
-      { requireEmail: false, requireLastName: false }
+      { requireEmail: isEmailPreferred, requireLastName: false }
     );
 
     const mappedErrors: Record<string, string> = { ...validationErrors };
@@ -217,7 +220,9 @@ export default function HeroConsultationForm({
 
     if (Object.keys(mappedErrors).length > 0) {
       setErrors(mappedErrors);
-      const firstErrorField = ['fullName', 'phone', 'location'].find((key) => mappedErrors[key]);
+      const firstErrorField = ['fullName', 'phone', 'email', 'location'].find(
+        (key) => mappedErrors[key]
+      );
       if (firstErrorField) {
         const targetId =
           firstErrorField === 'location' ? 'hero-office-0' : `hero-${firstErrorField}`;
@@ -237,6 +242,7 @@ export default function HeroConsultationForm({
       fullName: form.fullName.trim().replace(/\s+/g, ' '),
       firstName,
       lastName,
+      email: form.email.trim(),
       phone: form.phone.trim(),
       message: form.message.trim(),
     };
@@ -252,7 +258,7 @@ export default function HeroConsultationForm({
       formData.append('name', trimmed.fullName);
       formData.append('firstName', trimmed.firstName);
       formData.append('lastName', trimmed.lastName);
-      formData.append('email', '');
+      formData.append('email', trimmed.email);
       formData.append('phone', trimmed.phone);
       formData.append('preferredContact', form.preferredContact || 'phone');
       formData.append('location', form.location);
@@ -273,7 +279,7 @@ export default function HeroConsultationForm({
       const jsonPayload = {
         firstName: trimmed.firstName,
         lastName: trimmed.lastName,
-        email: '',
+        email: trimmed.email,
         phone: trimmed.phone,
         preferredContact: form.preferredContact || 'phone',
         location: form.location,
@@ -308,9 +314,19 @@ export default function HeroConsultationForm({
       ]);
       clearTimeout(timeoutId);
 
-      const anyOk =
-        (netlifyRes.status === 'fulfilled' && netlifyRes.value.ok) ||
-        (apiRes.status === 'fulfilled' && apiRes.value.ok);
+      const isLocalDev =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const netlifyOk = netlifyRes.status === 'fulfilled' && netlifyRes.value.ok;
+      let apiDelivered = false;
+      if (apiRes.status === 'fulfilled' && apiRes.value.ok) {
+        try {
+          const data = (await apiRes.value.json()) as { delivered?: boolean };
+          apiDelivered = Boolean(data?.delivered) || isLocalDev;
+        } catch {
+          apiDelivered = isLocalDev;
+        }
+      }
+      const anyOk = netlifyOk || apiDelivered;
 
       if (anyOk) {
         setSubmitted(true);
@@ -325,6 +341,7 @@ export default function HeroConsultationForm({
           }
         });
         trackConsultationBooking(form.location, form.lens || 'No lens selected', quizResult, {
+          ...(trimmed.email ? { email: trimmed.email } : {}),
           phone: trimmed.phone,
           firstName: trimmed.firstName,
           lastName: trimmed.lastName,
@@ -564,6 +581,37 @@ export default function HeroConsultationForm({
               </div>
             </div>
 
+            {/* Conditional Email Input when user selects Email contact method */}
+            {form.preferredContact === 'email' && (
+              <div>
+                <label htmlFor="hero-email" className={labelClass}>
+                  Email Address *
+                </label>
+                <input
+                  id="hero-email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  enterKeyHint="done"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="jane.smith@example.com"
+                  maxLength={100}
+                  required
+                  aria-invalid={errors.email ? 'true' : 'false'}
+                  aria-describedby={errors.email ? 'hero-email-error' : undefined}
+                  className={`${inputClass} ${errors.email ? 'border-red-500/60' : ''}`}
+                />
+                {errors.email && (
+                  <p id="hero-email-error" role="alert" className="text-red-400 text-[11px] mt-1">
+                    {errors.email}
+                  </p>
+                )}
+              </div>
+            )}
+
             {/* Preferred Office Location */}
             <div>
               <span id="hero-office-label" className={labelClass}>
@@ -668,6 +716,21 @@ export default function HeroConsultationForm({
                 />
               )}
             </div>
+
+            {/* Live Office Callback Status Indicator */}
+            {officeStatus.badgeText && (
+              <div className="flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11.5px] font-semibold text-slate-200">
+                <span
+                  className={`w-2 h-2 rounded-full shrink-0 ${
+                    officeStatus.isOpen
+                      ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]'
+                      : 'bg-primary shadow-[0_0_8px_rgba(197,160,89,0.85)]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{officeStatus.badgeText}</span>
+              </div>
+            )}
 
             {/* Primary Submit CTA */}
             <button

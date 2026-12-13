@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import {
   FALLBACK_GOOGLE_REVIEWS,
   PRACTICE_GOOGLE_LOCATIONS,
@@ -7,7 +8,10 @@ import {
 } from '@/lib/google-reviews';
 
 const REVALIDATE = { revalidate: 86400 };
-const TIMEOUT_MS = 4500;
+const TIMEOUT_MS = 1800;
+const MEMORY_CACHE_TTL_MS = 60 * 60 * 1000;
+
+let cachedSummary: { expiresAt: number; data: GoogleReviewsSummary } | null = null;
 
 interface PlaceRes {
   id?: string;
@@ -102,7 +106,11 @@ async function resolveOffice(apiKey: string, loc: PracticeLoc) {
   }
 }
 
-export async function fetchGoogleReviewsSummary(): Promise<GoogleReviewsSummary> {
+export const fetchGoogleReviewsSummary = cache(async (): Promise<GoogleReviewsSummary> => {
+  if (cachedSummary && cachedSummary.expiresAt > Date.now()) {
+    return cachedSummary.data;
+  }
+
   const apiKey = (
     process.env.GOOGLE_PLACES_API_KEY ||
     process.env.GOOGLE_MAPS_API_KEY ||
@@ -124,13 +132,17 @@ export async function fetchGoogleReviewsSummary(): Promise<GoogleReviewsSummary>
 
     const totalReviews = offices.reduce((sum, o) => sum + o.reviewCount, 0);
     if (offices.length === 0 || totalReviews < FALLBACK_GOOGLE_REVIEWS.reviewCount) {
+      cachedSummary = {
+        expiresAt: Date.now() + 5 * 60 * 1000,
+        data: FALLBACK_GOOGLE_REVIEWS,
+      };
       return FALLBACK_GOOGLE_REVIEWS;
     }
 
     const weightedSum = offices.reduce((sum, o) => sum + o.rating * o.reviewCount, 0);
     const roundedRating = Math.round((weightedSum / totalReviews) * 10) / 10;
 
-    return {
+    const result: GoogleReviewsSummary = {
       rating: roundedRating,
       ratingFormatted: roundedRating.toFixed(1),
       reviewCount: totalReviews,
@@ -139,7 +151,9 @@ export async function fetchGoogleReviewsSummary(): Promise<GoogleReviewsSummary>
       updatedAt: new Date().toISOString(),
       offices,
     };
+    cachedSummary = { expiresAt: Date.now() + MEMORY_CACHE_TTL_MS, data: result };
+    return result;
   } catch {
     return FALLBACK_GOOGLE_REVIEWS;
   }
-}
+});

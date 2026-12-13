@@ -1,11 +1,24 @@
 import React from 'react';
 
-// WeakMap to track RAF handles per DOM element to prevent layout thrashing and redundant updates
+// WeakMap to track RAF handles and cached bounding rects per DOM element
 const rafMap = new WeakMap<HTMLElement, number>();
+const rectCache = new WeakMap<HTMLElement, { left: number; top: number; ts: number }>();
 
 let mediaListenersInitialized = false;
 let cachedReducedMotion = false;
 let cachedNoHover = false;
+let rectEpoch = 0;
+let rectInvalidationBound = false;
+
+function ensureRectInvalidation() {
+  if (rectInvalidationBound || typeof window === 'undefined') return;
+  rectInvalidationBound = true;
+  const bump = () => {
+    rectEpoch++;
+  };
+  window.addEventListener('scroll', bump, { passive: true });
+  window.addEventListener('resize', bump, { passive: true });
+}
 
 function shouldSkipSpotlight(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -32,15 +45,15 @@ function shouldSkipSpotlight(): boolean {
 
 /**
  * Updates CSS custom properties `--mouse-x` and `--mouse-y` on an element
- * for interactive card spotlight/glow effects, using requestAnimationFrame
- * to eliminate layout thrashing and maintain 60fps interaction.
+ * for interactive card spotlight/glow effects, using cached bounding rects
+ * and requestAnimationFrame to eliminate per-frame layout thrashing.
  */
 export function handleSpotlightMouseMove(e: React.MouseEvent<HTMLElement>) {
-  // Skip expensive calculations if user prefers reduced motion or device lacks hover
   if (shouldSkipSpotlight()) {
     return;
   }
 
+  ensureRectInvalidation();
   const target = e.currentTarget;
   const clientX = e.clientX;
   const clientY = e.clientY;
@@ -51,9 +64,14 @@ export function handleSpotlightMouseMove(e: React.MouseEvent<HTMLElement>) {
   }
 
   const rafId = requestAnimationFrame(() => {
-    const rect = target.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
+    let cached = rectCache.get(target);
+    if (!cached || cached.ts !== rectEpoch) {
+      const rect = target.getBoundingClientRect();
+      cached = { left: rect.left, top: rect.top, ts: rectEpoch };
+      rectCache.set(target, cached);
+    }
+    const x = clientX - cached.left;
+    const y = clientY - cached.top;
     target.style.setProperty('--mouse-x', `${x}px`);
     target.style.setProperty('--mouse-y', `${y}px`);
     rafMap.delete(target);

@@ -204,7 +204,7 @@ export default function InteractiveMediaHubSection() {
           {LENS_CARDS.map((lens) => (
             <div
               key={lens.key}
-              className={`relative group rounded-[28px] overflow-hidden bg-gradient-to-b from-[#131724]/95 via-[#0c0f18]/98 to-[#080a11] border ${lens.accentBorder} ring-1 ring-white/[0.06] flex flex-col justify-between shadow-[0_24px_64px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,244,218,0.1)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_32px_80px_rgba(0,0,0,0.82),0_0_40px_rgba(197,160,89,0.16)]`}
+              className={`relative group rounded-[28px] overflow-hidden bg-gradient-to-b from-[#131724]/95 via-[#0c0f18]/98 to-[#080a11] border ${lens.accentBorder} ring-1 ring-white/[0.06] flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,244,218,0.1)] transition-transform duration-300 hover:-translate-y-1.5`}
             >
               {/* Luminous Top Specular Hairline */}
               <div
@@ -222,7 +222,7 @@ export default function InteractiveMediaHubSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d1019] via-black/25 to-transparent" />
                   <span
-                    className={`absolute top-3.5 left-3.5 right-3.5 w-fit max-w-[calc(100%-1.75rem)] px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.12em] backdrop-blur-md leading-snug shadow-lg ${lens.badgeClass}`}
+                    className={`absolute top-3.5 left-3.5 right-3.5 w-fit max-w-[calc(100%-1.75rem)] px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.12em] leading-snug shadow-lg ${lens.badgeClass}`}
                   >
                     {lens.badge}
                   </span>

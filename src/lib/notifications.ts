@@ -82,11 +82,129 @@ export function buildConsultationEmailHtml(s: ConsultationBooking): string {
   `;
 }
 
-export async function sendConsultationNotification(booking: ConsultationBooking) {
-  // We log the booking attempt for server-side monitoring
+export interface NotificationResult {
+  success: boolean;
+  delivered: boolean;
+  messageId: string;
+  channels: string[];
+}
+
+export async function sendConsultationNotification(
+  booking: ConsultationBooking
+): Promise<NotificationResult> {
   const fullName = [booking.firstName.trim(), booking.lastName.trim()].filter(Boolean).join(' ');
   console.info(`Booking attempt received for: ${fullName} (${booking.email || 'No email'})`);
 
-  // Return success to the API route; Netlify's frontend POST handled the real lead capture
-  return { success: true, messageId: 'netlify-captured' };
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const notifyToRaw = process.env.CONSULTATION_NOTIFY_TO?.trim();
+  const notifyFrom =
+    process.env.CONSULTATION_NOTIFY_FROM?.trim() || 'Marano Eye Care <notifications@maranoeye.com>';
+  const webhookUrl = process.env.CONSULTATION_WEBHOOK_URL?.trim();
+
+  const tasks: Array<Promise<{ channel: string; ok: boolean; id?: string }>> = [];
+
+  if (resendApiKey && notifyToRaw) {
+    const recipients = notifyToRaw
+      .split(',')
+      .map((r) => r.trim())
+      .filter(Boolean);
+
+    if (recipients.length > 0) {
+      tasks.push(
+        (async () => {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6000);
+          try {
+            const res = await fetch('https://api.resend.com/emails', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendApiKey}`,
+                'Content-Type': 'application/json',
+              },
+              signal: controller.signal,
+              body: JSON.stringify({
+                from: notifyFrom,
+                to: recipients,
+                ...(booking.email ? { reply_to: booking.email } : {}),
+                subject: `New Cataract Consultation Request: ${fullName} (${booking.location})`,
+                html: buildConsultationEmailHtml(booking),
+              }),
+            });
+            clearTimeout(timer);
+            if (!res.ok) {
+              console.error('Resend notification failed with status:', res.status);
+              return { channel: 'resend', ok: false };
+            }
+            const json = (await res.json().catch(() => ({}))) as { id?: string };
+            return { channel: 'resend', ok: true, id: json.id };
+          } catch (err) {
+            clearTimeout(timer);
+            console.error('Resend notification error:', err);
+            return { channel: 'resend', ok: false };
+          }
+        })()
+      );
+    }
+  }
+
+  if (webhookUrl) {
+    tasks.push(
+      (async () => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        try {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              event: 'consultation_booking',
+              submittedAt: new Date().toISOString(),
+              fullName,
+              ...booking,
+            }),
+          });
+          clearTimeout(timer);
+          if (!res.ok) {
+            console.error('Webhook notification failed with status:', res.status);
+            return { channel: 'webhook', ok: false };
+          }
+          return { channel: 'webhook', ok: true };
+        } catch (err) {
+          clearTimeout(timer);
+          console.error('Webhook notification error:', err);
+          return { channel: 'webhook', ok: false };
+        }
+      })()
+    );
+  }
+
+  if (tasks.length === 0) {
+    return {
+      success: true,
+      delivered: false,
+      messageId: 'netlify-captured',
+      channels: [],
+    };
+  }
+
+  const settled = await Promise.allSettled(tasks);
+  const succeeded = settled
+    .filter(
+      (r): r is PromiseFulfilledResult<{ channel: string; ok: boolean; id?: string }> =>
+        r.status === 'fulfilled' && r.value.ok
+    )
+    .map((r) => r.value);
+
+  const delivered = succeeded.length > 0;
+  const resendId = succeeded.find((s) => s.id)?.id;
+
+  return {
+    success: true,
+    delivered,
+    messageId:
+      resendId ||
+      (delivered ? `delivered-${succeeded.map((s) => s.channel).join('-')}` : 'netlify-captured'),
+    channels: succeeded.map((s) => s.channel),
+  };
 }

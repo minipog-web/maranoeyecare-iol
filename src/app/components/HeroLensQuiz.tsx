@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
+import QuizResultQuickBook from '@/app/components/QuizResultQuickBook';
 import {
   HERO_LENS_RESULTS,
   HERO_QUIZ_QUESTIONS,
@@ -71,6 +72,17 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         action: 'hero_quiz_start',
         category: 'Engagement',
         label: option.shortLabel,
+      });
+      void import('@/app/components/HeroConsultationForm');
+    } else {
+      trackEvent({
+        action: 'hero_quiz_step',
+        category: 'Engagement',
+        label: `Step ${history.length + 1}: ${option.shortLabel}`,
+        customParams: {
+          quiz_step: history.length + 1,
+          question_id: currentId,
+        },
       });
     }
 
@@ -242,36 +254,22 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
           )}
         </div>
 
-        {/* Conversion CTA */}
-        <button
-          type="button"
-          onClick={() => {
+        {/* Inline 2-Field Callback Capture (Eliminates Tab-Switch Drop-Off) */}
+        <QuizResultQuickBook
+          result={result}
+          answers={answers}
+          onOpenFullForm={() => {
             trackEvent({
               action: 'quiz_schedule_now_click',
               category: 'Conversion',
-              label: `Hero Quiz Match: ${result.name}`,
+              label: `Hero Quiz Match (Full Form): ${result.name}`,
             });
             onLockInLens(result, answers);
           }}
-          className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
-        >
-          <span className="text-left">Reserve My {result.name} Evaluation</span>
-          <span
-            className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-            aria-hidden="true"
-          >
-            <Icon
-              name="ArrowRightIcon"
-              size={17}
-              className="transition-transform group-hover:translate-x-0.5"
-            />
-          </span>
-        </button>
+        />
 
         <div className="flex items-center justify-between text-xs pt-0.5">
-          <span className="text-slate-300/90">
-            1-on-1 surgeon biometry · Zero pressure to upgrade
-          </span>
+          <span className="text-slate-300/90">1-on-1 surgeon biometry · HIPAA Protected</span>
           <Link
             href={result.href}
             className="text-primary hover:underline font-semibold inline-flex items-center gap-1 min-h-[44px] px-2 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"

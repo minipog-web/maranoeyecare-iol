@@ -169,6 +169,9 @@ export default function Header() {
     const bookingEl = resolveScrollTarget('booking');
     if (bookingEl) {
       e.preventDefault();
+      if (bookingEl.id === 'booking') {
+        window.dispatchEvent(new CustomEvent('hero-switch-tab', { detail: 'booking' }));
+      }
       smoothScrollToElement(bookingEl.id);
       updateUrlHash(bookingEl.id);
     } else {
@@ -219,7 +222,7 @@ export default function Header() {
         {/* Desktop Nav: subtle compact pill preserving right-side conversion focus */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-full border border-white/[0.07] bg-white/[0.03] backdrop-blur-md shrink-0"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-full border border-white/[0.07] bg-white/[0.04] shrink-0"
         >
           {navLinks.map((link) => {
             const isActive =
@@ -273,7 +276,7 @@ export default function Header() {
                         : 'invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0'
                     }`}
                   >
-                    <div className="rounded-2xl border border-white/10 bg-[#0b0d13]/95 backdrop-blur-2xl p-2 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
+                    <div className="rounded-2xl border border-white/10 bg-[#0b0d13]/[0.98] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
                       {lensGuideLinks.map((sublink) => (
                         <Link
                           key={sublink.href}

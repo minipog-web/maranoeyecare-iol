@@ -60,9 +60,9 @@ export default function HeroSection({
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 w-full">
-        <div className="grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 xl:gap-12 items-center min-w-0">
-          {/* Left Column: Editorial Headline, Mobile Conversion Dock & Surgeon Authority */}
-          <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-7 flex flex-col items-start">
+        <div className="grid lg:grid-cols-12 gap-x-8 sm:gap-x-10 lg:gap-x-10 xl:gap-x-12 gap-y-6 lg:gap-y-0 items-start min-w-0">
+          {/* Block 1: Editorial Headline & Primary Mobile Conversion Dock */}
+          <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-7 lg:row-start-1 flex flex-col items-start">
             {badgeText ? (
               <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-[#111623] sm:bg-gradient-to-r sm:from-[#151a28] sm:to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] mb-4 sm:mb-5 max-w-full">
                 <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)] shrink-0" />
@@ -113,15 +113,19 @@ export default function HeroSection({
             )}
 
             <HeroMobileDock office={office} />
-            <HeroAuthorityDock office={office} />
           </div>
 
-          {/* Right Column: Optical Jewel-Box Interactive Lens Quiz & Consultation Card */}
-          <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5">
+          {/* Block 2: Interactive Lens Quiz & Consultation Card (Above Authority Dock on Mobile, Right Column on Desktop) */}
+          <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5 lg:col-start-7 xl:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center">
             <HeroInteractiveCard />
             <div className="mt-4 flex justify-center">
               <GoogleReviewPill initialSummary={initialReviews} />
             </div>
+          </div>
+
+          {/* Block 3: Surgeon Authority & Trust Matrix */}
+          <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-7 lg:row-start-2 flex flex-col items-start">
+            <HeroAuthorityDock office={office} />
           </div>
         </div>
       </div>
