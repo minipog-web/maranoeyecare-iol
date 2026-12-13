@@ -785,38 +785,39 @@ h3 .font-display strong {
   border-radius: 9999px;
 }
 
-/* 1. PRIMARY GOLD BUTTONS (Multidimensional Radiant Champagne Gold with Dark Burnished Bevel Rim) */
+/* 1. PRIMARY GOLD BUTTONS (Clean Matte-Satin Champagne Gold, Zero Top-Gradient Bevel) */
 .btn-premium-primary,
 button.bg-primary,
 a.bg-primary {
   position: relative !important;
   overflow: hidden !important;
   isolation: isolate !important;
+  -webkit-appearance: none;
+  appearance: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  background: linear-gradient(180deg, #ffd984 0%, #d8a63e 48%, #b8821f 100%) !important;
+  background-color: #d4af62 !important;
+  background-image: none !important;
   color: #050608 !important;
   font-weight: 800 !important;
   line-height: 1.25 !important;
   text-align: center !important;
   letter-spacing: 0.015em !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  text-shadow: none !important;
   -webkit-font-smoothing: antialiased !important;
   -moz-osx-font-smoothing: grayscale !important;
-  border: 1px solid #7c5311 !important;
+  border: 1px solid rgba(138, 102, 32, 0.75) !important;
   box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.4),
-    0 6px 18px -2px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1.5px 2px rgba(80, 52, 6, 0.45) !important;
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 6px 18px -2px rgba(0, 0, 0, 0.45) !important;
   transition:
-    background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Dynamic light sheen sweep */
+/* Dynamic light sheen sweep (desktop hover only) */
 .btn-premium-primary::after,
 button.bg-primary::after,
 a.bg-primary::after {
@@ -829,13 +830,21 @@ a.bg-primary::after {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.35) 50%,
     transparent 100%
   );
   transform: translateX(-180%) rotate(25deg);
   transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
   z-index: 1;
+}
+
+@media (hover: none), (max-width: 767px) {
+  .btn-premium-primary::after,
+  button.bg-primary::after,
+  a.bg-primary::after {
+    display: none !important;
+  }
 }
 
 /* Keep text & icons layered cleanly above light sweep */
@@ -850,14 +859,13 @@ a.bg-primary > * {
   .btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover,
   button.bg-primary:not(:disabled):not([aria-disabled='true']):hover,
   a.bg-primary:not([aria-disabled='true']):hover {
-    background: linear-gradient(180deg, #ffe08e 0%, #e2b248 48%, #c58d24 100%) !important;
+    background-color: #e0be76 !important;
+    background-image: none !important;
     color: #000000 !important;
     border-color: #946517 !important;
     box-shadow:
-      0 4px 8px rgba(0, 0, 0, 0.45),
-      0 10px 24px -2px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -1.5px 2px rgba(80, 52, 6, 0.5) !important;
+      0 4px 10px rgba(0, 0, 0, 0.4),
+      0 10px 24px -2px rgba(0, 0, 0, 0.5) !important;
     transform: translateY(-2px) scale(1.015) !important;
   }
 
@@ -871,12 +879,13 @@ a.bg-primary > * {
 .btn-premium-primary:not(:disabled):not([aria-disabled='true']):active,
 button.bg-primary:not(:disabled):not([aria-disabled='true']):active,
 a.bg-primary:not([aria-disabled='true']):active {
-  background: linear-gradient(180deg, #d8a63e 0%, #b8821f 100%) !important;
+  background-color: #c29b4d !important;
+  background-image: none !important;
   border-color: #6a460d !important;
   transform: translateY(0px) scale(0.985) !important;
   box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.4),
-    0 2px 6px rgba(0, 0, 0, 0.5) !important;
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.45) !important;
 }
 
 /* Tactile arrow icon disc inside primary CTA */
