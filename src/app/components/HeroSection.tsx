@@ -45,12 +45,17 @@ export default function HeroSection({
   });
 
   useEffect(() => {
-    const nextOffice = getOfficeContext();
-    setOffice(nextOffice);
-    setHeroMatch(getHeroMessageMatch(getTrackingParams(), nextOffice));
-    if (nextOffice.phoneHref !== 'tel:9733220100') {
-      triggerGoogleForwardingSwap();
-    }
+    const syncOffice = () => {
+      const nextOffice = getOfficeContext();
+      setOffice(nextOffice);
+      setHeroMatch(getHeroMessageMatch(getTrackingParams(), nextOffice));
+      if (nextOffice.phoneHref !== 'tel:9733220100') {
+        triggerGoogleForwardingSwap();
+      }
+    };
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    return () => window.removeEventListener('mec-office-change', syncOffice);
   }, []);
 
   return (

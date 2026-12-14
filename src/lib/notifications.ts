@@ -1,4 +1,29 @@
+import { createHash } from 'crypto';
 import { ConsultationBooking } from './validation';
+
+function sha256Normalized(value: string): string {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function normalizePhoneE164(raw: string): string | undefined {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length === 10) return `+1${digits}`;
+  if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
+  if (raw.trim().startsWith('+') && digits.length >= 10) return `+${digits}`;
+  return undefined;
+}
+
+function formatGoogleAdsConversionTime(date: Date): string {
+  return date.toISOString().replace('T', ' ').slice(0, 19) + '+00:00';
+}
+
+function extractOfficeCity(location: string): string {
+  const lower = location.toLowerCase();
+  if (lower.includes('livingston')) return 'Livingston';
+  if (lower.includes('denville')) return 'Denville';
+  if (lower.includes('newark')) return 'Newark';
+  return location;
+}
 
 function escapeHtml(str: string): string {
   if (typeof str !== 'string') return '';
@@ -148,6 +173,18 @@ export async function sendConsultationNotification(
   }
 
   if (webhookUrl) {
+    const now = new Date();
+    const phoneE164 = normalizePhoneE164(booking.phone);
+    const normalizedEmail = booking.email ? booking.email.trim().toLowerCase() : '';
+    const clickId = booking.gclid || booking.wbraid || booking.gbraid || null;
+    const clickIdType = booking.gclid
+      ? 'gclid'
+      : booking.wbraid
+        ? 'wbraid'
+        : booking.gbraid
+          ? 'gbraid'
+          : null;
+
     tasks.push(
       (async () => {
         const controller = new AbortController();
@@ -159,8 +196,22 @@ export async function sendConsultationNotification(
             signal: controller.signal,
             body: JSON.stringify({
               event: 'consultation_booking',
-              submittedAt: new Date().toISOString(),
+              submittedAt: now.toISOString(),
               fullName,
+              officeCity: extractOfficeCity(booking.location),
+              phoneE164: phoneE164 || null,
+              clickId,
+              clickIdType,
+              googleAdsOci: {
+                conversionName: 'Qualified Cataract Lead',
+                conversionTime: formatGoogleAdsConversionTime(now),
+                gclid: booking.gclid || null,
+                wbraid: booking.wbraid || null,
+                gbraid: booking.gbraid || null,
+                hashedEmail: normalizedEmail ? sha256Normalized(normalizedEmail) : null,
+                hashedPhoneNumber: phoneE164 ? sha256Normalized(phoneE164) : null,
+                currencyCode: 'USD',
+              },
               ...booking,
             }),
           });

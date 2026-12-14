@@ -75,6 +75,7 @@ export default function QuizResultQuickBook({
     isOpen: true,
     isSameDayCallback: false,
     badgeText: '',
+    shortStatus: '',
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -274,8 +275,8 @@ export default function QuizResultQuickBook({
             />
             <span className="hidden xs:inline">
               {officeStatus.isSameDayCallback
-                ? 'Same-Day Callback (Before 3 PM EST)'
-                : 'Next-Morning Callback'}
+                ? 'Same-Day Callback (9 AM–4 PM ET)'
+                : 'Next-Morning Callback (9 AM ET)'}
             </span>
           </span>
         )}

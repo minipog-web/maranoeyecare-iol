@@ -96,8 +96,8 @@ const whatHappensNext = [
   {
     step: '2',
     icon: 'PhoneIcon',
-    title: 'Same-Day Call (Before 3 PM EST)',
-    desc: 'Our NJ coordinator calls the same day for requests submitted before 3 PM EST (or first thing next business morning) to lock in a time and verify benefits.',
+    title: 'Same-Day Call (9 AM–4 PM ET)',
+    desc: 'Our NJ coordinator calls the same day for requests submitted before 4 PM ET (or first thing at 9 AM next business morning) to lock in a time and verify benefits.',
   },
   {
     step: '3',
@@ -145,6 +145,7 @@ export default function BookingSection({
     isOpen: true,
     isSameDayCallback: false,
     badgeText: '',
+    shortStatus: '',
   });
   const [officePhone, setOfficePhone] = useState({
     display: '(973) 322-0100',
@@ -1093,6 +1094,140 @@ export default function BookingSection({
                     </div>
                   </div>
 
+                  {/* Collapsible Optional Details (keeps form super fast while preserving full fields) */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setShowOptionalDetails((prev) => !prev)}
+                      aria-expanded={showOptionalDetails}
+                      aria-controls="optional-booking-details"
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:text-accent transition-colors py-2 min-h-[44px] touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    >
+                      <Icon
+                        name={showOptionalDetails ? 'ChevronUpIcon' : 'PlusCircleIcon'}
+                        size={15}
+                        className="shrink-0"
+                      />
+                      <span>
+                        {showOptionalDetails
+                          ? 'Hide optional email, lens & notes'
+                          : 'Add email, lens preference, or questions (optional)'}
+                      </span>
+                    </button>
+
+                    {showOptionalDetails && (
+                      <div
+                        id="optional-booking-details"
+                        className="mt-3 space-y-4 pt-3 border-t border-white/[0.08]"
+                      >
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                          <div className="min-w-0">
+                            <label
+                              htmlFor="email"
+                              className={`${labelClass} flex items-baseline justify-between gap-2`}
+                            >
+                              <span className="truncate">
+                                Email Address{form.preferredContact === 'email' ? ' *' : ''}
+                              </span>
+                              {form.preferredContact !== 'email' && (
+                                <span className="text-[11px] text-muted-foreground normal-case font-normal tracking-normal shrink-0">
+                                  Optional
+                                </span>
+                              )}
+                            </label>
+                            <input
+                              id="email"
+                              name="email"
+                              type="email"
+                              inputMode="email"
+                              autoCapitalize="none"
+                              autoComplete="email"
+                              value={form.email}
+                              onChange={handleChange}
+                              onBlur={(e) =>
+                                setForm((prev) => ({ ...prev, email: e.target.value.trim() }))
+                              }
+                              placeholder="jane.smith@example.com"
+                              maxLength={100}
+                              aria-invalid={errors.email ? 'true' : 'false'}
+                              aria-describedby={errors.email ? 'email-error' : undefined}
+                              className={`${inputClass} h-[52px]`}
+                            />
+                            {errors.email && (
+                              <p
+                                id="email-error"
+                                role="alert"
+                                className="text-red-400 text-xs mt-1.5 font-medium"
+                              >
+                                {errors.email}
+                              </p>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <label
+                              htmlFor="lens"
+                              className={`${labelClass} flex items-baseline justify-between gap-2`}
+                            >
+                              <span className="truncate">Lens Preference</span>
+                              <span className="text-[11px] text-muted-foreground normal-case font-normal tracking-normal shrink-0">
+                                Optional
+                              </span>
+                            </label>
+                            <select
+                              id="lens"
+                              name="lens"
+                              value={form.lens}
+                              onChange={handleChange}
+                              className={`${inputClass} h-[52px] truncate cursor-pointer ${
+                                form.lens ? '!text-white' : '!text-slate-200/80'
+                              }`}
+                            >
+                              <option value="">Select a lens</option>
+                              {lensOptions.map((l) => (
+                                <option key={l} value={l}>
+                                  {l}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label htmlFor="message" className={labelClass}>
+                            Questions or Notes{' '}
+                            <span className="text-muted-foreground normal-case font-normal">
+                              (optional)
+                            </span>
+                          </label>
+                          <textarea
+                            id="message"
+                            name="message"
+                            value={form.message}
+                            onChange={handleChange}
+                            onBlur={(e) =>
+                              setForm((prev) => ({ ...prev, message: e.target.value.trim() }))
+                            }
+                            placeholder="Any specific concerns, current glasses prescription, or questions for Dr. Marano or Dr. Raouf..."
+                            rows={2}
+                            maxLength={1000}
+                            aria-invalid={errors.message ? 'true' : 'false'}
+                            aria-describedby={errors.message ? 'message-error' : undefined}
+                            className={`${inputClass} resize-none`}
+                          />
+                          {errors.message && (
+                            <p
+                              id="message-error"
+                              role="alert"
+                              className="text-red-400 text-xs mt-1.5 font-medium"
+                            >
+                              {errors.message}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   {/* Office Location */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
@@ -1228,132 +1363,6 @@ export default function BookingSection({
                       >
                         {errors.location}
                       </p>
-                    )}
-                  </div>
-
-                  {/* Collapsible Optional Details (keeps form super fast while preserving full fields) */}
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => setShowOptionalDetails((prev) => !prev)}
-                      aria-expanded={showOptionalDetails}
-                      aria-controls="optional-booking-details"
-                      className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:text-accent transition-colors py-2 min-h-[44px] touch-manipulation rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                    >
-                      <Icon
-                        name={showOptionalDetails ? 'ChevronUpIcon' : 'PlusCircleIcon'}
-                        size={15}
-                        className="shrink-0"
-                      />
-                      <span>
-                        {showOptionalDetails
-                          ? 'Hide optional email, lens & notes'
-                          : 'Add email, lens preference, or questions (optional)'}
-                      </span>
-                    </button>
-
-                    {showOptionalDetails && (
-                      <div
-                        id="optional-booking-details"
-                        className="mt-3 space-y-4 pt-3 border-t border-white/[0.08]"
-                      >
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div>
-                            <label htmlFor="email" className={labelClass}>
-                              Email Address{' '}
-                              {form.preferredContact === 'email' ? (
-                                '*'
-                              ) : (
-                                <span className="text-muted-foreground normal-case font-normal">
-                                  (optional)
-                                </span>
-                              )}
-                            </label>
-                            <input
-                              id="email"
-                              name="email"
-                              type="email"
-                              inputMode="email"
-                              autoCapitalize="none"
-                              autoComplete="email"
-                              value={form.email}
-                              onChange={handleChange}
-                              onBlur={(e) =>
-                                setForm((prev) => ({ ...prev, email: e.target.value.trim() }))
-                              }
-                              placeholder="jane.smith@example.com"
-                              maxLength={100}
-                              aria-invalid={errors.email ? 'true' : 'false'}
-                              aria-describedby={errors.email ? 'email-error' : undefined}
-                              className={inputClass}
-                            />
-                            {errors.email && (
-                              <p
-                                id="email-error"
-                                role="alert"
-                                className="text-red-400 text-xs mt-1.5 font-medium"
-                              >
-                                {errors.email}
-                              </p>
-                            )}
-                          </div>
-                          <div>
-                            <label htmlFor="lens" className={labelClass}>
-                              Lens I&apos;m Interested In{' '}
-                              <span className="text-muted-foreground normal-case font-normal">
-                                (optional)
-                              </span>
-                            </label>
-                            <select
-                              id="lens"
-                              name="lens"
-                              value={form.lens}
-                              onChange={handleChange}
-                              className={inputClass}
-                            >
-                              <option value="">Select a lens (optional)</option>
-                              {lensOptions.map((l) => (
-                                <option key={l} value={l}>
-                                  {l}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        </div>
-
-                        <div>
-                          <label htmlFor="message" className={labelClass}>
-                            Questions or Notes{' '}
-                            <span className="text-muted-foreground normal-case font-normal">
-                              (optional)
-                            </span>
-                          </label>
-                          <textarea
-                            id="message"
-                            name="message"
-                            value={form.message}
-                            onChange={handleChange}
-                            onBlur={(e) =>
-                              setForm((prev) => ({ ...prev, message: e.target.value.trim() }))
-                            }
-                            placeholder="Any specific concerns, current glasses prescription, or questions for Dr. Marano or Dr. Raouf..."
-                            rows={2}
-                            maxLength={1000}
-                            aria-invalid={errors.message ? 'true' : 'false'}
-                            aria-describedby={errors.message ? 'message-error' : undefined}
-                            className={`${inputClass} resize-none`}
-                          />
-                          {errors.message && (
-                            <p
-                              id="message-error"
-                              role="alert"
-                              className="text-red-400 text-xs mt-1.5 font-medium"
-                            >
-                              {errors.message}
-                            </p>
-                          )}
-                        </div>
-                      </div>
                     )}
                   </div>
 

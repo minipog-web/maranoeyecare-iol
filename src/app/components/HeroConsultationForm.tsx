@@ -100,6 +100,7 @@ export default function HeroConsultationForm({
     isOpen: true,
     isSameDayCallback: false,
     badgeText: '',
+    shortStatus: '',
   });
   const [officePhone, setOfficePhone] = useState({
     display: '(973) 322-0100',

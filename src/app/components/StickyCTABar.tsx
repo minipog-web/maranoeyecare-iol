@@ -12,8 +12,26 @@ import {
 } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { useGoogleReviews } from '@/lib/use-google-reviews';
-import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
+import {
+  getNjOfficeStatus,
+  getOfficeContext,
+  setUrlLocationParam,
+  updateUrlHash,
+  type NjOfficeStatus,
+  type OfficeCity,
+  type OfficeContext,
+} from '@/lib/tracking-params';
 import { resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
+
+const STICKY_OFFICES: Array<{
+  city: OfficeCity;
+  phoneDisplay: string;
+  phoneHref: string;
+}> = [
+  { city: 'Livingston', phoneDisplay: '(973) 322-0100', phoneHref: 'tel:9733220100' },
+  { city: 'Denville', phoneDisplay: '(973) 625-7970', phoneHref: 'tel:9736257970' },
+  { city: 'Newark', phoneDisplay: '(973) 877-5534', phoneHref: 'tel:9738775534' },
+];
 
 export default function StickyCTABar({
   initialReviews,
@@ -32,10 +50,17 @@ export default function StickyCTABar({
     heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid: false,
   });
+  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
+    isOpen: true,
+    isSameDayCallback: false,
+    badgeText: '',
+    shortStatus: '',
+  });
 
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
+    setOfficeStatus(getNjOfficeStatus());
     if (nextOffice.phoneHref !== 'tel:9733220100') {
       triggerGoogleForwardingSwap();
     }
@@ -120,6 +145,19 @@ export default function StickyCTABar({
       if (mutationObserver) mutationObserver.disconnect();
     };
   }, [dismissed]);
+
+  const handleOfficeSwitch = (city: OfficeCity) => {
+    setUrlLocationParam(city);
+    const nextOffice = getOfficeContext();
+    setOffice(nextOffice);
+    triggerGoogleForwardingSwap();
+    window.dispatchEvent(new CustomEvent('mec-office-change', { detail: city }));
+    trackEvent({
+      action: 'sticky_office_switch',
+      category: 'Engagement',
+      label: city,
+    });
+  };
 
   const handlePhoneClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const dialedNumber = extractDialedPhone(e.currentTarget, office.phoneDisplay);
@@ -237,11 +275,45 @@ export default function StickyCTABar({
       >
         <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0e1017]/[0.97] border border-primary/35 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_25px_rgba(197,160,89,0.14)]">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
+            <span
+              className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                officeStatus.isOpen
+                  ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]'
+                  : 'bg-primary shadow-[0_0_8px_rgba(197,160,89,0.85)]'
+              }`}
+              aria-hidden="true"
+            />
             <div className="min-w-0 overflow-hidden">
-              <p className="text-sm font-bold text-white truncate">
-                Your Natural Lens Is Replaced Once
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-bold text-white truncate">
+                  {officeStatus.shortStatus || 'Your Natural Lens Is Replaced Once'}
+                </p>
+                <div
+                  role="group"
+                  aria-label="Select NJ office"
+                  className="hidden xl:inline-flex items-center gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/10"
+                >
+                  {STICKY_OFFICES.map((item) => {
+                    const active = (office.city || 'Livingston') === item.city;
+                    return (
+                      <button
+                        key={item.city}
+                        type="button"
+                        tabIndex={visible ? 0 : -1}
+                        aria-pressed={active}
+                        onClick={() => handleOfficeSwitch(item.city)}
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                          active
+                            ? 'bg-primary/25 text-[#FFF3D6] border border-primary/50'
+                            : 'text-slate-300 hover:text-white border border-transparent'
+                        }`}
+                      >
+                        {item.city}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300 whitespace-nowrap tabular-nums">
                 <GoogleGIcon className="w-3 h-3 shrink-0" />
                 <strong className="font-bold text-white">{reviews.ratingFormatted}</strong>
@@ -253,12 +325,6 @@ export default function StickyCTABar({
                 />
                 <span className="text-slate-200 font-medium">
                   ({reviews.displayCount} <span className="hidden lg:inline">Google </span>Reviews)
-                </span>
-                <span className="hidden xl:inline text-white/25" aria-hidden="true">
-                  ·
-                </span>
-                <span className="hidden xl:inline whitespace-nowrap">
-                  {office.heroLocationText.replace(', NJ', '')}
                 </span>
                 <span className="hidden lg:inline text-white/25" aria-hidden="true">
                   ·

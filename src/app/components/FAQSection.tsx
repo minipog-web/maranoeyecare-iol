@@ -569,7 +569,7 @@ export default function FAQSection() {
                 <p className="text-base font-bold text-foreground">Still weighing lens options?</p>
                 <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                   Meet 1-on-1 with Dr. Marano or Dr. Raouf in Livingston, Denville, or
-                  Newark—same-day callback for requests before 3 PM EST.
+                  Newark—same-day callback for requests before 4 PM ET (Mon–Fri, 9 AM–4 PM).
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">

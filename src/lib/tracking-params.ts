@@ -31,6 +31,7 @@ export interface NjOfficeStatus {
   isOpen: boolean;
   isSameDayCallback: boolean;
   badgeText: string;
+  shortStatus: string;
 }
 
 export interface HeroMessageMatch {
@@ -320,36 +321,42 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
     const totalMinutes = (hour === 24 ? 0 : hour) * 60 + minute;
 
-    let isOpen = false;
-    if (weekday === 'Mon' || weekday === 'Tue' || weekday === 'Thu') {
-      isOpen = totalMinutes >= 8 * 60 + 30 && totalMinutes < 17 * 60;
-    } else if (weekday === 'Wed') {
-      isOpen = totalMinutes >= 9 * 60 && totalMinutes < 19 * 60;
-    } else if (weekday === 'Fri') {
-      isOpen = totalMinutes >= 8 * 60 && totalMinutes < 16 * 60;
-    }
+    const isWeekday =
+      weekday === 'Mon' ||
+      weekday === 'Tue' ||
+      weekday === 'Wed' ||
+      weekday === 'Thu' ||
+      weekday === 'Fri';
 
-    const isSameDayCallback = isOpen && totalMinutes < 15 * 60;
+    // Call & coordinator desk hours: Mon–Fri, 9:00 AM – 4:00 PM ET
+    const isOpen = isWeekday && totalMinutes >= 9 * 60 && totalMinutes < 16 * 60;
+    const isSameDayCallback = isWeekday && totalMinutes < 16 * 60;
 
     let badgeText: string;
-    if (isSameDayCallback) {
-      badgeText = 'Coordinators On Desk · Same-Day Callback (Before 3 PM EST)';
-    } else if (isOpen) {
-      badgeText = 'Coordinators On Desk · Next-Morning Callback (After 3 PM EST)';
+    let shortStatus: string;
+    if (isOpen) {
+      badgeText = 'Coordinators On Desk · 9 AM–4 PM ET (Same-Day Callback)';
+      shortStatus = 'Calls Open · 9 AM–4 PM ET';
+    } else if (isSameDayCallback) {
+      badgeText = 'Call Desk Opens 9 AM ET · Same-Day Callback';
+      shortStatus = 'Calls Open 9 AM ET · Same-Day';
     } else {
-      badgeText = 'After Hours · Next-Business-Morning Callback';
+      badgeText = 'After Hours · Next-Morning Callback (9 AM–4 PM ET)';
+      shortStatus = 'Calls Resume 9 AM ET';
     }
 
     return {
       isOpen,
       isSameDayCallback,
       badgeText,
+      shortStatus,
     };
   } catch {
     return {
       isOpen: false,
       isSameDayCallback: false,
-      badgeText: 'Same-Day Callback Before 3 PM EST',
+      badgeText: 'Same-Day Callback During 9 AM–4 PM ET',
+      shortStatus: 'Call Hours: 9 AM–4 PM ET',
     };
   }
 }
