@@ -10,7 +10,7 @@ import { renderFootnoteText } from '@/lib/ui';
  */
 export default function VivityPureSeeCallout() {
   return (
-    <div className="mt-8 rounded-[2rem] border border-white/10 bg-[#07090d] backdrop-blur-xl shadow-2xl p-6 sm:p-8">
+    <div className="mt-8 rounded-[2rem] border border-white/10 bg-[#07090d] shadow-2xl p-6 sm:p-8">
       <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
         <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 text-primary">
           <Icon name="ScaleIcon" size={22} />

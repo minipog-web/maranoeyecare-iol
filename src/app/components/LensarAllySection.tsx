@@ -105,7 +105,7 @@ export default function LensarAllySection() {
           <div
             role="tablist"
             aria-label="LENSAR ALLY perspective"
-            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] backdrop-blur-md gap-1"
+            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1.5 rounded-2xl bg-[#0d111d]/95 border border-white/[0.08] gap-1"
           >
             <button
               id="lensar-tab-patient"

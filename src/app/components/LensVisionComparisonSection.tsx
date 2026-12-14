@@ -705,11 +705,11 @@ export default function LensVisionComparisonSection() {
           id="iol-simulator"
           className="optical-bezel rounded-3xl p-2 sm:p-3.5 lg:p-5 mb-10 sm:mb-12 relative z-10 scroll-mt-24 sm:scroll-mt-28"
         >
-          <div className="rounded-[1.6rem] p-3 sm:p-5 lg:p-8 bg-[#090b11]/90 backdrop-blur-xl">
+          <div className="rounded-[1.6rem] p-3 sm:p-5 lg:p-8 bg-[#090b11]/96">
             {/* Integrated Toggles Bar */}
             <div className="flex flex-col gap-6 pb-6 mb-8 border-b border-white/[0.06]">
               {/* Centered Environment Panel */}
-              <div className="flex flex-col gap-4 sm:gap-6 p-3 sm:p-6 rounded-2xl sm:rounded-3xl bg-white/[0.02] border border-white/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.03)] backdrop-blur-lg max-w-4xl mx-auto w-full">
+              <div className="flex flex-col gap-4 sm:gap-6 p-3 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#0d1018]/90 border border-white/[0.07] shadow-[inset_0_1px_1px_rgba(255,255,255,0.03)] max-w-4xl mx-auto w-full">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
                   {/* Column 1: Lighting Time */}
                   <div className="md:col-span-4 flex flex-col justify-center md:border-r border-white/[0.06] md:pr-6">
@@ -915,18 +915,18 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute bottom-14 right-2.5 w-3.5 h-3.5 border-b border-r border-white/30 pointer-events-none z-20" />
                 {/* Scene Tag */}
                 <div className="absolute top-3 left-3 pointer-events-none z-20">
-                  <span className="bg-black/60 backdrop-blur-md text-white text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">
+                  <span className="bg-black/80 text-white text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">
                     {timeOfDay === 'day' ? 'Day' : 'Night'} · Monofocal
                   </span>
                 </div>
                 {/* Spec Stamp */}
                 <div className="absolute top-3 right-3 pointer-events-none z-20 hidden xl:block">
-                  <span className="text-[9px] font-mono text-white/50 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 uppercase tracking-wider">
+                  <span className="text-[9px] font-mono text-white/50 bg-black/80 px-2 py-0.5 rounded border border-white/10 uppercase tracking-wider">
                     MONOFOCAL · 13.0MM · FIXED 1-PLANE
                   </span>
                 </div>
                 {/* In-Image Visual Explanation Overlay */}
-                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/85 via-black/60 to-transparent backdrop-blur-[2px] z-20">
+                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/90 via-black/70 to-transparent z-20">
                   <div className="flex items-center gap-2">
                     {(() => {
                       const overlay = visualStatusOverlays.monofocal[timeOfDay][activeDistance];
@@ -969,7 +969,7 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute top-4 left-4 pointer-events-none z-20">
                   <span
                     data-lens={activePremiumLens.id}
-                    className={`bg-black/75 backdrop-blur-md text-[10px] px-3 py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-2 transition-all duration-500 ${styles.sceneTag}`}
+                    className={`bg-black/85 text-[10px] px-3 py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-2 transition-all duration-500 ${styles.sceneTag}`}
                   >
                     <span
                       data-lens={activePremiumLens.id}
@@ -982,7 +982,7 @@ export default function LensVisionComparisonSection() {
                 </div>
                 {/* Spec Stamp */}
                 <div className="absolute top-4 right-4 pointer-events-none z-20 hidden xl:block">
-                  <span className="text-[9px] font-mono text-primary/90 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded border border-primary/30 uppercase tracking-wider">
+                  <span className="text-[9px] font-mono text-primary/90 bg-black/85 px-2.5 py-1 rounded border border-primary/30 uppercase tracking-wider">
                     {activePremiumLens.id === 'panoptix'
                       ? 'PANOPTIX PRO · TRIPLE FOCI · 4.5MM DIFFRACTIVE'
                       : activePremiumLens.id === 'vivity'
@@ -991,7 +991,7 @@ export default function LensVisionComparisonSection() {
                   </span>
                 </div>
                 {/* In-Image Visual Explanation Overlay */}
-                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/85 via-black/60 to-transparent backdrop-blur-[2px] z-20">
+                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/90 via-black/70 to-transparent z-20">
                   <div className="flex items-center gap-2">
                     {(() => {
                       const overlay =
@@ -1158,7 +1158,7 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 pointer-events-none z-20">
                   <span
                     data-lens={isPeekingBaseline ? 'monofocal' : activeMobileLensId}
-                    className={`bg-black/75 backdrop-blur-md text-[10px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-1.5 sm:gap-2 transition-all duration-500 ${styles.mobileSceneTag}`}
+                    className={`bg-black/85 text-[10px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-1.5 sm:gap-2 transition-all duration-500 ${styles.mobileSceneTag}`}
                   >
                     <span
                       data-lens={isPeekingBaseline ? 'monofocal' : activeMobileLensId}
@@ -1173,7 +1173,7 @@ export default function LensVisionComparisonSection() {
                 </div>
 
                 {/* In-Image Visual Explanation Overlay */}
-                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/85 via-black/60 to-transparent backdrop-blur-[2px] z-20">
+                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/90 via-black/70 to-transparent z-20">
                   <div className="flex items-center gap-2">
                     {(() => {
                       const overlay =
@@ -1269,7 +1269,7 @@ export default function LensVisionComparisonSection() {
                   >
                     {/* Dynamic Mouse Spotlight Glow */}
                     <div data-lens={lens.id} className={styles.spotlightGlow} />
-                    <div className="relative rounded-[30px] p-5 lg:p-6 flex flex-col h-full bg-[#0c0e16] backdrop-blur-2xl transition-spring shadow-[inset_0_1px_1px_rgba(255,255,255,0.07),0_8px_24px_rgba(0,0,0,0.4)] z-10">
+                    <div className="relative rounded-[30px] p-5 lg:p-6 flex flex-col h-full bg-[#0c0e16] transition-spring shadow-[inset_0_1px_1px_rgba(255,255,255,0.07),0_8px_24px_rgba(0,0,0,0.4)] z-10">
                       {/* Badge */}
                       <div className="flex items-center justify-between mb-4">
                         <span
@@ -1504,7 +1504,7 @@ export default function LensVisionComparisonSection() {
               className="glass-card border border-white/[0.05] bg-white/[0.01] hover:border-primary/20 hover:bg-white/[0.03] rounded-2xl p-5 sm:p-6 transition-all duration-500 relative overflow-hidden group"
             >
               {/* Radial background hover glow */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-[radial-gradient(circle,rgba(197,160,89,0.14)_0%,transparent_70%)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/10 group-hover:border-primary/30 group-hover:bg-primary/20 transition-all duration-500">
@@ -1526,7 +1526,7 @@ export default function LensVisionComparisonSection() {
         {/* Toric Astigmatism Section */}
         <div className="mt-12 sm:mt-16 glass-card border border-primary/20 bg-primary/5 rounded-[2rem] p-6 sm:p-10 flex flex-col items-center text-center gap-6 relative overflow-hidden max-w-[1200px] mx-auto w-full">
           {/* Subtle gold glow inside */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[60px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(197,160,89,0.14)_0%,transparent_70%)] pointer-events-none" />
           <div className="space-y-4 max-w-full w-full">
             <h4 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-foreground text-center">
               Laser-Aligned Astigmatism Correction:{' '}

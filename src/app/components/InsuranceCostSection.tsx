@@ -389,7 +389,7 @@ export default function InsuranceCostSection() {
         </div>
 
         {/* Written Guarantee & Insurance Verification Card */}
-        <div className="rounded-3xl bg-[#0c0e15]/90 backdrop-blur-xl border border-white/[0.08] p-5 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+        <div className="rounded-3xl bg-[#0c0e15]/96 border border-white/[0.08] p-5 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
           <div className="flex items-start gap-3.5 sm:gap-5 flex-1 min-w-0 w-full">
             <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.04] border border-white/[0.1] flex items-center justify-center shrink-0 text-primary mt-0.5 sm:mt-1">
               <Icon name="DocumentCheckIcon" size={24} />

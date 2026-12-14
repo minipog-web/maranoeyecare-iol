@@ -227,7 +227,7 @@ export default function CataractLandingHook3D({
             {/* TOP FLOATING HUD */}
             <div className="absolute top-2.5 inset-x-2.5 sm:top-4 sm:inset-x-4 flex items-center justify-between z-20 pointer-events-none gap-2">
               {/* Left Clinical Identification Capsule */}
-              <div className="pointer-events-auto min-w-0 md:backdrop-blur-xl bg-[#060810]/92 border border-white/10 px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-full shadow-xl flex items-center gap-2 sm:gap-2.5 transition-all">
+              <div className="pointer-events-auto min-w-0 bg-[#060810]/95 border border-white/10 px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-full shadow-xl flex items-center gap-2 sm:gap-2.5 transition-colors">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span
                     className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${current.dotColor}`}
@@ -250,7 +250,7 @@ export default function CataractLandingHook3D({
               </div>
 
               {/* Right Playback & Camera Toolbar (44x44px touch targets across all viewports) */}
-              <div className="pointer-events-auto md:backdrop-blur-xl bg-[#060810]/92 border border-white/10 p-0.5 sm:p-1 rounded-full shadow-xl flex items-center gap-0.5 sm:gap-1 shrink-0">
+              <div className="pointer-events-auto bg-[#060810]/95 border border-white/10 p-0.5 sm:p-1 rounded-full shadow-xl flex items-center gap-0.5 sm:gap-1 shrink-0">
                 <button
                   type="button"
                   onClick={handleSpeedCycle}
@@ -283,7 +283,7 @@ export default function CataractLandingHook3D({
 
             {/* BOTTOM CLINICAL TELEMETRY GLASS CARD */}
             <div className="absolute bottom-2.5 inset-x-2.5 sm:bottom-4 sm:inset-x-4 z-20 pointer-events-none">
-              <div className="pointer-events-auto md:backdrop-blur-2xl bg-[#05070e]/94 border border-white/[0.12] hover:border-white/20 px-3.5 sm:px-4 py-2.5 rounded-xl sm:rounded-2xl shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 transition-all">
+              <div className="pointer-events-auto bg-[#05070e]/95 border border-white/[0.12] hover:border-white/20 px-3.5 sm:px-4 py-2.5 rounded-xl sm:rounded-2xl shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 transition-colors">
                 {/* Clinical Telemetry Readout */}
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">

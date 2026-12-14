@@ -655,9 +655,9 @@ h3 .font-display strong {
   transition-timing-function: var(--ease-spring);
 }
 
-/* Static layout stability (content-visibility: auto removed to prevent mid-scroll height jumps) */
+/* Static layout & paint stability (content-visibility: auto omitted to prevent mid-scroll height jumps) */
 .content-auto {
-  contain: layout style;
+  contain: layout paint style;
 }
 
 /* ── Bespoke Directional Metallic Rim Lighting ── */
