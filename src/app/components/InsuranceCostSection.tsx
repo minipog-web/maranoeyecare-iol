@@ -107,7 +107,7 @@ export default function InsuranceCostSection() {
             <span className="text-gradient-primary font-semibold">Your Investment</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
             {renderFootnoteText(
               'Medicare and major commercial plans cover your cataract surgery, surgical center, and a basic single-focus lens [8]. You only invest if you choose to upgrade to a permanent multi-distance lens.'
             )}

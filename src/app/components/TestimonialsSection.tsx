@@ -14,12 +14,12 @@ import { useGoogleReviews } from '@/lib/use-google-reviews';
 interface Testimonial {
   concern: string;
   quote: string;
-  name: string;
+  name?: string;
   location: string;
   surgeon: string;
   lens: string;
   lensColor: string;
-  avatar: string;
+  avatar?: string;
   stars: number;
   isIllustrative?: boolean;
 }
@@ -137,12 +137,10 @@ const testimonials: Testimonial[] = [
     concern: 'Insurance-only coverage trade-off',
     quote:
       'Many patients choose a basic Medicare monofocal lens, then realize every text, dashboard dial, and menu now demands reading glasses. Because your natural lens is replaced only once, comparing multi-distance options upfront prevents decades of reader dependence.',
-    name: 'Harvey S.',
     location: 'Illustrative Comparison • Standard Monofocal',
     surgeon: 'Illustrative Scenario',
     lens: 'Standard Monofocal',
     lensColor: '#64748B',
-    avatar: '/assets/images/avatar_harvey.jpg',
     stars: 0,
     isIllustrative: true,
   },
@@ -444,17 +442,21 @@ export default function TestimonialsSection({
                         </p>
 
                         <div className="flex items-center gap-3 sm:gap-4 flex-wrap relative z-10 mt-auto">
-                          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-primary/30 shrink-0 shadow-[0_0_12px_rgba(197, 160, 89,0.2)]">
-                            <AppImage
-                              src={t?.avatar}
-                              alt={`Patient ${t?.name} profile photo`}
-                              fill
-                              className="object-cover"
-                              sizes="48px"
-                            />
-                          </div>
+                          {t.avatar && (
+                            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-primary/30 shrink-0 shadow-[0_0_12px_rgba(197, 160, 89,0.2)]">
+                              <AppImage
+                                src={t.avatar}
+                                alt={`Patient ${t.name || ''} profile photo`}
+                                fill
+                                className="object-cover"
+                                sizes="48px"
+                              />
+                            </div>
+                          )}
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-foreground">{t?.name}</p>
+                            {t.name && (
+                              <p className="text-sm font-semibold text-foreground">{t.name}</p>
+                            )}
                             <p className="text-xs text-muted-foreground">{t?.location}</p>
                           </div>
                           <div

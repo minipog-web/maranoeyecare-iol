@@ -553,7 +553,7 @@ export default function BookingSection({
                           Cataracts never clear on their own:
                         </strong>{' '}
                         Delaying surgery hardens the lens and prolongs recovery. Meet 1-on-1 with
-                        your surgeon while laser removal is gentlest.
+                        your surgeon to discuss personalized options.
                       </>
                     )}
                   </p>

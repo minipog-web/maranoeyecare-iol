@@ -26,7 +26,7 @@ export default function CandidacySection() {
             Why Our Surgeons Decline Premium Lenses for{' '}
             <span className="font-semibold text-gradient-primary">~20% of Inquiries</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed text-base">
+          <p className="text-muted-foreground leading-relaxed text-sm sm:text-[15px]">
             Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade
             won&apos;t outperform a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr.
             Raouf will tell you, plainly and upfront.

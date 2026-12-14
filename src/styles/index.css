@@ -596,7 +596,9 @@ h3 .font-display strong {
   }
 
   .text-\[11px\]:not(sup):not(sub):not(button):not(button *):not([role='tab']):not([role='tab'] *),
-  .text-\[11\.5px\]:not(sup):not(sub):not(button):not(button *):not([role='tab']):not([role='tab'] *) {
+  .text-\[11\.5px\]:not(sup):not(sub):not(button):not(button *):not([role='tab']):not(
+      [role='tab'] *
+    ) {
     font-size: 0.8125rem !important;
     line-height: 1.42 !important;
   }

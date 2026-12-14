@@ -90,9 +90,9 @@ export default function LensarAllySection() {
               Adaptive Cataract Treatment System
             </span>
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Standard surgery relies on handheld blades. LENSAR ALLY® replaces manual incisions with
-            3D imaging and cool femtosecond laser pulses,
+            3D imaging and cool femtosecond laser pulses,{' '}
             <strong className="text-foreground">
               included on every premium lens procedure so Dr. Marano and Dr. Raouf lock your optic
               into exact focal center.
