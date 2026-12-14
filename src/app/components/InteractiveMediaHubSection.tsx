@@ -28,7 +28,7 @@ const LENS_CARDS = [
     badge: 'MOST POPULAR FOR NIGHT DRIVERS',
     image: '/assets/images/vivity_hero.jpg',
     alt: 'Clareon Vivity extended depth of focus intraocular lens',
-    tagline: 'Effortless road-to-screen clarity, with monofocal-like night vision [2].',
+    tagline: 'Effortless road-to-screen clarity, with exceptional night vision [2].',
     summary:
       'Ring-free X-WAVE™ optics stretch light into one continuous range from highway signs to dashboards and laptops, with minimal night glare [2].',
     benefits: [
@@ -46,7 +46,7 @@ const LENS_CARDS = [
       },
       {
         label: 'Night Driving:',
-        text: 'Monofocal-like night clarity (<2% severe halos in FDA clinical trials) [2].',
+        text: 'Optimal night clarity (<2% severe halos in FDA clinical trials) [2].',
       },
       {
         label: 'Astigmatism:',
@@ -120,7 +120,7 @@ const LENS_CARDS = [
       },
       {
         label: 'Night Driving:',
-        text: 'Monofocal-like night clarity with minimal glare and zero diffractive rings [3].',
+        text: 'Crystal-clear night vision with minimal glare and zero diffractive rings [3].',
       },
       {
         label: 'Astigmatism:',
@@ -294,9 +294,10 @@ export default function InteractiveMediaHubSection() {
                   <button
                     type="button"
                     onClick={() => handleBookWithLens(lens.key, `Compare Card: ${lens.name}`)}
-                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full pl-4 sm:pl-5 pr-2 py-2 flex items-center justify-between gap-2.5 text-sm font-extrabold leading-snug whitespace-normal touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
+                    className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full px-2 py-2 flex items-center justify-between gap-2 text-sm font-extrabold leading-snug whitespace-normal touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
                   >
-                    <span className="text-left">Evaluate {lens.shortName}</span>
+                    <span className="w-9 h-9 shrink-0" aria-hidden="true" />
+                    <span className="text-center">Evaluate {lens.shortName}</span>
                     <span
                       className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                       aria-hidden="true"

@@ -142,7 +142,7 @@ const panoptixSchemas = [
         name: 'How do I choose between PanOptix Pro and Clareon Vivity?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal. Choose Clareon Vivity if you prefer ring-free, monofocal-like night highway clarity and don’t mind occasional readers for tiny print.',
+          text: 'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal. Choose Clareon Vivity if you prefer ring-free, crystal-clear night highway vision and don’t mind occasional readers for tiny print.',
         },
       },
       {

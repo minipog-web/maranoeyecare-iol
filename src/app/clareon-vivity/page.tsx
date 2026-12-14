@@ -15,7 +15,7 @@ const StickyCTABar = dynamic(() => import('@/app/components/StickyCTABar'));
 export const metadata: Metadata = {
   title: 'Clareon Vivity IOL NJ: Night Vision & Outcomes | Marano Eye Care',
   description:
-    'Clinical guide to Alcon Clareon® Vivity® EDOF IOL in Livingston, Denville & Newark, NJ. Monofocal-like night driving, computer clarity & $0 Toric upgrade.',
+    'Clinical guide to Alcon Clareon® Vivity® EDOF IOL in Livingston, Denville & Newark, NJ. Exceptional night driving clarity, computer vision & $0 Toric upgrade.',
   keywords: [
     'clareon vivity nj',
     'vivity lens cataract surgery nj',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Clareon Vivity IOL NJ: Night Vision & Outcomes | Marano Eye Care',
     description:
-      'Explore the Clareon® Vivity® non-diffractive EDOF lens. Monofocal-like night vision, crisp intermediate & distance clarity, and $0 Toric upgrade with Dr. Marano & Dr. Raouf.',
+      'Explore the Clareon® Vivity® non-diffractive EDOF lens. Crystal-clear night vision, crisp intermediate & distance clarity, and $0 Toric upgrade with Dr. Marano & Dr. Raouf.',
     url: 'https://premium-iol.maranoeye.com/clareon-vivity',
     siteName: 'Marano Eye Care',
     images: [
@@ -118,7 +118,7 @@ const vivitySchemas = [
         name: 'Why is Clareon Vivity favored by frequent night drivers?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping, delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials).',
+          text: 'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping, delivering exceptional night clarity (<2% severe halos in FDA clinical trials).',
         },
       },
       {
@@ -134,7 +134,7 @@ const vivitySchemas = [
         name: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for monofocal-like night driving comfort.',
+          text: 'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for crystal-clear night driving comfort.',
         },
       },
       {

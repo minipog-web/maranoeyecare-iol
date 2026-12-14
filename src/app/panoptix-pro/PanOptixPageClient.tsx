@@ -58,8 +58,8 @@ const comparisonMetrics: ComparisonMetric[] = [
   {
     title: 'Night Glare & Halos Profile',
     panoptix: 'Noticeable diffractive concentric rings during neuroadaptation [1]',
-    vivity: 'Monofocal-like (<2% severe halos in FDA trials) [2]',
-    puresee: 'Monofocal-like dysphotopsia profile [3]',
+    vivity: 'Exceptional night clarity (<2% severe halos in FDA trials) [2]',
+    puresee: 'Minimal glare & halo profile [3]',
   },
   {
     title: 'Neuroadaptation Timeline',
@@ -106,7 +106,7 @@ const faqs = [
   {
     question: 'How do I choose between PanOptix Pro and Clareon Vivity?',
     answer:
-      'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal [1]. Choose Clareon Vivity if you prefer ring-free, monofocal-like night highway clarity and don’t mind occasional readers for tiny print [2].',
+      'Choose PanOptix Pro if retiring reading glasses for novels, menus, and fine print (16 in / 40 cm) is your #1 goal [1]. Choose Clareon Vivity if you prefer ring-free, crystal-clear night highway vision and don’t mind occasional readers for tiny print [2].',
   },
   {
     question: 'Can a cataract return, or will my PanOptix Pro prescription ever shift?',
@@ -877,14 +877,14 @@ export default function PanOptixPageClient() {
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for frequent night drivers and screen workers wanting continuous
-                    intermediate focus with a monofocal-like night glare safety profile.
+                    intermediate focus with an exceptional low-glare night safety profile.
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-emerald-400 font-mono">
-                      {renderFootnoteText('Monofocal-like (<2%) [2]')}
+                      {renderFootnoteText('Minimal glare (<2%) [2]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -922,7 +922,7 @@ export default function PanOptixPageClient() {
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-emerald-400 font-mono">
-                      {renderFootnoteText('Monofocal-like [3]')}
+                      {renderFootnoteText('Minimal glare [3]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">

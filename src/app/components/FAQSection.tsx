@@ -35,7 +35,7 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'EyeIcon',
     answer:
-      'For frequent night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older multifocals that split light across rings, both shape light smoothly, delivering monofocal-like night clarity (<2% severe halos in FDA trials) with minimal glare [2, 3].',
+      'For frequent night drivers, our surgeons often recommend Clareon Vivity or TECNIS PureSee. Unlike older multifocals that split light across rings, both shape light smoothly, delivering exceptional night clarity (<2% severe halos in FDA trials) with minimal glare [2, 3].',
     takeaway:
       'Vivity and PureSee deliver night glare and halo rates comparable to standard monofocal lenses [2, 3].',
   },

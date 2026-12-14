@@ -65,8 +65,8 @@ const comparisonMetrics: ComparisonMetric[] = [
   },
   {
     title: 'Night Glare & Halos Profile',
-    puresee: 'Monofocal-like dysphotopsia profile (Zero concentric rings) [3]',
-    vivity: 'Monofocal-like (<2% severe halos in FDA trials) [2]',
+    puresee: 'Minimal glare & halos (Zero concentric rings) [3]',
+    vivity: 'Exceptional night clarity (<2% severe halos in FDA trials) [2]',
     panoptix: 'Mild diffractive rings around oncoming headlights [1]',
   },
   {
@@ -245,7 +245,7 @@ export default function PureSeePageClient() {
 
               <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Johnson & Johnson’s next-generation purely refractive EDOF lens, engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity with monofocal-like night vision [3].'
+                  'Johnson & Johnson’s next-generation purely refractive EDOF lens, engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity with exceptional night vision [3].'
                 )}
               </p>
 
@@ -431,7 +431,7 @@ export default function PureSeePageClient() {
                   </h3>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
-                      'A smoothly curved posterior refractive surface creates an extended depth of focus without sharp diffractive steps, delivering continuous distance and intermediate vision with monofocal-like night comfort [3].'
+                      'A smoothly curved posterior refractive surface creates an extended depth of focus without sharp diffractive steps, delivering continuous distance and intermediate vision with crystal-clear night comfort [3].'
                     )}
                   </p>
                 </div>
@@ -847,7 +847,7 @@ export default function PureSeePageClient() {
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-emerald-400 font-mono">
-                      {renderFootnoteText('Monofocal-like [3]')}
+                      {renderFootnoteText('Minimal glare [3]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -879,14 +879,14 @@ export default function PureSeePageClient() {
                   </p>
                   <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for active drivers and screen workers wanting smooth wavefront-extended
-                    focus with a monofocal-like halo safety record.
+                    focus with an exceptional low-halo safety record.
                   </p>
                 </div>
                 <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-emerald-400 font-mono">
-                      {renderFootnoteText('Monofocal-like (<2%) [2]')}
+                      {renderFootnoteText('Minimal glare (<2%) [2]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -1071,7 +1071,7 @@ export default function PureSeePageClient() {
                       <span>
                         <strong className="text-white font-medium">Frequent Night Driver:</strong>{' '}
                         You drive regularly after dusk and want zero diffractive rings with
-                        monofocal-like headlight clarity.
+                        crystal-clear headlight clarity.
                       </span>
                     </li>
                     <li className="flex items-start gap-3">

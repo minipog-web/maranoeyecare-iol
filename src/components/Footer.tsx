@@ -121,8 +121,8 @@ export default function Footer() {
                 Johnson &amp; Johnson Surgical Vision US FDA Premarket Approval data (Model DEN00V
                 &amp; Toric II DET150–DET375) confirms purely refractive continuous-power EDOF
                 optics with zero diffractive rings (~100% light transmission), 20/20 distance and
-                20/20–20/25 intermediate acuity, functional near vision, a monofocal-like
-                dysphotopsia profile, no FDA contrast sensitivity loss warning, Abbe 55
+                20/20–20/25 intermediate acuity, functional near vision, an exceptional low-glare
+                night vision profile, no FDA contrast sensitivity loss warning, Abbe 55
                 low-dispersion acrylic, and a 360° posterior square edge to help inhibit PCO.{' '}
                 <a
                   href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P980040S176"

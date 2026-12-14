@@ -148,17 +148,17 @@ const lenses = [
       'Purely refractive optics with zero diffractive rings [3]',
       'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
       'Continuous vision to functional reading range (~16 in / 40 cm) [3]',
-      'Monofocal-like night vision & glare safety profile [3]',
+      'Exceptional night vision & minimal glare profile [3]',
     ],
     bestFor:
-      'Patients who want continuous arm’s-length and functional near vision with the monofocal-like night clarity and contrast of a standard lens.',
+      'Patients who want continuous arm’s-length and functional near vision with exceptional night clarity and natural contrast.',
     blur: {
       day: { distance: 0, intermediate: 0, near: 0 },
       night: { distance: 0, intermediate: 0, near: 0.8 },
     },
     glareLabel: {
       day: 'None',
-      night: 'Monofocal-like',
+      night: 'Minimal Glare',
     },
   },
   {
@@ -345,7 +345,7 @@ const nightVisionDescriptions: Record<string, string> = {
   monofocal:
     'Pristine night driving. Standard single-focus lens with no added glare, halos, or starbursts around headlights [4].',
   puresee:
-    'Crisp, monofocal-like night driving. Purely refractive optics preserve natural contrast with zero diffractive rings [3].',
+    'Crisp, crystal-clear night driving. Purely refractive optics preserve natural contrast with zero diffractive rings [3].',
   vivity:
     'Very low glare and minimal halos around headlights (<2% severe halos in FDA trials) for confident night driving [2].',
   panoptix:
@@ -1481,7 +1481,7 @@ export default function LensVisionComparisonSection() {
             },
             {
               title: 'Engineered for Night Confidence',
-              desc: 'Ring-free EDOF designs (Vivity & PureSee) preserve monofocal-like headlight clarity on dark New Jersey highways [2, 3].',
+              desc: 'Ring-free EDOF designs (Vivity & PureSee) preserve crystal-clear headlight clarity on dark New Jersey highways [2, 3].',
               icon: 'MoonIcon',
             },
             {

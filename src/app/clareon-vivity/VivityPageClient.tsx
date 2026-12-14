@@ -58,9 +58,9 @@ const comparisonMetrics: ComparisonMetric[] = [
   },
   {
     title: 'Night Glare & Halos Profile',
-    vivity: 'Monofocal-like (<2% severe halos in FDA trials) [2]',
+    vivity: 'Exceptional night clarity (<2% severe halos in FDA trials) [2]',
     panoptix: 'Mild diffractive rings/halos during neuroadaptation [1]',
-    puresee: 'Monofocal-like dysphotopsia profile [3]',
+    puresee: 'Minimal glare & halo profile [3]',
   },
   {
     title: 'Contrast Sensitivity in Low Light',
@@ -91,7 +91,7 @@ const faqs = [
   {
     question: 'Why is Clareon Vivity favored by frequent night drivers?',
     answer:
-      'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights [1]. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping, delivering monofocal-like night clarity (<2% severe halos in FDA clinical trials) [2].',
+      'Traditional multifocal lenses split light across concentric rings, which can create starbursts around oncoming headlights [1]. Clareon Vivity uses ring-free X-WAVE™ wavefront shaping, delivering exceptional night clarity (<2% severe halos in FDA clinical trials) [2].',
   },
   {
     question: 'Will I still need reading glasses after Clareon Vivity surgery?',
@@ -101,7 +101,7 @@ const faqs = [
   {
     question: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
     answer:
-      'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts [1, 5]. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for monofocal-like night driving comfort [2].',
+      'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts [1, 5]. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for crystal-clear night driving comfort [2].',
   },
   {
     question: 'Can Clareon Vivity correct my corneal astigmatism?',
@@ -246,7 +246,7 @@ export default function VivityPageClient() {
               <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal sm:font-medium text-foreground leading-[1.12] mb-6 tracking-tight">
                 Clareon<sup>®</sup> Vivity<sup>®</sup> IOL:{' '}
                 <span className="font-semibold text-gradient-primary block mt-1">
-                  Continuous Vision with Monofocal-Like Night Clarity
+                  Continuous Vision with Optimal Night Clarity
                 </span>
               </h1>
 
@@ -824,7 +824,7 @@ export default function VivityPageClient() {
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-emerald-400 font-mono">
-                      {renderFootnoteText('Monofocal-like (<2%) [2]')}
+                      {renderFootnoteText('Minimal glare (<2%) [2]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">
@@ -903,7 +903,7 @@ export default function VivityPageClient() {
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Night Glare Profile:</span>
                     <span className="font-bold text-emerald-400 font-mono">
-                      {renderFootnoteText('Monofocal-like [3]')}
+                      {renderFootnoteText('Minimal glare [3]')}
                     </span>
                   </div>
                   <div className="flex justify-between py-1">

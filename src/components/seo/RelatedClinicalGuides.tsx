@@ -20,7 +20,7 @@ const GUIDES: GuideItem[] = [
     badge: 'Non-Diffractive EDOF',
     title: 'Clareon® Vivity® Clinical Guide',
     summary:
-      'Ring-free X-WAVE™ optics for effortless road-to-dashboard focus and monofocal-like night clarity (<2% severe halos) [2].',
+      'Ring-free X-WAVE™ optics for effortless road-to-dashboard focus and exceptional night clarity (<2% severe halos) [2].',
     href: '/clareon-vivity',
     accentClass: 'border-primary/35 hover:border-primary/70 text-primary',
   },

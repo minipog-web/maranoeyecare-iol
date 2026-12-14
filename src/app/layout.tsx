@@ -272,7 +272,7 @@ function buildSchemas(reviews: GoogleReviewsSummary) {
               manufacturer: 'Alcon',
               url: 'https://premium-iol.maranoeye.com/clareon-vivity',
               description:
-                'Extended Depth of Focus lens utilizing X-WAVE technology for monofocal-like night clarity (<2% severe halos in FDA trials).',
+                'Extended Depth of Focus lens utilizing X-WAVE technology for exceptional night clarity (<2% severe halos in FDA trials).',
             },
           },
           {

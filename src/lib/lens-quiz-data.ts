@@ -31,7 +31,7 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
     key: 'vivity',
     name: 'Clareon® Vivity®',
     formLabel: 'Clareon Vivity (EDOF)',
-    tagline: 'Non-Diffractive EDOF · Monofocal-like night clarity [2]',
+    tagline: 'Non-Diffractive EDOF · Optimal night clarity [2]',
     highlights: [
       'Seamless focus from open road to dashboard & laptop [2]',
       'Ring-free X-WAVE™ optics (<2% severe halos in FDA trials) [2]',
@@ -64,7 +64,7 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
     tagline: 'Purely Refractive EDOF · Uncompromised low-light contrast [3]',
     highlights: [
       'Continuous distance, screen & everyday phone clarity [3]',
-      'Zero diffractive rings for monofocal-like night driving [3]',
+      'Zero diffractive rings for crystal-clear night driving [3]',
       'Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]',
     ],
     badge: 'Latest Refractive EDOF',
@@ -111,9 +111,9 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
         next: 'q_active_routine',
       },
       {
-        label: 'Monofocal-like night driving clarity with minimal glare',
+        label: 'Exceptional night driving clarity with minimal glare',
         shortLabel: 'Crisp, confident night driving',
-        sublabel: 'Monofocal-like clarity against oncoming headlights',
+        sublabel: 'Crystal-clear vision against oncoming headlights',
         icon: 'MoonIcon',
         next: 'q_night_priority',
       },
@@ -162,8 +162,8 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
         next: 'result:panoptix',
       },
       {
-        label: 'Monofocal-like night clarity; occasional readers for tiny print',
-        shortLabel: 'Monofocal-like dark-highway clarity',
+        label: 'Exceptional night clarity; occasional readers for tiny print',
+        shortLabel: 'Crystal-clear dark-highway vision',
         sublabel: 'TECNIS PureSee uses zero rings for pure contrast [3]',
         icon: 'SparklesIcon',
         next: 'result:puresee',
