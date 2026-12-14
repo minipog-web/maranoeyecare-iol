@@ -161,7 +161,8 @@ export class CataractEyeScene {
       alpha: true,
       powerPreference: 'high-performance',
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Cap mobile DPR at 1.5 to cut fragment shading load by ~44% with imperceptible visual difference
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.5 : 2));
     this.renderer.setSize(width, height);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.25;
@@ -1160,8 +1161,9 @@ export class CataractEyeScene {
     opticGeo.rotateZ(Math.PI * 0.5);
     const opticMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      transmission: 0.97,
-      thickness: 0.85,
+      // Avoid Three.js's extra full-scene transmission render pass on mobile GPUs
+      transmission: this.isMobile ? 0.0 : 0.97,
+      thickness: this.isMobile ? 0.0 : 0.85,
       attenuationColor: new THREE.Color(0xf0fdfa),
       attenuationDistance: 2.2,
       opacity: 0.0,
@@ -1171,7 +1173,7 @@ export class CataractEyeScene {
       specularIntensity: 1.8,
       clearcoat: 1.0,
       clearcoatRoughness: 0.015,
-      envMapIntensity: 1.0,
+      envMapIntensity: this.isMobile ? 1.5 : 1.0,
       depthWrite: false,
     });
     this.iolOpticMesh = new THREE.Mesh(opticGeo, opticMat);
@@ -1508,10 +1510,15 @@ export class CataractEyeScene {
       this.iolGroup.scale.set(iolScale, iolScale, iolScale);
       this.iolGroup.rotation.x = THREE.MathUtils.lerp(0.08, 0.0, easeIOL);
 
-      // Optic material fade & transmission
+      // Optic material fade & transmission (skip costly transmission pass on mobile)
       const opticMat = this.iolOpticMesh.material as THREE.MeshPhysicalMaterial;
-      opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.98, easeIOL);
-      opticMat.transmission = THREE.MathUtils.lerp(0.75, 0.99, easeIOL);
+      if (this.isMobile) {
+        opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.58, easeIOL);
+        opticMat.transmission = 0.0;
+      } else {
+        opticMat.opacity = THREE.MathUtils.lerp(0.0, 0.98, easeIOL);
+        opticMat.transmission = THREE.MathUtils.lerp(0.75, 0.99, easeIOL);
+      }
 
       // Clear diffractive optics rings fade (transparent crystalline refraction)
       const ringMat = this.iolRingMesh.material as THREE.MeshBasicMaterial;
@@ -1762,7 +1769,7 @@ export class CataractEyeScene {
       this.onLandmarksUpdate &&
       !this.isMinimal &&
       this.landmarksEnabled &&
-      nowMs - this.lastLandmarkEmit > 32
+      nowMs - this.lastLandmarkEmit >= 50
     ) {
       this.lastLandmarkEmit = nowMs;
       const next = this.getLandmarks();
@@ -1833,7 +1840,8 @@ export class CataractEyeScene {
     this.viewportHeight = height;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Cap mobile DPR at 1.5 to cut fragment shading load by ~44% with imperceptible visual difference
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.5 : 2));
     this.renderer.setSize(width, height);
   }
 

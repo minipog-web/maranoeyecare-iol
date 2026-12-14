@@ -1429,9 +1429,7 @@ export default function BookingSection({
 
                   <div className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] sm:text-xs font-semibold text-center leading-snug">
                     <Icon name="LockClosedIcon" size={14} className="shrink-0 text-emerald-400" />
-                    <span>
-                      Written Medicare Check Included · Zero Sales Pressure · HIPAA Protected
-                    </span>
+                    <span>Zero Sales Pressure · HIPAA Protected</span>
                   </div>
                 </form>
               </>

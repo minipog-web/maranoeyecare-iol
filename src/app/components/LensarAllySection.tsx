@@ -281,7 +281,7 @@ export default function LensarAllySection() {
                   fill
                   transparent
                   sizes="(max-width: 640px) 88vw, 400px"
-                  className="object-contain p-5 pt-14 pb-20 sm:p-7 sm:pt-14 sm:pb-20 relative z-10 drop-shadow-[0_22px_36px_rgba(0,0,0,0.75)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                  className="object-contain p-5 pt-14 pb-20 sm:p-7 sm:pt-14 sm:pb-20 relative z-10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 />
 
                 {/* Bottom Architectural Hardware Plaque */}

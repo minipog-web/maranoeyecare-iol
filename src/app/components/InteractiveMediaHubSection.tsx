@@ -174,12 +174,10 @@ export default function InteractiveMediaHubSection() {
   return (
     <section
       id="vision"
-      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-section-physics border-t border-white/[0.05] scroll-mt-20 sm:scroll-mt-24"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-section-physics border-t border-white/[0.05] scroll-mt-20 sm:scroll-mt-24 content-auto"
       aria-label="Interactive Lens and Laser Technology Showcase"
     >
       <div id="physics" className="sr-only" aria-hidden="true" />
-
-      <div className="absolute inset-0 texture-ray-grid opacity-55 pointer-events-none" />
       <div className="absolute top-0 inset-x-0 h-[260px] bg-gradient-to-b from-primary/[0.07] via-transparent to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
@@ -340,7 +338,7 @@ export default function InteractiveMediaHubSection() {
         {/* Lazy-Loaded Interactive Day & Night Vision Simulator */}
         <div className="rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0a0c13]">
           <LazySimulatorGate
-            rootMargin="500px"
+            rootMargin="1500px"
             forceActivate={forceSimulatorActivate}
             placeholder={<VisionSimulatorPreviewPlaceholder />}
             render={() => <LensVisionComparisonSection />}

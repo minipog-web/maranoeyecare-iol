@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/app/components/HeroSection';
-import StickyCTABar from '@/app/components/StickyCTABar';
 import TrustSection from '@/app/components/TrustSection';
 import CertificationLogos from '@/app/components/CertificationLogos';
 import CandidacySection from '@/app/components/CandidacySection';
@@ -13,7 +12,8 @@ import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 
 export const revalidate = 86400;
 
-// Below-the-fold interactive client sections code-split dynamically to minimize initial mobile JS bundle and optimize LCP/FCP
+// Below-the-fold & scroll-triggered interactive client sections code-split dynamically to minimize initial mobile JS bundle and optimize LCP/FCP
+const StickyCTABar = dynamic(() => import('@/app/components/StickyCTABar'));
 const TestimonialsSection = dynamic(() => import('@/app/components/TestimonialsSection'));
 const CataractEducationTeaserSection = dynamic(
   () => import('@/app/components/CataractEducationTeaserSection')

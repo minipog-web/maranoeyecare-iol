@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import CataractEducationClient from './CataractEducationClient';
@@ -11,6 +10,7 @@ import CataractEducationClient from './CataractEducationClient';
 export const revalidate = 86400;
 
 const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
+const StickyCTABar = dynamic(() => import('@/app/components/StickyCTABar'));
 
 export const metadata: Metadata = {
   title: '5 Stages of Cataracts & Permanent IOLs | Marano Eye Care NJ',

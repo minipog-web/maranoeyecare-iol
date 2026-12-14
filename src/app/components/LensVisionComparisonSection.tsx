@@ -541,7 +541,7 @@ export default function LensVisionComparisonSection() {
             src={lens.images.day.distance}
             alt={`${lens.name} daytime distance vision`}
             fill
-            className={`absolute inset-0 object-cover transition-opacity duration-500 ease-in-out ${
+            className={`absolute inset-0 object-cover transform-gpu transition-opacity duration-500 ease-in-out ${
               timeOfDay === 'day' && activeDistance === 'distance'
                 ? 'opacity-100 z-10'
                 : 'opacity-0 z-0 pointer-events-none'
@@ -557,7 +557,7 @@ export default function LensVisionComparisonSection() {
             src={lens.images.day.intermediate}
             alt={`${lens.name} daytime intermediate vision`}
             fill
-            className={`absolute inset-0 object-cover transition-opacity duration-500 ease-in-out ${
+            className={`absolute inset-0 object-cover transform-gpu transition-opacity duration-500 ease-in-out ${
               timeOfDay === 'day' && activeDistance === 'intermediate'
                 ? 'opacity-100 z-10'
                 : 'opacity-0 z-0 pointer-events-none'
@@ -572,7 +572,7 @@ export default function LensVisionComparisonSection() {
             src={lens.images.day.near}
             alt={`${lens.name} daytime near vision`}
             fill
-            className={`absolute inset-0 object-cover transition-opacity duration-500 ease-in-out ${
+            className={`absolute inset-0 object-cover transform-gpu transition-opacity duration-500 ease-in-out ${
               timeOfDay === 'day' && activeDistance === 'near'
                 ? 'opacity-100 z-10'
                 : 'opacity-0 z-0 pointer-events-none'
@@ -587,7 +587,7 @@ export default function LensVisionComparisonSection() {
             src={lens.images.night.distance}
             alt={`${lens.name} night vision`}
             fill
-            className={`absolute inset-0 object-cover transition-opacity duration-500 ease-in-out ${
+            className={`absolute inset-0 object-cover transform-gpu transition-opacity duration-500 ease-in-out ${
               timeOfDay === 'night' ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             } ${blurClass(lens.blur.night[activeDistance])}`}
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -674,15 +674,6 @@ export default function LensVisionComparisonSection() {
       id="vision-simulator"
       className="py-12 sm:py-20 lg:py-24 relative overflow-hidden scroll-mt-24 sm:scroll-mt-28 bg-section-simulator"
     >
-      {/* Cinematic darkroom perimeter vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_75%_at_50%_50%,transparent_50%,rgba(0,0,0,0.7)_100%)] pointer-events-none" />
-      <div className="absolute inset-0 vision-section-bg opacity-25 pointer-events-none" />
-
-      {/* Cinematic Stage Lighting & Lateral Aperture Horizon */}
-      <div className="absolute inset-x-0 top-1/4 h-[420px] bg-gradient-to-b from-primary/[0.04] via-sky-500/[0.03] to-transparent pointer-events-none z-0" />
-      <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-violet-500/[0.03] to-transparent pointer-events-none z-0" />
-      <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-primary/[0.04] to-transparent pointer-events-none z-0" />
-
       {/* Dynamic Sliding Background Glow that follows the active lens selection or mouse hover */}
       <div ref={ambientGlowRef} className={styles.ambientGlow} />
 

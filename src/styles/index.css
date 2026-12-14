@@ -655,9 +655,9 @@ h3 .font-display strong {
   transition-timing-function: var(--ease-spring);
 }
 
-/* Static layout & paint stability (content-visibility: auto omitted to prevent mid-scroll height jumps) */
+/* Static layout stability (content-visibility: auto omitted to prevent mid-scroll layout/height-jump jank) */
 .content-auto {
-  contain: layout paint style;
+  contain: layout style;
 }
 
 /* ── Bespoke Directional Metallic Rim Lighting ── */
@@ -699,11 +699,8 @@ h3 .font-display strong {
   border-top-color: rgba(212, 175, 55, 0.45);
   border-bottom-color: rgba(255, 255, 255, 0.05);
   box-shadow:
-    inset 0 1px 0 0 rgba(230, 195, 120, 0.4),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.8),
-    inset 0 0 40px rgba(0, 0, 0, 0.7),
-    0 25px 65px -15px rgba(0, 0, 0, 0.9),
-    0 0 50px rgba(197, 160, 89, 0.08);
+    inset 0 1px 0 0 rgba(230, 195, 120, 0.38),
+    0 20px 50px -15px rgba(0, 0, 0, 0.85);
 }
 
 /* ── Architectural Champagne-Gold Dividers ── */
@@ -1133,16 +1130,6 @@ textarea:focus {
 
 .luxury-nav-blur {
   background: rgba(10, 12, 20, 0.95);
-}
-
-@supports (backdrop-filter: blur(10px)) {
-  @media (min-width: 768px) {
-    .luxury-nav-blur {
-      background: rgba(10, 12, 20, 0.84);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
-  }
 }
 
 /* ── Accessibility: WCAG AAA High-Contrast Overrides on Dark Backgrounds ── */
