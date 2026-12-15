@@ -291,7 +291,7 @@ export function getOfficeContext(): OfficeContext {
       phoneDisplay: '(973) 322-0100',
       phoneHref: 'tel:9733220100',
       conciergeLabel: 'Livingston Office',
-      heroLocationText: 'Livingston & Denville, NJ',
+      heroLocationText: 'Livingston & Essex County, NJ',
       isPaid,
     };
   }
