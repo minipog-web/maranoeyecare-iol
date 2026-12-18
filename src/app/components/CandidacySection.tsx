@@ -20,9 +20,9 @@ export default function CandidacySection() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-3">
             Surgical Integrity & Safety
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-foreground leading-tight mb-5">
             Why Our Surgeons Decline Premium Lenses for{' '}
-            <span className="font-semibold text-gradient-primary">~20% of Inquiries</span>
+            <span className="italic font-normal text-[#f2d69b]">~20% of Inquiries</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed text-sm sm:text-[15px]">
             Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade

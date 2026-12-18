@@ -47,22 +47,18 @@ export default function HeroAuthorityDock({
         </div>
       </div>
 
-      {/* Cohesive Clinical Transparency Enclosure */}
-      <div className="mt-3.5 rounded-2xl bg-[#0b0f19]/90 border border-white/[0.08] divide-y divide-white/[0.07] overflow-hidden">
+      {/* Flattened Clinical Transparency Links (reduces visual box nesting above the fold) */}
+      <div className="mt-3.5 border-y border-white/[0.08] divide-y divide-white/[0.07]">
         {HERO_TRANSPARENCY_ROWS.map((row) => (
           <a
             key={row.id}
             href={`#${row.id}`}
             onClick={(e) => jumpToSection(e, row.id, row.action, row.eventLabel)}
-            className="min-h-[44px] px-3.5 py-3 flex items-center justify-between gap-3 group hover:bg-white/[0.03] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary focus-visible:outline-none"
+            className="min-h-[44px] px-1 py-2.5 flex items-center justify-between gap-3 group hover:text-white transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary focus-visible:outline-none rounded-sm"
           >
             <span className="flex items-center gap-2.5 min-w-0 text-[13.5px] sm:text-[13px] leading-snug">
-              <span
-                className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${row.badgeClass}`}
-              >
-                <Icon name={row.icon} size={14} className={row.iconClass} />
-              </span>
-              <span className="text-slate-200 min-w-0">
+              <Icon name={row.icon} size={15} className={`shrink-0 ${row.iconClass}`} />
+              <span className="text-slate-200 group-hover:text-white transition-colors min-w-0">
                 <strong className="text-white font-semibold">{row.title}</strong>{' '}
                 {renderFootnoteText(row.body, { withoutLink: true })}
               </span>
@@ -70,7 +66,7 @@ export default function HeroAuthorityDock({
             <Icon
               name="ArrowRightIcon"
               size={14}
-              className="text-primary shrink-0 transition-transform group-hover:translate-x-0.5"
+              className="text-primary/80 group-hover:text-primary shrink-0 transition-transform group-hover:translate-x-0.5"
             />
           </a>
         ))}

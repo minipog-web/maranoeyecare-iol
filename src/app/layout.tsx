@@ -311,15 +311,9 @@ function buildSchemas(reviews: GoogleReviewsSummary) {
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Thursday'],
-          opens: '08:30',
-          closes: '17:00',
-        },
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: 'Wednesday',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
           opens: '09:00',
-          closes: '19:00',
+          closes: '17:00',
         },
         {
           '@type': 'OpeningHoursSpecification',

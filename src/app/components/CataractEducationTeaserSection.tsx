@@ -64,18 +64,13 @@ export default function CataractEducationTeaserSection() {
               {/* Left Column: Editorial Hook, Interactive 5-Stage Selector & Deep-Dive CTA */}
               <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-primary/10 border border-primary/30 mb-4 max-w-full">
-                    <span className="relative flex h-2 w-2 shrink-0">
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-                    </span>
-                    <span className="min-w-0 break-words text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#F6E6C4]">
-                      Interactive 3D Eye Time-Lapse · 5 Clinical Stages
-                    </span>
-                  </div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e5c98c] mb-3.5">
+                    Interactive 3D Eye Time-Lapse · 5 Clinical Stages
+                  </p>
 
-                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-medium text-white leading-[1.1] tracking-tight">
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-normal text-white leading-[1.12] tracking-tight">
                     Cataracts Cloud Your Sight Over Years.{' '}
-                    <span className="block mt-1 font-semibold text-gradient-primary">
+                    <span className="block mt-1 italic font-normal text-[#f2d69b]">
                       One 10-Minute Replacement Clears Them Forever.
                     </span>
                   </h2>

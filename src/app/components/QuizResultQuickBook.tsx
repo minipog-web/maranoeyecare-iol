@@ -275,8 +275,10 @@ export default function QuizResultQuickBook({
             />
             <span className="hidden xs:inline">
               {officeStatus.isSameDayCallback
-                ? 'Same-Day Callback (9 AM–4 PM ET)'
-                : 'Next-Morning Callback (9 AM ET)'}
+                ? officeStatus.shortStatus.includes('8 AM')
+                  ? 'Same-Day Callback (8 AM–4 PM ET)'
+                  : 'Same-Day Callback (9 AM–5 PM ET)'
+                : 'Next-Morning Callback'}
             </span>
           </span>
         )}

@@ -387,28 +387,32 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
     const totalMinutes = (hour === 24 ? 0 : hour) * 60 + minute;
 
-    const isWeekday =
-      weekday === 'Mon' ||
-      weekday === 'Tue' ||
-      weekday === 'Wed' ||
-      weekday === 'Thu' ||
-      weekday === 'Fri';
+    const isMonThu =
+      weekday === 'Mon' || weekday === 'Tue' || weekday === 'Wed' || weekday === 'Thu';
+    const isFri = weekday === 'Fri';
+    const isWeekday = isMonThu || isFri;
 
-    // Call & coordinator desk hours: Mon–Fri, 9:00 AM – 4:00 PM ET
-    const isOpen = isWeekday && totalMinutes >= 9 * 60 && totalMinutes < 16 * 60;
-    const isSameDayCallback = isWeekday && totalMinutes < 16 * 60;
+    // Office & coordinator desk hours: Mon–Thu 9:00 AM – 5:00 PM ET, Fri 8:00 AM – 4:00 PM ET
+    const openMinutes = isFri ? 8 * 60 : 9 * 60;
+    const closeMinutes = isFri ? 16 * 60 : 17 * 60;
+    const todayRange = isFri ? '8 AM–4 PM ET' : '9 AM–5 PM ET';
+    const todayOpen = isFri ? '8 AM ET' : '9 AM ET';
+    const nextOpen = weekday === 'Thu' && totalMinutes >= closeMinutes ? '8 AM ET' : '9 AM ET';
+
+    const isOpen = isWeekday && totalMinutes >= openMinutes && totalMinutes < closeMinutes;
+    const isSameDayCallback = isWeekday && totalMinutes < closeMinutes;
 
     let badgeText: string;
     let shortStatus: string;
     if (isOpen) {
-      badgeText = 'Coordinators On Desk · 9 AM–4 PM ET (Same-Day Callback)';
-      shortStatus = 'Calls Open · 9 AM–4 PM ET';
+      badgeText = `Coordinators On Desk · ${todayRange} (Same-Day Callback)`;
+      shortStatus = `Calls Open · ${todayRange}`;
     } else if (isSameDayCallback) {
-      badgeText = 'Call Desk Opens 9 AM ET · Same-Day Callback';
-      shortStatus = 'Calls Open 9 AM ET · Same-Day';
+      badgeText = `Call Desk Opens ${todayOpen} · Same-Day Callback`;
+      shortStatus = `Calls Open ${todayOpen} · Same-Day`;
     } else {
-      badgeText = 'After Hours · Next-Morning Callback (9 AM–4 PM ET)';
-      shortStatus = 'Calls Resume 9 AM ET';
+      badgeText = 'After Hours · Next-Morning Callback (Mon–Thu 9–5, Fri 8–4 ET)';
+      shortStatus = `Calls Resume ${nextOpen}`;
     }
 
     return {
@@ -421,8 +425,8 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
     return {
       isOpen: false,
       isSameDayCallback: false,
-      badgeText: 'Same-Day Callback During 9 AM–4 PM ET',
-      shortStatus: 'Call Hours: 9 AM–4 PM ET',
+      badgeText: 'Same-Day Callback · Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM ET',
+      shortStatus: 'Mon–Thu 9–5 · Fri 8–4 ET',
     };
   }
 }

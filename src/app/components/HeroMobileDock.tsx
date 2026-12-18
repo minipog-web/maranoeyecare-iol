@@ -78,7 +78,13 @@ export default function HeroMobileDock({
                 }`}
                 aria-hidden="true"
               />
-              <span>{officeStatus.isOpen ? 'Open 9–4 ET' : '9 AM–4 PM ET'}</span>
+              <span>
+                {officeStatus.isOpen
+                  ? officeStatus.shortStatus.includes('8 AM')
+                    ? 'Open 8–4 ET'
+                    : 'Open 9–5 ET'
+                  : 'Mon–Thu 9–5 · Fri 8–4'}
+              </span>
             </span>
           )}
         </a>

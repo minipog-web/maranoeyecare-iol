@@ -213,23 +213,16 @@ export default async function HomePage() {
         <Header />
         <main id="main-content" className="overflow-x-clip">
           <HeroSection initialReviews={reviews} />
-          <hr className="section-divider" aria-hidden="true" />
           <TrustSection />
           <CertificationLogos />
           <TestimonialsSection initialReviews={reviews} />
-          <hr className="section-divider" aria-hidden="true" />
           <InsuranceCostSection />
-          <hr className="section-divider" aria-hidden="true" />
           <CataractEducationTeaserSection />
-          <hr className="section-divider" aria-hidden="true" />
           <InteractiveMediaHubSection />
           <hr className="section-divider" aria-hidden="true" />
           <LensarAllySection />
-          <hr className="section-divider" aria-hidden="true" />
           <RecoveryTimelineSection />
-          <hr className="section-divider" aria-hidden="true" />
           <CandidacySection />
-          <hr className="section-divider" aria-hidden="true" />
           <FAQSection />
           <hr className="section-divider" aria-hidden="true" />
           <BookingSection sectionId="bottom-booking" />

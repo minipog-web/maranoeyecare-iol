@@ -98,17 +98,14 @@ export default function InsuranceCostSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 mb-4 shadow-[0_0_15px_rgba(197,160,89,0.15)]">
-            <Icon name="ShieldCheckIcon" size={15} className="text-primary shrink-0" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-primary">
-              Transparent Surgical Investment • No Hidden Fees
-            </span>
-          </div>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e5c98c] mb-3.5">
+            Transparent Surgical Investment · No Hidden Fees
+          </p>
 
-          <h2 className="font-display text-3xl xs:text-4xl sm:text-5xl font-normal sm:font-medium text-foreground tracking-tight leading-[1.15] mb-4">
-            <span className="text-gradient-primary font-semibold">Clear Answers</span> on Insurance,
+          <h2 className="font-display text-3xl xs:text-4xl sm:text-5xl font-normal text-foreground tracking-tight leading-[1.15] mb-4">
+            <span className="italic font-normal text-[#f2d69b]">Clear Answers</span> on Insurance,
             Medicare &amp;{' '}
-            <span className="text-gradient-primary font-semibold">Your Investment</span>
+            <span className="italic font-normal text-[#f2d69b]">Your Investment</span>
           </h2>
 
           <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
@@ -127,16 +124,14 @@ export default function InsuranceCostSection() {
                 key={idx}
                 className={`luxury-glass-card relative overflow-visible rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                   isFeatured
-                    ? 'pt-8 sm:pt-8 border-2 border-primary/85 bg-gradient-to-b from-primary/[0.08] to-transparent shadow-[0_0_45px_rgba(197,160,89,0.22)]'
+                    ? 'pt-8 sm:pt-8 border border-primary/65 bg-gradient-to-b from-primary/[0.06] to-transparent shadow-[0_18px_42px_-16px_rgba(0,0,0,0.75)]'
                     : 'border border-white/[0.10] hover:border-primary/40'
                 }`}
               >
-                {/* Specular top catch-light */}
-                <div className="specular-top-light" />
-                {/* Featured glowing beacon */}
+                {/* Featured label */}
                 {isFeatured && (
                   <div
-                    className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 sm:px-4 py-1 rounded-full bg-[#ecc97e] text-[#07080b] font-extrabold text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-wider shadow-[0_4px_14px_rgba(0,0,0,0.4)] border border-[#fff2cc]/60 z-20 max-w-[calc(100%-1.5rem)] text-center whitespace-nowrap"
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#e6c782] text-[#07080b] font-bold text-[10.5px] uppercase tracking-[0.1em] border border-[#f8e6bd]/60 z-20 max-w-[calc(100%-1.5rem)] text-center whitespace-nowrap"
                     aria-hidden="true"
                   >
                     Recommended for Active Lifestyles
@@ -240,9 +235,9 @@ export default function InsuranceCostSection() {
         {/* Lifetime Value Ledger: One-Time IOL vs 20 Years of Glasses */}
         <div className="luxury-rim-card border border-primary/25 rounded-3xl p-4 sm:p-10 mb-14 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e5c98c]">
               The Economics of Visual Freedom
-            </span>
+            </p>
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 leading-tight">
               <span className="block">One-Time Lens Upgrade</span>
               <span className="block">vs.</span>

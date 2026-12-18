@@ -185,7 +185,7 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 safe-area-pt transition-all duration-500 ${
         scrolled
-          ? 'luxury-nav-blur border-b border-primary/25 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_1px_0_rgba(197,160,89,0.2)]'
+          ? 'luxury-nav-blur border-b border-white/[0.08] shadow-[0_8px_28px_rgba(0,0,0,0.45)]'
           : 'bg-gradient-to-b from-[#05070d]/85 via-[#05070d]/40 to-transparent'
       }`}
     >
