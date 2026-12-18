@@ -214,10 +214,10 @@ const FAQItemCard = memo(function FAQItemCard({
 }) {
   return (
     <div
-      className={`relative group rounded-2xl transition-all duration-300 overflow-hidden ${
+      className={`relative group rounded-2xl transition-[transform,border-color,background-color] duration-300 overflow-hidden ${
         isOpen
-          ? 'bg-gradient-to-b from-[#171a25] via-[#12141d] to-[#0c0e14] border border-primary/45 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_35px_rgba(197,160,89,0.12),inset_0_1px_1px_rgba(255,255,255,0.12)] -translate-y-0.5'
-          : 'bg-gradient-to-b from-white/[0.03] to-white/[0.008] border border-white/[0.08] hover:border-primary/35 hover:bg-white/[0.045] hover:shadow-[0_14px_32px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.06)] hover:-translate-y-0.5'
+          ? 'bg-gradient-to-b from-[#171a25] via-[#12141d] to-[#0c0e14] border border-primary/45 shadow-[0_12px_28px_rgba(0,0,0,0.55)] -translate-y-0.5'
+          : 'bg-gradient-to-b from-white/[0.03] to-white/[0.008] border border-white/[0.08] hover:border-primary/35 hover:bg-white/[0.045] hover:-translate-y-0.5'
       }`}
     >
       {/* Specular Top Light Hairline */}
@@ -225,12 +225,12 @@ const FAQItemCard = memo(function FAQItemCard({
 
       {/* Left Active Jewel Accent Indicator */}
       {isOpen && (
-        <div className="absolute left-0 top-3 bottom-3 w-[3.5px] rounded-r-full bg-gradient-to-b from-primary via-accent to-primary shadow-[0_0_14px_rgba(197,160,89,0.9)]" />
+        <div className="absolute left-0 top-3 bottom-3 w-[3.5px] rounded-r-full bg-gradient-to-b from-primary via-accent to-primary" />
       )}
 
       {/* Ambient Glow Orb (zero-blur radial gradient) */}
       <div
-        className={`absolute -top-24 -right-24 w-56 h-56 rounded-full pointer-events-none bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.16)_0%,transparent_70%)] transition-opacity duration-500 ${
+        className={`absolute -top-24 -right-24 w-56 h-56 rounded-full pointer-events-none bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.14)_0%,transparent_70%)] transition-opacity duration-300 ${
           isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-40'
         }`}
       />
@@ -290,7 +290,7 @@ const FAQItemCard = memo(function FAQItemCard({
         role="region"
         aria-labelledby={`faq-btn-${item.id}`}
         aria-hidden={!isOpen}
-        className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isOpen
             ? 'grid-rows-[1fr] opacity-100 visible'
             : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
@@ -377,25 +377,20 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-12 sm:py-20 lg:py-24 relative overflow-hidden bg-section-faq border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
+      className="py-12 sm:py-20 lg:py-24 relative overflow-x-clip bg-section-faq border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
     >
       {/* FAQ Schema Markup */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_SCHEMA_JSON }} />
 
-      {/* Architectural archive column texture */}
-      <div className="absolute inset-0 texture-architectural-columns opacity-60 pointer-events-none" />
-
-      {/* Architectural Archive Directional Lighting & Pilaster Glows (Zero circular blobs) */}
-      <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-primary/[0.05] via-transparent to-transparent pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-sky-500/[0.04] via-transparent to-transparent pointer-events-none" />
+      {/* Architectural Archive top hairline */}
       <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-10">
           {/* Left Sticky Sidebar */}
-          <div className="w-full lg:w-[30%] lg:sticky lg:top-28">
+          <div className="w-full lg:w-[30%] lg:sticky lg:top-28 lg:transform-gpu">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 mb-4 max-w-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-primary">
                 Uncompromising Transparency
               </p>

@@ -433,16 +433,10 @@ export default function BookingSection({
   return (
     <section
       id={sectionId}
-      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-section-booking border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-x-clip bg-section-booking border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
     >
-      {/* Office location beacon texture */}
-      <div className="absolute inset-0 texture-beacon-glows opacity-50 pointer-events-none" />
-
-      {/* Radiant Golden Gateway Directional Ambiance (Zero circular blobs) */}
-      <div className="absolute top-0 inset-x-0 h-[350px] bg-gradient-to-b from-primary/[0.09] via-primary/[0.02] to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-[280px] bg-gradient-to-t from-primary/[0.07] via-transparent to-transparent pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-primary/[0.06] via-transparent to-transparent pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      {/* Top gold hairline */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Mobile-First Header (so tapping Book Consultation lands immediately on the form) */}
@@ -486,7 +480,7 @@ export default function BookingSection({
 
         <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-start">
           {/* Left: CTA copy (Second on Mobile so Form is Immediate, Sticky Left on Desktop) */}
-          <div className="order-2 lg:order-1 lg:sticky lg:top-28">
+          <div className="order-2 lg:order-1 lg:sticky lg:top-28 lg:transform-gpu">
             <div className="hidden lg:block">
               <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-3">
                 {`1-on-1 Surgeon Evaluation`}
@@ -538,7 +532,7 @@ export default function BookingSection({
               {/* Unified Reassurance & Urgency Card */}
               <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-primary/[0.22] via-[#161824] to-[#11131c] border-2 border-primary/85 shadow-[0_4px_24px_rgba(0,0,0,0.7),0_0_28px_rgba(197,160,89,0.25),inset_0_1px_2px_rgba(255,255,255,0.2)] relative overflow-hidden">
                 <div className="flex items-start gap-3 relative z-10">
-                  <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shrink-0 mt-1 shadow-[0_0_10px_rgba(197,160,89,1)]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0 mt-1 shadow-[0_0_10px_rgba(197,160,89,1)]" />
                   <p className="text-[14.5px] sm:text-sm text-foreground font-medium leading-relaxed">
                     {bookingUrgencyTitle && bookingUrgencyText ? (
                       <>
@@ -643,7 +637,7 @@ export default function BookingSection({
             >
               <div className="flex items-center justify-between mb-3">
                 <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-primary flex items-center gap-2">
-                  <Icon name="PhoneIcon" size={14} className="text-primary animate-pulse" />
+                  <Icon name="PhoneIcon" size={14} className="text-primary" />
                   Prefer to Call? Select Your Office:
                 </p>
               </div>
@@ -681,7 +675,7 @@ export default function BookingSection({
                         setActiveOfficeTab(idx);
                         setUrlLocationParam(loc.city);
                       }}
-                      className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm md:text-base text-center !rounded-xl transition-all duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                      className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm md:text-base text-center !rounded-xl transition-[transform,border-color,background-color,color] duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         isActive
                           ? 'btn-premium-primary !rounded-xl text-black font-extrabold scale-[1.02] z-10'
                           : 'btn-neumorphic-secondary !rounded-xl font-bold hover:scale-[1.01]'
@@ -1080,7 +1074,7 @@ export default function BookingSection({
                                   setShowOptionalDetails(true);
                                 }
                               }}
-                              className={`px-2 py-3 min-h-[52px] rounded-2xl border text-xs sm:text-sm font-bold transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                              className={`px-2 py-3 min-h-[52px] rounded-2xl border text-xs sm:text-sm font-bold transition-[border-color,background-color,color] duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                                 isChecked
                                   ? 'bg-gradient-to-b from-primary/25 via-primary/15 to-primary/5 border-primary text-white shadow-[0_0_16px_rgba(197,160,89,0.25)] ring-1 ring-primary/50'
                                   : 'bg-slate-900/80 hover:bg-slate-800/90 border-white/20 hover:border-primary/60 text-slate-100 hover:text-white'
@@ -1306,7 +1300,7 @@ export default function BookingSection({
                                 setErrors((prev) => ({ ...prev, location: '' }));
                               }
                             }}
-                            className={`p-3.5 rounded-2xl border text-left transition-all duration-200 touch-manipulation min-h-[64px] flex flex-col justify-between relative group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                            className={`p-3.5 rounded-2xl border text-left transition-[transform,border-color,background-color] duration-200 touch-manipulation min-h-[64px] flex flex-col justify-between relative group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                               isSelected
                                 ? 'bg-gradient-to-b from-primary/25 via-primary/15 to-primary/5 border-primary text-white shadow-[0_0_20px_rgba(197,160,89,0.3),0_4px_12px_rgba(0,0,0,0.4)] ring-1 ring-primary/50 translate-y-[-1px]'
                                 : errors.location
@@ -1384,7 +1378,7 @@ export default function BookingSection({
                     type="submit"
                     disabled={loading}
                     aria-busy={loading}
-                    className="w-full flex items-center justify-center gap-2.5 px-6 py-4 bg-primary text-[#000000] rounded-2xl text-base font-extrabold hover:bg-accent transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed min-h-[56px] touch-manipulation shadow-[0_6px_24px_rgba(197,160,89,0.32)] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                    className="w-full flex items-center justify-center gap-2.5 px-6 py-4 bg-primary text-[#000000] rounded-2xl text-base font-extrabold hover:bg-accent transition-[transform,background-color] duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed min-h-[56px] touch-manipulation shadow-[0_6px_20px_rgba(0,0,0,0.45)] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                   >
                     {loading ? (
                       <span className="flex items-center gap-2.5 text-sm font-bold">

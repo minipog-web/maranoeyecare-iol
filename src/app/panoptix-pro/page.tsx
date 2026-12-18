@@ -178,7 +178,7 @@ export default async function ClareonPanOptixPage() {
         />
       ))}
 
-      <div className="min-h-screen bg-background text-foreground" suppressHydrationWarning>
+      <div className="min-h-[100dvh] bg-background text-foreground" suppressHydrationWarning>
         <Header />
 
         <main id="main-content" className="overflow-x-clip">

@@ -288,15 +288,15 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       {history.length === 0 && (
         <div
           role="group"
-          className="grid grid-cols-3 gap-2 mb-4 p-2 rounded-2xl bg-[#080b13]/95 border border-white/[0.09]"
+          className="grid grid-cols-3 gap-1.5 xs:gap-2 mb-3 sm:mb-4 p-1.5 xs:p-2 rounded-2xl bg-[#080b13]/95 border border-white/[0.09]"
           aria-label="Featured FDA-approved intraocular lenses"
         >
           {STUDIO_LENS_SHOWCASE.map((lens) => (
             <div
               key={lens.name}
-              className="flex flex-col items-center p-1.5 sm:p-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-center min-w-0"
+              className="flex flex-col items-center p-1 xs:p-1.5 sm:p-2 rounded-xl bg-white/[0.03] border border-white/[0.07] text-center min-w-0"
             >
-              <div className="relative w-full aspect-square rounded-xl overflow-hidden border border-primary/40 shadow-[0_6px_18px_rgba(0,0,0,0.55),0_0_16px_rgba(197,160,89,0.14)] bg-[#07090f] mb-2">
+              <div className="relative w-full aspect-[4/3] sm:aspect-square rounded-xl overflow-hidden border border-primary/40 shadow-[0_6px_18px_rgba(0,0,0,0.55),0_0_16px_rgba(197,160,89,0.14)] bg-[#07090f] mb-1 xs:mb-1.5 sm:mb-2">
                 <AppImage
                   src={lens.src}
                   alt={lens.alt}
@@ -307,10 +307,10 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
                 />
               </div>
               <div className="min-w-0 w-full px-0.5">
-                <p className="text-xs sm:text-[13px] font-bold text-white leading-tight">
+                <p className="text-[11px] xs:text-xs sm:text-[13px] font-bold text-white leading-tight break-words">
                   {lens.name}
                 </p>
-                <p className="text-[11px] sm:text-xs text-[#F6E6C4] font-semibold leading-tight mt-0.5">
+                <p className="text-[10px] xs:text-[11px] sm:text-xs text-[#F6E6C4] font-semibold leading-tight mt-0.5 break-words">
                   {lens.tag}
                 </p>
               </div>
@@ -349,7 +349,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="Lens assessment progress"
-        className="w-full h-1.5 rounded-full bg-[#090c14] border border-white/[0.06] overflow-hidden mb-4"
+        className="w-full h-1.5 rounded-full bg-[#090c14] border border-white/[0.06] overflow-hidden mb-3 sm:mb-4"
       >
         <div
           className="h-full bg-gradient-to-r from-[#C9A052] via-[#E5C585] to-[#F6E2B3] rounded-full transition-all duration-300"
@@ -366,13 +366,13 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         {currentQuestion.shortText}
       </h2>
       {currentQuestion.subtext && (
-        <p className="text-[14px] sm:text-xs text-slate-200 mb-4 leading-relaxed">
+        <p className="text-[13.5px] sm:text-xs text-slate-200 mb-3 sm:mb-4 leading-snug sm:leading-relaxed">
           {currentQuestion.subtext}
         </p>
       )}
 
       {/* Bespoke Clinical Option Cards */}
-      <div className="space-y-2.5">
+      <div className="space-y-2 sm:space-y-2.5">
         {currentQuestion.options.map((option) => (
           <button
             key={option.shortLabel}

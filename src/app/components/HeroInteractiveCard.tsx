@@ -50,7 +50,7 @@ export default function HeroInteractiveCard() {
     const utmTerm = (tracking.utm_term || '').toLowerCase();
     const isDirectBookingIntent =
       Boolean(utmTerm) &&
-      /\b(surgeon|doctor|ophthalmologist|consultation|appointment|schedule|book|marano|livingston|denville|newark)\b/.test(
+      /\b(surgeon|doctor|ophthalmologist|consultation|appointment|schedule|book|marano|livingston|denville|newark|near me|cost|price|pricing|medicare|financing|carecredit|best cataract)\b/.test(
         utmTerm
       ) &&
       !/\b(vivity|panoptix|puresee|compare|comparison|options|types|quiz)\b/.test(utmTerm);
@@ -171,7 +171,7 @@ export default function HeroInteractiveCard() {
         <div
           id="booking"
           onMouseMove={handleSpotlightMouseMove}
-          className="relative hero-doppel-core pointer-sheen-card p-4 sm:p-6 scroll-mt-20 sm:scroll-mt-24 overflow-hidden"
+          className="relative hero-doppel-core pointer-sheen-card p-3.5 sm:p-6 scroll-mt-20 sm:scroll-mt-24 overflow-hidden"
         >
           <span id="lens-quiz" className="sr-only top-0 left-0" aria-hidden="true" />
 
@@ -182,7 +182,7 @@ export default function HeroInteractiveCard() {
           />
 
           {/* Micro-Instrument Atelier Header */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-3 px-0.5">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2.5 sm:mb-3 px-0.5">
             <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#F6E6C4]">
               <span
                 className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
@@ -199,7 +199,7 @@ export default function HeroInteractiveCard() {
           <div
             role="tablist"
             aria-label="Choose between 60-second lens quiz or direct consultation request"
-            className="relative z-10 grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#070910] border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)] mb-4"
+            className="relative z-10 grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#070910] border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)] mb-3 sm:mb-4"
           >
             <button
               type="button"

@@ -1,13 +1,29 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { HERO_SURGEONS, HERO_TRANSPARENCY_ROWS, HERO_TRUST_METRICS } from '@/lib/hero-data';
-import { updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
+import {
+  getNjOfficeStatus,
+  updateUrlHash,
+  type NjOfficeStatus,
+  type OfficeContext,
+} from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 export default function HeroAuthorityDock({ office }: { office: OfficeContext }) {
+  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
+    isOpen: true,
+    isSameDayCallback: false,
+    badgeText: '',
+    shortStatus: '',
+  });
+
+  useEffect(() => {
+    setOfficeStatus(getNjOfficeStatus());
+  }, []);
   const jumpToSection = (
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string,
@@ -106,7 +122,7 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
             const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
             trackPhoneClick('Hero Secondary Call', dialed);
           }}
-          className="hidden sm:inline-flex group relative overflow-hidden items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-gradient-to-b from-[#171c2b]/95 via-[#101420]/95 to-[#0a0d15] hover:from-[#1d2437] hover:via-[#141a29] hover:to-[#0d111c] border border-white/[0.13] border-t-primary/50 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,243,214,0.22),inset_0_-1px_0_rgba(0,0,0,0.6),0_10px_26px_-6px_rgba(0,0,0,0.68)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.38),0_14px_32px_-6px_rgba(0,0,0,0.82),0_0_26px_rgba(197,160,89,0.2)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] min-h-[52px] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
+          className="hidden lg:inline-flex group relative overflow-hidden items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-gradient-to-b from-[#171c2b]/95 via-[#101420]/95 to-[#0a0d15] hover:from-[#1d2437] hover:via-[#141a29] hover:to-[#0d111c] border border-white/[0.13] border-t-primary/50 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,243,214,0.22),inset_0_-1px_0_rgba(0,0,0,0.6),0_10px_26px_-6px_rgba(0,0,0,0.68)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.38),0_14px_32px_-6px_rgba(0,0,0,0.82),0_0_26px_rgba(197,160,89,0.2)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] min-h-[52px] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
         >
           <span
             aria-hidden="true"
@@ -123,7 +139,11 @@ export default function HeroAuthorityDock({ office }: { office: OfficeContext })
           <span className="flex flex-col items-start text-left leading-none">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5E4C3] mb-1">
               <span
-                className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)] shrink-0"
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  officeStatus.isOpen
+                    ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)]'
+                    : 'bg-primary shadow-[0_0_6px_rgba(197,160,89,0.85)]'
+                }`}
                 aria-hidden="true"
               />
               <span>{office.conciergeLabel}</span>

@@ -25,7 +25,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-[100dvh] bg-background flex flex-col">
       <Header />
       <main
         id="main-content"

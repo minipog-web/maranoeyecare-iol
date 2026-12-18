@@ -109,7 +109,7 @@ export default function RecoveryTimelineSection() {
   return (
     <section
       id="recovery"
-      className="py-16 sm:py-24 relative overflow-hidden bg-section-recovery border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
+      className="py-16 sm:py-24 relative overflow-x-clip bg-section-recovery border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
     >
       {/* Restorative Progressive Horizon Lighting (Dawn progression from Day 1 to Day 30) */}
       <div className="absolute inset-0 bg-gradient-to-r from-sky-500/[0.05] via-indigo-500/[0.03] to-primary/[0.08] pointer-events-none" />
@@ -170,8 +170,12 @@ export default function RecoveryTimelineSection() {
 
           {/* Mobile Step Selector & Swipe Cue */}
           <div className="md:hidden mb-4">
-            <div className="flex items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-1.5" role="group" aria-label="Recovery steps">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div
+                className="flex items-center gap-1 xs:gap-1.5"
+                role="group"
+                aria-label="Recovery steps"
+              >
                 {RECOVERY_STEPS.map((step, idx) => (
                   <button
                     key={step.phase}
@@ -206,13 +210,13 @@ export default function RecoveryTimelineSection() {
                   key={idx}
                   onMouseEnter={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
-                  className={`flex-none w-[280px] sm:w-[320px] md:w-auto md:cursor-pointer snap-center group relative transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] h-full flex flex-col ${
+                  className={`flex-none w-[280px] sm:w-[320px] md:w-auto md:cursor-pointer snap-center group relative transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] h-full flex flex-col ${
                     isActive ? 'md:scale-[1.02] md:translate-y-[-4px]' : 'opacity-100'
                   }`}
                 >
                   {/* Outer Bezel (Doppelrand) with dynamic color border & glow */}
                   <div
-                    className="p-1.5 rounded-[2rem] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] border h-full flex flex-col"
+                    className="p-1.5 rounded-[2rem] transition-[border-color,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] border h-full flex flex-col"
                     style={{
                       borderColor: isActive ? `rgba(${step.rgb}, 0.25)` : 'rgba(255,255,255,0.05)',
                       background: isActive

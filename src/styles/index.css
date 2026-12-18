@@ -93,6 +93,8 @@ body {
 
 html {
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -125,6 +127,10 @@ p {
 
 .safe-area-pb {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-pt {
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 /* Footnote target highlight when jumping from in-line citations */
@@ -204,9 +210,7 @@ h2 .font-display,
 h3 .font-display {
   font-weight: 450 !important;
   letter-spacing: -0.018em;
-  text-shadow:
-    0 2px 20px rgba(0, 0, 0, 0.8),
-    0 0 35px rgba(255, 255, 255, 0.05);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 
 @media (max-width: 767px) {
@@ -1237,6 +1241,14 @@ textarea:focus {
   canvas {
     touch-action: pan-y !important;
   }
+
+  /* 5. Native-feeling tap feedback across all mobile controls */
+  button,
+  a,
+  [role='tab'],
+  [role='radio'] {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 /* 2. Doppelrand / Double-Bezel Architectural Enclosures */
@@ -1421,5 +1433,57 @@ textarea:focus {
 @media (hover: hover) {
   .hero-metric-cell:hover {
     background: linear-gradient(180deg, #161d2f 0%, #0e1220 100%);
+  }
+}
+
+/* Short-Viewport Landscape Phone Adaptation */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-atelier-backdrop {
+    padding-top: 4.25rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Patient-Friendly Print Adaptation */
+@media print {
+  body,
+  .hero-atelier-backdrop,
+  .hero-doppel-frame,
+  .hero-doppel-core,
+  .hero-metric-matrix,
+  .hero-metric-cell {
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .hero-atelier-backdrop {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .hero-display-gold {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #6b4e16 !important;
+    color: #6b4e16 !important;
+  }
+
+  .hero-atelier-backdrop [class*='text-white'],
+  .hero-atelier-backdrop [class*='text-slate-'],
+  .hero-atelier-backdrop [class*='text-[#'] {
+    color: #111827 !important;
+  }
+
+  .hero-metric-matrix,
+  .hero-metric-cell {
+    border: 1px solid #d1d5db !important;
+  }
+
+  .animate-ping,
+  [class*='pointer-sheen'] {
+    animation: none !important;
   }
 }

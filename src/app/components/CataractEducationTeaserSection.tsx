@@ -47,7 +47,7 @@ export default function CataractEducationTeaserSection() {
   return (
     <section
       id="cataract-education"
-      className="py-14 sm:py-20 relative overflow-hidden bg-section-education scroll-mt-24 sm:scroll-mt-28"
+      className="py-14 sm:py-20 relative overflow-x-clip bg-section-education scroll-mt-24 sm:scroll-mt-28"
       aria-label="Cataract Education & Interactive 3D Optical Simulation"
     >
       <div className="absolute inset-0 texture-fresnel-rings opacity-60 pointer-events-none" />
@@ -66,7 +66,6 @@ export default function CataractEducationTeaserSection() {
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-primary/10 border border-primary/30 mb-4 max-w-full">
                     <span className="relative flex h-2 w-2 shrink-0">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
                     </span>
                     <span className="min-w-0 break-words text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#F6E6C4]">

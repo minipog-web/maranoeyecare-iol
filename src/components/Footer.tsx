@@ -3,7 +3,7 @@ import FooterTopBar from '@/components/FooterTopBar';
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-[#080b13] to-[#04060a] border-t border-primary/25 pt-12 pb-28 md:pb-16 content-auto">
+    <footer className="relative overflow-x-clip bg-gradient-to-b from-[#080b13] to-[#04060a] border-t border-primary/25 pt-12 pb-28 md:pb-16 content-auto">
       {/* Subtle Top Champagne-Gold Specular Hairline & Ambient Crown */}
       <div
         className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/65 to-transparent pointer-events-none"

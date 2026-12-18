@@ -37,7 +37,7 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
   };
 
   return (
-    <div className="w-full mb-4 lg:mb-6">
+    <div className="w-full mb-2 sm:mb-4 lg:mb-6">
       {/* Desktop (lg+): Dual CTA row alongside right-column HeroInteractiveCard */}
       <div className="hidden lg:flex lg:flex-col xl:flex-row items-stretch xl:items-center gap-3">
         <a
@@ -95,7 +95,7 @@ export default function HeroMobileDock({ office }: { office: OfficeContext }) {
         </a>
       </div>
 
-      <p className="mt-2.5 text-[14px] sm:text-xs text-slate-200 leading-relaxed max-w-xl">
+      <p className="mt-2 sm:mt-2.5 text-[13px] sm:text-xs text-slate-200 leading-snug sm:leading-relaxed max-w-xl">
         Includes a complimentary 15-minute lens review. Medical cataract exams are billed to
         Medicare or insurance.
       </p>

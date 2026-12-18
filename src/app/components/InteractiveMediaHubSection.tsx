@@ -19,6 +19,10 @@ const LensVisionComparisonSection = dynamic(
   }
 );
 
+const preloadVisionSimulator = () => {
+  void import('@/app/components/LensVisionComparisonSection');
+};
+
 const LENS_CARDS = [
   {
     key: 'vivity',
@@ -174,7 +178,7 @@ export default function InteractiveMediaHubSection() {
   return (
     <section
       id="vision"
-      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-section-physics border-t border-white/[0.05] scroll-mt-20 sm:scroll-mt-24 content-auto"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-x-clip bg-section-physics border-t border-white/[0.05] scroll-mt-20 sm:scroll-mt-24 content-auto"
       aria-label="Interactive Lens and Laser Technology Showcase"
     >
       <div id="physics" className="sr-only" aria-hidden="true" />
@@ -336,10 +340,14 @@ export default function InteractiveMediaHubSection() {
         {/* Scannable 4-Lens Side-by-Side Comparison Matrix */}
         <LensComparisonMatrix onSelectLens={handleBookWithLens} />
 
-        {/* Lazy-Loaded Interactive Day & Night Vision Simulator */}
-        <div className="rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0a0c13]">
+        {/* Lazy-Loaded Interactive Day & Night Vision Simulator (click-activated to eliminate mid-scroll mount & layout-height jump jank) */}
+        <div
+          className="rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0a0c13]"
+          onMouseEnter={preloadVisionSimulator}
+          onTouchStart={preloadVisionSimulator}
+        >
           <LazySimulatorGate
-            rootMargin="1500px"
+            loadOnScroll={false}
             forceActivate={forceSimulatorActivate}
             placeholder={<VisionSimulatorPreviewPlaceholder />}
             render={() => <LensVisionComparisonSection />}

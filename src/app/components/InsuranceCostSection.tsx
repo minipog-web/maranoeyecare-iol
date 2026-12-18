@@ -12,6 +12,7 @@ interface CostPillar {
   priceSub: string;
   highlights: string[];
   footerNote: string;
+  ctaLabel: string;
 }
 
 const costPillars: CostPillar[] = [
@@ -32,6 +33,7 @@ const costPillars: CostPillar[] = [
     ],
     footerNote:
       '*Medicare & commercial plans cover the medical surgery, operating suite, and baseline lens [8].',
+    ctaLabel: 'Check My Medicare Benefits',
   },
   {
     badge: 'Most Popular Upgrade',
@@ -49,6 +51,7 @@ const costPillars: CostPillar[] = [
     ],
     footerNote:
       'Replaced once in your lifetime. Never requires maintenance, refills, or future upgrades [4].',
+    ctaLabel: 'Reserve Lens Consultation',
   },
   {
     badge: 'Flexible & Tax-Advantaged',
@@ -66,6 +69,7 @@ const costPillars: CostPillar[] = [
     ],
     footerNote:
       'Combine pre-tax HSA/FSA dollars with 24-month 0% APR financing for effortless monthly comfort.',
+    ctaLabel: 'Ask About 0% APR Plans',
   },
 ];
 
@@ -202,15 +206,31 @@ export default function InsuranceCostSection() {
                   </ul>
                 </div>
 
-                {/* Footer Note */}
-                <div
-                  className={`p-3.5 rounded-xl border text-center text-[14.5px] sm:text-xs min-h-[64px] flex items-center justify-center leading-relaxed ${
-                    isFeatured
-                      ? 'bg-primary/10 border-primary/25 text-primary font-medium'
-                      : 'bg-white/[0.02] border-white/[0.06] text-muted-foreground'
-                  }`}
-                >
-                  {renderFootnoteText(pillar.footerNote)}
+                {/* Footer Note & Direct Action CTA */}
+                <div className="space-y-3">
+                  <div
+                    className={`p-3.5 rounded-xl border text-center text-[14.5px] sm:text-xs min-h-[64px] flex items-center justify-center leading-relaxed ${
+                      isFeatured
+                        ? 'bg-primary/10 border-primary/25 text-primary font-medium'
+                        : 'bg-white/[0.02] border-white/[0.06] text-muted-foreground'
+                    }`}
+                  >
+                    {renderFootnoteText(pillar.footerNote)}
+                  </div>
+                  <a
+                    href="#booking"
+                    data-track-action="cost_pillar_cta_click"
+                    data-track-category="Conversion"
+                    data-track-label={pillar.title}
+                    className={`w-full min-h-[46px] rounded-full px-4 py-2.5 text-sm font-bold flex items-center justify-center gap-2 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      isFeatured
+                        ? 'btn-premium-primary'
+                        : 'bg-white/[0.05] hover:bg-primary/15 border border-white/15 hover:border-primary/50 text-white'
+                    }`}
+                  >
+                    <span>{pillar.ctaLabel}</span>
+                    <Icon name="ArrowRightIcon" size={14} className="shrink-0" />
+                  </a>
                 </div>
               </div>
             );

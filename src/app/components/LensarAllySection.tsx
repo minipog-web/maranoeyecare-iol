@@ -66,7 +66,7 @@ export default function LensarAllySection() {
   return (
     <section
       id="lensar-ally"
-      className="py-12 sm:py-20 lg:py-24 relative overflow-hidden bg-section-lensar border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
+      className="py-12 sm:py-20 lg:py-24 relative overflow-x-clip bg-section-lensar border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
     >
       {/* Robotic surgical suite femtosecond laser reticle texture */}
       <div className="absolute inset-0 texture-laser-reticle opacity-50 pointer-events-none" />
@@ -195,7 +195,7 @@ export default function LensarAllySection() {
                 <div
                   key={benefit.title}
                   onMouseMove={handleSpotlightMouseMove}
-                  className={`group relative overflow-hidden rounded-3xl p-5 sm:p-6 transition-all duration-300 ${styles.glassCard} ${
+                  className={`group relative overflow-hidden rounded-3xl p-5 sm:p-6 transition-colors duration-300 ${styles.glassCard} ${
                     activeTab === 'surgeon' ? styles.glassCardDoctor : ''
                   }`}
                 >

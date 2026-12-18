@@ -28,9 +28,7 @@ export default function SubpageHeroConversionStrip({ lensName }: SubpageHeroConv
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100') {
-      triggerGoogleForwardingSwap();
-    }
+    triggerGoogleForwardingSwap();
   }, []);
 
   const handleCostJump = (e: React.MouseEvent<HTMLAnchorElement>) => {

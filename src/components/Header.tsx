@@ -56,9 +56,7 @@ export default function Header() {
   useEffect(() => {
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100') {
-      triggerGoogleForwardingSwap();
-    }
+    triggerGoogleForwardingSwap();
   }, []);
 
   useEffect(() => {
@@ -185,7 +183,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 safe-area-pt transition-all duration-500 ${
         scrolled
           ? 'luxury-nav-blur border-b border-primary/25 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_1px_0_rgba(197,160,89,0.2)]'
           : 'bg-gradient-to-b from-[#05070d]/85 via-[#05070d]/40 to-transparent'
@@ -214,7 +212,7 @@ export default function Header() {
               width={200}
               height={50}
               priority
-              className="w-[112px] xs:w-[130px] sm:w-[150px] lg:w-[144px] xl:w-[195px] 2xl:w-[220px] h-auto shrink-0"
+              className="w-[104px] xs:w-[130px] sm:w-[150px] lg:w-[144px] xl:w-[195px] 2xl:w-[220px] h-auto shrink-0"
             />
           </Link>
         </div>
@@ -361,7 +359,7 @@ export default function Header() {
             suppressHydrationWarning
             onClick={(e) => handlePhoneClick('mobile-header', e)}
             aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
-            className="sm:hidden inline-flex items-center gap-1.5 min-h-[44px] px-2.5 xs:px-3 rounded-full border border-primary/50 bg-primary/15 text-primary text-xs font-bold tracking-wide whitespace-nowrap active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="sm:hidden inline-flex items-center gap-1 xs:gap-1.5 min-h-[44px] px-2 xs:px-3 rounded-full border border-primary/50 bg-primary/15 text-primary text-xs font-bold tracking-tight xs:tracking-wide whitespace-nowrap active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <Icon name="PhoneIcon" size={14} className="text-primary shrink-0" />
             <span suppressHydrationWarning>{office.phoneDisplay}</span>

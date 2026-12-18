@@ -3,6 +3,7 @@
 import { useEffect, useRef, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import {
+  extractDialedPhone,
   pageview,
   trackScrollDepth,
   trackEvent,
@@ -151,7 +152,8 @@ function AnalyticsNavigationObserver() {
 
       // Automatically capture all tel: clicks across entire site
       if (target.href.startsWith('tel:')) {
-        const phone = target.href.replace('tel:', '').trim();
+        const rawPhone = target.href.replace(/^tel:/i, '').trim();
+        const phone = extractDialedPhone(target, rawPhone);
         const trackingLabel =
           target.getAttribute('data-tracking-label') ||
           target.getAttribute('aria-label') ||

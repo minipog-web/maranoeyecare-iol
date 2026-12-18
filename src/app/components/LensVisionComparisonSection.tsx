@@ -672,7 +672,7 @@ export default function LensVisionComparisonSection() {
     <section
       ref={sectionRef}
       id="vision-simulator"
-      className="py-12 sm:py-20 lg:py-24 relative overflow-hidden scroll-mt-24 sm:scroll-mt-28 bg-section-simulator"
+      className="py-12 sm:py-20 lg:py-24 relative overflow-x-clip scroll-mt-24 sm:scroll-mt-28 bg-section-simulator"
     >
       {/* Dynamic Sliding Background Glow that follows the active lens selection or mouse hover */}
       <div ref={ambientGlowRef} className={styles.ambientGlow} />
@@ -1128,7 +1128,6 @@ export default function LensVisionComparisonSection() {
                     aria-label="Press and hold to compare with standard Monofocal lens"
                   >
                     <span className="relative flex h-2 w-2 shrink-0">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                     </span>
                     <span className="sm:hidden">Hold Compare</span>
@@ -1527,7 +1526,7 @@ export default function LensVisionComparisonSection() {
         <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-primary/[0.12] via-primary/[0.04] to-transparent border border-primary/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
           <div className="text-center sm:text-left">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               Not Sure Which Lens Fits Your Routine?
             </span>
             <h4 className="font-display text-xl sm:text-2xl font-light text-foreground">

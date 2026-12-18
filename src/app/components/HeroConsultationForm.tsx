@@ -117,9 +117,7 @@ export default function HeroConsultationForm({
     const officeCtx = getOfficeContext();
     setOfficeStatus(getNjOfficeStatus());
     setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
-    if (officeCtx.phoneHref !== 'tel:9733220100') {
-      triggerGoogleForwardingSwap();
-    }
+    triggerGoogleForwardingSwap();
 
     if (officeCtx.city === 'Denville') {
       setForm((prev) => ({ ...prev, location: OFFICES[1].value }));
@@ -150,10 +148,16 @@ export default function HeroConsultationForm({
       // ignore storage errors
     }
 
-    // If arriving from a Google Ads keyword (utm_term), preselect the matching lens
+    // If arriving from a Google Ads keyword (utm_term, persisted across routes), preselect the matching lens
     if (!preselectedFromStorage) {
+      const tracking = getTrackingParams();
       const params = new URLSearchParams(window.location.search);
-      const utmTerm = (params.get('utm_term') || params.get('keyword') || '').toLowerCase();
+      const utmTerm = (
+        tracking.utm_term ||
+        params.get('utm_term') ||
+        params.get('keyword') ||
+        ''
+      ).toLowerCase();
       const matchedKey = utmTerm.includes('vivity')
         ? 'vivity'
         : utmTerm.includes('panoptix')

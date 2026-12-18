@@ -49,9 +49,7 @@ export default function HeroSection({
       const nextOffice = getOfficeContext();
       setOffice(nextOffice);
       setHeroMatch(getHeroMessageMatch(getTrackingParams(), nextOffice));
-      if (nextOffice.phoneHref !== 'tel:9733220100') {
-        triggerGoogleForwardingSwap();
-      }
+      triggerGoogleForwardingSwap();
     };
     syncOffice();
     window.addEventListener('mec-office-change', syncOffice);
@@ -59,44 +57,46 @@ export default function HeroSection({
   }, []);
 
   return (
-    <section className="relative overflow-hidden pt-[4.75rem] xs:pt-20 sm:pt-24 lg:pt-28 xl:pt-32 pb-12 sm:pb-16 lg:pb-20 xl:pb-24 hero-atelier-backdrop">
+    <section className="relative overflow-hidden pt-[4.5rem] xs:pt-20 sm:pt-24 lg:pt-28 xl:pt-32 pb-10 sm:pb-16 lg:pb-20 xl:pb-24 hero-atelier-backdrop">
       <div
         className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 w-full">
-        <div className="grid lg:grid-cols-12 gap-x-8 sm:gap-x-10 lg:gap-x-10 xl:gap-x-12 gap-y-6 lg:gap-y-0 items-start min-w-0">
+        <div className="grid lg:grid-cols-12 gap-x-8 sm:gap-x-10 lg:gap-x-10 xl:gap-x-12 gap-y-4 sm:gap-y-6 lg:gap-y-0 items-start min-w-0">
           {/* Block 1: Editorial Headline & Primary Mobile Conversion Dock */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-7 lg:row-start-1 flex flex-col items-start">
             {badgeText ? (
-              <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-[#111623] sm:bg-gradient-to-r sm:from-[#151a28] sm:to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] mb-4 sm:mb-5 max-w-full">
+              <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-[#111623] sm:bg-gradient-to-r sm:from-[#151a28] sm:to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] mb-3 sm:mb-5 max-w-full">
                 <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)] shrink-0" />
                 <span className="min-w-0 break-words text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#FFF3D6] leading-snug">
                   {badgeText}
                 </span>
               </div>
             ) : (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-4 sm:mb-5 max-w-full">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3 sm:mb-5 max-w-full">
                 <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-[#111623] sm:bg-gradient-to-r sm:from-[#151a28] sm:to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] max-w-full">
                   <span className="relative flex h-2 w-2 shrink-0">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)]" />
                   </span>
-                  <span className="min-w-0 break-words sm:whitespace-nowrap text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.15em] text-[#FFF3D6] leading-snug">
+                  <span className="min-w-0 break-words xl:whitespace-nowrap text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] xl:tracking-[0.14em] text-[#FFF3D6] leading-snug">
                     {heroMatch.badgeText}
                   </span>
                 </div>
               </div>
             )}
 
-            <h1 className="font-display text-[2rem] xs:text-[2.25rem] sm:text-5xl lg:text-[3.35rem] xl:text-[3.95rem] 2xl:text-[4.2rem] font-medium leading-[1.15] sm:leading-[1.06] tracking-display-tight text-white mb-4 sm:mb-5 max-w-2xl">
-              <span className="block text-white">{heroTitleLine1 || 'One Cataract Surgery.'}</span>
+            <h1 className="font-display text-[clamp(1.9rem,1.25rem+3.2vw,4.15rem)] font-medium leading-[1.12] sm:leading-[1.06] tracking-display-tight text-white mb-3 sm:mb-5 max-w-2xl">
+              <span className="block text-white">
+                {heroTitleLine1 || heroMatch.heroTitleLine1 || 'One Cataract Surgery.'}
+              </span>
               <span className="block hero-display-gold font-semibold mt-1.5 pb-0.5 sm:pb-1">
-                {heroTitleLine2 || 'A Lifetime of Clear Vision.'}
+                {heroTitleLine2 || heroMatch.heroTitleLine2 || 'A Lifetime of Clear Vision.'}
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.7] mb-6 font-normal">
+            <p className="text-[15.5px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.58] sm:leading-[1.7] mb-4 sm:mb-6 font-normal">
               {heroDesc ? (
                 heroDesc.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
               ) : (
@@ -112,7 +112,7 @@ export default function HeroSection({
             </p>
 
             {!heroDesc && heroMatch.contextCallout && (
-              <p className="text-sm sm:text-[0.95rem] text-[#FFF3D6] bg-[#111623]/80 border border-primary/35 rounded-xl px-4 py-2.5 max-w-xl leading-relaxed mb-6">
+              <p className="min-w-0 w-full break-words text-sm sm:text-[0.95rem] text-[#FFF3D6] bg-[#111623]/80 border border-primary/35 rounded-xl px-4 py-2.5 max-w-xl leading-relaxed mb-6">
                 {heroMatch.contextCallout}
               </p>
             )}
@@ -121,7 +121,7 @@ export default function HeroSection({
           </div>
 
           {/* Block 2: Interactive Lens Quiz & Consultation Card (Above Authority Dock on Mobile, Right Column on Desktop) */}
-          <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5 lg:col-start-7 xl:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center">
+          <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5 lg:col-start-7 xl:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center print:hidden">
             <HeroInteractiveCard />
             <div className="mt-4 flex justify-center">
               <GoogleReviewPill initialSummary={initialReviews} />

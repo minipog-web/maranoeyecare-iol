@@ -61,9 +61,7 @@ export default function StickyCTABar({
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
     setOfficeStatus(getNjOfficeStatus());
-    if (nextOffice.phoneHref !== 'tel:9733220100') {
-      triggerGoogleForwardingSwap();
-    }
+    triggerGoogleForwardingSwap();
     const observedElements = new Set<Element>();
     const intersectingElements = new Set<Element>();
     let isAtBookingOrFooter = false;
@@ -126,6 +124,7 @@ export default function StickyCTABar({
 
     let ticking = false;
     const handleScroll = () => {
+      if (isAtBookingOrFooter) return;
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const nextVisible = window.scrollY > 400 && !isAtBookingOrFooter;
@@ -195,7 +194,7 @@ export default function StickyCTABar({
     <>
       {/* Mobile Sticky Bottom Bar: Explicit Call Now + Book Consult */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-40 md:hidden transition-all duration-300 ease-out ${
+        className={`fixed bottom-0 left-0 right-0 z-40 md:hidden transition-[transform,opacity] duration-300 ease-out will-change-transform ${
           visible
             ? 'translate-y-0 opacity-100 pointer-events-auto visible'
             : 'translate-y-full opacity-0 pointer-events-none invisible'
@@ -264,7 +263,7 @@ export default function StickyCTABar({
 
       {/* Desktop & Tablet Floating Conversion Bar */}
       <div
-        className={`hidden md:block fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-[68rem] transition-all duration-300 ease-out ${
+        className={`hidden md:block fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-[68rem] transition-[transform,opacity] duration-300 ease-out will-change-transform ${
           visible
             ? 'translate-y-0 opacity-100 pointer-events-auto visible'
             : 'translate-y-8 opacity-0 pointer-events-none invisible'

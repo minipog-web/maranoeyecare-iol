@@ -209,7 +209,7 @@ export default async function HomePage() {
         />
       ))}
 
-      <div className="min-h-screen bg-background">
+      <div className="min-h-[100dvh] bg-background">
         <Header />
         <main id="main-content" className="overflow-x-clip">
           <HeroSection initialReviews={reviews} />
@@ -217,6 +217,8 @@ export default async function HomePage() {
           <TrustSection />
           <CertificationLogos />
           <TestimonialsSection initialReviews={reviews} />
+          <hr className="section-divider" aria-hidden="true" />
+          <InsuranceCostSection />
           <hr className="section-divider" aria-hidden="true" />
           <CataractEducationTeaserSection />
           <hr className="section-divider" aria-hidden="true" />
@@ -227,8 +229,6 @@ export default async function HomePage() {
           <RecoveryTimelineSection />
           <hr className="section-divider" aria-hidden="true" />
           <CandidacySection />
-          <hr className="section-divider" aria-hidden="true" />
-          <InsuranceCostSection />
           <hr className="section-divider" aria-hidden="true" />
           <FAQSection />
           <hr className="section-divider" aria-hidden="true" />

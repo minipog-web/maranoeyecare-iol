@@ -43,6 +43,7 @@ const fraunces = Fraunces({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   themeColor: '#05070d',
 };
 
@@ -473,8 +474,8 @@ gtag('consent', 'default', {
         </noscript>
         {/* End Google Tag Manager (noscript) */}
 
-        {/* Google Tag Manager deferred until after hydration so it never blocks LCP/TTI */}
-        <Script id="gtm-script" strategy="lazyOnload">
+        {/* Google Tag Manager loaded after hydration so remarketing/triggers fire on fast mobile bounces without blocking LCP */}
+        <Script id="gtm-script" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

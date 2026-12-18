@@ -37,6 +37,8 @@ export interface NjOfficeStatus {
 export interface HeroMessageMatch {
   badgeText: string;
   intentTag: 'cost' | 'astigmatism' | 'laser' | 'livingston' | 'denville' | 'newark' | 'default';
+  heroTitleLine1?: string;
+  heroTitleLine2?: string;
   contextCallout?: string;
 }
 
@@ -374,6 +376,8 @@ export function getHeroMessageMatch(
     return {
       intentTag: 'cost',
       badgeText: `MEDICARE & 0% APR FINANCING · ${cityLabel}`,
+      heroTitleLine1: 'Medicare Covers Your Surgery.',
+      heroTitleLine2: 'Upgrade Vision From ~$170/Mo.',
       contextCallout:
         'Standard cataract removal is covered by Medicare and major plans, with 0% APR CareCredit financing for premium lens upgrades.',
     };
@@ -383,6 +387,8 @@ export function getHeroMessageMatch(
     return {
       intentTag: 'astigmatism',
       badgeText: `ASTIGMATISM-CORRECTING TORIC IOLS · ${cityLabel}`,
+      heroTitleLine1: 'Correct Astigmatism Once.',
+      heroTitleLine2: '$0 Toric Upgrade on Premium IOLs.',
       contextCallout:
         'LENSAR ALLY® 3D laser precision paired with Toric Vivity®, PanOptix® Pro, and PureSee™ lenses to correct astigmatism in one procedure.',
     };
@@ -392,6 +398,8 @@ export function getHeroMessageMatch(
     return {
       intentTag: 'laser',
       badgeText: `BLADELESS LENSAR ALLY® 3D LASER · ${cityLabel}`,
+      heroTitleLine1: 'Blade-Free Laser Precision.',
+      heroTitleLine2: 'A Lifetime of Clear Vision.',
       contextCallout:
         'Sub-micron 3D iris-registration laser precision for gentler cataract removal and exact premium lens alignment.',
     };
@@ -404,6 +412,8 @@ export function getHeroMessageMatch(
     return {
       intentTag: 'livingston',
       badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & ESSEX COUNTY, NJ',
+      heroTitleLine1: 'Cataract Surgery in Livingston.',
+      heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
   }
 
@@ -414,6 +424,8 @@ export function getHeroMessageMatch(
     return {
       intentTag: 'denville',
       badgeText: 'LASER CATARACT SURGERY · DENVILLE & MORRIS COUNTY, NJ',
+      heroTitleLine1: 'Cataract Surgery in Denville.',
+      heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
   }
 
@@ -421,6 +433,8 @@ export function getHeroMessageMatch(
     return {
       intentTag: 'newark',
       badgeText: 'LASER CATARACT SURGERY · NEWARK & ESSEX COUNTY, NJ',
+      heroTitleLine1: 'Cataract Surgery in Newark.',
+      heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
   }
 

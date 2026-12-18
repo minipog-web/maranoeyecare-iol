@@ -365,8 +365,24 @@ export default function QuizResultQuickBook({
         </span>
       </button>
 
-      <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-300">
-        <span>Medicare check included · Zero pressure</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-300">
+        {officeStatus.isOpen ? (
+          <a
+            href={selectedOffice.href}
+            onClick={(e) =>
+              trackPhoneClick(
+                'Quiz Inline Direct Call',
+                extractDialedPhone(e.currentTarget, selectedOffice.phone)
+              )
+            }
+            className="inline-flex items-center gap-1 font-semibold text-[#F5E4C3] hover:text-primary hover:underline min-h-[44px] px-1 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            <Icon name="PhoneIcon" size={12} className="text-primary shrink-0" />
+            <span className="tabular-nums">Or call {selectedOffice.phone}</span>
+          </a>
+        ) : (
+          <span>Medicare check included · Zero pressure</span>
+        )}
         <button
           type="button"
           onClick={onOpenFullForm}

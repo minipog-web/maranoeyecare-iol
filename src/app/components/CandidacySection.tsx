@@ -6,14 +6,12 @@ export default function CandidacySection() {
   return (
     <section
       id="candidacy"
-      className="py-16 sm:py-24 relative overflow-hidden bg-section-candidacy border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
+      className="py-16 sm:py-24 relative overflow-x-clip bg-section-candidacy border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
     >
       {/* Integrity micro-mesh texture */}
       <div className="absolute inset-0 texture-integrity-mesh opacity-40 pointer-events-none" />
 
-      {/* Clinical Shield Directional Lighting (Zero circular blobs) */}
-      <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-emerald-500/[0.04] via-transparent to-transparent pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-primary/[0.05] via-transparent to-transparent pointer-events-none" />
+      {/* Clinical Shield top hairline */}
       <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
