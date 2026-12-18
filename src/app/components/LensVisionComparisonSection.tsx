@@ -130,7 +130,7 @@ const lenses = [
       day: {
         distance: '/assets/images/day_driving_pro.jpg',
         intermediate: '/assets/images/sharp_day_intermediate_pro.jpg',
-        near: '/assets/images/puresee_day_near_pro.jpg',
+        near: '/assets/images/vivity_day_near_pro.jpg',
       },
       night: {
         distance: '/assets/images/vivity_night_pro.jpg',
@@ -845,20 +845,11 @@ export default function LensVisionComparisonSection() {
               </div>
 
               {/* Right Header */}
-              <div className="flex items-center justify-center 2xl:justify-between px-3 lg:px-5 py-2 bg-white/[0.02] border border-white/[0.06] rounded-t-2xl border-b-0 min-w-0">
-                <div className="hidden 2xl:flex items-center gap-2 shrink-0">
-                  <span
-                    data-lens={activePremiumLens.id}
-                    className={`w-2 h-2 rounded-full transition-all duration-500 animate-pulse ${styles.indicatorDot}`}
-                  />
-                  <span className="text-xs font-bold uppercase tracking-wider text-white">
-                    Compare Premium Lens
-                  </span>
-                </div>
+              <div className="flex items-center justify-center px-3 lg:px-5 py-2 bg-white/[0.02] border border-white/[0.06] rounded-t-2xl border-b-0 min-w-0">
                 <div
                   role="group"
                   aria-label="Premium comparison lens selector"
-                  className="flex p-1 bg-black/60 rounded-full border border-white/[0.08] gap-1 shadow-inner max-w-full overflow-x-auto scrollbar-none"
+                  className="flex flex-wrap items-center justify-center p-1 bg-black/60 rounded-full border border-white/[0.08] gap-1 shadow-inner max-w-full"
                 >
                   {lenses
                     .filter((l) => l.id !== 'monofocal')
@@ -975,7 +966,7 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute top-4 right-4 pointer-events-none z-20 hidden xl:block">
                   <span className="text-[9px] font-mono text-primary/90 bg-black/85 px-2.5 py-1 rounded border border-primary/30 uppercase tracking-wider">
                     {activePremiumLens.id === 'panoptix'
-                      ? 'PANOPTIX PRO · TRIPLE FOCI · 4.5MM DIFFRACTIVE'
+                      ? 'PANOPTIX PRO · TRIPLE FOCI'
                       : activePremiumLens.id === 'vivity'
                         ? 'CLAREON VIVITY · X-WAVE™ · NON-DIFFRACTIVE'
                         : 'TECNIS PURESEE · REFRACTIVE EDOF · 0 RINGS'}
