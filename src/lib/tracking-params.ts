@@ -36,13 +36,25 @@ export interface NjOfficeStatus {
 
 export interface HeroMessageMatch {
   badgeText: string;
-  intentTag: 'cost' | 'astigmatism' | 'laser' | 'livingston' | 'denville' | 'newark' | 'default';
+  intentTag:
+    | 'cost'
+    | 'astigmatism'
+    | 'laser'
+    | 'vivity'
+    | 'panoptix'
+    | 'puresee'
+    | 'surgeon'
+    | 'livingston'
+    | 'denville'
+    | 'newark'
+    | 'default';
   heroTitleLine1?: string;
   heroTitleLine2?: string;
   contextCallout?: string;
 }
 
 const STORAGE_KEY = 'mec_tracking_params';
+const DTR_SESSION_KEY = 'mec_dtr_session';
 const SINGLETON_TRACKING_PARAM_RE = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword)$/i;
 
 function normalizeOfficeLoc(rawLoc: string | null): OfficeCity | undefined {
@@ -188,7 +200,7 @@ export function captureTrackingParams(): TrackingParams {
     const utmSource = urlParams.get('utm_source');
     const utmMedium = urlParams.get('utm_medium');
     const utmCampaign = urlParams.get('utm_campaign');
-    const utmTerm = urlParams.get('utm_term');
+    const utmTerm = urlParams.get('utm_term') || urlParams.get('keyword');
     const utmContent = urlParams.get('utm_content');
     const loc = normalizeOfficeLoc(urlParams.get('loc'));
 
@@ -225,6 +237,25 @@ export function captureTrackingParams(): TrackingParams {
       referrer: existingParams.referrer || document.referrer || undefined,
     };
 
+    let existingSessionDtr: TrackingParams = {};
+    const dtrStored = sessionStorage.getItem(DTR_SESSION_KEY);
+    if (dtrStored) {
+      try {
+        existingSessionDtr = JSON.parse(dtrStored);
+      } catch {
+        // Ignore parse error
+      }
+    }
+
+    const nextSessionDtr: TrackingParams = {
+      ...existingSessionDtr,
+      ...currentParams,
+      is_paid: Boolean(currentParams.is_paid || existingSessionDtr.is_paid),
+      landing_page: existingSessionDtr.landing_page || window.location.pathname,
+      referrer: existingSessionDtr.referrer || document.referrer || undefined,
+    };
+
+    sessionStorage.setItem(DTR_SESSION_KEY, JSON.stringify(nextSessionDtr));
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(mergedParams));
     localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedParams));
 
@@ -247,6 +278,39 @@ export function getTrackingParams(): TrackingParams {
   }
 
   return captureTrackingParams();
+}
+
+/**
+ * Session-scoped tracking params for Dynamic Text Replacement (DTR), tab switching,
+ * and lens preselection. Captures fresh URL parameters immediately, then reads only
+ * `DTR_SESSION_KEY` in `sessionStorage` so stale ad keywords in `localStorage` from
+ * prior visits never leak into organic UI.
+ */
+export function getSessionTrackingParams(): TrackingParams {
+  if (typeof window === 'undefined') return {};
+
+  try {
+    const cleanUrl = sanitizeBrowserUrl();
+    const urlParams = cleanUrl
+      ? cleanUrl.searchParams
+      : new URLSearchParams(window.location.search);
+    const hasFreshDtrParam = Boolean(
+      urlParams.get('utm_term') || urlParams.get('keyword') || urlParams.get('loc')
+    );
+
+    if (hasFreshDtrParam) {
+      captureTrackingParams();
+    }
+
+    const dtrStored = sessionStorage.getItem(DTR_SESSION_KEY);
+    if (dtrStored) {
+      return JSON.parse(dtrStored);
+    }
+  } catch {
+    // Ignore storage read restrictions
+  }
+
+  return {};
 }
 
 export function getOfficeContext(): OfficeContext {
@@ -363,19 +427,36 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
   }
 }
 
+function inferCityFromTerm(term: string): OfficeCity | null {
+  if (/\b(livingston|millburn|short hills|summit|west orange|essex)\b/.test(term)) {
+    return 'Livingston';
+  }
+  if (/\b(denville|morris|morristown|randolph|rockaway|parsippany)\b/.test(term)) {
+    return 'Denville';
+  }
+  if (/\bnewark\b/.test(term)) {
+    return 'Newark';
+  }
+  return null;
+}
+
 export function getHeroMessageMatch(
   params: TrackingParams,
   office: OfficeContext
 ): HeroMessageMatch {
   const term = (params.utm_term || '').toLowerCase();
-  const cityLabel = office.city ? `${office.city.toUpperCase()}, NJ` : 'LIVINGSTON & DENVILLE, NJ';
+  const inferredCity = inferCityFromTerm(term);
+  const resolvedCity = office.city ?? inferredCity;
+  const cityLabel = resolvedCity
+    ? `${resolvedCity.toUpperCase()}, NJ`
+    : 'LIVINGSTON, DENVILLE & NEWARK, NJ';
 
   if (
     /\b(cost|price|pricing|financing|carecredit|medicare|insurance|afford|payment)\b/.test(term)
   ) {
     return {
       intentTag: 'cost',
-      badgeText: `MEDICARE & 0% APR FINANCING · ${cityLabel}`,
+      badgeText: `MEDICARE & 0% FINANCING · ${cityLabel}`,
       heroTitleLine1: 'Medicare Covers Your Surgery.',
       heroTitleLine2: 'Upgrade Vision From ~$170/Mo.',
       contextCallout:
@@ -386,7 +467,7 @@ export function getHeroMessageMatch(
   if (/\b(astigmatism|toric)\b/.test(term)) {
     return {
       intentTag: 'astigmatism',
-      badgeText: `ASTIGMATISM-CORRECTING TORIC IOLS · ${cityLabel}`,
+      badgeText: `TORIC IOL CORRECTION · ${cityLabel}`,
       heroTitleLine1: 'Correct Astigmatism Once.',
       heroTitleLine2: '$0 Toric Upgrade on Premium IOLs.',
       contextCallout:
@@ -394,10 +475,43 @@ export function getHeroMessageMatch(
     };
   }
 
+  if (/\bvivity\b/.test(term)) {
+    return {
+      intentTag: 'vivity',
+      badgeText: `ALCON VIVITY® EDOF IOL · ${cityLabel}`,
+      heroTitleLine1: 'Vivity® Extended-Depth Vision.',
+      heroTitleLine2: 'Minimal Glare. Clear Day & Night.',
+      contextCallout:
+        'Non-diffractive X-WAVE™ optics deliver continuous distance and intermediate vision with minimal glare risk for night driving.',
+    };
+  }
+
+  if (/\bpanoptix\b/.test(term)) {
+    return {
+      intentTag: 'panoptix',
+      badgeText: `PANOPTIX® PRO TRIFOCAL · ${cityLabel}`,
+      heroTitleLine1: 'PanOptix® Pro Trifocal Clarity.',
+      heroTitleLine2: 'Distance, Screen & Reading Range.',
+      contextCallout:
+        'Designed for patients seeking the broadest glasses-free range—driving, dashboards, computers, and close-up reading—with 3D laser precision.',
+    };
+  }
+
+  if (/\bpuresee\b/.test(term)) {
+    return {
+      intentTag: 'puresee',
+      badgeText: `TECNIS PURESEE™ EDOF · ${cityLabel}`,
+      heroTitleLine1: 'PureSee™ Refractive EDOF.',
+      heroTitleLine2: 'Natural Contrast, Minimal Glare.',
+      contextCallout:
+        'A purely refractive extended-depth lens engineered for smooth distance-to-intermediate clarity and monofocal-like night clarity.',
+    };
+  }
+
   if (/\b(laser|bladeless|femto|lensar|robotic)\b/.test(term)) {
     return {
       intentTag: 'laser',
-      badgeText: `BLADELESS LENSAR ALLY® 3D LASER · ${cityLabel}`,
+      badgeText: `LENSAR ALLY® 3D LASER · ${cityLabel}`,
       heroTitleLine1: 'Blade-Free Laser Precision.',
       heroTitleLine2: 'A Lifetime of Clear Vision.',
       contextCallout:
@@ -405,34 +519,40 @@ export function getHeroMessageMatch(
     };
   }
 
-  if (
-    office.city === 'Livingston' ||
-    /\b(livingston|millburn|short hills|summit|west orange|essex)\b/.test(term)
-  ) {
+  if (/\b(marano|raouf|ophthalmologist|cataract surgeon|best cataract)\b/.test(term)) {
+    return {
+      intentTag: 'surgeon',
+      badgeText: `BOARD-CERTIFIED SURGEONS · ${cityLabel}`,
+      heroTitleLine1: 'Matthew Marano Jr., MD',
+      heroTitleLine2: '& Sherief Raouf, MD.',
+      contextCallout:
+        'Trusted Northern NJ cataract specialists pairing blade-free LENSAR ALLY® laser precision with FDA-approved Vivity®, PanOptix® Pro, and PureSee™ lenses.',
+    };
+  }
+
+  // Always honor an explicit/selected office city before falling back to keyword city intent
+  if (resolvedCity === 'Livingston') {
     return {
       intentTag: 'livingston',
-      badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & ESSEX COUNTY, NJ',
+      badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, NJ',
       heroTitleLine1: 'Cataract Surgery in Livingston.',
       heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
   }
 
-  if (
-    office.city === 'Denville' ||
-    /\b(denville|morris|morristown|randolph|rockaway|parsippany)\b/.test(term)
-  ) {
+  if (resolvedCity === 'Denville') {
     return {
       intentTag: 'denville',
-      badgeText: 'LASER CATARACT SURGERY · DENVILLE & MORRIS COUNTY, NJ',
+      badgeText: 'LASER CATARACT SURGERY · DENVILLE, NJ',
       heroTitleLine1: 'Cataract Surgery in Denville.',
       heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
   }
 
-  if (office.city === 'Newark') {
+  if (resolvedCity === 'Newark') {
     return {
       intentTag: 'newark',
-      badgeText: 'LASER CATARACT SURGERY · NEWARK & ESSEX COUNTY, NJ',
+      badgeText: 'LASER CATARACT SURGERY · NEWARK, NJ',
       heroTitleLine1: 'Cataract Surgery in Newark.',
       heroTitleLine2: 'A Lifetime of Clear Vision.',
     };

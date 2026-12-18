@@ -282,24 +282,30 @@ export const extractDialedPhone = (
   return dialed;
 };
 
-export const triggerGoogleForwardingSwap = () => {
+const GFN_TARGETS = [
+  {
+    sendTo: 'AW-17962563730/3e7vCK70ic0dEJLxm_VC',
+    number: '(973) 322-0100',
+  },
+  {
+    sendTo: 'AW-17962563730/KF5gCJ3cic0dEJLxm_VC',
+    number: '(973) 625-7970',
+  },
+  {
+    sendTo: 'AW-17962563730/jY2ECKjlvscdEJLxm_VC',
+    number: '(973) 877-5534',
+  },
+] as const;
+
+let lastForwardingSwapAt = 0;
+
+export const triggerGoogleForwardingSwap = (force = false) => {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  const now = Date.now();
+  if (!force && now - lastForwardingSwapAt < 600) return;
+  lastForwardingSwapAt = now;
   try {
-    const targets = [
-      {
-        sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_LIVINGSTON,
-        number: '(973) 322-0100',
-      },
-      {
-        sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_DENVILLE,
-        number: '(973) 625-7970',
-      },
-      {
-        sendTo: GOOGLE_ADS_CONVERSIONS.PHONE_CALL_FORWARDING_NEWARK,
-        number: '(973) 877-5534',
-      },
-    ];
-    for (const target of targets) {
+    for (const target of GFN_TARGETS) {
       window.gtag('config', target.sendTo, {
         phone_conversion_number: target.number,
       });

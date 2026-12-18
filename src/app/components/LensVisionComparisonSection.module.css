@@ -75,11 +75,6 @@
   --lens-color-rgb: 0, 163, 255;
 }
 
-.ctaButton[data-lens='monofocal'] {
-  --lens-color: #94a3b8;
-  --lens-color-rgb: 148, 163, 184;
-}
-
 /* ── Refined ambient halo aura behind each lens card ── */
 .cardAmbientGlow {
   position: absolute;

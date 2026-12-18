@@ -1416,43 +1416,7 @@ export default function LensVisionComparisonSection() {
                             />
                           </svg>
                         </Link>
-                      ) : (
-                        <a
-                          href="#booking"
-                          data-lens={lens.id}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            window.dispatchEvent(
-                              new CustomEvent('select-lens', { detail: lens.id })
-                            );
-                            try {
-                              sessionStorage.setItem('preselect-lens', lens.id);
-                            } catch {
-                              // ignore in SSR or restricted storage
-                            }
-                            smoothScrollToElement('booking');
-                            updateUrlHash('booking');
-                          }}
-                          className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-all duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
-                        >
-                          <span>Evaluate Monofocal</span>
-                          <svg
-                            data-lens={lens.id}
-                            className={`w-3.5 h-3.5 transform transition-transform duration-300 shrink-0 ${styles.ctaArrow}`}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M14 5l7 7m0 0l-7 7m7-7H3"
-                            />
-                          </svg>
-                        </a>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </div>

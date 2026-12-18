@@ -6,7 +6,7 @@ import Icon from '@/components/ui/AppIcon';
 import HeroLensQuiz from '@/app/components/HeroLensQuiz';
 import type { LensResult } from '@/lib/lens-quiz-data';
 import { trackEvent } from '@/lib/gtag';
-import { getTrackingParams } from '@/lib/tracking-params';
+import { getSessionTrackingParams } from '@/lib/tracking-params';
 import { handleSpotlightMouseMove, smoothScrollToElement } from '@/lib/ui';
 
 const HeroConsultationForm = dynamic(() => import('@/app/components/HeroConsultationForm'), {
@@ -46,7 +46,7 @@ export default function HeroInteractiveCard() {
   }, []);
 
   useEffect(() => {
-    const tracking = getTrackingParams();
+    const tracking = getSessionTrackingParams();
     const utmTerm = (tracking.utm_term || '').toLowerCase();
     const isDirectBookingIntent =
       Boolean(utmTerm) &&

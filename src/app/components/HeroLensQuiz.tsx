@@ -420,8 +420,9 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
       </div>
 
       {/* Micro-Reassurance Footer */}
-      <p className="text-center text-[13px] sm:text-xs text-slate-200 font-medium leading-snug pt-4">
-        Instant match in under 60 seconds · No email or phone required to view
+      <p className="text-center text-[10.5px] sm:text-[11px] tracking-[-0.01em] text-slate-200 font-medium leading-snug pt-4 whitespace-nowrap">
+        Instant match in under 60 seconds · No email or phone required
+        <span className="hidden sm:inline"> to view</span>
       </p>
     </div>
   );

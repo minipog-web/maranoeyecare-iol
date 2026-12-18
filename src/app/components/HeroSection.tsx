@@ -9,9 +9,11 @@ import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { triggerGoogleForwardingSwap } from '@/lib/gtag';
 import {
   getHeroMessageMatch,
+  getNjOfficeStatus,
   getOfficeContext,
-  getTrackingParams,
+  getSessionTrackingParams,
   type HeroMessageMatch,
+  type NjOfficeStatus,
   type OfficeContext,
 } from '@/lib/tracking-params';
 
@@ -44,11 +46,19 @@ export default function HeroSection({
     intentTag: 'default',
   });
 
+  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
+    isOpen: true,
+    isSameDayCallback: false,
+    badgeText: '',
+    shortStatus: '',
+  });
+
   useEffect(() => {
     const syncOffice = () => {
       const nextOffice = getOfficeContext();
       setOffice(nextOffice);
-      setHeroMatch(getHeroMessageMatch(getTrackingParams(), nextOffice));
+      setHeroMatch(getHeroMessageMatch(getSessionTrackingParams(), nextOffice));
+      setOfficeStatus(getNjOfficeStatus());
       triggerGoogleForwardingSwap();
     };
     syncOffice();
@@ -80,7 +90,7 @@ export default function HeroSection({
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)]" />
                   </span>
-                  <span className="min-w-0 break-words xl:whitespace-nowrap text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] xl:tracking-[0.14em] text-[#FFF3D6] leading-snug">
+                  <span className="min-w-0 break-words text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] xl:tracking-[0.14em] text-[#FFF3D6] leading-snug">
                     {heroMatch.badgeText}
                   </span>
                 </div>
@@ -99,6 +109,8 @@ export default function HeroSection({
             <p className="text-[15.5px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.58] sm:leading-[1.7] mb-4 sm:mb-6 font-normal">
               {heroDesc ? (
                 heroDesc.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
+              ) : heroMatch.contextCallout ? (
+                heroMatch.contextCallout
               ) : (
                 <>
                   Your natural lens is replaced only once.{' '}
@@ -111,13 +123,7 @@ export default function HeroSection({
               )}
             </p>
 
-            {!heroDesc && heroMatch.contextCallout && (
-              <p className="min-w-0 w-full break-words text-sm sm:text-[0.95rem] text-[#FFF3D6] bg-[#111623]/80 border border-primary/35 rounded-xl px-4 py-2.5 max-w-xl leading-relaxed mb-6">
-                {heroMatch.contextCallout}
-              </p>
-            )}
-
-            <HeroMobileDock office={office} />
+            <HeroMobileDock office={office} officeStatus={officeStatus} />
           </div>
 
           {/* Block 2: Interactive Lens Quiz & Consultation Card (Above Authority Dock on Mobile, Right Column on Desktop) */}
@@ -130,7 +136,7 @@ export default function HeroSection({
 
           {/* Block 3: Surgeon Authority & Trust Matrix */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-7 lg:row-start-2 flex flex-col items-start">
-            <HeroAuthorityDock office={office} />
+            <HeroAuthorityDock office={office} officeStatus={officeStatus} />
           </div>
         </div>
       </div>

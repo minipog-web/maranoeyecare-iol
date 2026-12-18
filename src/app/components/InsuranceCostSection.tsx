@@ -243,8 +243,10 @@ export default function InsuranceCostSection() {
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1 rounded-full border border-primary/20">
               The Economics of Visual Freedom
             </span>
-            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2">
-              One-Time Lens Upgrade vs. 20 Years of Glasses
+            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 leading-tight">
+              <span className="block">One-Time Lens Upgrade</span>
+              <span className="block">vs.</span>
+              <span className="block">20 Years of Glasses</span>
             </h3>
             <p className="text-[15px] sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               An advanced IOL isn&apos;t an added medical expense. It permanently ends a 20-year

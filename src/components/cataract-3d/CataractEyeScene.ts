@@ -1838,6 +1838,8 @@ export class CataractEyeScene {
 
     this.viewportWidth = width;
     this.viewportHeight = height;
+    this.isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    this.landmarksEnabled = !this.isMinimal && !this.isMobile;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     // Cap mobile DPR at 1.5 to cut fragment shading load by ~44% with imperceptible visual difference

@@ -1,28 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
-import {
-  getNjOfficeStatus,
-  updateUrlHash,
-  type NjOfficeStatus,
-  type OfficeContext,
-} from '@/lib/tracking-params';
+import { updateUrlHash, type NjOfficeStatus, type OfficeContext } from '@/lib/tracking-params';
 import { smoothScrollToElement } from '@/lib/ui';
 
-export default function HeroMobileDock({ office }: { office: OfficeContext }) {
-  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
-    isOpen: true,
-    isSameDayCallback: false,
-    badgeText: '',
-    shortStatus: '',
-  });
-
-  useEffect(() => {
-    setOfficeStatus(getNjOfficeStatus());
-  }, []);
-
+export default function HeroMobileDock({
+  office,
+  officeStatus,
+}: {
+  office: OfficeContext;
+  officeStatus: NjOfficeStatus;
+}) {
   const handleMobileAction = (
     e: React.MouseEvent<HTMLAnchorElement>,
     tab: 'quiz' | 'booking',

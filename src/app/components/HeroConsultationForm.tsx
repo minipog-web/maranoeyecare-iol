@@ -12,6 +12,7 @@ import {
 import {
   getNjOfficeStatus,
   getOfficeContext,
+  getSessionTrackingParams,
   getTrackingParams,
   setUrlLocationParam,
   type NjOfficeStatus,
@@ -150,7 +151,7 @@ export default function HeroConsultationForm({
 
     // If arriving from a Google Ads keyword (utm_term, persisted across routes), preselect the matching lens
     if (!preselectedFromStorage) {
-      const tracking = getTrackingParams();
+      const tracking = getSessionTrackingParams();
       const params = new URLSearchParams(window.location.search);
       const utmTerm = (
         tracking.utm_term ||

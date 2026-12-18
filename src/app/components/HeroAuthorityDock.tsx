@@ -1,29 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { HERO_SURGEONS, HERO_TRANSPARENCY_ROWS, HERO_TRUST_METRICS } from '@/lib/hero-data';
-import {
-  getNjOfficeStatus,
-  updateUrlHash,
-  type NjOfficeStatus,
-  type OfficeContext,
-} from '@/lib/tracking-params';
+import { updateUrlHash, type NjOfficeStatus, type OfficeContext } from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
-export default function HeroAuthorityDock({ office }: { office: OfficeContext }) {
-  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
-    isOpen: true,
-    isSameDayCallback: false,
-    badgeText: '',
-    shortStatus: '',
-  });
-
-  useEffect(() => {
-    setOfficeStatus(getNjOfficeStatus());
-  }, []);
+export default function HeroAuthorityDock({
+  office,
+  officeStatus,
+}: {
+  office: OfficeContext;
+  officeStatus: NjOfficeStatus;
+}) {
   const jumpToSection = (
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string,
