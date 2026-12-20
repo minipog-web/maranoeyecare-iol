@@ -2,6 +2,7 @@
   "extends": ["development"],
   "hints": {
     "css/no-unknown-at-rules": "off",
+    "compat-api/css": "off",
     "aria-valid-attr-value": "off",
     "axe/aria-valid-attr-value": "off"
   }
