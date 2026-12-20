@@ -470,11 +470,17 @@ window.gtag('set', 'linker', {
 var isProdHost = window.location.hostname === 'premium-iol.maranoeye.com';
 var isHttps = window.location.protocol === 'https:';
 window.gtag('config', '${GA_MEASUREMENT_ID}', {
-  send_page_view: true,
+  send_page_view: false,
   anonymize_ip: true,
   cookie_prefix: 'mec_iol',
   cookie_domain: isProdHost ? 'premium-iol.maranoeye.com' : 'auto',
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
+});
+window.gtag('event', 'page_view', {
+  send_to: '${GA_MEASUREMENT_ID}',
+  page_path: window.location.pathname || '/',
+  page_location: window.location.href,
+  page_title: document.title
 });
 window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
   allow_enhanced_conversions: true
