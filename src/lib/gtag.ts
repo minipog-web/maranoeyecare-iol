@@ -3,11 +3,8 @@
 
 import { buildCleanUrl, getTrackingParams } from '@/lib/tracking-params';
 
-export const GA_MEASUREMENT_ID =
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID &&
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID !== 'your-google-analytics-id-here'
-    ? process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
-    : 'G-CTYWND91QV';
+// Locked to the dedicated Premium IOL GA4 stream (isolated from LASIK & Dry Eye properties)
+export const GA_MEASUREMENT_ID = 'G-CTYWND91QV' as const;
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PB9D9RHS';
 
@@ -258,7 +255,7 @@ export const trackPhoneClick = (source: string, phoneNumber?: string) => {
     typeof window !== 'undefined' &&
     (window.innerWidth < 1024 ||
       /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-      navigator.maxTouchPoints > 1);
+      Boolean(window.matchMedia?.('(pointer: coarse)').matches));
 
   if (isDialerDevice) {
     // Fire click-to-call conversion on mobile/touch dialer devices alongside Google Forwarding Numbers

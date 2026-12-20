@@ -5,12 +5,7 @@ import Script from 'next/script';
 import { DM_Sans, Fraunces } from 'next/font/google';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import HashScrollHandler from '@/components/HashScrollHandler';
-import {
-  GA_MEASUREMENT_ID,
-  GTM_ID,
-  GOOGLE_ADS_PRIMARY_ID,
-  GOOGLE_ADS_SECONDARY_ID,
-} from '@/lib/gtag';
+import { GA_MEASUREMENT_ID, GOOGLE_ADS_PRIMARY_ID, GOOGLE_ADS_SECONDARY_ID } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import '../styles/index.css';
@@ -456,30 +451,12 @@ gtag('consent', 'default', {
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            title="Google Tag Manager"
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
+        {/* Single-path tracking: direct gtag.js below owns GA4, Google Ads, Enhanced Conversions, and GFN swaps.
+            GTM-PB9D9RHS is intentionally not loaded here to avoid duplicate/unvalidated form-submit fires and cross-account tags. */}
 
-        {/* Google Tag Manager loaded after hydration so remarketing/triggers fire on fast mobile bounces without blocking LCP */}
-        <Script id="gtm-script" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
-        </Script>
-
-        {/* Google tag (gtag.js) - GA4 & Google Ads with Enhanced Conversions */}
+        {/* Google tag (gtag.js) - Loaded via AW-17962563730 (HTTP 200); G-CTYWND91QV loader endpoint currently returns 404 */}
         <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_PRIMARY_ID}`}
           strategy="afterInteractive"
         />
         <Script id="gtag-init" strategy="afterInteractive">
@@ -487,7 +464,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
 window.gtag('js', new Date());
 window.gtag('set', 'linker', {
-  domains: ['maranoeye.com', 'premium-iol.maranoeye.com', 'maranoeyecare.com', 'www.maranoeyecare.com'],
+  domains: ['premium-iol.maranoeye.com'],
   accept_incoming: true
 });
 var isProdHost = window.location.hostname === 'premium-iol.maranoeye.com';
@@ -495,6 +472,7 @@ var isHttps = window.location.protocol === 'https:';
 window.gtag('config', '${GA_MEASUREMENT_ID}', {
   send_page_view: true,
   anonymize_ip: true,
+  cookie_prefix: 'mec_iol',
   cookie_domain: isProdHost ? 'premium-iol.maranoeye.com' : 'auto',
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
 });

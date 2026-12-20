@@ -30,8 +30,8 @@ function AnalyticsNavigationObserver() {
       } else if (pathname !== lastTrackedPath.current) {
         lastTrackedPath.current = pathname;
         pageview(pathname);
+        triggerGoogleForwardingSwap();
       }
-      triggerGoogleForwardingSwap();
     }
   }, [pathname, searchParams]);
 
