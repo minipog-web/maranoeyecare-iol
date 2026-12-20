@@ -30,6 +30,8 @@ export interface OfficeContext {
 export interface NjOfficeStatus {
   isOpen: boolean;
   isSameDayCallback: boolean;
+  isHoliday?: boolean;
+  holidayName?: string;
   badgeText: string;
   shortStatus: string;
 }
@@ -372,27 +374,101 @@ export function getOfficeContext(): OfficeContext {
   };
 }
 
+function getObservedWeekdayDate(year: number, month: number, day: number): Date {
+  const date = new Date(Date.UTC(year, month - 1, day));
+  const dow = date.getUTCDay();
+  if (dow === 6) {
+    // Saturday -> observed Friday
+    date.setUTCDate(date.getUTCDate() - 1);
+  } else if (dow === 0) {
+    // Sunday -> observed Monday
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
+  return date;
+}
+
+/**
+ * Returns the name of a major US office holiday if the given Eastern-time
+ * calendar date (month 1–12, day 1–31) falls on the holiday or its observed weekday.
+ */
+export function getMajorHolidayName(year: number, month: number, day: number): string | null {
+  const key = `${year}-${month}-${day}`;
+  const dateKey = (d: Date) => `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`;
+
+  const fixedHolidays: Array<{ month: number; day: number; name: string }> = [
+    { month: 1, day: 1, name: "New Year's Day" },
+    { month: 7, day: 4, name: 'Independence Day' },
+    { month: 12, day: 25, name: 'Christmas Day' },
+  ];
+
+  // Check exact date and observed weekday (including Dec 31 observing next year's New Year's Day)
+  for (const h of fixedHolidays) {
+    if (month === h.month && day === h.day) {
+      return h.name;
+    }
+    const checkYear = h.month === 1 && month === 12 ? year + 1 : year;
+    if (key === dateKey(getObservedWeekdayDate(checkYear, h.month, h.day))) {
+      return h.name;
+    }
+  }
+
+  const dow = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+
+  // Memorial Day: last Monday of May
+  if (month === 5 && dow === 1 && day >= 25) {
+    return 'Memorial Day';
+  }
+  // Labor Day: first Monday of September
+  if (month === 9 && dow === 1 && day <= 7) {
+    return 'Labor Day';
+  }
+  // Thanksgiving Day: fourth Thursday of November
+  if (month === 11 && dow === 4 && day >= 22 && day <= 28) {
+    return 'Thanksgiving Day';
+  }
+
+  return null;
+}
+
 export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
   try {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/New_York',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
       weekday: 'short',
       hour: 'numeric',
       minute: 'numeric',
       hour12: false,
     }).formatToParts(now);
 
+    const year = Number(parts.find((p) => p.type === 'year')?.value ?? now.getFullYear());
+    const month = Number(parts.find((p) => p.type === 'month')?.value ?? '1');
+    const day = Number(parts.find((p) => p.type === 'day')?.value ?? '1');
     const weekday = parts.find((p) => p.type === 'weekday')?.value || '';
     const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
     const totalMinutes = (hour === 24 ? 0 : hour) * 60 + minute;
+
+    const holidayName = getMajorHolidayName(year, month, day);
+    if (holidayName) {
+      return {
+        isOpen: false,
+        isSameDayCallback: false,
+        isHoliday: true,
+        holidayName,
+        badgeText: `Closed Today (${holidayName}) · Next-Business-Day Callback`,
+        shortStatus: `Closed · ${holidayName}`,
+      };
+    }
 
     const isMonThu =
       weekday === 'Mon' || weekday === 'Tue' || weekday === 'Wed' || weekday === 'Thu';
     const isFri = weekday === 'Fri';
     const isWeekday = isMonThu || isFri;
 
-    // Office & coordinator desk hours: Mon–Thu 9:00 AM – 5:00 PM ET, Fri 8:00 AM – 4:00 PM ET
+    // Office & coordinator desk hours: Mon–Thu 9:00 AM – 5:00 PM ET, Fri 8:00 AM – 4:00 PM ET (closed major holidays)
     const openMinutes = isFri ? 8 * 60 : 9 * 60;
     const closeMinutes = isFri ? 16 * 60 : 17 * 60;
     const todayRange = isFri ? '8 AM–4 PM ET' : '9 AM–5 PM ET';
@@ -418,6 +494,7 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
     return {
       isOpen,
       isSameDayCallback,
+      isHoliday: false,
       badgeText,
       shortStatus,
     };
@@ -425,6 +502,7 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
     return {
       isOpen: false,
       isSameDayCallback: false,
+      isHoliday: false,
       badgeText: 'Same-Day Callback · Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM ET',
       shortStatus: 'Mon–Thu 9–5 · Fri 8–4 ET',
     };

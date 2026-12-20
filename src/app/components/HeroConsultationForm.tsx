@@ -770,7 +770,7 @@ export default function HeroConsultationForm({
               )}
             </button>
 
-            <p className="text-center text-[11px] text-slate-300/90 font-medium leading-snug pt-0.5">
+            <p className="text-center text-[clamp(8px,2.15vw,10.25px)] tracking-[-0.015em] sm:tracking-[-0.005em] text-slate-300/90 font-medium leading-snug pt-0.5 whitespace-nowrap">
               Written Medicare &amp; benefit check included · Zero sales pressure · HIPAA Protected
             </p>
             <div className="text-center pt-0.5">

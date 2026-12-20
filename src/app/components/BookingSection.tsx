@@ -97,7 +97,7 @@ const whatHappensNext = [
     step: '2',
     icon: 'PhoneIcon',
     title: 'Same-Day Call (Mon–Thu 9–5, Fri 8–4)',
-    desc: 'Our NJ coordinator calls the same day for requests submitted before closing (Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM ET) or first thing next business morning to lock in a time and verify benefits.',
+    desc: 'Our NJ coordinator calls the same day for requests submitted before closing (Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM ET, excluding major holidays) or first thing next business morning to lock in a time and verify benefits.',
   },
   {
     step: '3',

@@ -75,7 +75,7 @@ export default function TrustSection() {
             40,000+ Surgeries.{' '}
             <span className="font-semibold text-gradient-primary">Zero Delegation.</span>
           </h2>
-          <p className="text-lg sm:text-xl md:text-2xl text-foreground font-normal max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl md:text-2xl text-foreground font-normal max-w-4xl mx-auto leading-relaxed text-balance">
             High-volume clinics hand your exam to optometrists or trainees. Here, Matthew Marano
             Jr., MD and Sherief Raouf, MD personally examine your eyes, match your lens, and perform
             your LENSAR ALLY® surgery.

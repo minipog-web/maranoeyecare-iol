@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import LensComparisonMatrix from '@/app/components/LensComparisonMatrix';
@@ -28,6 +29,7 @@ const LENS_CARDS = [
     key: 'vivity',
     name: 'Clareon® Vivity®',
     shortName: 'Vivity®',
+    href: '/clareon-vivity',
     category: 'Non-Diffractive Extended Depth of Focus (EDOF)',
     badge: 'MOST POPULAR FOR NIGHT DRIVERS',
     image: '/assets/images/vivity_hero.jpg',
@@ -46,7 +48,7 @@ const LENS_CARDS = [
       },
       {
         label: 'Near Vision:',
-        text: 'Checks texts and menus easily; low-power readers for tiny print in low light [2].',
+        text: 'Check texts and menus easily; low-power readers for tiny print in low light [2].',
       },
       {
         label: 'Night Driving:',
@@ -65,6 +67,7 @@ const LENS_CARDS = [
     key: 'panoptix',
     name: 'Clareon® PanOptix® Pro',
     shortName: 'PanOptix® Pro',
+    href: '/panoptix-pro',
     category: 'Next-Generation Trifocal IOL',
     badge: 'MAXIMUM FREEDOM FROM GLASSES',
     image: '/assets/images/panoptix_hero.jpg',
@@ -102,6 +105,7 @@ const LENS_CARDS = [
     key: 'puresee',
     name: 'TECNIS PureSee™',
     shortName: 'PureSee™',
+    href: '/tecnis-puresee',
     category: 'Purely Refractive EDOF IOL',
     badge: 'NEXT-GENERATION REFRACTIVE EDOF',
     image: '/assets/images/puresee_hero.jpg',
@@ -295,9 +299,15 @@ export default function InteractiveMediaHubSection() {
 
               <div className="mt-auto px-5 sm:px-6 pb-5 sm:pb-6">
                 <div className="pt-4 border-t border-white/[0.08]">
-                  <button
-                    type="button"
-                    onClick={() => handleBookWithLens(lens.key, `Compare Card: ${lens.name}`)}
+                  <Link
+                    href={lens.href}
+                    onClick={() =>
+                      trackEvent({
+                        action: 'media_hub_lens_detail_click',
+                        category: 'Navigation',
+                        label: `Compare Card: ${lens.name}`,
+                      })
+                    }
                     className="btn-premium-primary group/cta w-full min-h-[52px] rounded-full px-2 py-2 flex items-center justify-between gap-2 text-sm font-extrabold leading-snug whitespace-normal touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a11] focus-visible:outline-none"
                   >
                     <span className="w-9 h-9 shrink-0" aria-hidden="true" />
@@ -312,7 +322,7 @@ export default function InteractiveMediaHubSection() {
                         className="transition-transform duration-300 group-hover/cta:translate-x-0.5"
                       />
                     </span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -338,7 +348,7 @@ export default function InteractiveMediaHubSection() {
         </div>
 
         {/* Scannable 4-Lens Side-by-Side Comparison Matrix */}
-        <LensComparisonMatrix onSelectLens={handleBookWithLens} />
+        <LensComparisonMatrix />
 
         {/* Lazy-Loaded Interactive Day & Night Vision Simulator (click-activated to eliminate mid-scroll mount & layout-height jump jank) */}
         <div

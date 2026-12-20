@@ -7,7 +7,7 @@ interface MedicalReviewBadgeProps {
 }
 
 export default function MedicalReviewBadge({
-  lastUpdated = 'November 2026',
+  lastUpdated = 'December 2026',
   compact = false,
 }: MedicalReviewBadgeProps) {
   return (
@@ -46,7 +46,13 @@ export default function MedicalReviewBadge({
       <span className="hidden md:inline text-white/20" aria-hidden="true">
         ·
       </span>
-      <span className="text-slate-300 font-medium">
+      <span
+        className={`text-slate-300 font-medium whitespace-nowrap ${
+          compact
+            ? 'text-[clamp(8.5px,2.2vw,10px)] lg:text-[8.5px] xl:text-[10px] tracking-[-0.02em]'
+            : 'text-[clamp(9.5px,2.4vw,12px)] tracking-[-0.01em] sm:tracking-normal'
+        }`}
+      >
         Board-Certified NJ Ophthalmologists · Updated {lastUpdated}
       </span>
     </div>

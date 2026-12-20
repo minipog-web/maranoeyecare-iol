@@ -83,7 +83,9 @@ export default function HeroMobileDock({
                   ? officeStatus.shortStatus.includes('8 AM')
                     ? 'Open 8–4 ET'
                     : 'Open 9–5 ET'
-                  : 'Mon–Thu 9–5 · Fri 8–4'}
+                  : officeStatus.isHoliday
+                    ? 'Closed · Holiday'
+                    : 'Mon–Thu 9–5 · Fri 8–4'}
               </span>
             </span>
           )}
@@ -91,8 +93,8 @@ export default function HeroMobileDock({
       </div>
 
       <p className="mt-2 sm:mt-2.5 text-[13px] sm:text-xs text-slate-200 leading-snug sm:leading-relaxed max-w-xl">
-        Includes a complimentary 15-minute lens review. Medical cataract exams are billed to
-        Medicare or insurance.
+        <span className="block">Includes a complimentary 15-minute lens review.</span>
+        <span className="block">Medical cataract exams are billed to Medicare or insurance.</span>
       </p>
     </div>
   );

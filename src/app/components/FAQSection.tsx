@@ -446,8 +446,8 @@ export default function FAQSection() {
             </div>
 
             {/* Trust Badges */}
-            <div className="flex items-center gap-3">
-              <div className="flex">
+            <div className="flex flex-col items-start gap-1.5">
+              <div className="flex shrink-0">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Icon
                     key={i}
@@ -458,7 +458,7 @@ export default function FAQSection() {
                   />
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground font-medium">
+              <p className="text-[11px] xl:text-xs tracking-[-0.01em] text-muted-foreground font-medium whitespace-nowrap">
                 40,000+ successful procedures · 15× NJ Top Doctor
               </p>
             </div>
@@ -468,7 +468,7 @@ export default function FAQSection() {
           <div className="w-full lg:w-[70%]">
             {/* Category Filter Buttons (Single-row horizontal swipe on mobile) */}
             <div
-              className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-6 py-1 overflow-x-auto sm:overflow-visible scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+              className="flex flex-nowrap items-center gap-1.5 mb-6 py-1 overflow-x-auto xl:overflow-visible scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
               role="group"
               aria-label="FAQ Categories"
             >
@@ -480,7 +480,7 @@ export default function FAQSection() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleCategoryChange(tab.label)}
-                    className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-full text-[11px] xl:text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                       isSelected
                         ? 'bg-primary text-[#000000] shadow-[0_4px_14px_rgba(197,160,89,0.35)] scale-[1.02]'
                         : 'bg-white/[0.04] text-slate-200 border border-white/10 hover:text-white hover:bg-white/[0.08] hover:border-white/20'
@@ -564,8 +564,8 @@ export default function FAQSection() {
                 <p className="text-base font-bold text-foreground">Still weighing lens options?</p>
                 <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                   Meet 1-on-1 with Dr. Marano or Dr. Raouf in Livingston, Denville, or
-                  Newark—same-day callback during office hours (Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM
-                  ET).
+                  Newark—same-day callback during office hours (Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM ET,
+                  excluding major holidays).
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">

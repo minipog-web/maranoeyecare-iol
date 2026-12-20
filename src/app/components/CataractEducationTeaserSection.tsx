@@ -97,7 +97,7 @@ export default function CataractEducationTeaserSection() {
                     <div
                       role="group"
                       aria-label="Cataract progression stages"
-                      className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible scrollbar-none -mx-1 px-1 py-0.5"
+                      className="flex flex-nowrap items-center gap-1 xl:gap-1.5 overflow-x-auto xl:overflow-visible scrollbar-none -mx-1 px-1 py-0.5"
                     >
                       {STAGE_PILLS.map((stage) => {
                         const selected = activeStage === stage.idx;
@@ -141,13 +141,15 @@ export default function CataractEducationTeaserSection() {
                                 });
                               }
                             }}
-                            className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                            className={`min-h-[44px] px-2 xl:px-2.5 py-2 rounded-xl text-[11px] tracking-[-0.01em] font-bold whitespace-nowrap shrink-0 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                               selected
                                 ? 'bg-primary text-[#050608] shadow-[0_4px_14px_rgba(197,160,89,0.35)]'
                                 : 'bg-white/[0.04] border border-white/10 text-slate-200 hover:border-primary/45 hover:text-white'
                             }`}
                           >
-                            <span className="font-mono mr-1 opacity-75">{stage.code}</span>
+                            <span className="font-mono mr-0.5 xl:mr-1 opacity-75">
+                              {stage.code}
+                            </span>
                             <span>{stage.label}</span>
                           </button>
                         );

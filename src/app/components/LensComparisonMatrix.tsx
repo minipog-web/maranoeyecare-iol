@@ -1,12 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
+import { trackEvent } from '@/lib/gtag';
 import { handleHorizontalTabKeyDown, renderFootnoteText } from '@/lib/ui';
-
-interface LensComparisonMatrixProps {
-  onSelectLens: (lensKey: string, label: string) => void;
-}
 
 type LensKey = 'vivity' | 'panoptix' | 'puresee' | 'monofocal';
 
@@ -14,6 +12,7 @@ interface LensColumn {
   key: LensKey;
   name: string;
   shortName: string;
+  href?: string;
   category: string;
   badge?: string;
   accentClass: string;
@@ -32,6 +31,7 @@ const COLUMNS: LensColumn[] = [
     key: 'vivity',
     name: 'Clareon® Vivity®',
     shortName: 'Vivity',
+    href: '/clareon-vivity',
     category: 'Non-Diffractive EDOF',
     badge: 'Most Popular',
     accentClass: 'text-[#F5E4C3]',
@@ -42,6 +42,7 @@ const COLUMNS: LensColumn[] = [
     key: 'panoptix',
     name: 'Clareon® PanOptix® Pro',
     shortName: 'PanOptix Pro',
+    href: '/panoptix-pro',
     category: 'Full-Range Trifocal',
     badge: 'Max Reading Freedom',
     accentClass: 'text-purple-200',
@@ -52,6 +53,7 @@ const COLUMNS: LensColumn[] = [
     key: 'puresee',
     name: 'TECNIS PureSee™',
     shortName: 'PureSee',
+    href: '/tecnis-puresee',
     category: 'Pure Refractive EDOF',
     badge: 'Latest Night Clarity',
     accentClass: 'text-sky-200',
@@ -147,7 +149,7 @@ function getToneClasses(tone: MatrixRow['values'][LensKey]['tone']): string {
   }
 }
 
-export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMatrixProps) {
+export default function LensComparisonMatrix() {
   const [mobileLens, setMobileLens] = useState<LensKey>('vivity');
   const activeMobileCol = COLUMNS.find((c) => c.key === mobileLens) ?? COLUMNS[0];
 
@@ -256,15 +258,21 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
                       col.key === 'vivity' ? 'bg-primary/[0.04]' : ''
                     }`}
                   >
-                    {col.ctaLabel ? (
-                      <button
-                        type="button"
-                        onClick={() => onSelectLens(col.key, `Matrix CTA: ${col.name}`)}
+                    {col.ctaLabel && col.href ? (
+                      <Link
+                        href={col.href}
+                        onClick={() =>
+                          trackEvent({
+                            action: 'media_hub_lens_detail_click',
+                            category: 'Navigation',
+                            label: `Matrix CTA: ${col.name}`,
+                          })
+                        }
                         className="w-full h-[44px] px-3 rounded-xl text-xs font-bold text-center whitespace-nowrap transition-all active:scale-[0.98] flex items-center justify-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none bg-primary/15 hover:bg-primary hover:text-[#000000] border border-primary/45 text-[#F5E4C3]"
                       >
                         <span>{col.ctaLabel}</span>
                         <Icon name="ArrowRightIcon" size={13} className="shrink-0" />
-                      </button>
+                      </Link>
                     ) : (
                       <span className="block text-center text-[11px] font-medium text-slate-400">
                         Standard Baseline
@@ -358,17 +366,21 @@ export default function LensComparisonMatrix({ onSelectLens }: LensComparisonMat
               })}
             </div>
 
-            {activeMobileCol.ctaLabel && (
-              <button
-                type="button"
+            {activeMobileCol.ctaLabel && activeMobileCol.href && (
+              <Link
+                href={activeMobileCol.href}
                 onClick={() =>
-                  onSelectLens(activeMobileCol.key, `Mobile Matrix CTA: ${activeMobileCol.name}`)
+                  trackEvent({
+                    action: 'media_hub_lens_detail_click',
+                    category: 'Navigation',
+                    label: `Mobile Matrix CTA: ${activeMobileCol.name}`,
+                  })
                 }
                 className="mt-4 w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-primary text-[#050608] text-sm font-extrabold text-center leading-snug whitespace-normal flex items-center justify-center gap-2 hover:bg-accent active:scale-[0.99] transition-all touch-manipulation shadow-[0_6px_22px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
                 <span>{activeMobileCol.ctaLabel}</span>
                 <Icon name="ArrowRightIcon" size={15} className="shrink-0" />
-              </button>
+              </Link>
             )}
           </div>
         </div>
