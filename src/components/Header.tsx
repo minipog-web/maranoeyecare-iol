@@ -335,6 +335,7 @@ export default function Header() {
             <span
               className="inline font-bold text-white text-xs sm:text-sm xl:text-base tracking-wide"
               suppressHydrationWarning
+              data-google-adw-phone-number
             >
               {office.phoneDisplay}
             </span>
@@ -357,6 +358,7 @@ export default function Header() {
             key={`mobile-header-${office.phoneHref}`}
             href={office.phoneHref}
             suppressHydrationWarning
+            data-google-adw-phone-number
             onClick={(e) => handlePhoneClick('mobile-header', e)}
             aria-label={`Call Marano Eye Care at ${office.phoneDisplay}`}
             className="sm:hidden inline-flex items-center gap-1 xs:gap-1.5 min-h-[44px] px-2 xs:px-3 rounded-full border border-primary/50 bg-primary/15 text-primary text-xs font-bold tracking-tight xs:tracking-wide whitespace-nowrap active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
@@ -457,6 +459,7 @@ export default function Header() {
                 key={`mobile-drawer-${office.phoneHref}`}
                 href={office.phoneHref}
                 suppressHydrationWarning
+                data-google-adw-phone-number
                 onClick={(e) => handlePhoneClick('mobile', e)}
                 className="group flex items-center justify-center gap-2.5 min-h-[48px] text-sm font-bold tracking-wide text-white py-3 border border-primary/40 bg-white/[0.04] rounded-full hover:bg-white/10 transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >

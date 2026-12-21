@@ -212,6 +212,7 @@ export default function StickyCTABar({
               key={`mobile-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
+              data-google-adw-phone-number
               tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
               className="btn-premium-secondary flex-1 flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2.5 min-h-[48px] rounded-full text-[13.5px] xs:text-[15px] text-center leading-tight touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -219,7 +220,7 @@ export default function StickyCTABar({
             >
               <Icon name="PhoneIcon" size={16} className="text-primary shrink-0" />
               <span>Call Now</span>
-              <span className="sr-only" suppressHydrationWarning>
+              <span className="sr-only" suppressHydrationWarning data-google-adw-phone-number>
                 {office.phoneDisplay}
               </span>
             </a>
@@ -340,12 +341,13 @@ export default function StickyCTABar({
               key={`desktop-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
+              data-google-adw-phone-number
               tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-primary/40 bg-white/[0.04] hover:bg-primary/15 hover:border-primary text-white text-sm font-bold transition-all whitespace-nowrap min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
-              <span suppressHydrationWarning>{office.phoneDisplay}</span>
+              <span suppressHydrationWarning data-google-adw-phone-number>{office.phoneDisplay}</span>
             </a>
 
             <a

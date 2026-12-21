@@ -485,6 +485,9 @@ window.gtag('event', 'page_view', {
 window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
   allow_enhanced_conversions: true
 });
+gtag('set', 'phone_conversion_number', '(973) 322-0100');
+gtag('set', 'phone_conversion_number', '(973) 625-7970');
+gtag('set', 'phone_conversion_number', '(973) 877-5534');
 window.gtag('config', 'AW-17962563730/3e7vCK70ic0dEJLxm_VC', {
   phone_conversion_number: '(973) 322-0100'
 });

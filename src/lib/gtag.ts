@@ -303,6 +303,7 @@ export const triggerGoogleForwardingSwap = (force = false) => {
   lastForwardingSwapAt = now;
   try {
     for (const target of GFN_TARGETS) {
+      window.gtag('set', 'phone_conversion_number', target.number);
       window.gtag('config', target.sendTo, {
         phone_conversion_number: target.number,
       });

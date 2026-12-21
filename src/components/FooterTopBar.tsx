@@ -113,6 +113,7 @@ export default function FooterTopBar() {
           key={office.phoneHref}
           href={office.phoneHref}
           suppressHydrationWarning
+          data-google-adw-phone-number
           onClick={(e) => {
             const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
             trackPhoneClick('Footer Call', dialed);
@@ -121,7 +122,7 @@ export default function FooterTopBar() {
           className="flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-muted-foreground hover:text-primary transition-colors touch-manipulation py-2 px-3 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           <Icon name="PhoneIcon" size={14} className="text-primary" />
-          <span suppressHydrationWarning>{office.phoneDisplay}</span>
+          <span suppressHydrationWarning data-google-adw-phone-number>{office.phoneDisplay}</span>
         </a>
         <Link
           href="/#bottom-booking"

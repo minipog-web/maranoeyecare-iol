@@ -103,7 +103,7 @@ const whatHappensNext = [
     step: '3',
     icon: 'ChatBubbleLeftRightIcon',
     title: '1-on-1 Surgeon Exam & 3D Scan',
-    desc: 'Dr. Marano or Dr. Raouf maps your cornea in 3D and gives candid, zero-pressure guidance.',
+    desc: 'Dr. Marano or Dr. Raouf examine your cornea and cataract and gives candid, zero-pressure guidance.',
   },
 ];
 
