@@ -36,11 +36,16 @@ export default function FooterTopBar() {
   });
 
   useEffect(() => {
-    const nextOffice = getOfficeContext();
-    setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100') {
-      triggerGoogleForwardingSwap();
-    }
+    const syncFooterOffice = () => {
+      const nextOffice = getOfficeContext();
+      setOffice(nextOffice);
+      if (nextOffice.phoneHref !== 'tel:9733220100') {
+        triggerGoogleForwardingSwap();
+      }
+    };
+    syncFooterOffice();
+    window.addEventListener('mec-office-change', syncFooterOffice);
+    return () => window.removeEventListener('mec-office-change', syncFooterOffice);
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {

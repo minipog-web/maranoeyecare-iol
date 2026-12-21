@@ -54,9 +54,14 @@ export default function Header() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const nextOffice = getOfficeContext();
-    setOffice(nextOffice);
-    triggerGoogleForwardingSwap();
+    const syncHeaderOffice = () => {
+      const nextOffice = getOfficeContext();
+      setOffice(nextOffice);
+      triggerGoogleForwardingSwap();
+    };
+    syncHeaderOffice();
+    window.addEventListener('mec-office-change', syncHeaderOffice);
+    return () => window.removeEventListener('mec-office-change', syncHeaderOffice);
   }, []);
 
   useEffect(() => {

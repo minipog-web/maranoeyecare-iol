@@ -58,10 +58,15 @@ export default function StickyCTABar({
   });
 
   useEffect(() => {
-    const nextOffice = getOfficeContext();
-    setOffice(nextOffice);
-    setOfficeStatus(getNjOfficeStatus());
-    triggerGoogleForwardingSwap();
+    const syncStickyOffice = () => {
+      const nextOffice = getOfficeContext();
+      setOffice(nextOffice);
+      setOfficeStatus(getNjOfficeStatus());
+      triggerGoogleForwardingSwap();
+    };
+    syncStickyOffice();
+    window.addEventListener('mec-office-change', syncStickyOffice);
+
     const observedElements = new Set<Element>();
     const intersectingElements = new Set<Element>();
     let isAtBookingOrFooter = false;
@@ -140,6 +145,7 @@ export default function StickyCTABar({
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mec-office-change', syncStickyOffice);
       if (observer) observer.disconnect();
       if (mutationObserver) mutationObserver.disconnect();
     };
