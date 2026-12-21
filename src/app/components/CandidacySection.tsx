@@ -16,7 +16,7 @@ export default function CandidacySection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+        <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
           <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-3">
             Surgical Integrity & Safety
           </p>
@@ -25,9 +25,14 @@ export default function CandidacySection() {
             <span className="italic font-normal text-[#f2d69b]">~20% of Inquiries</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed text-sm sm:text-[15px]">
-            Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade
-            won&apos;t outperform a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr.
-            Raouf will tell you, plainly and upfront.
+            <span className="lg:block">
+              Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade
+              won&apos;t outperform
+            </span>
+            <span className="lg:block">
+              a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr. Raouf will tell you,
+              plainly and upfront.
+            </span>
           </p>
         </div>
 

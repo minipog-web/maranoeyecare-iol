@@ -395,7 +395,7 @@ export default function FAQSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-10">
           {/* Left Sticky Sidebar */}
-          <div className="w-full lg:w-[30%] lg:sticky lg:top-28 lg:transform-gpu">
+          <div className="w-full lg:w-[340px] xl:w-[360px] lg:shrink-0 lg:sticky lg:top-28 lg:transform-gpu">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 mb-4 max-w-full">
               <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-primary">
@@ -418,7 +418,7 @@ export default function FAQSection() {
             </div>
 
             {/* Surgeon Direct Care Advisory Card (Desktop Sidebar — shown below FAQs on Mobile) */}
-            <div className="hidden lg:block relative p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-[#141722]/90 to-[#0e1017]/90 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.5)] mb-6 overflow-hidden">
+            <div className="hidden lg:block relative p-5 xl:p-6 rounded-2xl bg-gradient-to-b from-[#141722]/90 to-[#0e1017]/90 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.5)] mb-6 overflow-hidden">
               <div className="absolute top-0 inset-x-6 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
@@ -428,9 +428,10 @@ export default function FAQSection() {
                   Surgeon Direct Biometric Review
                 </p>
               </div>
-              <p className="text-sm text-slate-200/90 leading-relaxed mb-5">
-                Every eye and daily routine is different. Have Dr. Marano or Dr. Raouf review your
-                3D corneal scan directly, with zero sales pressure.
+              <p className="text-[13px] xl:text-[13.5px] text-slate-200/90 leading-relaxed mb-5">
+                <span className="block">Every eye and daily routine is different.</span>
+                <span className="block">Have Dr. Marano or Dr. Raouf review your 3D</span>
+                <span className="block">corneal scan directly, with zero sales pressure.</span>
               </p>
               <a
                 href="#bottom-booking"
@@ -472,7 +473,7 @@ export default function FAQSection() {
           </div>
 
           {/* Right: Unified Luxury FAQ List */}
-          <div className="w-full lg:w-[70%]">
+          <div className="w-full lg:flex-1 min-w-0">
             {/* Category Filter Buttons (Single-row horizontal swipe on mobile) */}
             <div
               className="flex flex-nowrap items-center gap-1.5 mb-6 py-1 overflow-x-auto xl:overflow-visible scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
