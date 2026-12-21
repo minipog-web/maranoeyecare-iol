@@ -4,10 +4,10 @@ import React, { useState, useEffect } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import styles from './BookingSection.module.css';
 import {
+  applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
   trackConsultationBooking,
   trackPhoneClick,
-  triggerGoogleForwardingSwap,
 } from '@/lib/gtag';
 import {
   getNjOfficeStatus,
@@ -115,10 +115,19 @@ export default function HeroConsultationForm({
   const [quizResult, setQuizResult] = useState<string | null>(null);
 
   useEffect(() => {
+    const syncForwardedPhone = () => {
+      const ctx = getOfficeContext();
+      setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+    };
+    window.addEventListener('mec-forwarded-number', syncForwardedPhone);
+    return () => window.removeEventListener('mec-forwarded-number', syncForwardedPhone);
+  }, []);
+
+  useEffect(() => {
     const officeCtx = getOfficeContext();
     setOfficeStatus(getNjOfficeStatus());
     setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
-    triggerGoogleForwardingSwap();
+    applyStoredGoogleForwardingNumbers();
 
     if (officeCtx.city === 'Denville') {
       setForm((prev) => ({ ...prev, location: OFFICES[1].value }));
@@ -654,11 +663,9 @@ export default function HeroConsultationForm({
                           const nextOffice = OFFICES[nextIdx];
                           setForm((prev) => ({ ...prev, location: nextOffice.value }));
                           setUrlLocationParam(nextOffice.label);
-                          setOfficePhone({
-                            display: nextOffice.phoneDisplay,
-                            href: nextOffice.phoneHref,
-                          });
-                          triggerGoogleForwardingSwap();
+                          const ctx = getOfficeContext();
+                          setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+                          applyStoredGoogleForwardingNumbers();
                           if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                           requestAnimationFrame(() =>
                             document.getElementById(`hero-office-${nextIdx}`)?.focus()
@@ -668,8 +675,9 @@ export default function HeroConsultationForm({
                       onClick={() => {
                         setForm((prev) => ({ ...prev, location: office.value }));
                         setUrlLocationParam(office.label);
-                        setOfficePhone({ display: office.phoneDisplay, href: office.phoneHref });
-                        triggerGoogleForwardingSwap();
+                        const ctx = getOfficeContext();
+                        setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+                        applyStoredGoogleForwardingNumbers();
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}
                       className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${

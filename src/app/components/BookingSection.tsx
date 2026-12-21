@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import styles from './BookingSection.module.css';
 import {
+  applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
   trackConsultationBooking,
   trackPhoneClick,
-  triggerGoogleForwardingSwap,
 } from '@/lib/gtag';
 import {
   getNjOfficeStatus,
@@ -198,8 +198,17 @@ export default function BookingSection({
   }, []);
 
   React.useEffect(() => {
-    // Re-trigger Google Forwarding Number swap when switching office locations
-    triggerGoogleForwardingSwap();
+    const syncForwardedPhone = () => {
+      const officeCtx = getOfficeContext();
+      setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
+    };
+    window.addEventListener('mec-forwarded-number', syncForwardedPhone);
+    return () => window.removeEventListener('mec-forwarded-number', syncForwardedPhone);
+  }, []);
+
+  React.useEffect(() => {
+    // Re-apply stored Google Forwarding Numbers when switching office locations
+    applyStoredGoogleForwardingNumbers();
   }, [activeOfficeTab]);
 
   const handleRadioKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {

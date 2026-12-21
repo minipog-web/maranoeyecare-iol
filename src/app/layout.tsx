@@ -5,7 +5,7 @@ import Script from 'next/script';
 import { DM_Sans, Fraunces } from 'next/font/google';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import HashScrollHandler from '@/components/HashScrollHandler';
-import { GA_MEASUREMENT_ID, GOOGLE_ADS_PRIMARY_ID, GOOGLE_ADS_SECONDARY_ID } from '@/lib/gtag';
+import { GA_MEASUREMENT_ID, GOOGLE_ADS_PRIMARY_ID } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import '../styles/index.css';
@@ -464,7 +464,7 @@ gtag('consent', 'default', {
 window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
 window.gtag('js', new Date());
 window.gtag('set', 'linker', {
-  domains: ['premium-iol.maranoeye.com'],
+  domains: ['premium-iol.maranoeye.com', 'maranoeye.com'],
   accept_incoming: true
 });
 var isProdHost = window.location.hostname === 'premium-iol.maranoeye.com';
@@ -521,10 +521,6 @@ window.gtag('config', 'AW-17962563730/jY2ECKjlvscdEJLxm_VC', {
   phone_conversion_callback: function(formatted, mobile) {
     mecRecordGfn('(973) 877-5534', formatted, mobile);
   }
-});
-window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', {
-  allow_enhanced_conversions: true,
-  send_page_view: false
 });`}
         </Script>
         {/* End Google tag (gtag.js) */}
