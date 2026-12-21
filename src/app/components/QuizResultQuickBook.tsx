@@ -5,11 +5,11 @@ import Icon from '@/components/ui/AppIcon';
 import styles from './BookingSection.module.css';
 import type { LensResult } from '@/lib/lens-quiz-data';
 import {
+  applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
   trackConsultationBooking,
   trackEvent,
   trackPhoneClick,
-  triggerGoogleForwardingSwap,
 } from '@/lib/gtag';
 import {
   getNjOfficeStatus,
@@ -327,7 +327,7 @@ export default function QuizResultQuickBook({
             onClick={() => {
               setOfficeIdx(idx);
               setUrlLocationParam(office.label);
-              triggerGoogleForwardingSwap();
+              applyStoredGoogleForwardingNumbers();
             }}
             className={`min-h-[44px] rounded-xl border text-xs font-bold transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
               officeIdx === idx
