@@ -61,7 +61,6 @@ export default function HeroMobileDock({
           key={`mobile-cta-${office.phoneHref}`}
           href={office.phoneHref}
           suppressHydrationWarning
-          data-google-adw-phone-number
           aria-label={`Call Marano Eye Care ${office.conciergeLabel} at ${office.phoneDisplay}`}
           onClick={(e) => {
             const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
@@ -70,7 +69,7 @@ export default function HeroMobileDock({
           className="btn-premium-secondary w-full sm:w-auto sm:inline-flex rounded-full min-h-[50px] px-5 text-[15px] tabular-nums flex items-center justify-center gap-2.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="PhoneIcon" variant="solid" size={15} className="text-[#F6E6C4] shrink-0" />
-          <span suppressHydrationWarning data-google-adw-phone-number>Call {office.phoneDisplay}</span>
+          <span suppressHydrationWarning>Call {office.phoneDisplay}</span>
           {officeStatus.shortStatus && (
             <span className="hidden xs:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-200 border-l border-white/15 pl-2.5">
               <span

@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
 import { GoogleGIcon } from '@/app/components/GoogleReviewPill';
 import {
+  applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
   trackEvent,
   trackPhoneClick,
-  triggerGoogleForwardingSwap,
 } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { useGoogleReviews } from '@/lib/use-google-reviews';
@@ -59,13 +59,12 @@ export default function StickyCTABar({
 
   useEffect(() => {
     const syncStickyOffice = () => {
-      const nextOffice = getOfficeContext();
-      setOffice(nextOffice);
+      setOffice(getOfficeContext());
       setOfficeStatus(getNjOfficeStatus());
-      triggerGoogleForwardingSwap();
     };
     syncStickyOffice();
     window.addEventListener('mec-office-change', syncStickyOffice);
+    window.addEventListener('mec-forwarded-number', syncStickyOffice);
 
     const observedElements = new Set<Element>();
     const intersectingElements = new Set<Element>();
@@ -146,6 +145,7 @@ export default function StickyCTABar({
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mec-office-change', syncStickyOffice);
+      window.removeEventListener('mec-forwarded-number', syncStickyOffice);
       if (observer) observer.disconnect();
       if (mutationObserver) mutationObserver.disconnect();
     };
@@ -155,7 +155,7 @@ export default function StickyCTABar({
     setUrlLocationParam(city);
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
-    triggerGoogleForwardingSwap();
+    applyStoredGoogleForwardingNumbers();
     window.dispatchEvent(new CustomEvent('mec-office-change', { detail: city }));
     trackEvent({
       action: 'sticky_office_switch',
@@ -218,7 +218,6 @@ export default function StickyCTABar({
               key={`mobile-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
-              data-google-adw-phone-number
               tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
               className="btn-premium-secondary flex-1 flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2.5 min-h-[48px] rounded-full text-[13.5px] xs:text-[15px] text-center leading-tight touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -226,7 +225,7 @@ export default function StickyCTABar({
             >
               <Icon name="PhoneIcon" size={16} className="text-primary shrink-0" />
               <span>Call Now</span>
-              <span className="sr-only" suppressHydrationWarning data-google-adw-phone-number>
+              <span className="sr-only" suppressHydrationWarning>
                 {office.phoneDisplay}
               </span>
             </a>
@@ -347,13 +346,12 @@ export default function StickyCTABar({
               key={`desktop-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
-              data-google-adw-phone-number
               tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-primary/40 bg-white/[0.04] hover:bg-primary/15 hover:border-primary text-white text-sm font-bold transition-all whitespace-nowrap min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
-              <span suppressHydrationWarning data-google-adw-phone-number>{office.phoneDisplay}</span>
+              <span suppressHydrationWarning>{office.phoneDisplay}</span>
             </a>
 
             <a

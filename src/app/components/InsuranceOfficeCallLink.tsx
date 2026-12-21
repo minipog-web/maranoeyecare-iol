@@ -1,18 +1,21 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { extractDialedPhone, trackPhoneClick, triggerGoogleForwardingSwap } from '@/lib/gtag';
+import { extractDialedPhone, trackPhoneClick } from '@/lib/gtag';
 import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 
 export default function InsuranceOfficeCallLink() {
   const [office, setOffice] = useState<OfficeContext | null>(null);
 
   useEffect(() => {
-    const nextOffice = getOfficeContext();
-    setOffice(nextOffice);
-    if (nextOffice.phoneHref !== 'tel:9733220100') {
-      triggerGoogleForwardingSwap();
-    }
+    const syncOffice = () => setOffice(getOfficeContext());
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
   }, []);
 
   const fallbackDisplay = office?.phoneDisplay || '(973) 322-0100';

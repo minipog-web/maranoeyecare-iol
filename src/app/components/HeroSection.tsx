@@ -6,7 +6,6 @@ import HeroAuthorityDock from '@/app/components/HeroAuthorityDock';
 import HeroInteractiveCard from '@/app/components/HeroInteractiveCard';
 import HeroMobileDock from '@/app/components/HeroMobileDock';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
-import { triggerGoogleForwardingSwap } from '@/lib/gtag';
 import {
   getHeroMessageMatch,
   getNjOfficeStatus,
@@ -59,11 +58,14 @@ export default function HeroSection({
       setOffice(nextOffice);
       setHeroMatch(getHeroMessageMatch(getSessionTrackingParams(), nextOffice));
       setOfficeStatus(getNjOfficeStatus());
-      triggerGoogleForwardingSwap();
     };
     syncOffice();
     window.addEventListener('mec-office-change', syncOffice);
-    return () => window.removeEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
   }, []);
 
   return (

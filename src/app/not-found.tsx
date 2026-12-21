@@ -21,7 +21,14 @@ export default function NotFound() {
   });
 
   useEffect(() => {
-    setOffice(getOfficeContext());
+    const syncOffice = () => setOffice(getOfficeContext());
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
   }, []);
 
   return (

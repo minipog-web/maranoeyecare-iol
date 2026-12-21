@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
-import { extractDialedPhone, trackPhoneClick, triggerGoogleForwardingSwap } from '@/lib/gtag';
+import { extractDialedPhone, trackPhoneClick } from '@/lib/gtag';
 import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import {
   getBottomBookingTargetId,
@@ -37,15 +37,15 @@ export default function FooterTopBar() {
 
   useEffect(() => {
     const syncFooterOffice = () => {
-      const nextOffice = getOfficeContext();
-      setOffice(nextOffice);
-      if (nextOffice.phoneHref !== 'tel:9733220100') {
-        triggerGoogleForwardingSwap();
-      }
+      setOffice(getOfficeContext());
     };
     syncFooterOffice();
     window.addEventListener('mec-office-change', syncFooterOffice);
-    return () => window.removeEventListener('mec-office-change', syncFooterOffice);
+    window.addEventListener('mec-forwarded-number', syncFooterOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncFooterOffice);
+      window.removeEventListener('mec-forwarded-number', syncFooterOffice);
+    };
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -118,7 +118,6 @@ export default function FooterTopBar() {
           key={office.phoneHref}
           href={office.phoneHref}
           suppressHydrationWarning
-          data-google-adw-phone-number
           onClick={(e) => {
             const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
             trackPhoneClick('Footer Call', dialed);
@@ -127,7 +126,7 @@ export default function FooterTopBar() {
           className="flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-muted-foreground hover:text-primary transition-colors touch-manipulation py-2 px-3 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           <Icon name="PhoneIcon" size={14} className="text-primary" />
-          <span suppressHydrationWarning data-google-adw-phone-number>{office.phoneDisplay}</span>
+          <span suppressHydrationWarning>{office.phoneDisplay}</span>
         </a>
         <Link
           href="/#bottom-booking"

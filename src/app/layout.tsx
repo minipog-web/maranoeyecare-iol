@@ -485,17 +485,42 @@ window.gtag('event', 'page_view', {
 window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
   allow_enhanced_conversions: true
 });
-gtag('set', 'phone_conversion_number', '(973) 322-0100');
-gtag('set', 'phone_conversion_number', '(973) 625-7970');
-gtag('set', 'phone_conversion_number', '(973) 877-5534');
+window.__mec_forwarded_numbers = window.__mec_forwarded_numbers || {};
+var mecRecordGfn = function(original, formatted, mobile) {
+  if (!formatted) return;
+  var prev = window.__mec_forwarded_numbers[original];
+  var nextFormatted = String(formatted).trim();
+  var nextMobile = mobile ? String(mobile).trim() : undefined;
+  var changed = !prev || prev.formatted !== nextFormatted || prev.mobile !== nextMobile;
+  window.__mec_forwarded_numbers[original] = nextMobile
+    ? { formatted: nextFormatted, mobile: nextMobile }
+    : { formatted: nextFormatted };
+  if (typeof window.__mecApplyGfnDom === 'function') {
+    window.__mecApplyGfnDom(original, nextFormatted, nextMobile);
+  }
+  if (changed) {
+    window.dispatchEvent(new CustomEvent('mec-forwarded-number', {
+      detail: { original: original, formatted: nextFormatted, mobile: nextMobile }
+    }));
+  }
+};
 window.gtag('config', 'AW-17962563730/3e7vCK70ic0dEJLxm_VC', {
-  phone_conversion_number: '(973) 322-0100'
+  phone_conversion_number: '(973) 322-0100',
+  phone_conversion_callback: function(formatted, mobile) {
+    mecRecordGfn('(973) 322-0100', formatted, mobile);
+  }
 });
 window.gtag('config', 'AW-17962563730/KF5gCJ3cic0dEJLxm_VC', {
-  phone_conversion_number: '(973) 625-7970'
+  phone_conversion_number: '(973) 625-7970',
+  phone_conversion_callback: function(formatted, mobile) {
+    mecRecordGfn('(973) 625-7970', formatted, mobile);
+  }
 });
 window.gtag('config', 'AW-17962563730/jY2ECKjlvscdEJLxm_VC', {
-  phone_conversion_number: '(973) 877-5534'
+  phone_conversion_number: '(973) 877-5534',
+  phone_conversion_callback: function(formatted, mobile) {
+    mecRecordGfn('(973) 877-5534', formatted, mobile);
+  }
 });
 window.gtag('config', '${GOOGLE_ADS_SECONDARY_ID}', {
   allow_enhanced_conversions: true,

@@ -38,11 +38,12 @@ declare global {
     ) => void;
     dataLayer?: object[];
     __lastMecTransactionId?: string;
-    __mec_forwarded_numbers?: Record<string, string>;
+    __mec_forwarded_numbers?: Record<string, { formatted: string; mobile?: string }>;
+    __mecApplyGfnDom?: (original: string, formatted: string, mobile?: string) => void;
   }
 }
 
-// Global store for forwarded numbers to ensure React state wins over Google's DOM manipulation
+// Global store for forwarded numbers so React state and static office cards stay synced
 if (typeof window !== 'undefined') {
   window.__mec_forwarded_numbers = window.__mec_forwarded_numbers || {};
 }
@@ -300,25 +301,114 @@ const GFN_TARGETS = [
   },
 ] as const;
 
+const toTelHref = (phone: string, fallbackDigits: string): string => {
+  const cleaned = phone.trim();
+  const hasPlus = cleaned.startsWith('+');
+  const digits = cleaned.replace(/\D/g, '');
+  if (!digits) return `tel:${fallbackDigits}`;
+  return `tel:${hasPlus ? `+${digits}` : digits}`;
+};
+
+const applyForwardedNumberToDom = (original: string, formatted: string, mobile?: string) => {
+  if (typeof document === 'undefined') return;
+  const origDigits = original.replace(/\D/g, '').slice(-10);
+  if (origDigits.length !== 10 || !formatted) return;
+
+  const newHref = toTelHref(mobile || formatted, origDigits);
+  const phoneRegex = new RegExp(
+    `\\(?${origDigits.slice(0, 3)}\\)?[\\s.\\-]?${origDigits.slice(3, 6)}[\\s.\\-]?${origDigits.slice(6, 10)}`,
+    'g'
+  );
+
+  const anchors = document.querySelectorAll('a[href^="tel:"]');
+  for (let i = 0; i < anchors.length; i++) {
+    const anchor = anchors[i];
+    const currentDigits = (anchor.getAttribute('href') || '').replace(/\D/g, '');
+    if (!currentDigits.endsWith(origDigits)) continue;
+
+    anchor.setAttribute('href', newHref);
+    const aria = anchor.getAttribute('aria-label');
+    if (aria && phoneRegex.test(aria)) {
+      phoneRegex.lastIndex = 0;
+      anchor.setAttribute('aria-label', aria.replace(phoneRegex, formatted));
+    }
+
+    const walker = document.createTreeWalker(anchor, NodeFilter.SHOW_TEXT);
+    let node: Node | null = walker.nextNode();
+    while (node) {
+      if (node.nodeValue && phoneRegex.test(node.nodeValue)) {
+        phoneRegex.lastIndex = 0;
+        node.nodeValue = node.nodeValue.replace(phoneRegex, formatted);
+      }
+      node = walker.nextNode();
+    }
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.__mecApplyGfnDom = applyForwardedNumberToDom;
+}
+
+export const recordGoogleForwardingNumber = (
+  original: string,
+  formatted: string,
+  mobile?: string
+) => {
+  if (typeof window === 'undefined' || !formatted?.trim()) return;
+  window.__mec_forwarded_numbers = window.__mec_forwarded_numbers || {};
+  const prev = window.__mec_forwarded_numbers[original];
+  const nextFormatted = formatted.trim();
+  const nextMobile = mobile?.trim() || undefined;
+  const changed = !prev || prev.formatted !== nextFormatted || prev.mobile !== nextMobile;
+
+  window.__mec_forwarded_numbers[original] = {
+    formatted: nextFormatted,
+    ...(nextMobile ? { mobile: nextMobile } : {}),
+  };
+
+  applyForwardedNumberToDom(original, nextFormatted, nextMobile);
+
+  if (changed) {
+    window.dispatchEvent(
+      new CustomEvent('mec-forwarded-number', {
+        detail: { original, formatted: nextFormatted, mobile: nextMobile },
+      })
+    );
+  }
+};
+
+export const applyStoredGoogleForwardingNumbers = () => {
+  if (typeof window === 'undefined' || !window.__mec_forwarded_numbers) return;
+  const entries = Object.entries(window.__mec_forwarded_numbers);
+  for (const [original, value] of entries) {
+    if (value?.formatted) {
+      applyForwardedNumberToDom(original, value.formatted, value.mobile);
+    }
+  }
+};
+
 let lastForwardingSwapAt = 0;
 
 export const triggerGoogleForwardingSwap = (force = false) => {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  applyStoredGoogleForwardingNumbers();
+
+  const stored = window.__mec_forwarded_numbers || {};
+  const allTargetsResolved = GFN_TARGETS.every((target) =>
+    Boolean(stored[target.number]?.formatted)
+  );
+  if (!force && allTargetsResolved) return;
+
   const now = Date.now();
   if (!force && now - lastForwardingSwapAt < 600) return;
   lastForwardingSwapAt = now;
   try {
     for (const target of GFN_TARGETS) {
-      window.gtag('set', 'phone_conversion_number', target.number);
+      if (!force && stored[target.number]?.formatted) continue;
       window.gtag('config', target.sendTo, {
         phone_conversion_number: target.number,
-        phone_conversion_callback: (formatted: string) => {
-          if (typeof window !== 'undefined' && window.__mec_forwarded_numbers) {
-            // Save the forwarded number so getOfficeContext can prioritize it
-            window.__mec_forwarded_numbers[target.number] = formatted;
-            // Force a re-render of components using getOfficeContext
-            window.dispatchEvent(new CustomEvent('mec-office-change'));
-          }
+        phone_conversion_callback: (formatted: string, mobile?: string) => {
+          recordGoogleForwardingNumber(target.number, formatted, mobile);
         },
       });
     }

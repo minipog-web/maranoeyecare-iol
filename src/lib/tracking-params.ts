@@ -331,17 +331,31 @@ export function getOfficeContext(): OfficeContext {
   const city = params.loc ?? null;
   const isPaid = Boolean(params.is_paid);
 
-  const getForwardedOrOriginal = (original: string) => {
-    // If Google has provided a forwarded number via callback, use it; otherwise fallback to original
-    return (window as any).__mec_forwarded_numbers?.[original] ?? original;
+  const getForwardedOrOriginal = (original: string): { display: string; href: string } => {
+    const rawDigits = original.replace(/\D/g, '');
+    const stored = (
+      window as Window & {
+        __mec_forwarded_numbers?: Record<string, { formatted: string; mobile?: string }>;
+      }
+    ).__mec_forwarded_numbers?.[original];
+    if (!stored?.formatted) {
+      return { display: original, href: `tel:${rawDigits}` };
+    }
+    const dialTarget = (stored.mobile || stored.formatted).trim();
+    const hasPlus = dialTarget.startsWith('+');
+    const dialDigits = dialTarget.replace(/\D/g, '');
+    return {
+      display: stored.formatted,
+      href: dialDigits ? `tel:${hasPlus ? `+${dialDigits}` : dialDigits}` : `tel:${rawDigits}`,
+    };
   };
 
   if (city === 'Denville') {
-    const original = '(973) 625-7970';
+    const phone = getForwardedOrOriginal('(973) 625-7970');
     return {
       city,
-      phoneDisplay: getForwardedOrOriginal(original),
-      phoneHref: `tel:${original.replace(/\D/g, '')}`,
+      phoneDisplay: phone.display,
+      phoneHref: phone.href,
       conciergeLabel: 'Denville Office',
       heroLocationText: 'Denville & Morris County, NJ',
       isPaid,
@@ -349,11 +363,11 @@ export function getOfficeContext(): OfficeContext {
   }
 
   if (city === 'Newark') {
-    const original = '(973) 877-5534';
+    const phone = getForwardedOrOriginal('(973) 877-5534');
     return {
       city,
-      phoneDisplay: getForwardedOrOriginal(original),
-      phoneHref: `tel:${original.replace(/\D/g, '')}`,
+      phoneDisplay: phone.display,
+      phoneHref: phone.href,
       conciergeLabel: 'Newark Office',
       heroLocationText: 'Newark & Essex County, NJ',
       isPaid,
@@ -361,22 +375,22 @@ export function getOfficeContext(): OfficeContext {
   }
 
   if (city === 'Livingston') {
-    const original = '(973) 322-0100';
+    const phone = getForwardedOrOriginal('(973) 322-0100');
     return {
       city,
-      phoneDisplay: getForwardedOrOriginal(original),
-      phoneHref: `tel:${original.replace(/\D/g, '')}`,
+      phoneDisplay: phone.display,
+      phoneHref: phone.href,
       conciergeLabel: 'Livingston Office',
       heroLocationText: 'Livingston & Essex County, NJ',
       isPaid,
     };
   }
 
-  const original = '(973) 322-0100';
+  const phone = getForwardedOrOriginal('(973) 322-0100');
   return {
     city: null,
-    phoneDisplay: getForwardedOrOriginal(original),
-    phoneHref: `tel:${original.replace(/\D/g, '')}`,
+    phoneDisplay: phone.display,
+    phoneHref: phone.href,
     conciergeLabel: 'Front Desk',
     heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid,

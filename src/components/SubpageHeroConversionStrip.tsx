@@ -2,12 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
-import {
-  extractDialedPhone,
-  trackEvent,
-  trackPhoneClick,
-  triggerGoogleForwardingSwap,
-} from '@/lib/gtag';
+import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { smoothScrollToElement } from '@/lib/ui';
 
@@ -26,9 +21,14 @@ export default function SubpageHeroConversionStrip({ lensName }: SubpageHeroConv
   });
 
   useEffect(() => {
-    const nextOffice = getOfficeContext();
-    setOffice(nextOffice);
-    triggerGoogleForwardingSwap();
+    const syncOffice = () => setOffice(getOfficeContext());
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
   }, []);
 
   const handleCostJump = (e: React.MouseEvent<HTMLAnchorElement>) => {

@@ -3,12 +3,12 @@
 import { useEffect, useRef, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import {
+  applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
   pageview,
   trackScrollDepth,
   trackEvent,
   trackPhoneClick,
-  triggerGoogleForwardingSwap,
 } from '@/lib/gtag';
 import { captureTrackingParams, sanitizeBrowserUrl } from '@/lib/tracking-params';
 
@@ -27,10 +27,11 @@ function AnalyticsNavigationObserver() {
     if (pathname) {
       if (lastTrackedPath.current === null) {
         lastTrackedPath.current = pathname;
+        applyStoredGoogleForwardingNumbers();
       } else if (pathname !== lastTrackedPath.current) {
         lastTrackedPath.current = pathname;
         pageview(pathname);
-        triggerGoogleForwardingSwap();
+        applyStoredGoogleForwardingNumbers();
       }
     }
   }, [pathname, searchParams]);
@@ -86,7 +87,7 @@ function AnalyticsNavigationObserver() {
       if (swapTimer) clearTimeout(swapTimer);
       swapTimer = setTimeout(() => {
         lastSwapAt = Date.now();
-        triggerGoogleForwardingSwap();
+        applyStoredGoogleForwardingNumbers();
       }, 400);
     });
 
