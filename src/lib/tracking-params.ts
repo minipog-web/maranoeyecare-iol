@@ -331,11 +331,17 @@ export function getOfficeContext(): OfficeContext {
   const city = params.loc ?? null;
   const isPaid = Boolean(params.is_paid);
 
+  const getForwardedOrOriginal = (original: string) => {
+    // If Google has provided a forwarded number via callback, use it; otherwise fallback to original
+    return (window as any).__mec_forwarded_numbers?.[original] ?? original;
+  };
+
   if (city === 'Denville') {
+    const original = '(973) 625-7970';
     return {
       city,
-      phoneDisplay: '(973) 625-7970',
-      phoneHref: 'tel:9736257970',
+      phoneDisplay: getForwardedOrOriginal(original),
+      phoneHref: `tel:${original.replace(/\D/g, '')}`,
       conciergeLabel: 'Denville Office',
       heroLocationText: 'Denville & Morris County, NJ',
       isPaid,
@@ -343,10 +349,11 @@ export function getOfficeContext(): OfficeContext {
   }
 
   if (city === 'Newark') {
+    const original = '(973) 877-5534';
     return {
       city,
-      phoneDisplay: '(973) 877-5534',
-      phoneHref: 'tel:9738775534',
+      phoneDisplay: getForwardedOrOriginal(original),
+      phoneHref: `tel:${original.replace(/\D/g, '')}`,
       conciergeLabel: 'Newark Office',
       heroLocationText: 'Newark & Essex County, NJ',
       isPaid,
@@ -354,20 +361,22 @@ export function getOfficeContext(): OfficeContext {
   }
 
   if (city === 'Livingston') {
+    const original = '(973) 322-0100';
     return {
       city,
-      phoneDisplay: '(973) 322-0100',
-      phoneHref: 'tel:9733220100',
+      phoneDisplay: getForwardedOrOriginal(original),
+      phoneHref: `tel:${original.replace(/\D/g, '')}`,
       conciergeLabel: 'Livingston Office',
       heroLocationText: 'Livingston & Essex County, NJ',
       isPaid,
     };
   }
 
+  const original = '(973) 322-0100';
   return {
     city: null,
-    phoneDisplay: '(973) 322-0100',
-    phoneHref: 'tel:9733220100',
+    phoneDisplay: getForwardedOrOriginal(original),
+    phoneHref: `tel:${original.replace(/\D/g, '')}`,
     conciergeLabel: 'Front Desk',
     heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid,

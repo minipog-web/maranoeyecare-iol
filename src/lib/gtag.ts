@@ -38,7 +38,13 @@ declare global {
     ) => void;
     dataLayer?: object[];
     __lastMecTransactionId?: string;
+    __mec_forwarded_numbers?: Record<string, string>;
   }
+}
+
+// Global store for forwarded numbers to ensure React state wins over Google's DOM manipulation
+if (typeof window !== 'undefined') {
+  window.__mec_forwarded_numbers = window.__mec_forwarded_numbers || {};
 }
 
 // ─── GA4 Page View Tracking for Next.js App Router ───────────────────────────
@@ -306,6 +312,14 @@ export const triggerGoogleForwardingSwap = (force = false) => {
       window.gtag('set', 'phone_conversion_number', target.number);
       window.gtag('config', target.sendTo, {
         phone_conversion_number: target.number,
+        phone_conversion_callback: (formatted: string) => {
+          if (typeof window !== 'undefined' && window.__mec_forwarded_numbers) {
+            // Save the forwarded number so getOfficeContext can prioritize it
+            window.__mec_forwarded_numbers[target.number] = formatted;
+            // Force a re-render of components using getOfficeContext
+            window.dispatchEvent(new CustomEvent('mec-office-change'));
+          }
+        },
       });
     }
   } catch {
