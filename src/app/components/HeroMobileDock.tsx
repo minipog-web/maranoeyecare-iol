@@ -55,8 +55,19 @@ export default function HeroMobileDock({
         </a>
       </div>
 
-      {/* Mobile & Tablet (< lg): De-duplicated single Call CTA so the HeroInteractiveCard tabs sit higher */}
-      <div className="lg:hidden">
+      {/* Mobile & Tablet (< lg): Primary Consultation CTA + Call Button above the fold */}
+      <div className="lg:hidden flex flex-col sm:flex-row gap-2.5">
+        <a
+          href="#booking"
+          onClick={(e) =>
+            handleMobileAction(e, 'booking', 'booking', 'Book Free Consultation (Mobile Hero)')
+          }
+          className="btn-premium-primary w-full sm:w-auto sm:inline-flex rounded-full min-h-[50px] px-5 text-[15px] font-extrabold flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+        >
+          <Icon name="CalendarDaysIcon" size={16} className="text-black shrink-0" />
+          <span>Book Cataract Consultation</span>
+        </a>
+
         <a
           key={`mobile-cta-${office.phoneHref}`}
           href={office.phoneHref}
@@ -66,7 +77,7 @@ export default function HeroMobileDock({
             const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
             trackPhoneClick('Hero Mobile Call', dialed);
           }}
-          className="btn-premium-secondary w-full sm:w-auto sm:inline-flex rounded-full min-h-[50px] px-5 text-[15px] tabular-nums flex items-center justify-center gap-2.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          className="btn-premium-secondary w-full sm:w-auto sm:inline-flex rounded-full min-h-[48px] px-5 text-[14.5px] tabular-nums flex items-center justify-center gap-2.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="PhoneIcon" variant="solid" size={15} className="text-[#F6E6C4] shrink-0" />
           <span suppressHydrationWarning>Call {office.phoneDisplay}</span>
@@ -94,7 +105,7 @@ export default function HeroMobileDock({
 
       <p className="mt-2 sm:mt-2.5 text-[13px] sm:text-xs text-slate-200 leading-snug sm:leading-relaxed max-w-xl">
         <span className="block">Includes a complimentary 15-minute lens review.</span>
-        <span className="block">Medical cataract exams are billed to Medicare or insurance.</span>
+        <span className="block">Medicare covers core surgery &amp; exams at our NJ offices.</span>
       </p>
     </div>
   );

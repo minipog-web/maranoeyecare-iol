@@ -460,7 +460,35 @@ gtag('consent', 'default', {
           strategy="afterInteractive"
         />
         <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
+          {`try {
+  var u = new URL(window.location.href);
+  if (u.search) {
+    var rawQ = u.search.slice(1).replace(/\\?/g, '&');
+    var rp = new URLSearchParams(rawQ);
+    var cp = new URLSearchParams();
+    var singleRe = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword)$/i;
+    rp.forEach(function(v, k) {
+      var tk = k.trim();
+      if (!tk) return;
+      if (tk.toLowerCase() === 'loc') {
+        var lv = v.toLowerCase();
+        var canon = /denville|morris|rockaway|mountain|randolph/.test(lv) ? 'Denville'
+          : /livingston|short|millburn|summit|essex/.test(lv) ? 'Livingston'
+          : /newark/.test(lv) ? 'Newark'
+          : v.trim();
+        if (canon) cp.set('loc', canon);
+        return;
+      }
+      if (singleRe.test(tk)) { cp.set(tk, v); return; }
+      if (cp.getAll(tk).indexOf(v) === -1) cp.append(tk, v);
+    });
+    u.search = cp.toString();
+    var nextRel = u.pathname + u.search + u.hash;
+    var curRel = window.location.pathname + window.location.search + window.location.hash;
+    if (nextRel !== curRel) window.history.replaceState(window.history.state || {}, '', nextRel);
+  }
+} catch (e) {}
+window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
 window.gtag('js', new Date());
 window.gtag('set', 'linker', {

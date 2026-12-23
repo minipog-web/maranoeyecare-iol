@@ -15,6 +15,7 @@ import {
   getTrackingParams,
   setUrlLocationParam,
   type NjOfficeStatus,
+  type OfficeCity,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
 import {
@@ -113,7 +114,15 @@ interface BookingSectionProps {
   bookingUrgencyText?: string;
   preselectedLens?: 'vivity' | 'panoptix' | 'puresee' | 'monofocal';
   sectionId?: string;
+  defaultOffice?: OfficeCity;
+  lockUrlLocationParam?: boolean;
 }
+
+const OFFICE_CITY_TO_INDEX: Record<OfficeCity, number> = {
+  Livingston: 0,
+  Denville: 1,
+  Newark: 2,
+};
 
 export default function BookingSection({
   bookingHeadline,
@@ -121,7 +130,10 @@ export default function BookingSection({
   bookingUrgencyText,
   preselectedLens,
   sectionId = 'booking',
+  defaultOffice,
+  lockUrlLocationParam = false,
 }: BookingSectionProps) {
+  const initialOfficeIdx = defaultOffice ? OFFICE_CITY_TO_INDEX[defaultOffice] : 0;
   const [form, setForm] = useState<FormState>(() => {
     return {
       firstName: '',
@@ -129,7 +141,7 @@ export default function BookingSection({
       email: '',
       phone: '',
       preferredContact: 'phone',
-      location: locations[0],
+      location: locations[initialOfficeIdx],
       lens: preselectedLens ? (LENS_KEY_TO_LABEL[preselectedLens] ?? '') : '',
       message: '',
     };
@@ -140,7 +152,7 @@ export default function BookingSection({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [quizResult, setQuizResult] = useState<string | null>(preselectedLens || null);
-  const [activeOfficeTab, setActiveOfficeTab] = useState(0);
+  const [activeOfficeTab, setActiveOfficeTab] = useState(initialOfficeIdx);
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
     isSameDayCallback: false,
@@ -148,15 +160,25 @@ export default function BookingSection({
     shortStatus: '',
   });
   const [officePhone, setOfficePhone] = useState({
-    display: '(973) 322-0100',
-    href: 'tel:9733220100',
+    display: offices[initialOfficeIdx].phone,
+    href: `tel:${offices[initialOfficeIdx].phone.replace(/[^\d]/g, '')}`,
   });
 
   React.useEffect(() => {
-    // Auto-select office from ?loc= or persisted TrackingParams
+    // Auto-select office from ?loc= or persisted TrackingParams unless locked to a dedicated office page
     if (typeof window !== 'undefined') {
-      const officeCtx = getOfficeContext();
       setOfficeStatus(getNjOfficeStatus());
+      if (defaultOffice && lockUrlLocationParam) {
+        const idx = OFFICE_CITY_TO_INDEX[defaultOffice];
+        setForm((prev) => ({ ...prev, location: locations[idx] }));
+        setActiveOfficeTab(idx);
+        setOfficePhone({
+          display: offices[idx].phone,
+          href: `tel:${offices[idx].phone.replace(/[^\d]/g, '')}`,
+        });
+        return;
+      }
+      const officeCtx = getOfficeContext();
       setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
       if (officeCtx.city === 'Denville') {
         setForm((prev) => ({ ...prev, location: locations[1] }));
@@ -169,7 +191,7 @@ export default function BookingSection({
         setActiveOfficeTab(0);
       }
     }
-  }, []);
+  }, [defaultOffice, lockUrlLocationParam]);
 
   React.useEffect(() => {
     const handleSelectLens = (e: Event) => {
@@ -448,122 +470,84 @@ export default function BookingSection({
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-        {/* Mobile-First Header (so tapping Book Consultation lands immediately on the form) */}
-        <div className="lg:hidden mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2">
-            {`1-on-1 Surgeon Evaluation`}
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-normal sm:font-medium text-foreground leading-tight mb-4">
-            {bookingHeadline === 'Reclaim Clear Vision' || !bookingHeadline ? (
-              <span>
-                Reclaim <span className="font-semibold text-gradient-primary">Clear Vision</span>
-              </span>
-            ) : (
-              <span className="font-semibold text-gradient-primary">{bookingHeadline}</span>
-            )}
-          </h2>
-          <div className="p-3.5 rounded-2xl bg-gradient-to-r from-primary/[0.22] via-[#161824] to-[#11131c] border border-primary/70 relative overflow-hidden">
-            <div className="flex items-start gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-primary shrink-0 mt-1.5" />
-              <p className="text-[14.5px] sm:text-sm text-foreground font-medium leading-relaxed">
-                {bookingUrgencyTitle && bookingUrgencyText ? (
-                  <>
-                    <strong className="text-primary font-semibold mr-1">
-                      {bookingUrgencyTitle}:
-                    </strong>
-                    <span>{renderFootnoteText(bookingUrgencyText)}</span>
-                  </>
-                ) : (
-                  <>
-                    <strong className="text-primary font-semibold">
-                      Cataracts never clear on their own:
-                    </strong>{' '}
-                    Delaying surgery hardens the lens and prolongs recovery. Reserve in 30 seconds
-                    below or call any of our 3 NJ offices.
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-start">
-          {/* Left: CTA copy (Second on Mobile so Form is Immediate, Sticky Left on Desktop) */}
-          <div className="order-2 lg:order-1 lg:sticky lg:top-28 lg:transform-gpu">
-            <div className="hidden lg:block">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-3">
-                {`1-on-1 Surgeon Evaluation`}
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 sm:mb-6">
-                {bookingHeadline === 'Reclaim Clear Vision' || !bookingHeadline ? (
-                  <span className="sm:whitespace-nowrap">
-                    <span>Reclaim</span>{' '}
-                    <span className="font-semibold text-gradient-primary">Clear Vision</span>
+        <div className="grid lg:grid-cols-2 gap-x-8 sm:gap-x-12 lg:gap-x-20 gap-y-6 lg:gap-y-0 items-start">
+          {/* Header & Single Responsive H2 (Top on Mobile, Left Top on Desktop) */}
+          <div className="order-1 lg:col-start-1 lg:row-start-1">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-2 lg:mb-3">
+              {`1-on-1 Surgeon Evaluation`}
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-4 lg:mb-6">
+              {bookingHeadline === 'Reclaim Clear Vision' || !bookingHeadline ? (
+                <span className="sm:whitespace-nowrap">
+                  <span>Reclaim</span>{' '}
+                  <span className="font-semibold text-gradient-primary">Clear Vision</span>
+                </span>
+              ) : bookingHeadline === 'Schedule Your Comprehensive Cataract Evaluation' ? (
+                <>
+                  Schedule Your{' '}
+                  <span className="font-semibold text-gradient-primary block sm:inline">
+                    Comprehensive Cataract Evaluation
                   </span>
-                ) : bookingHeadline === 'Schedule Your Comprehensive Cataract Evaluation' ? (
-                  <>
-                    Schedule Your{' '}
-                    <span className="font-semibold text-gradient-primary block sm:inline">
-                      Comprehensive Cataract Evaluation
-                    </span>
-                  </>
-                ) : bookingHeadline.includes('Clareon® Vivity®') ? (
-                  <>
-                    Schedule Your{' '}
-                    <span className="font-semibold text-gradient-primary block sm:inline">
-                      Clareon<sup>®</sup> Vivity<sup>®</sup>
-                    </span>{' '}
-                    Consultation
-                  </>
-                ) : bookingHeadline.includes('PanOptix® Pro') ? (
-                  <>
-                    Schedule Your{' '}
-                    <span className="font-semibold text-gradient-primary block sm:inline">
-                      Clareon<sup>®</sup> PanOptix<sup>®</sup> Pro
-                    </span>{' '}
-                    Consultation
-                  </>
-                ) : bookingHeadline.includes('PureSee™') ? (
-                  <>
-                    Schedule Your{' '}
-                    <span className="font-semibold text-gradient-primary block sm:inline">
-                      TECNIS PureSee™
-                    </span>{' '}
-                    Consultation
-                  </>
-                ) : (
-                  <span className="font-semibold text-gradient-primary drop-shadow-[0_2px_10px_rgba(197,160,89,0.28)]">
-                    {bookingHeadline}
-                  </span>
-                )}
-              </h2>
+                </>
+              ) : bookingHeadline.includes('Clareon® Vivity®') ? (
+                <>
+                  Schedule Your{' '}
+                  <span className="font-semibold text-gradient-primary block sm:inline">
+                    Clareon<sup>®</sup> Vivity<sup>®</sup>
+                  </span>{' '}
+                  Consultation
+                </>
+              ) : bookingHeadline.includes('PanOptix® Pro') ? (
+                <>
+                  Schedule Your{' '}
+                  <span className="font-semibold text-gradient-primary block sm:inline">
+                    Clareon<sup>®</sup> PanOptix<sup>®</sup> Pro
+                  </span>{' '}
+                  Consultation
+                </>
+              ) : bookingHeadline.includes('PureSee™') ? (
+                <>
+                  Schedule Your{' '}
+                  <span className="font-semibold text-gradient-primary block sm:inline">
+                    TECNIS PureSee™
+                  </span>{' '}
+                  Consultation
+                </>
+              ) : (
+                <span className="font-semibold text-gradient-primary lg:drop-shadow-[0_2px_10px_rgba(197,160,89,0.28)]">
+                  {bookingHeadline}
+                </span>
+              )}
+            </h2>
 
-              {/* Unified Reassurance & Urgency Card */}
-              <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-primary/[0.22] via-[#161824] to-[#11131c] border-2 border-primary/85 shadow-[0_4px_24px_rgba(0,0,0,0.7),0_0_28px_rgba(197,160,89,0.25),inset_0_1px_2px_rgba(255,255,255,0.2)] relative overflow-hidden">
-                <div className="flex items-start gap-3 relative z-10">
-                  <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0 mt-1 shadow-[0_0_10px_rgba(197,160,89,1)]" />
-                  <p className="text-[14.5px] sm:text-sm text-foreground font-medium leading-relaxed">
-                    {bookingUrgencyTitle && bookingUrgencyText ? (
-                      <>
-                        <strong className="text-primary font-semibold mr-1">
-                          {bookingUrgencyTitle}:
-                        </strong>
-                        <span>{renderFootnoteText(bookingUrgencyText)}</span>
-                      </>
-                    ) : (
-                      <>
-                        <strong className="text-primary font-semibold">
-                          Cataracts never clear on their own:
-                        </strong>{' '}
-                        Delaying surgery hardens the lens and prolongs recovery. Meet 1-on-1 with
-                        your surgeon to discuss personalized options.
-                      </>
-                    )}
-                  </p>
-                </div>
+            {/* Unified Reassurance & Urgency Card */}
+            <div className="lg:mb-6 p-3.5 lg:p-4 rounded-2xl bg-gradient-to-r from-primary/[0.22] via-[#161824] to-[#11131c] border border-primary/70 lg:border-2 lg:border-primary/85 lg:shadow-[0_4px_24px_rgba(0,0,0,0.7),0_0_28px_rgba(197,160,89,0.25),inset_0_1px_2px_rgba(255,255,255,0.2)] relative overflow-hidden">
+              <div className="flex items-start gap-2.5 lg:gap-3 relative z-10">
+                <span className="w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full bg-primary shrink-0 mt-1.5 lg:mt-1 lg:shadow-[0_0_10px_rgba(197,160,89,1)]" />
+                <p className="text-[14.5px] sm:text-sm text-foreground font-medium leading-relaxed">
+                  {bookingUrgencyTitle && bookingUrgencyText ? (
+                    <>
+                      <strong className="text-primary font-semibold mr-1">
+                        {bookingUrgencyTitle}:
+                      </strong>
+                      <span>{renderFootnoteText(bookingUrgencyText)}</span>
+                    </>
+                  ) : (
+                    <>
+                      <strong className="text-primary font-semibold">
+                        Cataracts never clear on their own:
+                      </strong>{' '}
+                      Delaying surgery hardens the lens and prolongs recovery. Meet 1-on-1 with your
+                      surgeon to discuss personalized options.
+                    </>
+                  )}
+                </p>
               </div>
             </div>
+          </div>
 
+          {/* Left: CTA copy (Third on Mobile so Form is Immediate, Below Header on Desktop) */}
+          <div className="order-3 lg:col-start-1 lg:row-start-2">
             <p className="text-base sm:text-lg text-white font-medium leading-relaxed mb-6">
               Call Livingston, Denville, or Newark directly, or request a callback in 30 seconds and
               let our surgical coordinator verify your Medicare or insurance benefits in advance.
@@ -675,14 +659,18 @@ export default function BookingSection({
                           offices.length,
                           (nextIdx) => {
                             setActiveOfficeTab(nextIdx);
-                            setUrlLocationParam(offices[nextIdx].city);
+                            if (!lockUrlLocationParam) {
+                              setUrlLocationParam(offices[nextIdx].city);
+                            }
                           },
                           (i) => `office-tab-${i}`
                         )
                       }
                       onClick={() => {
                         setActiveOfficeTab(idx);
-                        setUrlLocationParam(loc.city);
+                        if (!lockUrlLocationParam) {
+                          setUrlLocationParam(loc.city);
+                        }
                       }}
                       className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm md:text-base text-center !rounded-xl transition-[transform,border-color,background-color,color] duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         isActive
@@ -783,9 +771,9 @@ export default function BookingSection({
             </div>
           </div>
 
-          {/* Right: 2-Step Form (First on Mobile, Right on Desktop) */}
+          {/* Right: 2-Step Form (Second on Mobile right below H2, Right Spanning Desktop) */}
           <div
-            className={`order-1 lg:order-2 glass-card border border-border rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 ${styles.formCard}`}
+            className={`order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28 glass-card border border-border rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 ${styles.formCard}`}
           >
             {submitted ? (
               <div
@@ -1281,7 +1269,9 @@ export default function BookingSection({
                                 const nextVal = locations[nextIdx];
                                 const nextOffice = offices[nextIdx];
                                 setForm((prev) => ({ ...prev, location: nextVal }));
-                                setUrlLocationParam(nextVal);
+                                if (!lockUrlLocationParam) {
+                                  setUrlLocationParam(nextVal);
+                                }
                                 if (nextOffice) {
                                   setOfficePhone({
                                     display: nextOffice.phone,
@@ -1298,7 +1288,9 @@ export default function BookingSection({
                             }}
                             onClick={() => {
                               setForm((prev) => ({ ...prev, location: loc.value }));
-                              setUrlLocationParam(loc.label);
+                              if (!lockUrlLocationParam) {
+                                setUrlLocationParam(loc.label);
+                              }
                               if (matchedOffice) {
                                 setOfficePhone({
                                   display: matchedOffice.phone,

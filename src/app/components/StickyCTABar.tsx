@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
 import { GoogleGIcon } from '@/app/components/GoogleReviewPill';
 import {
@@ -13,7 +13,9 @@ import {
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { useGoogleReviews } from '@/lib/use-google-reviews';
 import {
+  getDefaultOfficeContextForCity,
   getNjOfficeStatus,
+  getOfficeCityFromPathname,
   getOfficeContext,
   setUrlLocationParam,
   updateUrlHash,
@@ -40,16 +42,13 @@ export default function StickyCTABar({
 } = {}) {
   const reviews = useGoogleReviews(initialReviews);
   const router = useRouter();
+  const pathname = usePathname();
+  const routeCity = getOfficeCityFromPathname(pathname);
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [office, setOffice] = useState<OfficeContext>({
-    city: null,
-    phoneDisplay: '(973) 322-0100',
-    phoneHref: 'tel:9733220100',
-    conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston, Denville & Newark, NJ',
-    isPaid: false,
-  });
+  const [office, setOffice] = useState<OfficeContext>(() =>
+    getDefaultOfficeContextForCity(routeCity)
+  );
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
     isSameDayCallback: false,
@@ -149,7 +148,7 @@ export default function StickyCTABar({
       if (observer) observer.disconnect();
       if (mutationObserver) mutationObserver.disconnect();
     };
-  }, [dismissed]);
+  }, [dismissed, pathname]);
 
   const handleOfficeSwitch = (city: OfficeCity) => {
     setUrlLocationParam(city);
@@ -293,31 +292,33 @@ export default function StickyCTABar({
                 <p className="text-sm font-bold text-white truncate">
                   {officeStatus.shortStatus || 'Your Natural Lens Is Replaced Once'}
                 </p>
-                <div
-                  role="group"
-                  aria-label="Select NJ office"
-                  className="hidden xl:inline-flex items-center gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/10"
-                >
-                  {STICKY_OFFICES.map((item) => {
-                    const active = (office.city || 'Livingston') === item.city;
-                    return (
-                      <button
-                        key={item.city}
-                        type="button"
-                        tabIndex={visible ? 0 : -1}
-                        aria-pressed={active}
-                        onClick={() => handleOfficeSwitch(item.city)}
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                          active
-                            ? 'bg-primary/25 text-[#FFF3D6] border border-primary/50'
-                            : 'text-slate-300 hover:text-white border border-transparent'
-                        }`}
-                      >
-                        {item.city}
-                      </button>
-                    );
-                  })}
-                </div>
+                {!routeCity && (
+                  <div
+                    role="group"
+                    aria-label="Select NJ office"
+                    className="hidden xl:inline-flex items-center gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/10"
+                  >
+                    {STICKY_OFFICES.map((item) => {
+                      const active = (office.city || 'Livingston') === item.city;
+                      return (
+                        <button
+                          key={item.city}
+                          type="button"
+                          tabIndex={visible ? 0 : -1}
+                          aria-pressed={active}
+                          onClick={() => handleOfficeSwitch(item.city)}
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                            active
+                              ? 'bg-primary/25 text-[#FFF3D6] border border-primary/50'
+                              : 'text-slate-300 hover:text-white border border-transparent'
+                          }`}
+                        >
+                          {item.city}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-300 whitespace-nowrap tabular-nums">
                 <GoogleGIcon className="w-3 h-3 shrink-0" />

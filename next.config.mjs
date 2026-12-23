@@ -76,6 +76,18 @@ const nextConfig = {
   },
 
   outputFileTracingRoot: path.resolve('.'),
+  outputFileTracingExcludes: {
+    '*': [
+      './image-hosts.config.zip',
+      './*.zip',
+      './*.png',
+      './*.jpg',
+      './deploy_log.txt',
+      './build_log.txt',
+      './scratch/**/*',
+      './scripts/**/*',
+    ],
+  },
   devIndicators: false,
 };
 

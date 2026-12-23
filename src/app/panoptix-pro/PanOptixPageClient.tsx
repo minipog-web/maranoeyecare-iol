@@ -5,6 +5,7 @@ import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import VivityPureSeeCallout from '@/components/VivityPureSeeCallout';
+import LensContextualLinks from '@/components/seo/LensContextualLinks';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import SubpageHeroConversionStrip from '@/components/SubpageHeroConversionStrip';
 import { trackEvent } from '@/lib/gtag';
@@ -1023,6 +1024,7 @@ export default function PanOptixPageClient() {
           </div>
 
           <VivityPureSeeCallout />
+          <LensContextualLinks lensName="PanOptix Pro" />
         </div>
       </section>
 

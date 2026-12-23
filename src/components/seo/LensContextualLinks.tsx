@@ -1,0 +1,70 @@
+import React from 'react';
+import Link from 'next/link';
+import Icon from '@/components/ui/AppIcon';
+
+interface LensContextualLinksProps {
+  lensName: string;
+}
+
+const CONTEXTUAL_LINKS = [
+  {
+    href: '/compare-premium-iols',
+    label: 'Compare All 4 Lenses',
+    detail: 'Side-by-side optical & lifestyle matrix',
+    icon: 'ScaleIcon',
+    accent: 'text-primary border-primary/30 hover:border-primary/65',
+  },
+  {
+    href: '/cataract-surgery-cost-medicare',
+    label: 'Cost & Medicare Guide',
+    detail: 'Coverage, HSA/FSA & 0% APR (~$170/mo)',
+    icon: 'CreditCardIcon',
+    accent: 'text-emerald-300 border-emerald-400/30 hover:border-emerald-400/65',
+  },
+  {
+    href: '/livingston-cataract-surgery',
+    label: 'Livingston, NJ Office',
+    detail: 'Essex County · 200 South Orange Ave',
+    icon: 'MapPinIcon',
+    accent: 'text-[#F5E4C3] border-white/15 hover:border-primary/55',
+  },
+  {
+    href: '/denville-cataract-surgery',
+    label: 'Denville, NJ Office',
+    detail: 'Morris County · 16 Pocono Rd',
+    icon: 'MapPinIcon',
+    accent: 'text-[#F5E4C3] border-white/15 hover:border-primary/55',
+  },
+] as const;
+
+export default function LensContextualLinks({ lensName }: LensContextualLinksProps) {
+  return (
+    <div
+      aria-label={`${lensName} planning resources`}
+      className="mt-8 rounded-2xl bg-white/[0.025] border border-white/[0.09] p-4 sm:p-5"
+    >
+      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-300 mb-3">
+        Plan Your {lensName} Consultation
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {CONTEXTUAL_LINKS.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`group flex items-start gap-3 rounded-xl bg-[#0a0d14] border px-3.5 py-3 min-h-[56px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${item.accent}`}
+          >
+            <Icon name={item.icon} size={16} className="shrink-0 mt-0.5" />
+            <div className="min-w-0">
+              <span className="block text-xs sm:text-sm font-bold text-white group-hover:text-primary transition-colors leading-snug">
+                {item.label}
+              </span>
+              <span className="block text-[11.5px] text-slate-300 leading-snug mt-0.5">
+                {item.detail}
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

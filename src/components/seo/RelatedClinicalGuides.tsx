@@ -3,7 +3,13 @@ import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
 import { renderFootnoteText } from '@/lib/ui';
 
-export type GuideSlug = 'clareon-vivity' | 'panoptix-pro' | 'tecnis-puresee' | 'cataract-education';
+export type GuideSlug =
+  | 'clareon-vivity'
+  | 'panoptix-pro'
+  | 'tecnis-puresee'
+  | 'cataract-education'
+  | 'cost-medicare'
+  | 'compare-premium-iols';
 
 interface GuideItem {
   slug: GuideSlug;
@@ -54,11 +60,11 @@ const GUIDES: GuideItem[] = [
 ];
 
 interface RelatedClinicalGuidesProps {
-  currentSlug: GuideSlug;
+  currentSlug?: GuideSlug;
 }
 
 export default function RelatedClinicalGuides({ currentSlug }: RelatedClinicalGuidesProps) {
-  const related = GUIDES.filter((g) => g.slug !== currentSlug);
+  const related = currentSlug ? GUIDES.filter((g) => g.slug !== currentSlug) : GUIDES.slice(0, 3);
 
   return (
     <section
@@ -75,16 +81,24 @@ export default function RelatedClinicalGuides({ currentSlug }: RelatedClinicalGu
               Explore Related Clinical IOL &amp; Cataract Guides
             </h2>
           </div>
-          <Link
-            href="/#vision"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline min-h-[44px] py-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary rounded-lg focus-visible:outline-none"
-          >
-            <span>Compare All 4 Lenses Side-by-Side</span>
-            <Icon name="ArrowRightIcon" size={14} />
-          </Link>
+          {currentSlug !== 'compare-premium-iols' && (
+            <Link
+              href="/compare-premium-iols"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline min-h-[44px] py-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary rounded-lg focus-visible:outline-none"
+            >
+              <span>Compare All 4 Lenses Side-by-Side</span>
+              <Icon name="ArrowRightIcon" size={14} />
+            </Link>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div
+          className={`grid gap-5 ${
+            related.length === 4
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+              : 'grid-cols-1 md:grid-cols-3'
+          }`}
+        >
           {related.map((guide) => (
             <Link
               key={guide.slug}
@@ -112,6 +126,37 @@ export default function RelatedClinicalGuides({ currentSlug }: RelatedClinicalGu
               </span>
             </Link>
           ))}
+        </div>
+
+        <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <span className="text-slate-300 font-medium">
+            Dedicated local cataract surgery offices:
+          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/livingston-cataract-surgery"
+              className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <Icon name="MapPinIcon" size={14} className="shrink-0" />
+              <span>Livingston, NJ (Essex Co.)</span>
+            </Link>
+            <Link
+              href="/denville-cataract-surgery"
+              className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <Icon name="MapPinIcon" size={14} className="shrink-0" />
+              <span>Denville, NJ (Morris Co.)</span>
+            </Link>
+            {currentSlug !== 'cost-medicare' && (
+              <Link
+                href="/cataract-surgery-cost-medicare"
+                className="inline-flex items-center gap-1.5 font-bold text-emerald-300 hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <Icon name="DocumentCheckIcon" size={14} className="shrink-0" />
+                <span>Cost &amp; Medicare Guide</span>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

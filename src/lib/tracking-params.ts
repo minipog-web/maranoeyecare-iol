@@ -315,20 +315,70 @@ export function getSessionTrackingParams(): TrackingParams {
   return {};
 }
 
-export function getOfficeContext(): OfficeContext {
-  if (typeof window === 'undefined') {
+export function getOfficeCityFromPathname(pathname?: string | null): OfficeCity | null {
+  if (!pathname) return null;
+  const clean = pathname.toLowerCase();
+  if (clean === '/denville-cataract-surgery' || clean.startsWith('/denville-cataract-surgery/')) {
+    return 'Denville';
+  }
+  if (
+    clean === '/livingston-cataract-surgery' ||
+    clean.startsWith('/livingston-cataract-surgery/')
+  ) {
+    return 'Livingston';
+  }
+  return null;
+}
+
+export function getDefaultOfficeContextForCity(city: OfficeCity | null): OfficeContext {
+  if (city === 'Denville') {
     return {
-      city: null,
-      phoneDisplay: '(973) 322-0100',
-      phoneHref: 'tel:9733220100',
-      conciergeLabel: 'Front Desk',
-      heroLocationText: 'Livingston, Denville & Newark, NJ',
+      city,
+      phoneDisplay: '(973) 625-7970',
+      phoneHref: 'tel:9736257970',
+      conciergeLabel: 'Denville Office',
+      heroLocationText: 'Denville & Morris County, NJ',
       isPaid: false,
     };
   }
+  if (city === 'Newark') {
+    return {
+      city,
+      phoneDisplay: '(973) 877-5534',
+      phoneHref: 'tel:9738775534',
+      conciergeLabel: 'Newark Office',
+      heroLocationText: 'Newark & Essex County, NJ',
+      isPaid: false,
+    };
+  }
+  if (city === 'Livingston') {
+    return {
+      city,
+      phoneDisplay: '(973) 322-0100',
+      phoneHref: 'tel:9733220100',
+      conciergeLabel: 'Livingston Office',
+      heroLocationText: 'Livingston & Essex County, NJ',
+      isPaid: false,
+    };
+  }
+  return {
+    city: null,
+    phoneDisplay: '(973) 322-0100',
+    phoneHref: 'tel:9733220100',
+    conciergeLabel: 'Front Desk',
+    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    isPaid: false,
+  };
+}
+
+export function getOfficeContext(): OfficeContext {
+  if (typeof window === 'undefined') {
+    return getDefaultOfficeContextForCity(null);
+  }
 
   const params = captureTrackingParams();
-  const city = params.loc ?? null;
+  const routeCity = getOfficeCityFromPathname(window.location.pathname);
+  const city = routeCity ?? params.loc ?? null;
   const isPaid = Boolean(params.is_paid);
 
   const getForwardedOrOriginal = (original: string): { display: string; href: string } => {
@@ -665,6 +715,6 @@ export function getHeroMessageMatch(
 
   return {
     intentTag: 'default',
-    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & DENVILLE, NJ',
   };
 }

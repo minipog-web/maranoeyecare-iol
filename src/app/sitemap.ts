@@ -18,6 +18,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ],
     },
     {
+      url: `${baseUrl}/livingston-cataract-surgery`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: [
+        `${baseUrl}/assets/images/vivity_hero.jpg`,
+        `${baseUrl}/assets/images/Marano-1777328574709.jpg`,
+        `${baseUrl}/assets/images/Raouf.jpg`,
+      ],
+    },
+    {
+      url: `${baseUrl}/denville-cataract-surgery`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: [
+        `${baseUrl}/assets/images/vivity_hero.jpg`,
+        `${baseUrl}/assets/images/Marano-1777328574709.jpg`,
+        `${baseUrl}/assets/images/Raouf.jpg`,
+      ],
+    },
+    {
       url: `${baseUrl}/clareon-vivity`,
       lastModified,
       changeFrequency: 'weekly',
@@ -49,6 +71,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/assets/images/day_driving_pro.jpg`,
         `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
       ],
+    },
+    {
+      url: `${baseUrl}/compare-premium-iols`,
+      lastModified: new Date('2026-12-21'),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+      images: [
+        `${baseUrl}/assets/images/vivity_iol_real.jpg`,
+        `${baseUrl}/assets/images/panoptix_iol_real.jpg`,
+        `${baseUrl}/assets/images/puresee_iol_real.jpg`,
+        `${baseUrl}/assets/images/monofocal_iol_real.jpg`,
+      ],
+    },
+    {
+      url: `${baseUrl}/cataract-surgery-cost-medicare`,
+      lastModified: new Date('2026-12-21'),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+      images: [`${baseUrl}/assets/images/vivity_hero.jpg`],
     },
     {
       url: `${baseUrl}/cataract-education`,

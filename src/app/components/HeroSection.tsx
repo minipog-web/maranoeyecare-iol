@@ -41,7 +41,7 @@ export default function HeroSection({
   });
 
   const [heroMatch, setHeroMatch] = useState<HeroMessageMatch>({
-    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & DENVILLE, NJ',
     intentTag: 'default',
   });
 
@@ -115,12 +115,13 @@ export default function HeroSection({
                 heroMatch.contextCallout
               ) : (
                 <>
-                  Your natural lens is replaced only once.{' '}
-                  <span className="text-white font-medium">Matthew Marano Jr., MD</span> and{' '}
-                  <span className="text-white font-medium">Sherief Raouf, MD</span> pair blade-free{' '}
-                  <span className="text-white font-medium">LENSAR ALLY®</span> laser precision with
-                  FDA-approved Vivity®, PanOptix® Pro, and PureSee™ lenses, matched to how you
-                  drive, work, and read.
+                  10-minute laser procedure under{' '}
+                  <span className="text-white font-medium">numbing drops</span> with{' '}
+                  <span className="text-white font-medium">Matthew Marano Jr., MD</span> &amp;{' '}
+                  <span className="text-white font-medium">Sherief Raouf, MD</span>.{' '}
+                  <span className="text-white font-medium">Medicare covers core surgery</span>;
+                  upgrade to Vivity®, PanOptix® Pro, or PureSee™ in Livingston, Denville &amp;
+                  Newark.
                 </>
               )}
             </p>

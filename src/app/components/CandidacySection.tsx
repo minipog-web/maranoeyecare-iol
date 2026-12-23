@@ -26,12 +26,12 @@ export default function CandidacySection() {
           </h2>
           <p className="text-muted-foreground leading-relaxed text-sm sm:text-[15px]">
             <span className="lg:block">
-              Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade
-              won&apos;t outperform
+              Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid
+              upgrade won&apos;t outperform
             </span>
             <span className="lg:block">
-              a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr. Raouf will tell you,
-              plainly and upfront.
+              a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr. Raouf will tell
+              you, plainly and upfront.
             </span>
           </p>
         </div>

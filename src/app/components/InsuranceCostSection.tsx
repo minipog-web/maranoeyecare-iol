@@ -44,8 +44,8 @@ const costPillars: CostPillar[] = [
     priceSub: 'Insurance covers your surgery; you invest only in the multi-distance optic [8]',
     highlights: [
       'Seamless distance, dashboard, computer & reading focus [1, 2, 3]',
+      'LENSAR ALLY® 3D laser mapping & micro-precise arcuate incisions included ($0 extra) [7]',
       'Custom Toric astigmatism correction included ($0 extra)',
-      'LENSAR ALLY® 3D laser mapping & micro-precise arcuate incisions [7]',
       'Medical-grade acrylic that never clouds, yellows, or ages [4, 6]',
       'Dramatically reduces or eliminates daily reading glasses [1, 2, 3]',
     ],
@@ -59,10 +59,10 @@ const costPillars: CostPillar[] = [
     title: '0% APR & Pre-Tax Savings',
     subtitle: 'CareCredit · HSA · FSA',
     priceHeadline: 'From ~$170 / Month',
-    priceSub: '~$5.60/day over 24 months at 0% APR (or ~$66/mo for laser-only)',
+    priceSub: '~$5.60/day over 24 months at 0% APR (or ~$66/mo for laser with standard monofocal)',
     highlights: [
-      '24-month 0% APR CareCredit® plans (~$5.60/day for premium IOLs)',
-      'Laser-only precision & astigmatism option from ~$66/mo',
+      '24-month 0% APR CareCredit® plans (~$5.60/day for premium IOLs with laser)',
+      'Laser precision option for standard monofocal from ~$66/mo (laser included with all premium IOLs)',
       '100% HSA & FSA eligible: save 20%–35% using pre-tax dollars',
       'Zero prepayment penalties or hidden administrative fees',
       '2-minute soft credit check with zero impact to your credit score',
@@ -382,7 +382,8 @@ export default function InsuranceCostSection() {
                     />
                     <span className="text-foreground/90">
                       <strong>0% APR financing:</strong> Spread your investment over 24 months from
-                      ~$170/mo for premium IOLs (or ~$66/mo for laser-only) with zero interest.
+                      ~$170/mo for premium IOLs (robotic laser included) or ~$66/mo for laser with
+                      standard monofocal with zero interest.
                     </span>
                   </div>
                 </div>

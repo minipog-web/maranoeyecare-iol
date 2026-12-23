@@ -83,7 +83,7 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
       'Glasses worn daily for dashboards, laptops & reading [4]',
     ],
     badge: 'Medicare Covered',
-    src: '/assets/images/monofocal_iol_dark.jpg',
+    src: '/assets/images/monofocal_iol_real.jpg',
     alt: 'Standard Monofocal single-focus intraocular lens',
     href: '/cataract-education',
   },

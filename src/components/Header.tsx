@@ -6,7 +6,13 @@ import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
 import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
+import {
+  getDefaultOfficeContextForCity,
+  getOfficeCityFromPathname,
+  getOfficeContext,
+  updateUrlHash,
+  type OfficeContext,
+} from '@/lib/tracking-params';
 import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 const lensGuideLinks = [
@@ -30,6 +36,11 @@ const lensGuideLinks = [
     sublabel: 'How Cataracts Form & Stages',
     href: '/cataract-education',
   },
+  {
+    label: 'Cost & Medicare Coverage',
+    sublabel: 'Written Breakdown & 0% APR',
+    href: '/cataract-surgery-cost-medicare',
+  },
 ];
 
 export default function Header() {
@@ -38,15 +49,11 @@ export default function Header() {
   const [dropdownDismissed, setDropdownDismissed] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const lensMenuTriggerRef = useRef<HTMLAnchorElement>(null);
-  const [office, setOffice] = useState<OfficeContext>({
-    city: null,
-    phoneDisplay: '(973) 322-0100',
-    phoneHref: 'tel:9733220100',
-    conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston, Denville & Newark, NJ',
-    isPaid: false,
-  });
   const pathname = usePathname();
+  const routeCity = getOfficeCityFromPathname(pathname);
+  const [office, setOffice] = useState<OfficeContext>(() =>
+    getDefaultOfficeContextForCity(routeCity)
+  );
 
   useEffect(() => {
     const syncHeaderOffice = () => {
@@ -59,7 +66,7 @@ export default function Header() {
       window.removeEventListener('mec-office-change', syncHeaderOffice);
       window.removeEventListener('mec-forwarded-number', syncHeaderOffice);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     let ticking = false;

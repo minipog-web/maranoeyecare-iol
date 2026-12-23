@@ -6,7 +6,13 @@ import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
 import { extractDialedPhone, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
+import {
+  getDefaultOfficeContextForCity,
+  getOfficeCityFromPathname,
+  getOfficeContext,
+  updateUrlHash,
+  type OfficeContext,
+} from '@/lib/tracking-params';
 import {
   getBottomBookingTargetId,
   getPreferredScrollBehavior,
@@ -15,25 +21,24 @@ import {
 } from '@/lib/ui';
 
 const FOOTER_LINKS = [
+  { label: 'Compare Lenses', href: '/compare-premium-iols' },
+  { label: 'Cost & Medicare', href: '/cataract-surgery-cost-medicare' },
+  { label: 'Livingston Office', href: '/livingston-cataract-surgery' },
+  { label: 'Denville Office', href: '/denville-cataract-surgery' },
   { label: 'Clareon Vivity', href: '/clareon-vivity' },
   { label: 'PanOptix Pro', href: '/panoptix-pro' },
   { label: 'TECNIS PureSee', href: '/tecnis-puresee' },
   { label: 'Cataract Guide', href: '/cataract-education' },
   { label: 'Vision Simulator', href: '/#vision' },
-  { label: '3D Cataract Model', href: '/#cataract-education' },
   { label: 'Our Doctors', href: '/#trust' },
 ];
 
 export default function FooterTopBar() {
   const pathname = usePathname();
-  const [office, setOffice] = useState<OfficeContext>({
-    city: null,
-    phoneDisplay: '(973) 322-0100',
-    phoneHref: 'tel:9733220100',
-    conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston, Denville & Newark, NJ',
-    isPaid: false,
-  });
+  const routeCity = getOfficeCityFromPathname(pathname);
+  const [office, setOffice] = useState<OfficeContext>(() =>
+    getDefaultOfficeContextForCity(routeCity)
+  );
 
   useEffect(() => {
     const syncFooterOffice = () => {
@@ -46,7 +51,7 @@ export default function FooterTopBar() {
       window.removeEventListener('mec-office-change', syncFooterOffice);
       window.removeEventListener('mec-forwarded-number', syncFooterOffice);
     };
-  }, []);
+  }, [pathname]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.includes('#')) {

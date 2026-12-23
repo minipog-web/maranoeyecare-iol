@@ -8,22 +8,20 @@ import TrustSection from '@/app/components/TrustSection';
 import CertificationLogos from '@/app/components/CertificationLogos';
 import CandidacySection from '@/app/components/CandidacySection';
 import InsuranceCostSection from '@/app/components/InsuranceCostSection';
+import {
+  DeferredCataractEducation,
+  DeferredFAQ,
+  DeferredInteractiveMediaHub,
+  DeferredLensarAlly,
+  DeferredRecoveryTimeline,
+  DeferredStickyCTABar,
+  DeferredTestimonials,
+} from '@/app/components/HomeDeferredSections';
+import { HOME_FAQ_SCHEMA } from '@/lib/faq-schema';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 
 export const revalidate = 86400;
 
-// Below-the-fold & scroll-triggered interactive client sections code-split dynamically to minimize initial mobile JS bundle and optimize LCP/FCP
-const StickyCTABar = dynamic(() => import('@/app/components/StickyCTABar'));
-const TestimonialsSection = dynamic(() => import('@/app/components/TestimonialsSection'));
-const CataractEducationTeaserSection = dynamic(
-  () => import('@/app/components/CataractEducationTeaserSection')
-);
-const InteractiveMediaHubSection = dynamic(
-  () => import('@/app/components/InteractiveMediaHubSection')
-);
-const LensarAllySection = dynamic(() => import('@/app/components/LensarAllySection'));
-const RecoveryTimelineSection = dynamic(() => import('@/app/components/RecoveryTimelineSection'));
-const FAQSection = dynamic(() => import('@/app/components/FAQSection'));
 const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -194,6 +192,7 @@ const homeSchemas = [
       },
     ],
   },
+  HOME_FAQ_SCHEMA,
 ];
 
 export default async function HomePage() {
@@ -215,19 +214,19 @@ export default async function HomePage() {
           <HeroSection initialReviews={reviews} />
           <TrustSection />
           <CertificationLogos />
-          <TestimonialsSection initialReviews={reviews} />
+          <DeferredTestimonials reviews={reviews} />
           <InsuranceCostSection />
-          <CataractEducationTeaserSection />
-          <InteractiveMediaHubSection />
+          <DeferredCataractEducation />
+          <DeferredInteractiveMediaHub />
           <hr className="section-divider" aria-hidden="true" />
-          <LensarAllySection />
-          <RecoveryTimelineSection />
+          <DeferredLensarAlly />
+          <DeferredRecoveryTimeline />
           <CandidacySection />
-          <FAQSection />
+          <DeferredFAQ />
           <hr className="section-divider" aria-hidden="true" />
           <BookingSection sectionId="bottom-booking" />
         </main>
-        <StickyCTABar initialReviews={reviews} />
+        <DeferredStickyCTABar reviews={reviews} />
         <Footer />
       </div>
     </>
