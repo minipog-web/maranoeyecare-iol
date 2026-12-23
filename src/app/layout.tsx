@@ -504,10 +504,46 @@ window.gtag('config', '${GA_MEASUREMENT_ID}', {
   cookie_domain: isProdHost ? 'premium-iol.maranoeye.com' : 'auto',
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
 });
+var cleanPageLocation = window.location.href;
+try {
+  var u = new URL(window.location.href);
+  if (u.search) {
+    var rawP = new URLSearchParams(u.search.slice(1).replace(/\?/g, '&'));
+    var cleanP = new URLSearchParams();
+    rawP.forEach(function(val, key) {
+      var k = key.trim();
+      if (!k) return;
+      var kl = k.toLowerCase();
+      if (kl === 'loc') {
+        var vl = val.toLowerCase();
+        var cLoc = /denville|morris|rockaway|mountain|randolph/.test(vl) ? 'Denville'
+          : /livingston|short|millburn|summit|essex/.test(vl) ? 'Livingston'
+          : /newark/.test(vl) ? 'Newark'
+          : val.trim();
+        if (cLoc) cleanP.set('loc', cLoc);
+        return;
+      }
+      if (/^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword)$/i.test(k)) {
+        cleanP.set(k, val);
+        return;
+      }
+      if (cleanP.getAll(k).indexOf(val) === -1) {
+        cleanP.append(k, val);
+      }
+    });
+    u.search = cleanP.toString();
+    var nextRel = u.pathname + u.search + u.hash;
+    var curRel = window.location.pathname + window.location.search + window.location.hash;
+    if (nextRel !== curRel && window.history && window.history.replaceState) {
+      window.history.replaceState(window.history.state || {}, '', nextRel);
+    }
+    cleanPageLocation = u.href;
+  }
+} catch (e) {}
 window.gtag('event', 'page_view', {
   send_to: '${GA_MEASUREMENT_ID}',
   page_path: window.location.pathname || '/',
-  page_location: window.location.href,
+  page_location: cleanPageLocation,
   page_title: document.title
 });
 window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
