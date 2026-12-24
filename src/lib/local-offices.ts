@@ -323,7 +323,7 @@ export const DENVILLE_OFFICE: LocalOfficeData = {
     {
       question: 'How does Medicare coverage work for Denville cataract surgery?',
       answer:
-        'Medicare Part B and major commercial plans cover your medically necessary cataract procedure, Ridgedale Surgery Center facility care, anesthesia, and a basic single-focus monofocal lens (subject to your deductible and coinsurance). Our coordinator provides a clear written quote for optional upgrades—Clareon Vivity, PanOptix Pro, or TECNIS PureSee—always including the LENSAR ALLY® 3D robotic laser ($0 extra laser fee) and custom Toric astigmatism correction ($0 extra upgrade fee), with 0% APR financing (~$170/mo per eye) available.',
+        'Medicare Part B and major commercial plans cover your medically necessary cataract procedure, Ridgedale Surgery Center facility care, anesthesia, and a basic single-focus monofocal lens (subject to your deductible and coinsurance). Our coordinator provides a clear written quote with no hidden fees for optional upgrades—Clareon Vivity, PanOptix Pro, or TECNIS PureSee—always including the LENSAR ALLY® 3D robotic laser ($0 extra laser fee) and custom Toric astigmatism correction ($0 extra upgrade fee), with CareCredit 0% APR financing (~$170/mo per eye) and HSA/FSA eligibility.',
     },
     {
       question: 'Is parking and elevator access available at 16 Pocono Rd in Denville?',
@@ -339,7 +339,7 @@ export const DENVILLE_OFFICE: LocalOfficeData = {
   bookingHeadline: 'Book My Denville Evaluation',
   bookingUrgencyTitle: 'Denville 1-on-1 Surgeon Exam',
   bookingUrgencyText:
-    'See Matthew Marano Jr., MD or Sherief Raouf, MD at 16 Pocono Rd, Suite 301. Written Medicare benefit breakdown provided upfront with $0 extra LENSAR ALLY® laser & Toric upgrade fees on premium IOLs (0% APR financing ~$170/mo per eye).',
+    'See Matthew Marano Jr., MD or Sherief Raouf, MD at 16 Pocono Rd, Suite 301. Written Medicare benefit breakdown upfront with no hidden fees, $0 extra LENSAR ALLY® laser & Toric upgrade fees on premium IOLs, plus CareCredit 0% APR financing (~$170/mo per eye) and HSA/FSA eligibility.',
 };
 
 export const NEWARK_OFFICE: LocalOfficeData = {

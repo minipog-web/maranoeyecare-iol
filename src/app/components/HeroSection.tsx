@@ -118,9 +118,9 @@ export default function HeroSection({
                   <span className="text-white font-medium">numbing drops</span> with{' '}
                   <span className="text-white font-medium">Matthew Marano Jr., MD</span> &amp;{' '}
                   <span className="text-white font-medium">Sherief Raouf, MD</span>.{' '}
-                  <span className="text-white font-medium">Medicare covers core surgery</span>;
-                  upgrade to Vivity®, PanOptix® Pro, or PureSee™ in Livingston, Denville &amp;
-                  Newark.
+                  <span className="text-white font-medium">Medicare covers core surgery</span> with
+                  no hidden fees and unhurried exams (not a 10-minute clock); upgrade to Vivity®,
+                  PanOptix® Pro, or PureSee™ in Livingston, Denville &amp; Newark.
                 </>
               )}
             </p>

@@ -119,7 +119,7 @@ export default function CostMedicareClient() {
 
             <p className="text-[15.5px] sm:text-lg text-slate-200 leading-relaxed max-w-3xl mb-7">
               {renderFootnoteText(
-                'Medicare Part B covers standard medically necessary cataract surgery—surgeon, facility, anesthesia, equipment, and a baseline monofocal lens—subject to your annual deductible and coinsurance [8]. Optional upgrades for Robotic Laser-Assisted Cataract Surgery (with a standard monofocal lens) or an all-inclusive Premium Multifocal/EDOF lens package (LENSAR ALLY® robotic laser included at $0 extra) are not covered by insurance and are exclusively out-of-pocket.'
+                'Does Medicare cover cataract surgery? Yes—Medicare Part B covers standard medically necessary cataract surgery (surgeon, facility, anesthesia, equipment, and a baseline monofocal lens), subject to your annual deductible and coinsurance [8], with written upfront pricing and no hidden fees. Optional upgrades for Robotic Laser-Assisted Cataract Surgery (with a standard monofocal lens) or an all-inclusive Premium Multifocal/EDOF lens package (LENSAR ALLY® robotic laser included at $0 extra) are not covered by insurance and are exclusively out-of-pocket.'
               )}
             </p>
 
@@ -144,7 +144,12 @@ export default function CostMedicareClient() {
               </a>
             </div>
 
-            <MedicalReviewBadge compact lastUpdated="December 2026" />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <MedicalReviewBadge compact lastUpdated="December 2026" />
+              <span className="text-xs font-mono text-slate-300">
+                40,000+ NJ surgeries · Written quote upfront · No hidden fees
+              </span>
+            </div>
           </div>
 
           {/* At-a-Glance 2-Column Coverage Rule Strip */}
