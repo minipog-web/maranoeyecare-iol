@@ -89,7 +89,8 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
   const outOfPocket = getOutOfPocketSummary();
 
   const handleSubmitClick = () => {
-    const combo = `${selectedPlan}_${addRoboticLaser ? 'laser' : 'manual'}_${addPremiumLens ? 'multifocal' : 'monofocal'}`;
+    const laserMode = addPremiumLens || addRoboticLaser ? 'laser' : 'manual';
+    const combo = `${selectedPlan}_${laserMode}_${addPremiumLens ? 'multifocal' : 'monofocal'}`;
     onRequestBreakdown(`Bill Split Tool CTA: ${combo}`);
   };
 
@@ -113,8 +114,9 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
             <span className="italic font-normal text-[#f2d69b]">Actually Splits</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Toggle your insurance plan, Robotic Laser-Assisted surgery, and lens selection
-            independently to see which charges bill to Medicare versus out-of-pocket.
+            Select your insurance plan and lens type to see which charges bill to Medicare versus
+            out-of-pocket. Choosing a Premium Multifocal/EDOF package automatically includes the
+            LENSAR ALLY® robotic laser ($0 extra).
           </p>
         </div>
 
@@ -131,7 +133,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                 <div
                   role="radiogroup"
                   aria-label="Select your insurance plan"
-                  className="bg-[#070a12] border border-white/[0.09] p-1 rounded-xl grid grid-cols-3 gap-1"
+                  className="bg-[#070a12] border border-white/[0.09] p-1 rounded-xl grid grid-cols-1 xs:grid-cols-3 gap-1"
                 >
                   {INSURANCE_PLAN_PROFILES.map((plan) => {
                     const isSelected = plan.id === selectedPlan;
@@ -142,7 +144,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => handlePlanChange(plan.id)}
-                        className={`min-h-[46px] px-2 py-2 rounded-lg text-[11.5px] sm:text-xs font-semibold leading-tight transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                        className={`min-h-[46px] px-2 py-2 rounded-lg text-xs font-semibold leading-tight transition-colors duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                           isSelected
                             ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/50'
                             : 'text-slate-300 hover:text-white border border-transparent hover:bg-white/[0.04]'
@@ -170,7 +172,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                     role="radio"
                     aria-checked={!addPremiumLens}
                     onClick={() => handleLensToggle(false)}
-                    className={`min-h-[60px] rounded-xl p-3 text-left border transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                    className={`min-h-[60px] rounded-xl p-3 text-left border transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                       !addPremiumLens
                         ? 'border-emerald-500/55 bg-emerald-500/[0.10]'
                         : 'border-white/[0.09] bg-white/[0.02] hover:bg-white/[0.05]'
@@ -187,7 +189,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                     role="radio"
                     aria-checked={addPremiumLens}
                     onClick={() => handleLensToggle(true)}
-                    className={`min-h-[60px] rounded-xl p-3 text-left border transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                    className={`min-h-[60px] rounded-xl p-3 text-left border transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                       addPremiumLens
                         ? 'border-primary/65 bg-primary/[0.12]'
                         : 'border-white/[0.09] bg-white/[0.02] hover:bg-white/[0.05]'
@@ -224,7 +226,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                         </span>
                       </div>
                     </div>
-                    <span className="rounded-full px-2.5 py-1 bg-primary/20 border border-primary/40 text-[11px] font-mono font-bold text-primary uppercase whitespace-nowrap shrink-0">
+                    <span className="rounded-full px-2.5 py-1 bg-primary/20 border border-primary/40 text-xs font-mono font-bold text-primary uppercase whitespace-nowrap shrink-0">
                       $0 Extra
                     </span>
                   </div>
@@ -239,7 +241,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                       role="radio"
                       aria-checked={!addRoboticLaser}
                       onClick={() => handleLaserToggle(false)}
-                      className={`min-h-[60px] rounded-xl p-3 text-left border transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      className={`min-h-[60px] rounded-xl p-3 text-left border transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                         !addRoboticLaser
                           ? 'border-emerald-500/55 bg-emerald-500/[0.10]'
                           : 'border-white/[0.09] bg-white/[0.02] hover:bg-white/[0.05]'
@@ -258,7 +260,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                       role="radio"
                       aria-checked={addRoboticLaser}
                       onClick={() => handleLaserToggle(true)}
-                      className={`min-h-[60px] rounded-xl p-3 text-left border transition-all duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      className={`min-h-[60px] rounded-xl p-3 text-left border transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                         addRoboticLaser
                           ? 'border-primary/65 bg-primary/[0.12]'
                           : 'border-white/[0.09] bg-white/[0.02] hover:bg-white/[0.05]'
@@ -268,7 +270,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                         Add Robotic Laser
                       </span>
                       <span className="block text-xs text-[#f2d69b] mt-0.5">
-                        Out-of-Pocket (~$66/mo)
+                        Out-of-Pocket (~$66/mo per eye)
                       </span>
                     </button>
                   </div>
@@ -309,7 +311,11 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
             </div>
 
             {/* Right Column: Live Itemized Bill-Split Output */}
-            <div className="lg:col-span-7 flex flex-col gap-4" aria-live="polite">
+            <div className="lg:col-span-7 flex flex-col gap-4">
+              <p role="status" aria-live="polite" className="sr-only">
+                {activePlan.shortLabel}, {outOfPocket.label}, estimated out-of-pocket{' '}
+                {outOfPocket.headline}.
+              </p>
               {/* Bucket A: Billed to Medicare / Medical Insurance */}
               <div className="rounded-2xl bg-[#080d14] border border-emerald-500/35 p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-white/[0.08]">
@@ -317,7 +323,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                     <Icon name="ShieldCheckIcon" size={16} className="text-emerald-400 shrink-0" />
                     <span>Bucket A · Billed to Medicare / Medical Insurance</span>
                   </span>
-                  <span className="text-[11px] font-mono font-semibold text-emerald-300">
+                  <span className="text-xs font-mono font-semibold text-emerald-300">
                     {activePlan.coverageStatus}
                   </span>
                 </div>
@@ -327,7 +333,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                 <p className="text-xs sm:text-[13.5px] text-slate-200 leading-relaxed mb-3">
                   {renderFootnoteText(activePlan.summary, { withoutLink: true })}
                 </p>
-                <div className="flex flex-wrap gap-2 text-[11.5px] text-emerald-200">
+                <div className="flex flex-wrap gap-2 text-xs text-emerald-200">
                   {[
                     'Surgeon Fee (CPT 66984)',
                     'Ridgedale Facility Fee',

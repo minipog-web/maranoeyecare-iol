@@ -167,11 +167,11 @@ export default async function CataractEducationPage() {
           <RelatedClinicalGuides currentSlug="cataract-education" />
 
           {/* Dedicated Booking Section */}
-          <div id="consultation" className="scroll-mt-20">
+          <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
               bookingHeadline="Schedule Your Comprehensive Cataract Evaluation"
               bookingUrgencyTitle="Gentle LENSAR ALLY® Laser Removal"
-              bookingUrgencyText="Treating cataracts before they harden reduces ultrasound energy by up to 50%, and includes custom Toric astigmatism correction at $0 extra on every premium IOL."
+              bookingUrgencyText="Treating cataracts before they harden reduces ultrasound energy by up to 50%. Every premium lens package includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction at $0 extra fee."
             />
           </div>
         </main>

@@ -61,30 +61,40 @@ const GUIDES: GuideItem[] = [
 
 interface RelatedClinicalGuidesProps {
   currentSlug?: GuideSlug;
+  excludeLensCards?: boolean;
 }
 
-export default function RelatedClinicalGuides({ currentSlug }: RelatedClinicalGuidesProps) {
-  const related = currentSlug ? GUIDES.filter((g) => g.slug !== currentSlug) : GUIDES.slice(0, 3);
+export default function RelatedClinicalGuides({
+  currentSlug,
+  excludeLensCards = false,
+}: RelatedClinicalGuidesProps) {
+  const related = excludeLensCards
+    ? GUIDES.filter((g) => g.slug === 'cataract-education')
+    : currentSlug
+      ? GUIDES.filter((g) => g.slug !== currentSlug)
+      : GUIDES.slice(0, 3);
 
   return (
     <section
       aria-label="Related Cataract and Intraocular Lens Clinical Guides"
-      className="py-12 sm:py-16 border-t border-white/[0.06] bg-[#06080d]"
+      className="py-16 sm:py-20 lg:py-24 border-t border-white/[0.06] bg-[#06080d]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary mb-1.5">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary mb-1.5">
               Continue Comparing Options
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">
-              Explore Related Clinical IOL &amp; Cataract Guides
+              {excludeLensCards
+                ? 'Helpful Cataract & Cost Planning Guides'
+                : 'Explore Related Clinical IOL & Cataract Guides'}
             </h2>
           </div>
           {currentSlug !== 'compare-premium-iols' && (
             <Link
               href="/compare-premium-iols"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline min-h-[44px] py-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary rounded-lg focus-visible:outline-none"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline min-h-[44px] py-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary rounded-lg focus-visible:outline-none"
             >
               <span>Compare All 4 Lenses Side-by-Side</span>
               <Icon name="ArrowRightIcon" size={14} />
@@ -94,29 +104,31 @@ export default function RelatedClinicalGuides({ currentSlug }: RelatedClinicalGu
 
         <div
           className={`grid gap-5 ${
-            related.length === 4
-              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-              : 'grid-cols-1 md:grid-cols-3'
+            excludeLensCards
+              ? 'grid-cols-1 md:grid-cols-2'
+              : related.length === 4
+                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+                : 'grid-cols-1 md:grid-cols-3'
           }`}
         >
           {related.map((guide) => (
             <Link
               key={guide.slug}
               href={guide.href}
-              className={`group rounded-2xl p-5 bg-gradient-to-b from-white/[0.045] to-white/[0.015] border transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[168px] touch-manipulation shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${guide.accentClass}`}
+              className={`group rounded-2xl p-5 bg-gradient-to-b from-white/[0.045] to-white/[0.015] border transition-[transform,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[168px] touch-manipulation shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${guide.accentClass}`}
             >
               <div>
-                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.16em] mb-2 opacity-95">
+                <span className="inline-block text-xs font-bold uppercase tracking-[0.12em] mb-2 opacity-95">
                   {guide.badge}
                 </span>
                 <h3 className="font-display text-lg sm:text-xl font-semibold text-white group-hover:text-primary transition-colors mb-2 leading-snug">
                   {guide.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-slate-200 leading-relaxed">
                   {renderFootnoteText(guide.summary, { withoutLink: true })}
                 </p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-primary transition-colors">
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-primary transition-colors">
                 <span>Read Clinical Guide</span>
                 <Icon
                   name="ArrowRightIcon"
@@ -126,10 +138,38 @@ export default function RelatedClinicalGuides({ currentSlug }: RelatedClinicalGu
               </span>
             </Link>
           ))}
+
+          {excludeLensCards && (
+            <Link
+              href="/cataract-surgery-cost-medicare"
+              className="group rounded-2xl p-5 bg-gradient-to-b from-white/[0.045] to-white/[0.015] border border-primary/35 hover:border-primary/70 text-primary transition-[transform,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[168px] touch-manipulation shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <div>
+                <span className="inline-block text-xs font-bold uppercase tracking-[0.12em] mb-2 opacity-95">
+                  Transparent Pricing
+                </span>
+                <h3 className="font-display text-lg sm:text-xl font-semibold text-white group-hover:text-primary transition-colors mb-2 leading-snug">
+                  Cost &amp; Medicare Coverage Guide
+                </h3>
+                <p className="text-sm text-slate-200 leading-relaxed">
+                  Written breakdown of Medicare Part B coverage, $0 included LENSAR ALLY® laser
+                  &amp; Toric upgrades, and 0% APR financing (~$170/mo per eye).
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-primary transition-colors">
+                <span>Estimate Your Coverage</span>
+                <Icon
+                  name="ArrowRightIcon"
+                  size={13}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </span>
+            </Link>
+          )}
         </div>
 
-        <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <span className="text-slate-300 font-medium">
+        <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-sm">
+          <span className="text-slate-200 font-medium">
             Dedicated local cataract surgery offices:
           </span>
           <div className="flex flex-wrap items-center gap-4">
@@ -138,16 +178,23 @@ export default function RelatedClinicalGuides({ currentSlug }: RelatedClinicalGu
               className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="MapPinIcon" size={14} className="shrink-0" />
-              <span>Livingston, NJ (Essex Co.)</span>
+              <span>Livingston, NJ</span>
             </Link>
             <Link
               href="/denville-cataract-surgery"
               className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="MapPinIcon" size={14} className="shrink-0" />
-              <span>Denville, NJ (Morris Co.)</span>
+              <span>Denville, NJ</span>
             </Link>
-            {currentSlug !== 'cost-medicare' && (
+            <Link
+              href="/newark-cataract-surgery"
+              className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <Icon name="MapPinIcon" size={14} className="shrink-0" />
+              <span>Newark, NJ</span>
+            </Link>
+            {!excludeLensCards && currentSlug !== 'cost-medicare' && (
               <Link
                 href="/cataract-surgery-cost-medicare"
                 className="inline-flex items-center gap-1.5 font-bold text-emerald-300 hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"

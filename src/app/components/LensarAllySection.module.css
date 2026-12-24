@@ -24,8 +24,8 @@
 .spotlightSecondary {
   background: radial-gradient(
     ellipse at center,
-    rgba(139, 92, 246, 0.08) 0%,
-    rgba(139, 92, 246, 0.03) 38%,
+    rgba(var(--accent-rgb), 0.1) 0%,
+    rgba(var(--accent-rgb), 0.035) 38%,
     transparent 72%
   );
 }
@@ -63,6 +63,6 @@
 }
 
 .glassCardDoctor:hover {
-  border-color: rgba(139, 92, 246, 0.25);
-  box-shadow: 0 0 40px rgba(139, 92, 246, 0.05);
+  border-color: rgba(var(--accent-rgb), 0.35);
+  box-shadow: 0 0 40px rgba(var(--accent-rgb), 0.08);
 }

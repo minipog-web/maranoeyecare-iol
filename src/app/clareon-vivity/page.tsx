@@ -64,8 +64,8 @@ const vivitySchemas = [
     description:
       'Detailed clinical overview of the Alcon Clareon Vivity extended depth of focus intraocular lens, optical physics, defocus curves, and 3-way comparisons.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
-    lastReviewed: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastReviewed: '2026-12-24',
+    dateModified: '2026-12-24',
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
@@ -150,7 +150,7 @@ const vivitySchemas = [
         name: 'What does Medicare cover, and what is out of pocket?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia. Your elective investment covers only the Vivity optic and LENSAR ALLY® laser precision, with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo), and a written benefit breakdown upfront.',
+          text: 'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia. Your elective premium lens package covers the Clareon Vivity optic and ALWAYS includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction at $0 extra fee. 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo per eye), and a written benefit breakdown are provided upfront.',
         },
       },
       {
@@ -189,12 +189,12 @@ export default async function ClareonVivityPage() {
           <RelatedClinicalGuides currentSlug="clareon-vivity" />
 
           {/* Dedicated Booking Section with Vivity Pre-Selected */}
-          <div id="consultation" className="scroll-mt-20">
+          <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
               preselectedLens="vivity"
               bookingHeadline="Schedule Your Clareon® Vivity® Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"
-              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with custom Toric astigmatism correction included at $0 extra upgrade fee."
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with both the robotic laser and custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

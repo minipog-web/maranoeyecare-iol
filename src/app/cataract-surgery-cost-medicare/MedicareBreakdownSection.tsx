@@ -49,19 +49,19 @@ export default function MedicareBreakdownSection() {
                 <tr className="border-b border-white/[0.08] bg-[#080c15]">
                   <th
                     scope="col"
-                    className="py-4 pl-7 pr-4 text-[11px] font-mono font-bold uppercase tracking-[0.15em] text-slate-300 w-[30%]"
+                    className="py-4 pl-7 pr-4 text-xs font-mono font-bold uppercase tracking-[0.15em] text-slate-300 w-[30%]"
                   >
                     Billing Component
                   </th>
                   <th
                     scope="col"
-                    className="py-4 px-4 text-[11px] font-mono font-bold uppercase tracking-[0.15em] text-slate-300 w-[22%]"
+                    className="py-4 px-4 text-xs font-mono font-bold uppercase tracking-[0.15em] text-slate-300 w-[22%]"
                   >
                     Coverage Status
                   </th>
                   <th
                     scope="col"
-                    className="py-4 pl-4 pr-7 text-[11px] font-mono font-bold uppercase tracking-[0.15em] text-slate-300 w-[48%]"
+                    className="py-4 pl-4 pr-7 text-xs font-mono font-bold uppercase tracking-[0.15em] text-slate-300 w-[48%]"
                   >
                     What Medicare Part B Covers
                   </th>
@@ -80,7 +80,7 @@ export default function MedicareBreakdownSection() {
                       <p className="text-xs font-mono text-slate-300 mt-1">{item.billingEntity}</p>
                     </td>
                     <td className="py-5 px-4 align-top">
-                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold uppercase tracking-[0.06em] whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold uppercase tracking-[0.06em] whitespace-nowrap">
                         <Icon
                           name="CheckCircleIcon"
                           size={14}
@@ -103,7 +103,7 @@ export default function MedicareBreakdownSection() {
             {MEDICARE_COVERED_LINE_ITEMS.map((item) => (
               <div key={item.component} className="p-5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold uppercase tracking-[0.05em]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold uppercase tracking-[0.05em]">
                     <Icon name="CheckCircleIcon" size={13} className="text-emerald-400 shrink-0" />
                     <span>{item.coverageBadge}</span>
                   </span>
@@ -137,7 +137,7 @@ export default function MedicareBreakdownSection() {
               >
                 <div className="specular-top-light" aria-hidden="true" />
                 <div>
-                  <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-[0.12em] text-emerald-300 mb-2">
+                  <span className="inline-block text-xs font-mono font-bold uppercase tracking-[0.12em] text-emerald-300 mb-2">
                     {plan.coverageStatus}
                   </span>
                   <h4 className="font-display text-xl font-semibold text-white leading-snug mb-4">

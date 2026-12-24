@@ -81,22 +81,16 @@ export default function LazySimulatorGate({
     onActivateRef.current?.('click');
   };
 
+  const placeholderNode =
+    loadOnClick && React.isValidElement(placeholder)
+      ? React.cloneElement(placeholder as React.ReactElement<{ onActivate?: () => void }>, {
+          onActivate: handleClickActivate,
+        })
+      : placeholder;
+
   return (
     <div ref={containerRef} className={className}>
-      {isActivated ? (
-        render ? (
-          render()
-        ) : (
-          children
-        )
-      ) : (
-        <div
-          onClick={loadOnClick ? handleClickActivate : undefined}
-          className={loadOnClick ? 'cursor-pointer' : undefined}
-        >
-          {placeholder}
-        </div>
-      )}
+      {isActivated ? (render ? render() : children) : placeholderNode}
     </div>
   );
 }

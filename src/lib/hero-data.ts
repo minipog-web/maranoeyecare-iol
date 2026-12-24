@@ -2,7 +2,7 @@ export const HERO_TRUST_METRICS = [
   {
     icon: 'CpuChipIcon',
     value: 'LENSAR ALLY® Robotic Laser',
-    label: 'Blade-free 3D laser precision',
+    label: 'Included ($0 extra) with every premium lens',
   },
   {
     icon: 'CheckBadgeIcon',
@@ -27,17 +27,15 @@ export const HERO_TRANSPARENCY_ROWS = [
     action: 'hero_financing_click',
     eventLabel: 'Hero Medicare & 0% APR Financing Link',
     icon: 'CreditCardIcon',
-    badgeClass: 'bg-primary/10 border-primary/30',
     iconClass: 'text-primary',
     title: 'Medicare Covers Core Surgery',
-    body: '· Upgrades from ~$170/mo (0% APR) & HSA/FSA',
+    body: '· Upgrades from ~$170/mo per eye (0% APR) & HSA/FSA',
   },
   {
     id: 'candidacy',
     action: 'hero_candidacy_pledge_click',
     eventLabel: 'Hero 20% Candor Pledge',
     icon: 'ShieldCheckIcon',
-    badgeClass: 'bg-emerald-500/10 border-emerald-500/25',
     iconClass: 'text-emerald-400',
     title: '20% Surgeon Candor Pledge:',
     body: 'We recommend standard lenses whenever safer for your eyes',

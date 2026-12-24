@@ -54,7 +54,7 @@ export default function CostMedicareClient() {
   return (
     <>
       {/* ── Editorial Financial Reference Masthead ── */}
-      <section className="relative overflow-hidden bg-background pt-[5rem] sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-20">
+      <section className="relative overflow-hidden bg-background pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20">
         <div
           className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
           aria-hidden="true"
@@ -86,7 +86,7 @@ export default function CostMedicareClient() {
 
             <nav
               aria-label="On this page"
-              className="hidden lg:flex items-center gap-5 text-xs font-mono text-slate-300"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-slate-200"
             >
               {JUMP_LINKS.map((item) => (
                 <a
@@ -105,7 +105,7 @@ export default function CostMedicareClient() {
           <div className="max-w-4xl mb-10 sm:mb-12">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-6 h-[1px] bg-primary shrink-0" aria-hidden="true" />
-              <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e5c98c]">
+              <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e5c98c]">
                 Medicare Part B Billing Guide · New Jersey
               </p>
             </div>
@@ -119,7 +119,7 @@ export default function CostMedicareClient() {
 
             <p className="text-[15.5px] sm:text-lg text-slate-200 leading-relaxed max-w-3xl mb-7">
               {renderFootnoteText(
-                'Medicare Part B covers standard medically necessary cataract surgery—surgeon, facility, anesthesia, equipment, and a baseline monofocal lens—subject to your annual deductible and coinsurance [8]. Optional upgrades for Robotic Laser-Assisted Cataract Surgery and/or a Premium Multifocal lens are not covered by insurance and are exclusively out-of-pocket.'
+                'Medicare Part B covers standard medically necessary cataract surgery—surgeon, facility, anesthesia, equipment, and a baseline monofocal lens—subject to your annual deductible and coinsurance [8]. Optional upgrades for Robotic Laser-Assisted Cataract Surgery (with a standard monofocal lens) or an all-inclusive Premium Multifocal/EDOF lens package (LENSAR ALLY® robotic laser included at $0 extra) are not covered by insurance and are exclusively out-of-pocket.'
               )}
             </p>
 

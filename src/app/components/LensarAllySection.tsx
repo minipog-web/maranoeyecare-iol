@@ -16,9 +16,9 @@ const PATIENT_BENEFITS = [
   },
   {
     icon: 'SparklesIcon',
-    title: 'Sub-Micron Lens Centration',
+    title: 'Pinpoint Lens Centering',
     desc: 'Handheld incisions vary by touch. ALLY creates a computer-guided circular opening so your multi-distance lens locks into exact optical center [7].',
-    metric: 'Computer-guided centration',
+    metric: 'Computer-guided centering',
   },
   {
     icon: 'BuildingOfficeIcon',
@@ -124,7 +124,7 @@ export default function LensarAllySection() {
                 )
               }
               onClick={() => handleTabChange('patient')}
-              className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-colors duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'patient'
                   ? 'bg-primary text-[#000000] shadow-[0_0_20px_rgba(197,160,89,0.25)]'
                   : 'text-slate-200 hover:text-white'
@@ -157,7 +157,7 @@ export default function LensarAllySection() {
                 )
               }
               onClick={() => handleTabChange('surgeon')}
-              className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`px-3 sm:px-6 py-3 min-h-[48px] rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-colors duration-300 flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'surgeon'
                   ? 'bg-primary text-[#000000] shadow-[0_0_20px_rgba(197,160,89,0.25)]'
                   : 'text-slate-200 hover:text-white'
@@ -224,7 +224,7 @@ export default function LensarAllySection() {
                           {benefit.title}
                         </h4>
                         <span
-                          className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                          className={`text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                             activeTab === 'patient'
                               ? 'text-primary bg-primary/10'
                               : 'text-accent bg-accent/10'
@@ -269,7 +269,7 @@ export default function LensarAllySection() {
                     className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#F5E4C3]">
+                  <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#F5E4C3]">
                     FDA-Cleared Laser Cataract System
                   </span>
                 </div>
@@ -288,10 +288,10 @@ export default function LensarAllySection() {
                 <div className="absolute inset-x-3.5 bottom-3.5 z-20 rounded-2xl bg-[#090c14]/92 border border-white/[0.1] px-4 py-3 shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-[13px] font-bold text-white truncate">
+                      <p className="text-xs sm:text-[13px] font-bold text-white leading-snug">
                         LENSAR ALLY® Femtosecond Laser
                       </p>
-                      <p className="text-[11px] text-slate-300 truncate mt-0.5">
+                      <p className="text-xs text-slate-200 leading-snug mt-0.5">
                         Dual-Pulse Femtosecond · Ridgedale Surgery Center, NJ
                       </p>
                     </div>
@@ -303,6 +303,21 @@ export default function LensarAllySection() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Laser Package Conversion Bar */}
+        <div className="mt-10 sm:mt-12 rounded-2xl bg-gradient-to-r from-primary/12 via-[#101420] to-primary/10 border border-primary/35 px-5 py-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm sm:text-[15px] text-slate-100 text-center sm:text-left">
+            <strong className="text-white">Included at $0 extra</strong> with every Clareon®
+            Vivity®, PanOptix® Pro &amp; TECNIS PureSee™ package.
+          </p>
+          <a
+            href="#bottom-booking"
+            className="btn-premium-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-extrabold min-h-[48px] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            <span>Reserve 3D Laser Evaluation</span>
+            <Icon name="ArrowRightIcon" size={15} className="text-black shrink-0" />
+          </a>
         </div>
       </div>
     </section>

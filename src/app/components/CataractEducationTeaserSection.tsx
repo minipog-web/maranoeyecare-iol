@@ -64,7 +64,7 @@ export default function CataractEducationTeaserSection() {
               {/* Left Column: Editorial Hook, Interactive 5-Stage Selector & Deep-Dive CTA */}
               <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e5c98c] mb-3.5">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#e5c98c] mb-3.5">
                     Interactive 3D Eye Time-Lapse · 5 Clinical Stages
                   </p>
 
@@ -91,16 +91,16 @@ export default function CataractEducationTeaserSection() {
                     onTouchStart={preloadCataract3D}
                     className="mt-5"
                   >
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-slate-300 mb-2">
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-200 mb-2">
                       Select Any Stage to Inspect the 3D Eye:
                     </p>
                     <div
                       role="group"
                       aria-label="Cataract progression stages"
-                      className="flex flex-nowrap items-center gap-1 xl:gap-1.5 overflow-x-auto xl:overflow-visible scrollbar-none -mx-1 px-1 py-0.5"
+                      className="flex flex-wrap items-center gap-1.5"
                     >
                       {STAGE_PILLS.map((stage) => {
-                        const selected = activeStage === stage.idx;
+                        const selected = userRequested3D && activeStage === stage.idx;
                         return (
                           <button
                             key={stage.code}
@@ -141,7 +141,7 @@ export default function CataractEducationTeaserSection() {
                                 });
                               }
                             }}
-                            className={`min-h-[44px] px-2 xl:px-2.5 py-2 rounded-xl text-[11px] tracking-[-0.01em] font-bold whitespace-nowrap shrink-0 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                            className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap shrink-0 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                               selected
                                 ? 'bg-primary text-[#050608] shadow-[0_4px_14px_rgba(197,160,89,0.35)]'
                                 : 'bg-white/[0.04] border border-white/10 text-slate-200 hover:border-primary/45 hover:text-white'

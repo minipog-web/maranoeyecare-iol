@@ -4,86 +4,81 @@ import Icon from '@/components/ui/AppIcon';
 const AFFILIATIONS = [
   {
     id: 'nj-top-doc',
-    name: 'NJ TOP DOC',
-    badge: '15 Years in a Row',
+    name: 'NJ Monthly Top Doctor',
+    badge: '15 Consecutive Years',
     icon: 'TrophyIcon',
   },
   {
     id: 'aao',
-    name: 'AAO',
-    badge: 'Fellow Member',
+    name: 'AAO Fellow',
+    badge: 'American Academy of Ophthalmology',
     icon: 'EyeIcon',
   },
   {
     id: 'ascrs',
-    name: 'ASCRS',
-    badge: 'Cataract Specialist',
+    name: 'ASCRS Member',
+    badge: 'Cataract & Refractive Society',
     icon: 'SparklesIcon',
   },
   {
     id: 'abo',
-    name: 'ABO',
-    badge: 'Board Certified',
+    name: 'ABO Certified',
+    badge: 'American Board of Ophthalmology',
     icon: 'ShieldCheckIcon',
   },
   {
     id: 'castle-connolly',
-    name: 'CASTLE CONNOLLY',
-    badge: 'Top Doctor 2026',
+    name: 'Castle Connolly',
+    badge: 'Top Doctor 2024–2026',
     icon: 'StarIcon',
   },
 ];
 
 export default function CertificationLogos() {
   return (
-    <div className="border-y border-primary/20 bg-section-certifications py-6 sm:py-7 overflow-hidden relative shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+    <aside
+      aria-label="Clinical affiliations and board certifications"
+      className="border-y border-primary/20 bg-section-certifications py-6 sm:py-8 overflow-hidden relative shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
+    >
       {/* Engraved plaque directional sheen */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/[0.04] to-transparent pointer-events-none" />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/[0.04] to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
-        <div className="flex flex-col items-center text-center gap-4 sm:gap-4.5">
+        <div className="flex flex-col items-center text-center gap-4 sm:gap-5">
           {/* Label Header */}
           <div className="flex items-center justify-center gap-2 flex-wrap">
-            <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
-              </span>
-              Clinical Affiliations
+            <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              <span
+                className="inline-flex rounded-full h-1.5 w-1.5 bg-primary"
+                aria-hidden="true"
+              />
+              Clinical Affiliations &amp; Board Certifications
             </span>
           </div>
 
           {/* Badges Row */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 xl:gap-3 w-full">
+          <div className="flex flex-wrap items-center justify-center gap-3 w-full">
             {AFFILIATIONS.map((item) => (
               <div
                 key={item.id}
-                className="relative group text-left rounded-xl px-3 py-2.5 sm:px-3.5 sm:py-2.5 bg-gradient-to-b from-white/[0.05] via-[#0e1322]/90 to-[#0a0d18]/95 border border-white/[0.08] hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_-4px_rgba(197,160,89,0.22),0_2px_8px_rgba(0,0,0,0.5)]"
+                className="text-left rounded-xl px-3.5 py-2.5 bg-gradient-to-b from-white/[0.05] via-[#0e1322]/90 to-[#0a0d18]/95 border border-white/[0.09] shadow-sm"
               >
-                {/* Badge Content */}
-                <div className="relative z-10 flex items-center gap-2.5 sm:gap-3">
-                  {/* Medal Crest Icon */}
-                  <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 via-primary/5 to-white/[0.02] border border-primary/30 text-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_2px_6px_rgba(0,0,0,0.4)] group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-[0_0_12px_rgba(197,160,89,0.35)] transition-all duration-300 shrink-0">
-                    <Icon
-                      name={item.icon}
-                      size={16}
-                      className="text-primary group-hover:text-accent transition-colors"
-                    />
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary/20 via-primary/5 to-white/[0.02] border border-primary/30 text-primary shrink-0">
+                    <Icon name={item.icon} size={17} className="text-primary" />
                   </div>
 
-                  {/* Text Details */}
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1">
-                      <p className="text-xs font-extrabold tracking-wider text-foreground group-hover:text-white transition-colors leading-snug sm:whitespace-nowrap">
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-sm font-bold tracking-wide text-foreground leading-snug sm:whitespace-nowrap">
                         {item.name}
                       </p>
-                      <Icon
-                        name="CheckBadgeIcon"
-                        size={10}
-                        className="text-primary/70 group-hover:text-primary transition-colors shrink-0"
-                      />
+                      <Icon name="CheckBadgeIcon" size={13} className="text-primary shrink-0" />
                     </div>
-                    <p className="text-[11px] sm:text-[10.5px] text-muted-foreground group-hover:text-primary/90 transition-colors uppercase tracking-wider mt-1 font-semibold leading-snug sm:whitespace-nowrap">
+                    <p className="text-xs sm:text-[13px] text-slate-200 mt-0.5 font-medium leading-snug">
                       {item.badge}
                     </p>
                   </div>
@@ -93,12 +88,12 @@ export default function CertificationLogos() {
           </div>
 
           {/* Supporting Copy */}
-          <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm text-slate-200 leading-relaxed max-w-2xl mx-auto">
             Verified credentials across New Jersey hospital leadership and national ophthalmic
             societies.
           </p>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

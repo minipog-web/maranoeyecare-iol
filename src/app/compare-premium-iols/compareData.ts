@@ -495,7 +495,7 @@ export const LENS_PROFILES: LensDetailProfile[] = [
       '100% of light dedicated to a single focal plane—highest possible baseline retinal contrast sensitivity [4]',
       'Covered by Medicare Part B & commercial medical insurance (subject to standard deductible/coinsurance) with $0 elective optic upgrade fee [8]',
       'Recommended candidly by our surgeons for ~20% of eyes evaluated when macular, optic-nerve, or corneal findings make it the safest choice [4, 8]',
-      'Optional LENSAR ALLY® 3D robotic laser precision (~$66/mo) or elective Toric astigmatism upgrade available if desired [7]',
+      'Optional LENSAR ALLY® 3D robotic laser precision (~$66/mo per eye) or elective Toric astigmatism upgrade available if desired [7]',
     ],
     strengths: [
       {
@@ -645,8 +645,8 @@ export const COMPARE_FAQS = [
   {
     question: 'How much does Medicare cover compared to premium IOL upgrades?',
     schemaAnswer:
-      'Medicare Part B and commercial insurance cover the core cataract surgery, surgical center facility fee, anesthesia, and a standard monofocal lens. Out-of-pocket investment applies only to the elective premium optic and laser astigmatism precision, with HSA/FSA eligibility and 24-month 0% APR financing available.',
+      'Medicare Part B and commercial insurance cover the core cataract surgery, surgical center facility fee, anesthesia, and a standard monofocal lens. Out-of-pocket investment applies only to the elective premium lens package, which includes both LENSAR ALLY 3D robotic laser precision and custom Toric astigmatism correction at $0 extra fee. HSA/FSA eligibility and 24-month 0% APR financing (from ~$170/mo per eye) are available.',
     answer:
-      'Medicare Part B and commercial plans cover core cataract surgery, the Ridgedale Surgery Center facility, anesthesia, and a standard monofocal baseline [8]. Any out-of-pocket cost applies only to the elective optic upgrade, with 100% HSA/FSA eligibility and 24-month 0% APR financing (~$170/mo).',
+      'Medicare Part B and commercial plans cover core cataract surgery, the Ridgedale Surgery Center facility, anesthesia, and a standard monofocal baseline [8]. Any out-of-pocket cost applies only to the elective premium lens package—which always includes both LENSAR ALLY® 3D robotic laser precision [7] and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility and 24-month 0% APR financing (~$170/mo per eye).',
   },
 ];

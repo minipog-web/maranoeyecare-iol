@@ -146,7 +146,7 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
   {
     id: 'robotic-laser',
     code: 'Option A · Laser with Standard Monofocal',
-    badge: 'Not Covered by Insurance · Exclusively Out-of-Pocket',
+    badge: 'Non-Covered · Out-of-Pocket',
     title: 'Robotic Laser-Assisted Cataract Surgery',
     subtitle: 'LENSAR ALLY® 3D Femtosecond Laser + Medicare-Covered Monofocal Lens',
     description:
@@ -157,8 +157,8 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
       'Laser cataract pre-softening prior to ultrasonic removal',
       'Laser arcuate incisions to refine corneal astigmatism (when indicated)',
     ],
-    financingHeadline: 'From ~$66 / month',
-    financingDetail: '24-month 0% APR CareCredit® financing option (laser with monofocal)',
+    financingHeadline: 'From ~$66 / mo per eye',
+    financingDetail: '24-month 0% APR CareCredit® financing option per eye (laser with monofocal)',
     taxNote: '100% HSA & FSA eligible (typical 20%–35% pre-tax savings)',
     medicareNote:
       'Core cataract surgery, facility & anesthesia remain billed to Medicare/insurance.',
@@ -179,8 +179,9 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
       'Specialized refractive biometry & high-resolution corneal calculations',
       'Expanded functional range: distance, intermediate (dash/screens), and reading [1, 2, 3]',
     ],
-    financingHeadline: 'From ~$170 / month',
-    financingDetail: '~$5.60/day over 24 months at 0% APR via CareCredit® (robotic laser included)',
+    financingHeadline: 'From ~$170 / mo per eye',
+    financingDetail:
+      '~$5.60/day per eye over 24 months at 0% APR via CareCredit® (robotic laser included)',
     taxNote: '100% HSA & FSA eligible (typical 20%–35% pre-tax savings)',
     medicareNote:
       'Medicare covers core medical surgery & facility; premium optic & laser are bundled out-of-pocket.',
@@ -208,7 +209,7 @@ export const PAYMENT_OPTIONS: PaymentOption[] = [
     title: '24-Month 0% APR CareCredit®',
     tag: 'Soft Credit Check',
     description:
-      'Spread qualifying non-covered fees over 24 months at 0% APR—from ~$66/mo (Robotic Laser with standard monofocal) or ~$170/mo (~$5.60/day for all-inclusive Premium Multifocal/EDOF packages, laser included). 2-minute check with no score impact and zero prepayment penalties.',
+      'Spread qualifying non-covered fees over 24 months at 0% APR—from ~$66/mo per eye (Robotic Laser with standard monofocal) or ~$170/mo per eye (~$5.60/day per eye for all-inclusive Premium Multifocal/EDOF packages, laser included). 2-minute check with no score impact and zero prepayment penalties.',
   },
   {
     icon: 'DocumentCheckIcon',
@@ -267,11 +268,11 @@ export const COST_FAQS: CostFaqItem[] = [
     question:
       'Why is Robotic Laser-Assisted Cataract Surgery not covered by Medicare or insurance?',
     answer:
-      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY® Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket [7, 8]. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit® financing starting from ~$66/month.',
+      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY® Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket [7, 8]. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit® financing starting from ~$66/month per eye.',
     schemaAnswer:
-      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit financing starting from ~$66/month.',
+      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit financing starting from ~$66/month per eye.',
     takeaway:
-      'Robotic Laser-Assisted Cataract Surgery is classified as an elective upgrade—never billed to insurance and paid exclusively out-of-pocket (from ~$66/mo at 0% APR).',
+      'Robotic Laser-Assisted Cataract Surgery is classified as an elective upgrade—never billed to insurance and paid exclusively out-of-pocket (from ~$66/mo per eye at 0% APR).',
   },
   {
     question:
@@ -307,9 +308,9 @@ export const COST_FAQS: CostFaqItem[] = [
     question:
       'Can I use HSA/FSA funds or 0% APR financing for non-covered Robotic Laser or Premium Multifocal fees?',
     answer:
-      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit® 24-month 0% APR plans—starting from ~$66/month for laser with standard monofocal or ~$170/month (~$5.60/day) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
+      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit® 24-month 0% APR plans—starting from ~$66/month per eye for laser with standard monofocal or ~$170/month per eye (~$5.60/day per eye) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
     schemaAnswer:
-      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit 24-month 0% APR plans—starting from ~$66/month for laser with standard monofocal or ~$170/month (~$5.60/day) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
+      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit 24-month 0% APR plans—starting from ~$66/month per eye for laser with standard monofocal or ~$170/month per eye (~$5.60/day per eye) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
     takeaway:
       'Both non-covered upgrade fees are 100% HSA/FSA eligible and qualify for 24-month 0% APR CareCredit® financing (soft credit check).',
   },

@@ -12,8 +12,8 @@ const RECOVERY_STEPS = [
     icon: 'DocumentTextIcon',
     description:
       'Your surgeon maps your cornea and retina in 3D, programming your exact optical power into the LENSAR ALLY® laser.',
-    color: '#00A3FF',
-    rgb: '0, 163, 255',
+    color: '#7dd3fc',
+    rgb: '125, 211, 252',
   },
   {
     phase: '02',
@@ -22,8 +22,8 @@ const RECOVERY_STEPS = [
     icon: 'ClockIcon',
     description:
       'Gentle numbing eye drops and light relaxation keep you completely comfortable. Zero needles, zero stitches, and home the same morning.',
-    color: '#8B5CF6',
-    rgb: '139, 92, 246',
+    color: '#bae6fd',
+    rgb: '186, 230, 253',
   },
   {
     phase: '03',
@@ -32,8 +32,8 @@ const RECOVERY_STEPS = [
     icon: 'EyeIcon',
     description:
       'Colors immediately brighten and cataract haze lifts. Most patients drive, use screens, and resume normal routines the very next day.',
-    color: '#10B981',
-    rgb: '16, 185, 129',
+    color: '#6ee7b7',
+    rgb: '110, 231, 183',
   },
   {
     phase: '04',
@@ -42,8 +42,8 @@ const RECOVERY_STEPS = [
     icon: 'SparklesIcon',
     description:
       'Prescribed eye drops calm the eye as distance sharpness locks in and contrast deepens.',
-    color: '#EC4899',
-    rgb: '236, 72, 153',
+    color: '#f8e4b4',
+    rgb: '248, 228, 180',
   },
   {
     phase: '05',
@@ -52,8 +52,8 @@ const RECOVERY_STEPS = [
     icon: 'BrainIcon',
     description:
       'Your brain adapts smoothly across near, screen, and distance focus for lasting visual clarity.',
-    color: '#C5A059',
-    rgb: '197, 160, 89',
+    color: '#e2c28a',
+    rgb: '226, 194, 138',
   },
 ];
 
@@ -75,7 +75,7 @@ export default function RecoveryTimelineSection() {
     scrollRafRef.current = window.requestAnimationFrame(() => {
       scrollRafRef.current = null;
       const container = carouselRef.current;
-      if (!container || window.innerWidth >= 768) return;
+      if (!container || window.innerWidth >= 1280) return;
       const center = container.scrollLeft + container.clientWidth / 2;
       let closestIdx = 0;
       let minDistance = Number.POSITIVE_INFINITY;
@@ -118,7 +118,7 @@ export default function RecoveryTimelineSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-16">
           <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-3">
             The Path to Clarity
           </p>
@@ -135,44 +135,44 @@ export default function RecoveryTimelineSection() {
 
         {/* Timeline Interactive Layout */}
         <div className="relative max-w-6xl mx-auto mt-8">
-          {/* Stepper Progress Bar (Desktop only) */}
-          <div className="hidden md:block relative w-[calc(100%-24px)] mx-auto h-[2px] bg-white/10 mb-12">
+          {/* Stepper Progress Bar (xl+ desktop matching 5-column grid) */}
+          <div className="hidden xl:block relative w-[calc(100%-32px)] mx-auto h-[2px] bg-white/10 mb-12">
             {/* Active connecting line with color-gradient interpolation */}
             <div
               className="absolute inset-0 origin-left transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
               style={{
                 transform: `scaleX(${activeStep / (RECOVERY_STEPS.length - 1)})`,
-                background: `linear-gradient(to right, #00A3FF, ${RECOVERY_STEPS[activeStep].color})`,
+                background: `linear-gradient(to right, #7dd3fc, ${RECOVERY_STEPS[activeStep].color})`,
               }}
             />
             {/* Connection nodes */}
-            <div className="absolute inset-0 flex justify-between items-center -mx-[12px]">
+            <div className="absolute inset-0 flex justify-between items-center -mx-[16px]">
               {RECOVERY_STEPS.map((step, idx) => (
                 <button
                   key={idx}
                   type="button"
                   aria-current={idx === activeStep ? 'step' : undefined}
                   onClick={() => setActiveStep(idx)}
-                  className="relative after:content-[''] after:absolute after:-inset-2.5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a14]"
+                  className="relative after:content-[''] after:absolute after:-inset-2 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a14]"
                   style={{
                     borderColor: idx <= activeStep ? step.color : 'rgba(255,255,255,0.2)',
                     backgroundColor: idx <= activeStep ? step.color : '#0a0c10',
-                    color: idx <= activeStep ? '#0a0c10' : '#94a3b8',
-                    boxShadow: idx <= activeStep ? `0 0 12px rgba(${step.rgb}, 0.5)` : 'none',
+                    color: idx <= activeStep ? '#0a0c10' : '#e2e8f0',
+                    boxShadow: idx <= activeStep ? `0 0 12px rgba(${step.rgb}, 0.45)` : 'none',
                   }}
                   aria-label={`Go to step ${step.phase}`}
                 >
-                  <span className="text-[9px] font-bold">{step.phase}</span>
+                  <span className="text-xs font-bold">{step.phase}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Mobile Step Selector & Swipe Cue */}
-          <div className="md:hidden mb-4">
+          {/* Mobile & Tablet Step Selector & Swipe Cue (<xl) */}
+          <div className="xl:hidden mb-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div
-                className="flex items-center gap-1 xs:gap-1.5"
+                className="flex flex-wrap items-center gap-1.5"
                 role="group"
                 aria-label="Recovery steps"
               >
@@ -182,7 +182,7 @@ export default function RecoveryTimelineSection() {
                     type="button"
                     aria-pressed={idx === activeStep}
                     onClick={() => handleMobileStepSelect(idx)}
-                    className={`min-w-[44px] min-h-[44px] rounded-xl text-xs font-bold font-mono border transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                    className={`min-w-[44px] min-h-[44px] rounded-xl text-xs font-bold font-mono border transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                       idx === activeStep
                         ? 'bg-primary text-black border-primary'
                         : 'bg-white/[0.04] text-slate-200 border-white/10'
@@ -193,15 +193,15 @@ export default function RecoveryTimelineSection() {
                   </button>
                 ))}
               </div>
-              <span className="text-[11px] text-white/75 font-medium shrink-0">Swipe &rarr;</span>
+              <span className="text-xs text-slate-200 font-medium shrink-0">Swipe &rarr;</span>
             </div>
           </div>
 
-          {/* Cards Grid */}
+          {/* Cards Grid (snap-scroll through tablet/laptop, 5-column on xl+) */}
           <div
             ref={carouselRef}
             onScroll={handleCarouselScroll}
-            className="flex items-stretch md:grid md:grid-cols-5 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-6 md:pb-6 scrollbar-none -mx-4 px-4 md:mx-0 md:px-0"
+            className="flex items-stretch xl:grid xl:grid-cols-5 gap-4 xl:gap-5 overflow-x-auto xl:overflow-visible snap-x snap-mandatory pb-6 scrollbar-none -mx-4 px-4 xl:mx-0 xl:px-0"
           >
             {RECOVERY_STEPS.map((step, idx) => {
               const isActive = idx === activeStep;
@@ -209,9 +209,8 @@ export default function RecoveryTimelineSection() {
                 <div
                   key={idx}
                   onMouseEnter={() => setActiveStep(idx)}
-                  onClick={() => setActiveStep(idx)}
-                  className={`flex-none w-[280px] sm:w-[320px] md:w-auto md:cursor-pointer snap-center group relative transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] h-full flex flex-col ${
-                    isActive ? 'md:scale-[1.02] md:translate-y-[-4px]' : 'opacity-100'
+                  className={`flex-none w-[280px] sm:w-[320px] xl:w-auto snap-center group relative transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] h-full flex flex-col ${
+                    isActive ? 'xl:scale-[1.02] xl:translate-y-[-4px]' : 'opacity-100'
                   }`}
                 >
                   {/* Outer Bezel (Doppelrand) with dynamic color border & glow */}
@@ -226,7 +225,7 @@ export default function RecoveryTimelineSection() {
                     }}
                   >
                     {/* Inner Core */}
-                    <div className="bg-[#0e1017] rounded-[calc(2rem-6px)] p-6 min-h-[300px] md:min-h-0 h-full flex flex-col justify-between border border-white/[0.03] shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] relative overflow-hidden">
+                    <div className="bg-[#0e1017] rounded-[calc(2rem-6px)] p-6 xl:p-5 min-h-[290px] xl:min-h-0 h-full flex flex-col justify-between border border-white/[0.03] shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] relative overflow-hidden">
                       {/* Sub-bezel glow overlay using dynamic step color (zero-blur radial gradient) */}
                       <div
                         className="absolute -top-6 -right-6 w-36 h-36 rounded-full pointer-events-none transition-opacity duration-700"
@@ -238,7 +237,7 @@ export default function RecoveryTimelineSection() {
 
                       <div>
                         {/* Card Header */}
-                        <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center justify-between gap-2 mb-4">
                           <span
                             className="text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-500"
                             style={{
@@ -248,13 +247,13 @@ export default function RecoveryTimelineSection() {
                             {step.timeframe}
                           </span>
                           <div
-                            className="w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-500"
+                            className="w-8 h-8 rounded-full border flex items-center justify-center transition-colors duration-500 shrink-0"
                             style={{
                               borderColor: isActive
                                 ? `rgba(${step.rgb}, 0.3)`
                                 : 'rgba(255,255,255,0.1)',
                               backgroundColor: isActive ? `rgba(${step.rgb}, 0.1)` : 'transparent',
-                              color: isActive ? step.color : '#94a3b8',
+                              color: isActive ? step.color : '#cbd5e1',
                             }}
                           >
                             <Icon name={step.icon} size={16} />
@@ -267,14 +266,14 @@ export default function RecoveryTimelineSection() {
                         </h3>
 
                         {/* Description */}
-                        <p className="text-sm sm:text-base text-foreground/95 leading-relaxed font-normal">
+                        <p className="text-sm sm:text-[15px] text-foreground/95 leading-relaxed font-normal">
                           {step.description}
                         </p>
                       </div>
 
                       {/* Phase Number Indicator */}
                       <div className="mt-4 pt-4 border-t border-white/[0.04] flex items-center justify-between">
-                        <span className="text-[10px] font-mono tracking-widest text-muted-foreground/50 uppercase">
+                        <span className="text-xs font-mono tracking-widest text-slate-300 uppercase">
                           Step
                         </span>
                         <span
@@ -291,6 +290,16 @@ export default function RecoveryTimelineSection() {
                 </div>
               );
             })}
+          </div>
+
+          <div className="mt-6 flex justify-center">
+            <a
+              href="#candidacy"
+              className="btn-premium-secondary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <span>Check Your Lens Candidacy</span>
+              <Icon name="ArrowDownIcon" size={14} className="text-primary shrink-0" />
+            </a>
           </div>
         </div>
       </div>

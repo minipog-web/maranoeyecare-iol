@@ -162,11 +162,11 @@ export default async function ComparePremiumIolsPage() {
 
           <RelatedClinicalGuides currentSlug="compare-premium-iols" />
 
-          <div id="consultation" className="scroll-mt-20">
+          <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
               bookingHeadline="Schedule Your 1-on-1 Lens Comparison Exam"
               bookingUrgencyTitle="Expert Care, Not a 10-Minute Clock"
-              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry and candid guidance across Vivity, PanOptix Pro, PureSee, and standard Medicare monofocal lenses."
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry and candid guidance across Vivity, PanOptix Pro, PureSee, and standard Medicare monofocal lenses. Laser precision & Toric astigmatism correction are included at $0 extra on every premium lens."
             />
           </div>
         </main>

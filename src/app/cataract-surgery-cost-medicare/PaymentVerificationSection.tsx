@@ -51,7 +51,7 @@ export default function PaymentVerificationSection({
                       <h3 className="font-display text-lg font-semibold text-white leading-snug">
                         {option.title}
                       </h3>
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#f2d69b] bg-primary/15 border border-primary/30 px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-mono font-bold uppercase tracking-[0.08em] text-[#f2d69b] bg-primary/15 border border-primary/30 px-2.5 py-0.5 rounded-full">
                         {option.tag}
                       </span>
                     </div>

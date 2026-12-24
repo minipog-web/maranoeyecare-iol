@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import CostMedicareClient from './CostMedicareClient';
 import { COST_FAQS } from './costData';
@@ -127,7 +128,9 @@ export default async function CataractSurgeryCostMedicarePage() {
         <main id="main-content" className="overflow-x-clip">
           <CostMedicareClient />
 
-          <div id="consultation" className="scroll-mt-20">
+          <RelatedClinicalGuides currentSlug="cost-medicare" />
+
+          <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
               bookingHeadline="Verify Your Medicare & Cost Breakdown"
               bookingUrgencyTitle="Itemized Written Cost Summary Before You Schedule"

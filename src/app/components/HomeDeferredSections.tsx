@@ -30,13 +30,13 @@ export function DeferredTestimonials({ reviews }: { reviews: GoogleReviewsSummar
   return (
     <DeferredSection
       id="testimonials"
-      minHeightClass="min-h-[680px]"
-      hashTriggers={['reviews', 'locations']}
+      minHeightClass="min-h-[760px]"
+      hashTriggers={['reviews']}
       placeholder={
         <section
           id="testimonials"
           aria-label="Patient reviews and outcomes"
-          className="py-16 sm:py-24 border-t border-white/[0.04] bg-section-testimonials min-h-[680px]"
+          className="py-16 sm:py-24 border-t border-white/[0.04] bg-section-testimonials min-h-[760px] scroll-mt-24 sm:scroll-mt-28"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-3">
@@ -53,21 +53,30 @@ export function DeferredTestimonials({ reviews }: { reviews: GoogleReviewsSummar
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
                 <p className="font-semibold text-foreground">Livingston Office</p>
                 <p>200 South Orange Ave, Suite 209</p>
-                <a href="tel:9733220100" className="text-primary font-semibold">
+                <a
+                  href="tel:9733220100"
+                  className="inline-flex items-center min-h-[44px] text-primary font-semibold"
+                >
                   (973) 322-0100
                 </a>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
                 <p className="font-semibold text-foreground">Denville Office</p>
                 <p>16 Pocono Rd, Suite 301</p>
-                <a href="tel:9736257970" className="text-primary font-semibold">
+                <a
+                  href="tel:9736257970"
+                  className="inline-flex items-center min-h-[44px] text-primary font-semibold"
+                >
                   (973) 625-7970
                 </a>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
                 <p className="font-semibold text-foreground">Newark Office</p>
                 <p>306 Martin L. King Blvd</p>
-                <a href="tel:9738775534" className="text-primary font-semibold">
+                <a
+                  href="tel:9738775534"
+                  className="inline-flex items-center min-h-[44px] text-primary font-semibold"
+                >
                   (973) 877-5534
                 </a>
               </div>
@@ -85,15 +94,15 @@ export function DeferredCataractEducation() {
   return (
     <DeferredSection
       id="cataract-education"
-      minHeightClass="min-h-[460px]"
+      minHeightClass="min-h-[560px]"
       placeholder={
         <section
           id="cataract-education"
           aria-label="Cataract Education and 3D Optical Simulation"
-          className="py-14 sm:py-20 bg-section-education min-h-[460px]"
+          className="py-14 sm:py-20 bg-section-education min-h-[560px] scroll-mt-24 sm:scroll-mt-28"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e5c98c] mb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e5c98c] mb-3">
               Interactive 3D Eye Time-Lapse · 5 Clinical Stages
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-normal text-white max-w-2xl mb-4">
@@ -122,13 +131,13 @@ export function DeferredInteractiveMediaHub() {
   return (
     <DeferredSection
       id="vision"
-      minHeightClass="min-h-[820px]"
+      minHeightClass="min-h-[1200px]"
       hashTriggers={['lenses', 'physics', 'iol-simulator', 'vision-simulator']}
       placeholder={
         <section
           id="vision"
           aria-label="FDA-Approved Premium Intraocular Lenses"
-          className="py-12 sm:py-16 lg:py-20 bg-section-physics border-t border-white/[0.05] min-h-[820px]"
+          className="py-12 sm:py-16 lg:py-20 bg-section-physics border-t border-white/[0.05] min-h-[1200px] scroll-mt-24 sm:scroll-mt-28"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2.5">
@@ -185,12 +194,12 @@ export function DeferredLensarAlly() {
   return (
     <DeferredSection
       id="lensar-ally"
-      minHeightClass="min-h-[420px]"
+      minHeightClass="min-h-[680px]"
       placeholder={
         <section
           id="lensar-ally"
           aria-label="LENSAR ALLY Laser Cataract Technology"
-          className="py-12 sm:py-20 bg-section-technology min-h-[420px]"
+          className="py-12 sm:py-20 bg-section-lensar min-h-[680px] scroll-mt-24 sm:scroll-mt-28"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2.5">
@@ -216,12 +225,12 @@ export function DeferredRecoveryTimeline() {
   return (
     <DeferredSection
       id="recovery"
-      minHeightClass="min-h-[420px]"
+      minHeightClass="min-h-[580px]"
       placeholder={
         <section
           id="recovery"
           aria-label="Cataract Surgery Recovery Timeline"
-          className="py-16 sm:py-24 bg-section-recovery min-h-[420px]"
+          className="py-16 sm:py-24 bg-section-recovery min-h-[580px] scroll-mt-24 sm:scroll-mt-28"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2.5">
@@ -247,12 +256,12 @@ export function DeferredFAQ() {
   return (
     <DeferredSection
       id="faq"
-      minHeightClass="min-h-[560px]"
+      minHeightClass="min-h-[760px]"
       placeholder={
         <section
           id="faq"
           aria-label="Frequently Asked Questions"
-          className="py-12 sm:py-20 lg:py-24 bg-section-faq border-t border-white/[0.04] min-h-[560px]"
+          className="py-12 sm:py-20 lg:py-24 bg-section-faq border-t border-white/[0.04] min-h-[760px] scroll-mt-24 sm:scroll-mt-28"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-3">

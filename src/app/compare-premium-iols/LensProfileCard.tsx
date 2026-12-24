@@ -37,14 +37,14 @@ export default function LensProfileCard({
                 className="object-cover"
               />
               <span
-                className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full border backdrop-blur-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#07090d]/85 ${profile.accentBadge}`}
+                className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full border backdrop-blur-md text-xs font-mono font-bold uppercase tracking-wider bg-[#07090d]/85 ${profile.accentBadge}`}
               >
                 {profile.opticalBadge}
               </span>
             </div>
 
             <span
-              className={`inline-flex w-fit items-center text-[10.5px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border mb-3 ${profile.accentBadge}`}
+              className={`inline-flex w-fit items-center text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border mb-3 ${profile.accentBadge}`}
             >
               {profile.persona}
             </span>
@@ -66,7 +66,7 @@ export default function LensProfileCard({
             <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 mt-auto">
               <Link
                 href={profile.href}
-                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-primary/45 text-xs font-bold text-white min-h-[44px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-primary/45 text-sm font-bold text-white min-h-[44px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span>{profile.ctaLabel}</span>
                 <Icon name="ArrowRightIcon" size={14} className={profile.accentText} />
@@ -74,7 +74,7 @@ export default function LensProfileCard({
               <button
                 type="button"
                 onClick={() => onSelectLensForConsult(profile.lensKey)}
-                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl btn-premium-primary text-xs font-bold text-black min-h-[44px] transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl btn-premium-primary text-sm font-bold text-black min-h-[44px] transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span>Evaluate This Lens</span>
                 <Icon name="ArrowRightIcon" size={14} className="text-black" />
@@ -93,7 +93,7 @@ export default function LensProfileCard({
                   <Icon name="CpuChipIcon" size={17} className={profile.accentText} />
                 </span>
                 <p
-                  className={`text-[11px] font-mono font-bold uppercase tracking-[0.14em] ${profile.accentText}`}
+                  className={`text-xs font-mono font-bold uppercase tracking-[0.12em] ${profile.accentText}`}
                 >
                   Technology Foundation
                 </p>
@@ -104,18 +104,18 @@ export default function LensProfileCard({
 
               <div className="grid sm:grid-cols-2 gap-3 mb-4">
                 <div className="rounded-xl bg-[#07090d]/80 border border-white/[0.08] p-3.5">
-                  <p className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-300 mb-1">
+                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-1">
                     Light Efficiency
                   </p>
-                  <p className="text-xs sm:text-[13px] text-white font-medium leading-relaxed">
+                  <p className="text-sm text-white font-medium leading-relaxed">
                     {renderFootnoteText(profile.lightEfficiency)}
                   </p>
                 </div>
                 <div className="rounded-xl bg-[#07090d]/80 border border-white/[0.08] p-3.5">
-                  <p className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-300 mb-1">
+                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-1">
                     Biomaterial &amp; Platform
                   </p>
-                  <p className="text-xs sm:text-[13px] text-white font-medium leading-relaxed">
+                  <p className="text-sm text-white font-medium leading-relaxed">
                     {renderFootnoteText(profile.platformMaterial)}
                   </p>
                 </div>

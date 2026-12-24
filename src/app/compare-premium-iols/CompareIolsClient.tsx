@@ -145,8 +145,7 @@ export default function CompareIolsClient() {
             <span className="text-primary font-medium tracking-wide">Compare Premium IOLs</span>
           </nav>
 
-          <div
-            role="navigation"
+          <nav
             aria-label="Section jump links"
             className="flex items-center gap-2 text-xs font-mono font-semibold md:font-medium overflow-x-auto md:overflow-visible scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 py-0.5"
           >
@@ -166,7 +165,7 @@ export default function CompareIolsClient() {
                 {item.label}
               </a>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
 
@@ -181,7 +180,7 @@ export default function CompareIolsClient() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-8 flex flex-col items-start min-w-0">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-[#F5E4C3] text-[11px] font-mono font-semibold uppercase tracking-[0.14em] mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-[#F5E4C3] text-xs font-mono font-semibold uppercase tracking-[0.14em] mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                 <span>Side-by-Side Clinical Guide · NJ</span>
               </div>
@@ -208,7 +207,7 @@ export default function CompareIolsClient() {
                 <a
                   href="#lens-quiz"
                   onClick={(e) => handleAnchorClick(e, 'lens-quiz', 'hero_quiz_cta')}
-                  className="group inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-6 py-3.5 text-sm font-bold text-black min-h-[48px] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-6 py-3.5 text-sm font-bold text-black min-h-[48px] transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>Take the 60-Sec Lens Quiz</span>
                   <span className="ml-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 group-hover:translate-y-0.5">
@@ -226,7 +225,7 @@ export default function CompareIolsClient() {
 
               {/* All 3 Office tel: Links */}
               <div className="w-full pt-4 border-t border-white/[0.08]">
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-300 mb-2.5">
+                <p className="text-xs font-mono uppercase tracking-[0.14em] text-slate-300 mb-2.5">
                   Direct Office Scheduling (Mon–Thu 9–5 · Fri 8–4 ET):
                 </p>
                 <div className="flex flex-wrap gap-2.5">
@@ -256,7 +255,7 @@ export default function CompareIolsClient() {
             <div className="lg:col-span-4">
               <div className="p-1.5 rounded-[2rem] bg-white/[0.03] border border-white/[0.1] shadow-2xl">
                 <div className="rounded-[calc(2rem-6px)] bg-[#0b0e15] p-4 border border-white/[0.06]">
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#F5E4C3] mb-3 text-center">
+                  <p className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#F5E4C3] mb-3 text-center">
                     3 Premium Optics + Honest Baseline
                   </p>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -279,11 +278,11 @@ export default function CompareIolsClient() {
                             className="object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-500"
                           />
                         </div>
-                        <p className="text-xs font-bold text-white leading-tight truncate">
+                        <p className="text-xs font-bold text-white leading-tight line-clamp-2">
                           {item.lensName}
                         </p>
                         <p
-                          className={`text-[10.5px] font-medium leading-tight mt-0.5 ${item.accentText}`}
+                          className={`text-xs font-medium leading-tight mt-0.5 ${item.accentText}`}
                         >
                           {item.lensType}
                         </p>
@@ -300,11 +299,11 @@ export default function CompareIolsClient() {
       {/* ── 2. SIDE-BY-SIDE COMPARISON TABLE (Mobile-Scrollable) ── */}
       <section
         id="comparison-table"
-        className="py-16 sm:py-22 lg:py-24 relative bg-[#0c0e14] scroll-mt-24 border-t border-white/[0.05]"
+        className="py-16 sm:py-20 lg:py-24 relative bg-[#0c0e14] scroll-mt-24 sm:scroll-mt-28 border-t border-white/[0.05]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-mono font-semibold uppercase tracking-[0.2em] mb-3.5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold uppercase tracking-[0.14em] mb-3.5">
               Clinical Specification Matrix
             </div>
             <h2 className="font-display text-2xl sm:text-4xl font-medium text-foreground leading-tight mb-3 tracking-tight">
@@ -320,49 +319,53 @@ export default function CompareIolsClient() {
             </p>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-[1.5rem] border border-white/10 bg-[#07090d] shadow-2xl p-1 -webkit-overflow-scrolling-touch">
-            <table className="w-full text-left border-collapse min-w-[780px]">
+          <div className="w-full overflow-x-auto rounded-[1.5rem] border border-white/10 bg-[#07090d] shadow-2xl p-1">
+            <table className="w-full text-left border-collapse min-w-[700px]">
+              <caption className="sr-only">
+                Side-by-side comparison of Clareon Vivity, PanOptix Pro, TECNIS PureSee, and
+                Standard Monofocal cataract lenses
+              </caption>
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.03]">
                   <th
                     scope="col"
-                    className="sticky left-0 z-20 bg-[#0f131d] p-4 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-slate-200 w-[185px] border-r border-white/10"
+                    className="sticky left-0 z-20 bg-[#0f131d] p-3 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-slate-200 w-[116px] sm:w-[170px] border-r border-white/10 shadow-[4px_0_12px_rgba(0,0,0,0.45)]"
                   >
                     Feature
                   </th>
                   <th
                     scope="col"
-                    className="p-4 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-primary bg-primary/[0.08] border-x border-primary/25 w-[21%]"
+                    className="p-3.5 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-primary bg-primary/[0.08] border-x border-primary/25 w-[21%]"
                   >
                     Clareon® Vivity®
-                    <span className="block text-[10px] font-sans font-medium normal-case text-slate-200 mt-0.5">
+                    <span className="block text-xs font-sans font-medium normal-case text-slate-200 mt-0.5">
                       Non-Diffractive EDOF
                     </span>
                   </th>
                   <th
                     scope="col"
-                    className="p-4 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#c4b5fd] w-[21%]"
+                    className="p-3.5 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#c4b5fd] w-[21%]"
                   >
                     PanOptix® Pro
-                    <span className="block text-[10px] font-sans font-medium normal-case text-slate-200 mt-0.5">
+                    <span className="block text-xs font-sans font-medium normal-case text-slate-200 mt-0.5">
                       Trifocal Diffractive
                     </span>
                   </th>
                   <th
                     scope="col"
-                    className="p-4 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8] w-[21%]"
+                    className="p-3.5 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#7dd3fc] w-[21%]"
                   >
                     TECNIS PureSee™
-                    <span className="block text-[10px] font-sans font-medium normal-case text-slate-200 mt-0.5">
+                    <span className="block text-xs font-sans font-medium normal-case text-slate-200 mt-0.5">
                       Refractive EDOF
                     </span>
                   </th>
                   <th
                     scope="col"
-                    className="p-4 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300 w-[19%]"
+                    className="p-3.5 sm:p-5 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300 w-[19%]"
                   >
                     Standard Monofocal
-                    <span className="block text-[10px] font-sans font-medium normal-case text-slate-300 mt-0.5">
+                    <span className="block text-xs font-sans font-medium normal-case text-slate-200 mt-0.5">
                       Medicare Baseline
                     </span>
                   </th>
@@ -373,20 +376,20 @@ export default function CompareIolsClient() {
                   <tr key={row.parameter} className="hover:bg-white/[0.02] transition-colors">
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 bg-[#0b0e16] p-4 sm:p-5 font-semibold text-white border-r border-white/10 align-top"
+                      className="sticky left-0 z-10 bg-[#0b0e16] p-3 sm:p-5 font-semibold text-white border-r border-white/10 align-top shadow-[4px_0_12px_rgba(0,0,0,0.45)]"
                     >
                       {row.parameter}
                     </th>
-                    <td className="p-4 sm:p-5 text-[#F6E6C4] font-medium bg-primary/[0.03] border-x border-primary/15 align-top leading-relaxed">
+                    <td className="p-3.5 sm:p-5 text-[#F6E6C4] font-medium bg-primary/[0.03] border-x border-primary/15 align-top leading-relaxed">
                       {renderFootnoteText(row.vivity)}
                     </td>
-                    <td className="p-4 sm:p-5 text-slate-100 align-top leading-relaxed">
+                    <td className="p-3.5 sm:p-5 text-slate-100 align-top leading-relaxed">
                       {renderFootnoteText(row.panoptix)}
                     </td>
-                    <td className="p-4 sm:p-5 text-slate-100 align-top leading-relaxed">
+                    <td className="p-3.5 sm:p-5 text-slate-100 align-top leading-relaxed">
                       {renderFootnoteText(row.puresee)}
                     </td>
-                    <td className="p-4 sm:p-5 text-slate-200 align-top leading-relaxed">
+                    <td className="p-3.5 sm:p-5 text-slate-200 align-top leading-relaxed">
                       {renderFootnoteText(row.monofocal)}
                     </td>
                   </tr>
@@ -395,21 +398,48 @@ export default function CompareIolsClient() {
             </table>
           </div>
 
-          <p className="mt-4 text-[11.5px] text-slate-400 text-center">
+          <p className="mt-4 text-xs sm:text-[13px] text-slate-200 text-center">
             *Meta-analysis of PanOptix trifocal studies reporting complete spectacle independence
             [1]. Individual outcomes depend on corneal health, retinal status, and lifestyle goals.
           </p>
+
+          {/* Post-Table Conversion Strip */}
+          <div className="mt-8 rounded-2xl bg-gradient-to-r from-primary/15 via-[#111521] to-primary/10 border border-primary/35 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-center sm:text-left">
+              <p className="text-base font-bold text-white">Still deciding between lenses?</p>
+              <p className="text-sm text-slate-200 mt-0.5">
+                Get an instant match in 60 seconds or book a 1-on-1 comparison exam.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+              <a
+                href="#lens-quiz"
+                onClick={(e) => handleAnchorClick(e, 'lens-quiz', 'post_table_quiz')}
+                className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold min-h-[48px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <span>Take 60-Sec Quiz</span>
+              </a>
+              <a
+                href="#consultation"
+                onClick={(e) => handleAnchorClick(e, 'consultation', 'post_table_consult')}
+                className="btn-premium-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-extrabold min-h-[48px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <span>Book Comparison Exam</span>
+                <Icon name="ArrowRightIcon" size={15} className="text-black shrink-0" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── 3. IN-DEPTH IOL BREAKDOWN: TECHNOLOGY, TRADE-OFFS & CANDIDACY ── */}
       <section
         id="lens-breakdowns"
-        className="py-16 sm:py-22 lg:py-24 relative bg-[#080a0e] scroll-mt-24 border-t border-white/[0.05]"
+        className="py-16 sm:py-20 lg:py-24 relative bg-[#080a0e] scroll-mt-24 sm:scroll-mt-28 border-t border-white/[0.05]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-mono font-semibold uppercase tracking-[0.2em] mb-3.5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold uppercase tracking-[0.2em] mb-3.5">
               Detailed Optical Profiles
             </div>
             <h2 className="font-display text-2xl sm:text-4xl font-medium text-foreground leading-tight mb-3 tracking-tight">
@@ -423,8 +453,7 @@ export default function CompareIolsClient() {
           </div>
 
           {/* Quick-Jump Pill Bar Across All 4 Lenses */}
-          <div
-            role="navigation"
+          <nav
             aria-label="Jump to lens breakdown"
             className="flex flex-wrap items-center justify-center gap-2.5 mb-10 sm:mb-12"
           >
@@ -444,7 +473,7 @@ export default function CompareIolsClient() {
                 <span>{lens.lensName}</span>
               </a>
             ))}
-          </div>
+          </nav>
 
           <div className="space-y-8 lg:space-y-10">
             {LENS_PROFILES.map((profile) => (
@@ -463,12 +492,12 @@ export default function CompareIolsClient() {
       <section
         id="lens-quiz"
         ref={quizSectionRef}
-        className="py-16 sm:py-22 lg:py-24 relative bg-[#0b0d14] scroll-mt-24 border-t border-white/[0.05]"
+        className="py-16 sm:py-20 lg:py-24 relative bg-[#0b0d14] scroll-mt-24 sm:scroll-mt-28 border-t border-white/[0.05]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-mono font-semibold uppercase tracking-[0.2em] mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold uppercase tracking-[0.2em] mb-3.5">
                 60-Second Optical Match
               </div>
               <h2 className="font-display text-2xl sm:text-4xl font-medium text-foreground leading-tight mb-4 tracking-tight">
@@ -480,7 +509,7 @@ export default function CompareIolsClient() {
               </p>
 
               <div className="space-y-2.5">
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-300 mb-2">
+                <p className="text-xs font-mono uppercase tracking-[0.14em] text-slate-300 mb-2">
                   Dive Deeper Into Each Option:
                 </p>
                 {[
@@ -502,7 +531,7 @@ export default function CompareIolsClient() {
                   {
                     href: '/cataract-surgery-cost-medicare',
                     label: 'Cost & Medicare Coverage Breakdown',
-                    sub: 'Written estimate · 0% APR (~$170/mo) · $0 Toric',
+                    sub: 'Written estimate · 0% APR (~$170/mo per eye) · $0 Laser & Toric',
                   },
                 ].map((link) => (
                   <Link
@@ -553,14 +582,14 @@ export default function CompareIolsClient() {
       {/* ── 5. SURGEON DIRECT CARE PLEDGE ── */}
       <section
         id="surgeon-care"
-        className="py-16 sm:py-22 lg:py-24 relative bg-[#080a0e] scroll-mt-24 border-t border-white/[0.05]"
+        className="py-16 sm:py-20 lg:py-24 relative bg-[#080a0e] scroll-mt-24 sm:scroll-mt-28 border-t border-white/[0.05]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="p-1.5 rounded-[2rem] bg-white/[0.03] border border-white/[0.1] shadow-2xl">
             <div className="rounded-[calc(2rem-6px)] bg-[#0c0f17] p-6 sm:p-10 lg:p-12 border border-white/[0.06]">
               <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] mb-4">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-semibold uppercase tracking-[0.18em] mb-4">
                     Expert Care, Not a 10-Minute Clock
                   </div>
                   <h2 className="font-display text-2xl sm:text-4xl font-medium text-foreground leading-tight mb-4 tracking-tight">
@@ -617,7 +646,7 @@ export default function CompareIolsClient() {
                       <p className="text-sm font-bold text-white leading-tight">
                         Matthew Marano Jr., MD
                       </p>
-                      <p className="text-[11px] text-[#F5E4C3] mt-0.5">
+                      <p className="text-xs text-[#F5E4C3] mt-0.5">
                         Livingston, Denville &amp; Newark
                       </p>
                     </div>
@@ -637,7 +666,7 @@ export default function CompareIolsClient() {
                       <p className="text-sm font-bold text-white leading-tight">
                         Sherief Raouf, MD
                       </p>
-                      <p className="text-[11px] text-[#F5E4C3] mt-0.5">
+                      <p className="text-xs text-[#F5E4C3] mt-0.5">
                         Livingston, Denville &amp; Newark
                       </p>
                     </div>
@@ -652,14 +681,14 @@ export default function CompareIolsClient() {
       {/* ── 6. CLINICAL COMPARISON FAQS ── */}
       <section
         id="faq"
-        className="py-16 sm:py-20 relative bg-[#0c0e14] scroll-mt-24 border-t border-white/[0.05]"
+        className="py-16 sm:py-20 lg:py-24 relative bg-[#0c0e14] scroll-mt-24 sm:scroll-mt-28 border-t border-white/[0.05]"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="text-center mb-10">
             <h2 className="font-display text-2xl sm:text-4xl font-medium text-foreground tracking-tight mb-3">
               Common Lens Comparison Questions
             </h2>
-            <p className="text-sm sm:text-base text-slate-300">
+            <p className="text-sm sm:text-base text-slate-200">
               Straight answers before your 1-on-1 cataract evaluation.
             </p>
           </div>
@@ -673,8 +702,10 @@ export default function CompareIolsClient() {
                   className="rounded-2xl border border-white/10 bg-[#07090d] overflow-hidden"
                 >
                   <button
+                    id={`compare-faq-btn-${idx}`}
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`compare-faq-ans-${idx}`}
                     onClick={() => handleFaqToggle(idx, faq.question)}
                     className="w-full text-left p-5 flex items-center justify-between gap-4 min-h-[60px] hover:bg-white/[0.02] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
                   >
@@ -688,7 +719,12 @@ export default function CompareIolsClient() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-slate-200 leading-relaxed border-t border-white/[0.06] pt-3.5">
+                    <div
+                      id={`compare-faq-ans-${idx}`}
+                      role="region"
+                      aria-labelledby={`compare-faq-btn-${idx}`}
+                      className="px-5 pb-5 text-sm sm:text-[15px] text-slate-200 leading-relaxed border-t border-white/[0.06] pt-3.5"
+                    >
                       {renderFootnoteText(faq.answer)}
                     </div>
                   )}

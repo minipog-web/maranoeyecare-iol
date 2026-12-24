@@ -59,7 +59,7 @@ export default function LocalOfficeHeroActions({
   return (
     <div className="space-y-4">
       {/* Live Office Status Pill */}
-      <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.05] border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-slate-100 max-w-full">
+      <div className="inline-flex items-center gap-2 rounded-2xl sm:rounded-full bg-white/[0.05] border border-white/15 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-slate-100 max-w-full">
         <span
           className={`w-2 h-2 rounded-full shrink-0 ${
             status.isOpen
@@ -68,7 +68,7 @@ export default function LocalOfficeHeroActions({
           }`}
           aria-hidden="true"
         />
-        <span className="truncate">{status.badgeText}</span>
+        <span className="leading-snug">{status.badgeText}</span>
       </div>
 
       {/* Primary + Secondary CTAs */}

@@ -6,6 +6,7 @@ import Icon from '@/components/ui/AppIcon';
 interface Cataract3DPreviewPlaceholderProps {
   variant?: 'teaser' | 'full';
   isLoading?: boolean;
+  onActivate?: () => void;
 }
 
 /**
@@ -15,6 +16,7 @@ interface Cataract3DPreviewPlaceholderProps {
 export function Cataract3DPreviewPlaceholder({
   variant = 'teaser',
   isLoading = false,
+  onActivate,
 }: Cataract3DPreviewPlaceholderProps) {
   const isFull = variant === 'full';
   const glowId = React.useId();
@@ -23,7 +25,7 @@ export function Cataract3DPreviewPlaceholder({
     <div
       className={`relative w-full ${
         isFull
-          ? 'aspect-[4/3] sm:aspect-[16/9] rounded-3xl'
+          ? 'min-h-[680px] sm:min-h-[780px] lg:min-h-[840px] rounded-3xl'
           : 'h-[360px] sm:h-[360px] lg:h-[385px] rounded-2xl sm:rounded-3xl'
       } bg-gradient-to-br from-[#070a12] via-[#0a0e18] to-[#05070c] border border-white/[0.1] overflow-hidden flex flex-col items-center justify-center p-6 text-center group`}
     >
@@ -80,15 +82,16 @@ export function Cataract3DPreviewPlaceholder({
       </svg>
 
       <div className="relative z-10 flex flex-col items-center gap-2.5 max-w-sm">
-        <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary">
+        <span className="text-xs font-mono uppercase tracking-[0.14em] text-primary">
           {isFull ? '3D Anatomical Lens Simulation' : '3D Optical Simulation Preview'}
         </span>
 
         <button
           type="button"
+          onClick={onActivate}
           disabled={isLoading}
           aria-busy={isLoading}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs sm:text-sm font-semibold hover:bg-primary hover:text-black disabled:opacity-80 disabled:cursor-wait transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-primary/15 border border-primary/40 text-primary text-xs sm:text-sm font-semibold hover:bg-primary hover:text-black disabled:opacity-80 disabled:cursor-wait transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           {isLoading ? (
             <>
@@ -109,6 +112,7 @@ export function Cataract3DPreviewPlaceholder({
 
 interface VisionSimulatorPreviewPlaceholderProps {
   isLoading?: boolean;
+  onActivate?: () => void;
 }
 
 /**
@@ -117,15 +121,16 @@ interface VisionSimulatorPreviewPlaceholderProps {
  */
 export function VisionSimulatorPreviewPlaceholder({
   isLoading = false,
+  onActivate,
 }: VisionSimulatorPreviewPlaceholderProps) {
   return (
-    <section
+    <div
       id="vision-simulator"
       className="py-16 sm:py-24 relative overflow-hidden scroll-mt-24 sm:scroll-mt-28 bg-section-simulator"
     >
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="text-center mb-8 sm:mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.4em] text-primary mb-4">
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary mb-4">
             Interactive Vision Simulator
           </p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-normal sm:font-medium text-foreground mb-6 leading-tight">
@@ -141,7 +146,7 @@ export function VisionSimulatorPreviewPlaceholder({
           <div className="rounded-[1.6rem] p-6 sm:p-10 bg-[#090b11]/95 border border-white/[0.06] flex flex-col items-center justify-center min-h-[380px] sm:min-h-[460px] text-center">
             <div className="grid grid-cols-2 gap-3 sm:gap-5 w-full max-w-2xl mb-8">
               <div className="rounded-2xl border border-white/[0.08] bg-black/50 p-4 sm:p-5 text-left">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-slate-200">
+                <span className="text-xs font-mono uppercase tracking-wider text-slate-200">
                   Standard Baseline
                 </span>
                 <p className="text-sm sm:text-base font-semibold text-slate-200 mt-1">
@@ -150,7 +155,7 @@ export function VisionSimulatorPreviewPlaceholder({
                 <div className="mt-3 h-2 w-3/4 rounded-full bg-slate-700/60" />
               </div>
               <div className="rounded-2xl border border-primary/35 bg-primary/[0.06] p-4 sm:p-5 text-left">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-primary">
+                <span className="text-xs font-mono uppercase tracking-wider text-primary">
                   Premium Upgrade
                 </span>
                 <p className="text-sm sm:text-base font-semibold text-white mt-1">
@@ -162,9 +167,10 @@ export function VisionSimulatorPreviewPlaceholder({
 
             <button
               type="button"
+              onClick={onActivate}
               disabled={isLoading}
               aria-busy={isLoading}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-xl bg-primary text-black text-sm sm:text-base font-bold hover:bg-accent disabled:opacity-80 disabled:cursor-wait transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-full bg-primary text-black text-sm sm:text-base font-bold disabled:opacity-80 disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               {isLoading ? (
                 <>
@@ -181,6 +187,6 @@ export function VisionSimulatorPreviewPlaceholder({
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

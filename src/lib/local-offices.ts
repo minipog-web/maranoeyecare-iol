@@ -17,11 +17,14 @@ export interface LocalFaqItem {
 }
 
 export interface LocalOfficeData {
-  slug: 'livingston-cataract-surgery' | 'denville-cataract-surgery';
-  city: Extract<OfficeCity, 'Livingston' | 'Denville'>;
+  slug: 'livingston-cataract-surgery' | 'denville-cataract-surgery' | 'newark-cataract-surgery';
+  city: OfficeCity;
   county: 'Essex County' | 'Morris County';
   officeLabel: string;
   h1: string;
+  heroTitleLine1: string;
+  heroTitleLine2: string;
+  heroHighlightCue: string;
   eyebrow: string;
   heroSummary: string;
   metaTitle: string;
@@ -44,7 +47,7 @@ export interface LocalOfficeData {
   accessHighlights: Array<{ icon: string; label: string; detail: string }>;
   nearbyTowns: string[];
   siblingOffice: {
-    city: 'Livingston' | 'Denville';
+    city: OfficeCity;
     county: string;
     href: string;
     description: string;
@@ -78,6 +81,9 @@ export const LIVINGSTON_OFFICE: LocalOfficeData = {
   county: 'Essex County',
   officeLabel: 'Livingston Office',
   h1: 'Laser Cataract Surgery & Premium IOLs in Livingston, NJ',
+  heroTitleLine1: 'Laser Cataract Surgery',
+  heroTitleLine2: 'in Livingston, NJ.',
+  heroHighlightCue: 'Near Cooperman Barnabas · Free Lot & Elevator to Suite 209',
   eyebrow: 'Essex County · 200 South Orange Ave',
   heroSummary:
     'Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D corneal scanning and personalized lens planning in Livingston. Same-day surgery is performed minutes away at accredited Ridgedale Surgery Center in Cedar Knolls.',
@@ -183,7 +189,7 @@ export const LIVINGSTON_OFFICE: LocalOfficeData = {
     {
       question: 'Does Medicare cover cataract surgery at your Livingston office?',
       answer:
-        'Yes. Medicare Part B and major commercial plans cover your medically necessary cataract surgery, Ridgedale Surgery Center facility fee, anesthesia, and a standard single-focus monofocal lens (subject to your deductible and coinsurance). Before you commit to anything, our coordinator verifies your benefits and gives you a clear written quote for optional upgrades like Clareon Vivity, PanOptix Pro, or TECNIS PureSee—with $0 extra upgrade fee for custom Toric astigmatism correction on premium IOLs.',
+        'Yes. Medicare Part B and major commercial plans cover your medically necessary cataract surgery, Ridgedale Surgery Center facility fee, anesthesia, and a standard single-focus monofocal lens (subject to your deductible and coinsurance). Before you commit to anything, our coordinator verifies your benefits and gives you a clear written quote for optional upgrades like Clareon Vivity, PanOptix Pro, or TECNIS PureSee—always including the LENSAR ALLY® 3D robotic laser ($0 extra laser fee) and custom Toric astigmatism correction ($0 extra upgrade fee), with 0% APR financing (~$170/mo per eye) available.',
     },
     {
       question: 'Is parking and elevator access available at 200 South Orange Ave?',
@@ -199,7 +205,7 @@ export const LIVINGSTON_OFFICE: LocalOfficeData = {
   bookingHeadline: 'Book My Livingston Evaluation',
   bookingUrgencyTitle: 'Livingston 1-on-1 Surgeon Exam',
   bookingUrgencyText:
-    'See Matthew Marano Jr., MD or Sherief Raouf, MD at 200 South Orange Ave, Suite 209. Written Medicare benefit breakdown provided upfront with $0 extra Toric upgrade fee on premium IOLs.',
+    'See Matthew Marano Jr., MD or Sherief Raouf, MD at 200 South Orange Ave, Suite 209. Written Medicare benefit breakdown provided upfront with $0 extra LENSAR ALLY® laser & Toric upgrade fees on premium IOLs (0% APR financing ~$170/mo per eye).',
 };
 
 export const DENVILLE_OFFICE: LocalOfficeData = {
@@ -208,6 +214,9 @@ export const DENVILLE_OFFICE: LocalOfficeData = {
   county: 'Morris County',
   officeLabel: 'Denville Office',
   h1: 'Laser Cataract Surgery & Premium IOLs in Denville, NJ',
+  heroTitleLine1: 'Laser Cataract Surgery',
+  heroTitleLine2: 'in Denville & Morristown, NJ.',
+  heroHighlightCue: "On Pocono Rd near Saint Clare's · Free Lot & Elevator to Suite 301",
   eyebrow: 'Morris County · 16 Pocono Rd',
   heroSummary:
     'Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D corneal scanning and personalized lens planning in Denville. Ideal for Morristown, Rockaway, Parsippany & Randolph patients—with surgery performed at accredited Ridgedale Surgery Center in Cedar Knolls.',
@@ -314,7 +323,7 @@ export const DENVILLE_OFFICE: LocalOfficeData = {
     {
       question: 'How does Medicare coverage work for Denville cataract surgery?',
       answer:
-        'Medicare Part B and major commercial plans cover your medically necessary cataract procedure, Ridgedale Surgery Center facility care, anesthesia, and a basic single-focus monofocal lens (subject to your deductible and coinsurance). Our coordinator provides a clear written quote for optional upgrades—Clareon Vivity, PanOptix Pro, or TECNIS PureSee—with $0 extra upgrade fee for custom Toric astigmatism correction on premium IOLs.',
+        'Medicare Part B and major commercial plans cover your medically necessary cataract procedure, Ridgedale Surgery Center facility care, anesthesia, and a basic single-focus monofocal lens (subject to your deductible and coinsurance). Our coordinator provides a clear written quote for optional upgrades—Clareon Vivity, PanOptix Pro, or TECNIS PureSee—always including the LENSAR ALLY® 3D robotic laser ($0 extra laser fee) and custom Toric astigmatism correction ($0 extra upgrade fee), with 0% APR financing (~$170/mo per eye) available.',
     },
     {
       question: 'Is parking and elevator access available at 16 Pocono Rd in Denville?',
@@ -330,5 +339,139 @@ export const DENVILLE_OFFICE: LocalOfficeData = {
   bookingHeadline: 'Book My Denville Evaluation',
   bookingUrgencyTitle: 'Denville 1-on-1 Surgeon Exam',
   bookingUrgencyText:
-    'See Matthew Marano Jr., MD or Sherief Raouf, MD at 16 Pocono Rd, Suite 301. Written Medicare benefit breakdown provided upfront with $0 extra Toric upgrade fee on premium IOLs.',
+    'See Matthew Marano Jr., MD or Sherief Raouf, MD at 16 Pocono Rd, Suite 301. Written Medicare benefit breakdown provided upfront with $0 extra LENSAR ALLY® laser & Toric upgrade fees on premium IOLs (0% APR financing ~$170/mo per eye).',
+};
+
+export const NEWARK_OFFICE: LocalOfficeData = {
+  slug: 'newark-cataract-surgery',
+  city: 'Newark',
+  county: 'Essex County',
+  officeLabel: 'Newark Office',
+  h1: 'Laser Cataract Surgery & Premium IOLs in Newark, NJ',
+  heroTitleLine1: 'Laser Cataract Surgery',
+  heroTitleLine2: 'in Newark, NJ.',
+  heroHighlightCue: '306 Martin L. King Blvd · Near Downtown Newark & University Heights',
+  eyebrow: 'Essex County · 306 Martin L. King Blvd',
+  heroSummary:
+    'Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D corneal scanning and personalized lens planning in Newark. Convenient to Montclair, Bloomfield, Nutley & Belleville—with same-day surgery performed at accredited Ridgedale Surgery Center in Cedar Knolls.',
+  metaTitle: 'Cataract Surgery Newark NJ | Marano Eye Care',
+  metaDescription:
+    'Laser cataract surgery & Clareon Vivity, PanOptix Pro & TECNIS PureSee IOLs in Newark, NJ (306 Martin L. King Blvd). Serving Montclair, Bloomfield, Nutley & Belleville.',
+  keywords: [
+    'cataract surgery newark nj',
+    'laser cataract surgery newark',
+    'cataract surgeon essex county nj',
+    'cataract surgery montclair nj',
+    'cataract surgery bloomfield nj',
+    'cataract surgery nutley nj',
+    'premium iol newark nj',
+    'marano eye care newark',
+  ],
+  streetAddress: '306 Martin L. King Blvd',
+  suite: '',
+  postalCode: '07102',
+  fullAddress: '306 Martin L. King Blvd, Newark, NJ 07102',
+  latitude: 40.7306,
+  longitude: -74.1741,
+  phoneDisplay: '(973) 877-5534',
+  phoneHref: 'tel:9738775534',
+  mapsUrl: 'https://maps.google.com/?q=306+Martin+L.+King+Blvd+Newark+NJ+07102',
+  directionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=306+Martin+L.+King+Blvd+Newark+NJ+07102',
+  embedMapUrl:
+    'https://www.google.com/maps?q=306+Martin+L.+King+Blvd+Newark+NJ+07102&z=15&output=embed',
+  referencePageUrl: 'https://www.maranoeyecare.com/location/nj/newark',
+  convenientLocationHeadline: 'Convenient Downtown Newark & University Heights Access',
+  convenientLocationCopy:
+    'Our Newark clinic sits on Martin L. King Blvd near downtown Newark and University Heights, easily reachable from Route 21, I-280, and NJ Transit for patients from Montclair, Bloomfield, Nutley, Belleville, Harrison, Kearny, South Orange, and East Orange.',
+  accessHighlights: [
+    {
+      icon: 'BuildingOfficeIcon',
+      label: 'Downtown Newark Corridor',
+      detail: 'Located at 306 Martin L. King Blvd near University Heights and NJ Transit.',
+    },
+    {
+      icon: 'MapPinIcon',
+      label: 'Easy Regional Access',
+      detail: 'Minutes from I-280, Route 21, and surrounding Essex & Hudson County towns.',
+    },
+    {
+      icon: 'ClockIcon',
+      label: 'All Visits Stay Local',
+      detail: 'Your exam, 3D biometry scan, and all post-op checks happen right here in Newark.',
+    },
+  ],
+  nearbyTowns: [
+    'Montclair',
+    'Bloomfield',
+    'Nutley',
+    'Belleville',
+    'Harrison',
+    'Kearny',
+    'South Orange',
+    'East Orange',
+  ],
+  siblingOffice: {
+    city: 'Livingston',
+    county: 'Essex County',
+    href: '/livingston-cataract-surgery',
+    description:
+      'Closer to Short Hills, Millburn, West Orange, or Summit? Visit our Livingston office on South Orange Ave.',
+  },
+  // Verbatim verified quotes from src/app/components/TestimonialsSection.tsx
+  testimonials: [
+    {
+      name: 'Marcus L.',
+      location: 'Montclair, NJ',
+      surgeon: 'Dr. Sherief Raouf',
+      lens: 'TECNIS PureSee',
+      lensColor: '#00A3FF',
+      concern: 'Prior corneal issues & astigmatism',
+      quote:
+        'Because of past corneal issues, I was nervous cataract surgery might leave me with visual distortion. Knowing Dr. Raouf completed a Cornea and Refractive fellowship made a huge difference, and he mapped everything with the LENSAR ALLY® laser before recommending the newly approved PureSee lens. Four months out, street signs are crisp, colors have real depth, and night driving feels effortless.',
+      avatar: '/assets/images/avatar_marcus.jpg',
+    },
+    {
+      name: 'Donna S.',
+      location: 'Florham Park, NJ',
+      surgeon: 'Dr. Sherief Raouf',
+      lens: 'PanOptix Pro',
+      lensColor: '#8B5CF6',
+      concern: 'Recovery & after-hours questions',
+      quote:
+        "Being a retired nurse, I probably asked twice as many questions as the average patient about drops and healing. Dr. Raouf never once rushed me. When I had a concern late on a Thursday night, he called me back himself within twenty minutes. Six months post-op with PanOptix Pro, I'm seeing 20/15 and haven't touched a pair of glasses.",
+      avatar: '/assets/images/avatar_donna.jpg',
+    },
+  ],
+  faqs: [
+    {
+      question: 'Where does cataract surgery take place for Newark patients?',
+      answer:
+        'Your consultation, 3D corneal measurements, and all post-operative follow-up visits happen right here at 306 Martin L. King Blvd in Newark. Your 10-minute laser cataract procedure is performed at the accredited Ridgedale Surgery Center in Cedar Knolls, NJ.',
+    },
+    {
+      question: 'What are the Newark office hours? Are you open on Saturdays?',
+      answer:
+        'Our Newark office is open Monday through Thursday from 9:00 AM to 5:00 PM ET, and Friday from 8:00 AM to 4:00 PM ET. We are closed on Saturday, Sunday, and major holidays. Requests submitted after hours receive a callback first thing the next business morning.',
+    },
+    {
+      question: 'Does Medicare cover cataract surgery at your Newark office?',
+      answer:
+        'Yes. Medicare Part B and major commercial plans cover your medically necessary cataract surgery, Ridgedale Surgery Center facility fee, anesthesia, and a standard single-focus monofocal lens (subject to your deductible and coinsurance). Before you commit to anything, our coordinator provides a clear written quote for optional upgrades like Clareon Vivity, PanOptix Pro, or TECNIS PureSee—always including the LENSAR ALLY® 3D robotic laser ($0 extra laser fee) and custom Toric astigmatism correction ($0 extra upgrade fee), with 0% APR financing (~$170/mo per eye) available.',
+    },
+    {
+      question: 'Is the Newark office easy to reach from Montclair, Bloomfield, or NJ Transit?',
+      answer:
+        'Yes. Our clinic at 306 Martin L. King Blvd sits near downtown Newark and University Heights with straightforward access from I-280, Route 21, and local transit routes. Please call our Newark desk at (973) 877-5534 before your visit for parking or accessibility assistance.',
+    },
+    {
+      question: 'Do I need someone to drive me on surgery day?',
+      answer:
+        'Yes. Although your Newark consultations and follow-up visits are straightforward, you will need a responsible adult to drive you home from Ridgedale Surgery Center in Cedar Knolls on surgery day because of the relaxing numbing drops and light sedation used during your 10-minute procedure.',
+    },
+  ],
+  bookingHeadline: 'Book My Newark Evaluation',
+  bookingUrgencyTitle: 'Newark 1-on-1 Surgeon Exam',
+  bookingUrgencyText:
+    'See Matthew Marano Jr., MD or Sherief Raouf, MD at 306 Martin L. King Blvd. Written Medicare benefit breakdown provided upfront with $0 extra LENSAR ALLY® laser & Toric upgrade fees on premium IOLs (0% APR financing ~$170/mo per eye).',
 };

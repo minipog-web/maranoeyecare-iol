@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://premium-iol.maranoeye.com';
-  const lastModified = new Date('2026-11-25');
+  const lastModified = new Date('2026-12-24');
 
   return [
     {
@@ -30,6 +30,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/denville-cataract-surgery`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: [
+        `${baseUrl}/assets/images/vivity_hero.jpg`,
+        `${baseUrl}/assets/images/Marano-1777328574709.jpg`,
+        `${baseUrl}/assets/images/Raouf.jpg`,
+      ],
+    },
+    {
+      url: `${baseUrl}/newark-cataract-surgery`,
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,

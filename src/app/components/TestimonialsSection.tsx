@@ -165,7 +165,7 @@ export default function TestimonialsSection({
   const [isInView, setIsInView] = useState(false);
   const [lensFilter, setLensFilter] = useState<LensFilter>('All');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
@@ -186,8 +186,9 @@ export default function TestimonialsSection({
   }, []);
 
   const visibleTestimonials = useMemo(() => {
-    if (lensFilter === 'All') return testimonials;
-    return testimonials.filter((t) => t.lens === lensFilter);
+    const realReviews = testimonials.filter((t) => !t.isIllustrative);
+    if (lensFilter === 'All') return realReviews;
+    return realReviews.filter((t) => t.lens === lensFilter);
   }, [lensFilter]);
 
   const handleFilterChange = (nextFilter: LensFilter) => {
@@ -224,7 +225,7 @@ export default function TestimonialsSection({
     }
   };
 
-  // Auto-advance every 7s, paused on hover, offscreen, or prefers-reduced-motion
+  // Auto-advance every 20s only when user explicitly clicks Play (WCAG 2.2.2)
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -236,7 +237,7 @@ export default function TestimonialsSection({
     }
     intervalRef.current = setInterval(() => {
       setActiveIndex((prev) => (prev === visibleTestimonials.length - 1 ? 0 : prev + 1));
-    }, 7000);
+    }, 20000);
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
@@ -330,7 +331,7 @@ export default function TestimonialsSection({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleFilterChange(f.value)}
-                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-[transform,opacity,color,background-color,border-color,box-shadow] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     isSelected
                       ? 'bg-primary text-[#050608] shadow-[0_4px_16px_rgba(197,160,89,0.35)]'
                       : 'bg-white/[0.04] border border-white/10 text-slate-200 hover:border-primary/40 hover:text-white'
@@ -347,7 +348,7 @@ export default function TestimonialsSection({
             <button
               type="button"
               onClick={handlePrev}
-              className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 lg:-translate-x-4 w-11 h-11 rounded-full border border-border bg-[#13151b]/95 items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 hover:scale-105 active:scale-95 transition-all cursor-pointer z-20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 lg:-translate-x-4 w-11 h-11 rounded-full border border-border bg-[#13151b]/95 items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 hover:scale-105 active:scale-95 transition-[transform,opacity,color,background-color,border-color,box-shadow] cursor-pointer z-20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               aria-label="Previous testimonial"
             >
               <Icon name="ChevronLeftIcon" size={20} />
@@ -355,15 +356,28 @@ export default function TestimonialsSection({
             <button
               type="button"
               onClick={handleNext}
-              className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 lg:translate-x-4 w-11 h-11 rounded-full border border-border bg-[#13151b]/95 items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 hover:scale-105 active:scale-95 transition-all cursor-pointer z-20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 lg:translate-x-4 w-11 h-11 rounded-full border border-border bg-[#13151b]/95 items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 hover:scale-105 active:scale-95 transition-[transform,opacity,color,background-color,border-color,box-shadow] cursor-pointer z-20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               aria-label="Next testimonial"
             >
               <Icon name="ChevronRightIcon" size={20} />
             </button>
 
-            {/* Carousel Viewport (Touch Swipe Enabled) */}
+            {/* Carousel Viewport (Touch Swipe & Keyboard Enabled) */}
             <div
-              className="overflow-hidden rounded-3xl"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Verified New Jersey patient stories"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  handlePrev();
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  handleNext();
+                }
+              }}
+              className="overflow-hidden rounded-3xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
@@ -392,22 +406,22 @@ export default function TestimonialsSection({
                         <div className="flex items-center gap-2 mb-3 relative z-10 flex-wrap">
                           {t.surgeon && (
                             <span
-                              className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1 ${
+                              className={`text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1 ${
                                 t.isIllustrative
-                                  ? 'text-slate-300 bg-slate-500/15 border border-slate-400/25'
+                                  ? 'text-slate-200 bg-slate-500/15 border border-slate-400/25'
                                   : 'text-primary bg-primary/10 border border-primary/20'
                               }`}
                             >
                               <Icon
                                 name={t.isIllustrative ? 'InformationCircleIcon' : 'CheckBadgeIcon'}
                                 size={12}
-                                className={t.isIllustrative ? 'text-slate-300' : 'text-primary'}
+                                className={t.isIllustrative ? 'text-slate-200' : 'text-primary'}
                               />
                               {t.surgeon}
                             </span>
                           )}
                           {t.concern && (
-                            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-full">
+                            <span className="text-xs font-semibold text-slate-200 bg-white/[0.05] border border-white/[0.1] px-2.5 py-1 rounded-full">
                               {t.isIllustrative ? 'Comparison focus' : 'Was worried about'}:{' '}
                               {t.concern}
                             </span>
@@ -416,17 +430,21 @@ export default function TestimonialsSection({
 
                         {/* Stars or Illustrative Scenario Label */}
                         {t.isIllustrative ? (
-                          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300/90 mb-4 relative z-10">
+                          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-200 mb-4 relative z-10">
                             Illustrative Educational Scenario &bull; Not a Patient Review
                           </p>
                         ) : (
-                          <div className="flex items-center gap-1 mb-4 relative z-10">
+                          <div
+                            role="img"
+                            aria-label={`${t.stars} out of 5 stars`}
+                            className="flex items-center gap-1 mb-4 relative z-10"
+                          >
                             {Array.from({ length: t.stars }).map((_, i) => (
                               <Icon
                                 key={i}
                                 name="StarIcon"
                                 variant="solid"
-                                size={14}
+                                size={15}
                                 className="text-primary"
                               />
                             ))}
@@ -443,7 +461,7 @@ export default function TestimonialsSection({
 
                         <div className="flex items-center gap-3 sm:gap-4 flex-wrap relative z-10 mt-auto">
                           {t.avatar && (
-                            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-primary/30 shrink-0 shadow-[0_0_12px_rgba(197, 160, 89,0.2)]">
+                            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-primary/30 shrink-0 shadow-[0_0_12px_rgba(197,160,89,0.2)]">
                               <AppImage
                                 src={t.avatar}
                                 alt={`Patient ${t.name || ''} profile photo`}
@@ -485,7 +503,7 @@ export default function TestimonialsSection({
               <button
                 type="button"
                 onClick={handlePrev}
-                className="min-w-[44px] min-h-[44px] px-3.5 rounded-full border border-border bg-card flex items-center justify-center gap-1.5 text-xs font-semibold text-white active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="min-w-[44px] min-h-[44px] px-3.5 rounded-full border border-border bg-card flex items-center justify-center gap-1.5 text-xs font-semibold text-white active:scale-95 transition-[transform,opacity,color,background-color,border-color,box-shadow] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 aria-label="Previous testimonial"
               >
                 <Icon name="ChevronLeftIcon" size={16} />
@@ -497,7 +515,7 @@ export default function TestimonialsSection({
               <button
                 type="button"
                 onClick={handleNext}
-                className="min-w-[44px] min-h-[44px] px-3.5 rounded-full border border-border bg-card flex items-center justify-center gap-1.5 text-xs font-semibold text-white active:scale-95 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="min-w-[44px] min-h-[44px] px-3.5 rounded-full border border-border bg-card flex items-center justify-center gap-1.5 text-xs font-semibold text-white active:scale-95 transition-[transform,opacity,color,background-color,border-color,box-shadow] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 aria-label="Next testimonial"
               >
                 <span>Next</span>
@@ -505,19 +523,19 @@ export default function TestimonialsSection({
               </button>
             </div>
 
-            {/* Pagination Dots (Tablet/Desktop) */}
-            <div className="hidden sm:flex justify-center items-center gap-0.5 mt-4">
+            {/* Pagination Dots & Pause/Play Control (Tablet/Desktop) */}
+            <div className="hidden sm:flex justify-center items-center gap-1 mt-4">
               {visibleTestimonials.map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className="w-11 h-11 flex items-center justify-center transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-full group"
+                  className="w-11 h-11 flex items-center justify-center transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-full group"
                   aria-label={`Go to testimonial ${idx + 1}`}
                   aria-current={activeIndex === idx ? 'true' : undefined}
                 >
                   <span
-                    className={`h-2 rounded-full transition-all duration-300 ${
+                    className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
                       activeIndex === idx
                         ? 'w-6 bg-primary'
                         : 'w-2 bg-white/20 group-hover:bg-white/45'
@@ -525,6 +543,20 @@ export default function TestimonialsSection({
                   />
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? 'Auto-advance patient stories' : 'Pause patient stories'}
+                aria-pressed={!isPaused}
+                className="ml-2 inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-full border border-white/15 bg-white/[0.04] hover:border-primary/50 text-xs font-semibold text-slate-200 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <Icon
+                  name={isPaused ? 'PlayIcon' : 'PauseIcon'}
+                  size={13}
+                  className="text-primary"
+                />
+                <span>{isPaused ? 'Play' : 'Pause'}</span>
+              </button>
             </div>
           </div>
 
@@ -570,14 +602,14 @@ export default function TestimonialsSection({
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-sm font-bold text-foreground">Matthew Marano Jr., MD</p>
-                        <span className="text-[10px] font-semibold text-primary uppercase tracking-wider bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20 shrink-0">
+                        <span className="text-xs font-semibold text-primary uppercase tracking-wider bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20 shrink-0">
                           Founder
                         </span>
                       </div>
-                      <p className="text-xs text-primary mt-1 font-medium">
+                      <p className="text-xs sm:text-[13px] text-primary mt-1 font-medium">
                         Board-Certified Ophthalmologist · 40k+ Surgeries
                       </p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                      <p className="text-xs sm:text-[13px] text-slate-200 mt-0.5">
                         15× NJ Monthly Top Doctor · Chief of Ophthalmology
                       </p>
                     </div>
@@ -595,14 +627,14 @@ export default function TestimonialsSection({
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="text-sm font-bold text-foreground">Sherief Raouf, MD</p>
-                          <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider bg-white/5 px-2 py-0.5 rounded-full border border-white/10 shrink-0">
+                          <span className="text-xs font-semibold text-slate-200 uppercase tracking-wider bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10 shrink-0">
                             Surgical Partner
                           </span>
                         </div>
-                        <p className="text-xs text-primary mt-0.5 font-medium">
+                        <p className="text-xs sm:text-[13px] text-primary mt-0.5 font-medium">
                           Board-Certified Ophthalmologist · Cornea Subspecialist
                         </p>
-                        <p className="text-[11px] text-muted-foreground mt-0.5">
+                        <p className="text-xs sm:text-[13px] text-slate-200 mt-0.5">
                           UIC Eye &amp; Ear Fellowship Trained · 12+ Published Research Studies
                         </p>
                       </div>
@@ -611,6 +643,23 @@ export default function TestimonialsSection({
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Forward Conversion CTA */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#bottom-booking"
+              className="btn-premium-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-extrabold min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <span>Reserve Your Evaluation</span>
+              <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
+            </a>
+            <a
+              href="/compare-premium-iols"
+              className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              <span>Compare Lens Options</span>
+            </a>
           </div>
         </div>
 
@@ -658,7 +707,7 @@ export default function TestimonialsSection({
                       trackPhoneClick(`Testimonials Location: ${loc.city}`, dialed);
                     }}
                     onMouseMove={handleSpotlightMouseMove}
-                    className="relative overflow-hidden flex items-center gap-4 bg-background/60 hover:bg-background/90 border border-white/10 hover:border-primary/40 rounded-2xl p-4 sm:p-5 transition-all duration-300 group/card touch-manipulation min-h-[72px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                    className="relative overflow-hidden flex items-center gap-4 bg-background/60 hover:bg-background/90 border border-white/10 hover:border-primary/40 rounded-2xl p-4 sm:p-5 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 group/card touch-manipulation min-h-[72px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                   >
                     {/* Dynamic Mouse Spotlight Glow */}
                     <div
@@ -673,11 +722,11 @@ export default function TestimonialsSection({
                         <p className="text-sm font-bold text-foreground leading-tight">
                           {loc?.city}
                         </p>
-                        <span className="sm:hidden text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/15 border border-primary/30 px-2 py-0.5 rounded-full shrink-0">
+                        <span className="sm:hidden text-xs font-bold uppercase tracking-wider text-primary bg-primary/15 border border-primary/30 px-2 py-0.5 rounded-full shrink-0">
                           Tap to Call
                         </span>
                       </div>
-                      <p className="text-[14px] sm:text-xs text-muted-foreground break-words leading-normal">
+                      <p className="text-sm text-muted-foreground break-words leading-normal">
                         {loc?.address}
                       </p>
                       <p

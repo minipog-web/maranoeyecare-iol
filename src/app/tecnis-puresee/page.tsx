@@ -64,8 +64,8 @@ const pureseeSchemas = [
     description:
       'Detailed clinical overview of the Johnson & Johnson TECNIS PureSee refractive extended depth of focus intraocular lens, optical physics, contrast sensitivity, and 3-way comparisons.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
-    lastReviewed: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastReviewed: '2026-12-24',
+    dateModified: '2026-12-24',
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
@@ -79,7 +79,7 @@ const pureseeSchemas = [
       name: 'TECNIS PureSee Refractive Extended Depth of Focus IOL',
       manufacturer: 'Johnson & Johnson MedTech',
       description:
-        'Purely refractive extended depth of focus intraocular lens providing uninterrupted continuous vision from distance to intermediate with 100% light utilization and zero FDA contrast sensitivity loss warning.',
+        'Purely refractive extended depth of focus intraocular lens providing uninterrupted continuous vision from distance to intermediate with ~100% light utilization and zero FDA contrast sensitivity loss warning.',
     },
   },
   {
@@ -110,7 +110,7 @@ const pureseeSchemas = [
         name: 'What makes TECNIS PureSee different from other EDOF lenses?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning).',
+          text: 'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the only FDA-approved EDOF lens in our lineup with no FDA contrast sensitivity loss warning.',
         },
       },
       {
@@ -155,6 +155,14 @@ const pureseeSchemas = [
       },
       {
         '@type': 'Question',
+        name: 'What does Medicare cover, and what is out of pocket?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia. Your elective TECNIS PureSee package includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (from ~$170/mo per eye), and a written benefit breakdown before surgery.',
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'How fast is recovery after TECNIS PureSee laser surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -189,12 +197,12 @@ export default async function TecnisPureSeePage() {
           <RelatedClinicalGuides currentSlug="tecnis-puresee" />
 
           {/* Dedicated Booking Section with PureSee Pre-Selected */}
-          <div id="consultation" className="scroll-mt-20">
+          <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
               preselectedLens="puresee"
               bookingHeadline="Schedule Your TECNIS PureSee™ Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"
-              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with custom Toric astigmatism correction included at $0 extra upgrade fee."
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with both the robotic laser and custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

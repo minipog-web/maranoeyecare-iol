@@ -105,7 +105,7 @@ export default function TrustSection() {
                 <div className="absolute inset-0 border border-primary/40 ring-1 ring-inset ring-white/10 rounded-t-[6rem] rounded-b-[2.5rem] pointer-events-none z-[35] shadow-[inset_0_1px_0_rgba(255,240,200,0.22)]" />
 
                 {/* Name plate */}
-                <div className="absolute bottom-0 inset-x-0 sm:inset-x-auto sm:left-0 sm:max-w-[220px] p-5 sm:p-6 bg-gradient-to-tr from-background via-background/90 to-transparent z-30">
+                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 bg-gradient-to-tr from-background via-background/90 to-transparent z-30">
                   <p className="font-display text-xl font-medium text-foreground">
                     Matthew Marano Jr., MD
                   </p>
@@ -115,17 +115,19 @@ export default function TrustSection() {
                 </div>
               </div>
 
-              {/* Floating credential card */}
-              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl z-40 hidden sm:block">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+              {/* Credential badge docked below portrait on tablet/laptop, floating on xl+ */}
+              <div className="mt-4 mx-auto max-w-xs sm:max-w-sm xl:max-w-none xl:mt-0 xl:absolute xl:-bottom-6 xl:-right-10 xl:w-52 glass-card-bright rounded-3xl p-4 sm:p-5 shadow-2xl z-40">
+                <div className="flex items-center gap-2 mb-2 xl:mb-3">
+                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                     <Icon name="StarIcon" size={12} className="text-primary" />
                   </div>
                   <span className="text-xs font-bold uppercase tracking-widest text-primary">
                     Top Doctor
                   </span>
                 </div>
-                <p className="font-display text-2xl font-semibold text-foreground">15 Years</p>
+                <p className="font-display text-xl xl:text-2xl font-semibold text-foreground">
+                  15 Years
+                </p>
                 <p className="text-sm text-foreground/90 mt-1 leading-snug font-medium">
                   NJ Monthly Magazine consecutive recognition
                 </p>
@@ -154,7 +156,7 @@ export default function TrustSection() {
                 {maranoAwards.map((award) => (
                   <div
                     key={award.value}
-                    className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:border-primary/40 min-w-0"
+                    className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-colors duration-300 hover:border-primary/40 min-w-0"
                   >
                     <div className="specular-top-light" />
                     <div className="relative z-10 min-w-0 break-words">
@@ -179,10 +181,8 @@ export default function TrustSection() {
                         </div>
                       ) : (
                         <>
-                          <p className="text-xs sm:text-sm font-bold text-foreground mb-0.5">
-                            {award.label}
-                          </p>
-                          <p className="text-xs text-muted-foreground font-medium leading-relaxed">
+                          <p className="text-sm font-bold text-foreground mb-0.5">{award.label}</p>
+                          <p className="text-sm text-muted-foreground font-medium leading-relaxed">
                             {award.sublabel}
                           </p>
                         </>
@@ -211,7 +211,7 @@ export default function TrustSection() {
                     ]?.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground"
+                        className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0 shadow-[0_0_6px_rgba(197,160,89,0.6)]" />
                         {item}
@@ -230,10 +230,8 @@ export default function TrustSection() {
             <div className="w-full border-t border-border/60" />
           </div>
           <div className="relative flex justify-center">
-            <span className="inline-flex items-center justify-center min-h-[28px] sm:min-h-[30px] px-4 sm:px-6 py-1.5 bg-[#0c0e14] text-[11px] sm:text-xs leading-snug sm:leading-none font-bold uppercase tracking-[0.12em] sm:tracking-[0.25em] text-primary/80 border border-primary/20 rounded-full text-center max-w-full">
-              <span className="-mr-[0.12em] sm:-mr-[0.25em] [text-box:trim-both_cap_alphabetic]">
-                Cornea &amp; Refractive Subspecialist
-              </span>
+            <span className="inline-flex items-center justify-center min-h-[30px] px-5 sm:px-6 py-1.5 bg-[#0c0e14] text-xs sm:text-sm leading-snug font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-primary border border-primary/25 rounded-full text-center max-w-full">
+              Cornea &amp; Refractive Subspecialist
             </span>
           </div>
         </div>
@@ -261,7 +259,7 @@ export default function TrustSection() {
                 <div className="absolute inset-0 border border-primary/40 ring-1 ring-inset ring-white/10 rounded-t-[6rem] rounded-b-[2.5rem] pointer-events-none z-[35] shadow-[inset_0_1px_0_rgba(255,240,200,0.22)]" />
 
                 {/* Name plate */}
-                <div className="absolute bottom-0 inset-x-0 sm:inset-x-auto sm:left-0 sm:max-w-[220px] p-5 sm:p-6 bg-gradient-to-tr from-background via-background/90 to-transparent z-30">
+                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 bg-gradient-to-tr from-background via-background/90 to-transparent z-30">
                   <p className="font-display text-xl font-medium text-foreground">
                     Sherief Raouf, MD
                   </p>
@@ -271,10 +269,10 @@ export default function TrustSection() {
                 </div>
               </div>
 
-              {/* Floating credential card */}
-              <div className="absolute -bottom-6 -right-4 md:-right-10 w-52 glass-card-bright rounded-3xl p-5 shadow-2xl z-40 hidden sm:block">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+              {/* Credential badge docked below portrait on tablet/laptop, floating on xl+ */}
+              <div className="mt-4 mx-auto max-w-xs sm:max-w-sm xl:max-w-none xl:mt-0 xl:absolute xl:-bottom-6 xl:-right-10 xl:w-52 glass-card-bright rounded-3xl p-4 sm:p-5 shadow-2xl z-40">
+                <div className="flex items-center gap-2 mb-2 xl:mb-3">
+                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                     <Icon name="SparklesIcon" size={12} className="text-primary" />
                   </div>
                   <span className="text-xs font-bold uppercase tracking-widest text-primary">
@@ -284,7 +282,7 @@ export default function TrustSection() {
                 <p className="font-display text-lg sm:text-xl font-semibold text-foreground leading-snug">
                   Cornea &amp; Refractive
                 </p>
-                <p className="text-xs text-foreground/90 mt-1 leading-snug font-medium">
+                <p className="text-sm text-foreground/90 mt-1 leading-snug font-medium">
                   UIC Eye &amp; Ear Infirmary
                 </p>
               </div>
@@ -314,7 +312,7 @@ export default function TrustSection() {
                 {raoufCredentials.map((cred) => (
                   <div
                     key={cred.label}
-                    className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:border-primary/40 min-w-0"
+                    className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-colors duration-300 hover:border-primary/40 min-w-0"
                   >
                     <div className="specular-top-light" />
                     <div className="relative z-10 min-w-0 break-words">
@@ -328,10 +326,8 @@ export default function TrustSection() {
                       <p className="font-display font-semibold text-primary text-sm sm:text-base mb-1.5">
                         {cred.value}
                       </p>
-                      <p className="text-xs sm:text-sm font-bold text-foreground mb-0.5">
-                        {cred.label}
-                      </p>
-                      <p className="text-xs text-muted-foreground font-medium leading-relaxed">
+                      <p className="text-sm font-bold text-foreground mb-0.5">{cred.label}</p>
+                      <p className="text-sm text-muted-foreground font-medium leading-relaxed">
                         {cred.sublabel}
                       </p>
                     </div>
@@ -359,7 +355,7 @@ export default function TrustSection() {
                     ]?.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground"
+                        className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0 shadow-[0_0_6px_rgba(197,160,89,0.6)]" />
                         {item}
@@ -373,13 +369,13 @@ export default function TrustSection() {
         </div>
 
         {/* Clean Surgeon Conversion CTA */}
-        <div className="mt-12 sm:mt-16 flex justify-center">
+        <div className="mt-12 sm:mt-16 flex flex-col items-center gap-3 text-center">
           <a
-            href="#booking"
+            href="#bottom-booking"
             data-track-action="trust_section_cta_click"
             data-track-category="Conversion"
             data-track-label="Reserve Consult With Dr. Marano or Dr. Raouf"
-            className="group inline-flex items-center justify-center gap-3 px-7 py-4 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-extrabold hover:bg-accent transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[54px] touch-manipulation shadow-[0_8px_28px_rgba(197,160,89,0.32)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="btn-premium-primary group inline-flex items-center justify-center gap-3 px-7 py-4 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-extrabold min-h-[54px] touch-manipulation shadow-[0_8px_28px_rgba(197,160,89,0.32)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <span>Reserve Evaluation With Dr. Marano or Dr. Raouf</span>
             <Icon
@@ -388,6 +384,9 @@ export default function TrustSection() {
               className="text-black shrink-0 transition-transform group-hover:translate-x-1"
             />
           </a>
+          <p className="text-sm text-slate-200">
+            Medicare accepted · 30-second request · No referral needed
+          </p>
         </div>
       </div>
     </section>

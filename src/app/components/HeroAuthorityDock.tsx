@@ -35,11 +35,11 @@ export default function HeroAuthorityDock({
             <div key={item.value} className="hero-metric-cell min-w-0 px-3.5 py-2.5 sm:py-3">
               <div className="flex items-start gap-2 mb-0.5">
                 <Icon name={item.icon} size={15} className="text-primary shrink-0 mt-0.5" />
-                <span className="text-[14.5px] sm:text-sm font-bold tracking-tight text-white leading-snug">
+                <span className="text-[14.5px] sm:text-[15px] font-bold tracking-tight text-white leading-snug">
                   {item.value}
                 </span>
               </div>
-              <span className="block pl-[23px] text-[13px] sm:text-xs font-medium text-slate-200 leading-snug">
+              <span className="block pl-[23px] text-[13px] sm:text-[13.5px] font-medium text-slate-200 leading-snug">
                 {renderFootnoteText(item.label)}
               </span>
             </div>
@@ -48,7 +48,7 @@ export default function HeroAuthorityDock({
       </div>
 
       {/* Flattened Clinical Transparency Links (reduces visual box nesting above the fold) */}
-      <div className="mt-3.5 border-y border-white/[0.08] divide-y divide-white/[0.07]">
+      <div className="mt-3.5 border-t border-white/[0.08] divide-y divide-white/[0.07]">
         {HERO_TRANSPARENCY_ROWS.map((row) => (
           <a
             key={row.id}
@@ -56,7 +56,7 @@ export default function HeroAuthorityDock({
             onClick={(e) => jumpToSection(e, row.id, row.action, row.eventLabel)}
             className="min-h-[44px] px-1 py-2.5 flex items-center justify-between gap-3 group hover:text-white transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary focus-visible:outline-none rounded-sm"
           >
-            <span className="flex items-center gap-2.5 min-w-0 text-[13.5px] sm:text-[13px] leading-snug">
+            <span className="flex items-center gap-2.5 min-w-0 text-sm leading-snug">
               <Icon name={row.icon} size={15} className={`shrink-0 ${row.iconClass}`} />
               <span className="text-slate-200 group-hover:text-white transition-colors min-w-0">
                 <strong className="text-white font-semibold">{row.title}</strong>{' '}
@@ -91,9 +91,9 @@ export default function HeroAuthorityDock({
               </div>
             ))}
           </div>
-          <div className="text-[13.5px] sm:text-xs leading-snug min-w-0">
+          <div className="text-sm leading-snug min-w-0">
             <p className="font-bold text-white">Matthew Marano Jr., MD &amp; Sherief Raouf, MD</p>
-            <p className="text-slate-200/90 mt-0.5">
+            <p className="text-[13px] text-slate-200/90 mt-0.5">
               Board-Certified · LENSAR ALLY® Femtosecond Laser
             </p>
           </div>
@@ -108,13 +108,13 @@ export default function HeroAuthorityDock({
             const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
             trackPhoneClick('Hero Secondary Call', dialed);
           }}
-          className="hidden lg:inline-flex group relative overflow-hidden items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-gradient-to-b from-[#171c2b]/95 via-[#101420]/95 to-[#0a0d15] hover:from-[#1d2437] hover:via-[#141a29] hover:to-[#0d111c] border border-white/[0.13] border-t-primary/50 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,243,214,0.22),inset_0_-1px_0_rgba(0,0,0,0.6),0_10px_26px_-6px_rgba(0,0,0,0.68)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.38),0_14px_32px_-6px_rgba(0,0,0,0.82),0_0_26px_rgba(197,160,89,0.2)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] min-h-[52px] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
+          className="hidden lg:inline-flex group relative overflow-hidden items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-gradient-to-b from-[#171c2b]/95 via-[#101420]/95 to-[#0a0d15] hover:from-[#1d2437] hover:via-[#141a29] hover:to-[#0d111c] border border-white/[0.13] border-t-primary/50 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,243,214,0.22),inset_0_-1px_0_rgba(0,0,0,0.6),0_10px_26px_-6px_rgba(0,0,0,0.68)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.38),0_14px_32px_-6px_rgba(0,0,0,0.82),0_0_26px_rgba(197,160,89,0.2)] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] min-h-[52px] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none"
         >
           <span
             aria-hidden="true"
             className="pointer-events-none absolute top-0 inset-x-5 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/60 to-transparent"
           />
-          <span className="relative flex items-center justify-center w-9 h-9 rounded-full shrink-0 bg-gradient-to-b from-[#262015] via-[#181510] to-[#0f0d0a] border border-primary/55 shadow-[inset_0_1px_0_rgba(255,238,195,0.32),0_3px_10px_rgba(0,0,0,0.55)] group-hover:from-[#f6dc99] group-hover:via-primary group-hover:to-[#ad7d24] group-hover:border-[#ffe8b3] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+          <span className="relative flex items-center justify-center w-9 h-9 rounded-full shrink-0 bg-gradient-to-b from-[#262015] via-[#181510] to-[#0f0d0a] border border-primary/55 shadow-[inset_0_1px_0_rgba(255,238,195,0.32),0_3px_10px_rgba(0,0,0,0.55)] group-hover:from-[#f6dc99] group-hover:via-primary group-hover:to-[#ad7d24] group-hover:border-[#ffe8b3] transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
             <Icon
               name="PhoneIcon"
               variant="solid"
@@ -123,7 +123,7 @@ export default function HeroAuthorityDock({
             />
           </span>
           <span className="flex flex-col items-start text-left leading-none">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5E4C3] mb-1">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#F5E4C3] mb-1">
               <span
                 className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                   officeStatus.isOpen
@@ -141,7 +141,7 @@ export default function HeroAuthorityDock({
           <Icon
             name="ChevronRightIcon"
             size={14}
-            className="text-primary/80 group-hover:text-[#F6E6C4] group-hover:translate-x-0.5 transition-all duration-300 shrink-0"
+            className="text-primary/80 group-hover:text-[#F6E6C4] group-hover:translate-x-0.5 transition-[transform,color] duration-300 shrink-0"
           />
         </a>
       </div>

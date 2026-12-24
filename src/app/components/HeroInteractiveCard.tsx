@@ -183,14 +183,14 @@ export default function HeroInteractiveCard() {
 
           {/* Micro-Instrument Atelier Header */}
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2.5 sm:mb-3 px-0.5">
-            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#F6E6C4]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#F6E6C4]">
               <span
                 className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
                 aria-hidden="true"
               />
               <span>Match Your Lens · Reserve Your Visit</span>
             </span>
-            <span className="text-[10.5px] font-semibold text-slate-300 whitespace-nowrap">
+            <span className="text-xs font-semibold text-slate-300 whitespace-nowrap">
               Livingston · Denville · Newark
             </span>
           </div>
@@ -210,7 +210,7 @@ export default function HeroInteractiveCard() {
               tabIndex={activeTab === 'quiz' ? 0 : -1}
               onKeyDown={handleTabKeyDown}
               onClick={() => switchTab('quiz', 'tab_click')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13.5px] sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-sm font-bold text-center leading-tight whitespace-normal transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'quiz'
                   ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
@@ -236,7 +236,7 @@ export default function HeroInteractiveCard() {
               onTouchStart={preloadHeroConsultationForm}
               onFocus={preloadHeroConsultationForm}
               onClick={() => switchTab('booking', 'tab_click')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13.5px] sm:text-[13px] font-bold text-center leading-tight whitespace-normal transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-sm font-bold text-center leading-tight whitespace-normal transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'booking'
                   ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'

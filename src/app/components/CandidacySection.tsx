@@ -25,14 +25,9 @@ export default function CandidacySection() {
             <span className="italic font-normal text-[#f2d69b]">~20% of Inquiries</span>
           </h2>
           <p className="text-muted-foreground leading-relaxed text-sm sm:text-[15px]">
-            <span className="lg:block">
-              Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid
-              upgrade won&apos;t outperform
-            </span>
-            <span className="lg:block">
-              a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr. Raouf will tell
-              you, plainly and upfront.
-            </span>
+            Advanced optics require a healthy cornea and macula. If 3D biometry shows a paid upgrade
+            won&apos;t outperform a Medicare-covered monofocal lens in your eyes, Dr. Marano and Dr.
+            Raouf will tell you, plainly and upfront.
           </p>
         </div>
 
@@ -46,7 +41,7 @@ export default function CandidacySection() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">Ideal Candidates</h3>
-                <p className="text-[14px] sm:text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Patients who typically experience the best outcomes
                 </p>
               </div>
@@ -74,8 +69,10 @@ export default function CandidacySection() {
                 <li key={idx} className="flex items-start gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
                   <div>
-                    <h4 className="text-[15.5px] sm:text-sm font-bold text-white">{item.title}</h4>
-                    <p className="text-[14.5px] sm:text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                    <h4 className="text-[15px] sm:text-[15.5px] font-bold text-white">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm sm:text-[15px] text-muted-foreground mt-0.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -92,7 +89,7 @@ export default function CandidacySection() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">Important Considerations</h3>
-                <p className="text-[14px] sm:text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Conditions that may require alternative lens choices
                 </p>
               </div>
@@ -124,8 +121,10 @@ export default function CandidacySection() {
                 <li key={idx} className="flex items-start gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
                   <div>
-                    <h4 className="text-[15.5px] sm:text-sm font-bold text-white">{item.title}</h4>
-                    <p className="text-[14.5px] sm:text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                    <h4 className="text-[15px] sm:text-[15.5px] font-bold text-white">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm sm:text-[15px] text-muted-foreground mt-0.5 leading-relaxed">
                       {renderFootnoteText(item.desc)}
                     </p>
                   </div>
@@ -141,7 +140,7 @@ export default function CandidacySection() {
             <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 text-primary">
               <Icon name="InformationCircleIcon" size={18} />
             </div>
-            <p className="text-[14.5px] sm:text-xs text-muted-foreground leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
               <strong className="text-foreground">Zero-Sales-Pressure Pledge:</strong> Only 3D
               corneal and retinal mapping can confirm whether a multi-distance lens suits your
               anatomy. If a Medicare-covered monofocal is safer for your eyes, we will never
@@ -153,10 +152,10 @@ export default function CandidacySection() {
             data-track-action="candidacy_click"
             data-track-category="Engagement"
             data-track-label="Candidacy Section CTA"
-            className="group shrink-0 inline-flex items-center justify-center pl-6 pr-3 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-bold hover:bg-accent transition-all hover:scale-[1.02] active:scale-[0.98] touch-manipulation min-h-[46px] shadow-[0_4px_12px_rgba(197,160,89,0.2)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="btn-premium-primary group shrink-0 inline-flex items-center justify-center pl-6 pr-3 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-bold touch-manipulation min-h-[46px] shadow-[0_4px_12px_rgba(197,160,89,0.2)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <span>Check My Candidacy</span>
-            <div className="ml-3 w-6 h-7 rounded-full bg-black/10 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 shrink-0">
+            <div className="ml-3 w-7 h-7 rounded-full bg-black/10 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 shrink-0">
               <Icon name="ArrowRightIcon" size={14} className="text-current" />
             </div>
           </a>

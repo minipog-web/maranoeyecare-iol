@@ -88,6 +88,7 @@ const AppImage = memo(function AppImage({
   ]);
 
   if (fill) {
+    const { style, ...restProps } = props as typeof props & { style?: React.CSSProperties };
     return (
       <div className="relative" style={{ width: '100%', height: '100%' }}>
         <Image
@@ -95,8 +96,11 @@ const AppImage = memo(function AppImage({
           {...imageProps}
           fill
           sizes={sizes || '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'}
-          style={{ objectFit: className.includes('object-contain') ? 'contain' : 'cover' }}
-          {...props}
+          style={{
+            objectFit: className.includes('object-contain') ? 'contain' : 'cover',
+            ...style,
+          }}
+          {...restProps}
         />
       </div>
     );

@@ -41,7 +41,7 @@ export default function HeroSection({
   });
 
   const [heroMatch, setHeroMatch] = useState<HeroMessageMatch>({
-    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & DENVILLE, NJ',
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
     intentTag: 'default',
   });
 
@@ -69,7 +69,7 @@ export default function HeroSection({
   }, []);
 
   return (
-    <section className="relative overflow-hidden pt-[4.5rem] xs:pt-20 sm:pt-24 lg:pt-28 xl:pt-32 pb-10 sm:pb-16 lg:pb-20 xl:pb-24 hero-atelier-backdrop">
+    <section className="relative overflow-hidden pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6.75rem+env(safe-area-inset-top,0px))] lg:pt-32 xl:pt-36 pb-10 sm:pb-16 lg:pb-20 xl:pb-24 hero-atelier-backdrop">
       <div
         className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
         aria-hidden="true"
@@ -88,8 +88,7 @@ export default function HeroSection({
             ) : (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3 sm:mb-5 max-w-full">
                 <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-[#111623] sm:bg-gradient-to-r sm:from-[#151a28] sm:to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] max-w-full">
-                  <span className="relative flex h-2 w-2 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
+                  <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)]" />
                   </span>
                   <span className="min-w-0 break-words text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] xl:tracking-[0.14em] text-[#FFF3D6] leading-snug">
@@ -126,13 +125,17 @@ export default function HeroSection({
               )}
             </p>
 
+            <div className="mb-3 sm:mb-4 lg:hidden">
+              <GoogleReviewPill initialSummary={initialReviews} />
+            </div>
+
             <HeroMobileDock office={office} officeStatus={officeStatus} />
           </div>
 
           {/* Block 2: Interactive Lens Quiz & Consultation Card (Above Authority Dock on Mobile, Right Column on Desktop) */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5 lg:col-start-7 xl:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center print:hidden">
             <HeroInteractiveCard />
-            <div className="mt-4 flex justify-center">
+            <div className="hidden lg:flex mt-4 justify-center">
               <GoogleReviewPill initialSummary={initialReviews} />
             </div>
           </div>

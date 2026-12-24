@@ -5,12 +5,7 @@ import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { trackEvent, trackPhoneClick } from '@/lib/gtag';
 import { getOfficeContext, OfficeContext, updateUrlHash } from '@/lib/tracking-params';
-import {
-  getBottomBookingTargetId,
-  renderFootnoteText,
-  smoothScrollToElement,
-  stripFootnoteMarkers,
-} from '@/lib/ui';
+import { getBottomBookingTargetId, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 export type FAQCategory =
   | 'All Questions'
@@ -65,7 +60,7 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'ShieldCheckIcon',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7], with 0% APR (~$170/mo) and HSA/FSA options.',
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7], with 0% APR (~$170/mo per eye) and HSA/FSA options.',
     takeaway:
       'Medicare covers your medical surgery [8]; you invest only in permanent multi-distance visual freedom.',
   },
@@ -124,7 +119,7 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'CreditCardIcon',
     answer:
-      'Yes. Premium lens upgrades are 100% eligible for pre-tax HSA and FSA dollars (saving 20%–35% immediately), and can be paired with 24-month 0% APR CareCredit® financing starting around ~$170/month.',
+      'Yes. Premium lens upgrades are 100% eligible for pre-tax HSA and FSA dollars (saving 20%–35% immediately), and can be paired with 24-month 0% APR CareCredit® financing starting around ~$170/mo per eye.',
     takeaway: '100% HSA/FSA eligible plus 24-month 0% APR financing (~$5.60/day).',
   },
   {
@@ -188,21 +183,6 @@ const categoryTabs: { label: FAQCategory; count: number }[] = [
   },
 ];
 
-const FAQ_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: allFAQs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: stripFootnoteMarkers(faq.answer),
-    },
-  })),
-};
-
-const FAQ_SCHEMA_JSON = JSON.stringify(FAQ_SCHEMA);
-
 const FAQItemCard = memo(function FAQItemCard({
   item,
   isOpen,
@@ -221,7 +201,7 @@ const FAQItemCard = memo(function FAQItemCard({
       }`}
     >
       {/* Specular Top Light Hairline */}
-      <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none opacity-50 group-hover:via-primary/50 group-hover:opacity-100 transition-all duration-500" />
+      <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none opacity-50 group-hover:via-primary/50 group-hover:opacity-100 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500" />
 
       {/* Left Active Jewel Accent Indicator */}
       {isOpen && (
@@ -246,7 +226,7 @@ const FAQItemCard = memo(function FAQItemCard({
         {/* Sculptural Icon Vessel */}
         <div
           aria-hidden="true"
-          className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-300 mt-0.5 ${
+          className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 border transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 mt-0.5 ${
             isOpen
               ? 'bg-gradient-to-br from-primary/30 via-primary/15 to-[#12141c] border-primary/60 text-primary shadow-[0_0_22px_rgba(197,160,89,0.4)]'
               : 'bg-gradient-to-br from-white/[0.07] via-white/[0.02] to-transparent border-white/10 text-muted-foreground group-hover:text-primary group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:shadow-[0_0_16px_rgba(197,160,89,0.2)]'
@@ -258,7 +238,7 @@ const FAQItemCard = memo(function FAQItemCard({
         {/* Question Header & Category */}
         <div className="flex-1 min-w-0 pr-2">
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-primary bg-primary/[0.1] px-2.5 py-0.5 rounded-full border border-primary/25 shadow-sm">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-primary bg-primary/[0.1] px-2.5 py-0.5 rounded-full border border-primary/25 shadow-sm">
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   isOpen ? 'bg-primary shadow-[0_0_6px_rgba(197,160,89,1)]' : 'bg-primary/60'
@@ -274,7 +254,7 @@ const FAQItemCard = memo(function FAQItemCard({
 
         {/* Dial Button */}
         <span
-          className={`shrink-0 mt-1 w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 ${
+          className={`shrink-0 mt-1 w-9 h-9 rounded-full border flex items-center justify-center transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 ${
             isOpen
               ? 'border-primary bg-primary text-[#050608] rotate-180 shadow-[0_0_16px_rgba(197,160,89,0.5)]'
               : 'border-white/[0.12] bg-white/[0.03] text-muted-foreground group-hover:border-primary/50 group-hover:text-primary group-hover:bg-primary/10'
@@ -315,7 +295,7 @@ const FAQItemCard = memo(function FAQItemCard({
                 <p className="text-xs uppercase tracking-wider font-extrabold text-primary mb-0.5">
                   Surgeon Takeaway
                 </p>
-                <p className="text-[15px] sm:text-sm font-medium text-foreground/95 leading-relaxed">
+                <p className="text-[15px] font-medium text-foreground/95 leading-relaxed">
                   {renderFootnoteText(item.takeaway)}
                 </p>
               </div>
@@ -386,9 +366,6 @@ export default function FAQSection() {
       id="faq"
       className="py-12 sm:py-20 lg:py-24 relative overflow-x-clip bg-section-faq border-t border-white/[0.04] scroll-mt-24 sm:scroll-mt-28 content-auto"
     >
-      {/* FAQ Schema Markup */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_SCHEMA_JSON }} />
-
       {/* Architectural Archive top hairline */}
       <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent pointer-events-none" />
 
@@ -398,7 +375,7 @@ export default function FAQSection() {
           <div className="w-full lg:w-[340px] xl:w-[360px] lg:shrink-0 lg:sticky lg:top-28 lg:transform-gpu">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 mb-4 max-w-full">
               <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-primary">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
                 Uncompromising Transparency
               </p>
             </div>
@@ -446,7 +423,7 @@ export default function FAQSection() {
                     label: 'Schedule Personal Consultation',
                   });
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-primary text-[#000000] rounded-xl text-sm font-bold hover:bg-accent transition-all hover:scale-[1.01] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25),0_2px_4px_rgba(0,0,0,0.15)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-primary text-[#000000] rounded-xl text-sm font-bold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] hover:scale-[1.01] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25),0_2px_4px_rgba(0,0,0,0.15)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
                 Reserve 1-on-1 Evaluation
                 <Icon name="ArrowRightIcon" size={16} />
@@ -466,7 +443,7 @@ export default function FAQSection() {
                   />
                 ))}
               </div>
-              <p className="text-[11px] xl:text-xs tracking-[-0.01em] text-muted-foreground font-medium whitespace-nowrap">
+              <p className="text-xs text-slate-200 font-medium leading-snug">
                 40,000+ successful procedures · 15× NJ Top Doctor
               </p>
             </div>
@@ -474,9 +451,9 @@ export default function FAQSection() {
 
           {/* Right: Unified Luxury FAQ List */}
           <div className="w-full lg:flex-1 min-w-0">
-            {/* Category Filter Buttons (Single-row horizontal swipe on mobile) */}
+            {/* Category Filter Buttons (wrapped so no category is clipped) */}
             <div
-              className="flex flex-nowrap items-center gap-1.5 mb-6 py-1 overflow-x-auto xl:overflow-visible scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+              className="flex flex-wrap items-center gap-2 mb-6 py-1"
               role="group"
               aria-label="FAQ Categories"
             >
@@ -488,16 +465,16 @@ export default function FAQSection() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleCategoryChange(tab.label)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-full text-[11px] xl:text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-[13px] font-bold whitespace-nowrap shrink-0 transition-colors duration-200 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                       isSelected
-                        ? 'bg-primary text-[#000000] shadow-[0_4px_14px_rgba(197,160,89,0.35)] scale-[1.02]'
+                        ? 'bg-primary text-[#000000] shadow-[0_4px_14px_rgba(197,160,89,0.35)]'
                         : 'bg-white/[0.04] text-slate-200 border border-white/10 hover:text-white hover:bg-white/[0.08] hover:border-white/20'
                     }`}
                   >
                     <span className="whitespace-nowrap">{tab.label}</span>
                     <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap transition-colors ${
-                        isSelected ? 'bg-[#000000]/20 text-[#000000]' : 'bg-white/10 text-slate-300'
+                      className={`text-xs px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap transition-colors ${
+                        isSelected ? 'bg-[#000000]/20 text-[#000000]' : 'bg-white/10 text-slate-200'
                       }`}
                     >
                       {tab.count}
@@ -507,7 +484,7 @@ export default function FAQSection() {
               })}
             </div>
 
-            {/* Uniform Beautiful FAQ Items (All 14 SSR-rendered for Rich Results & GEO crawlability) */}
+            {/* Uniform FAQ Items */}
             <div className="space-y-4">
               {initialFAQs.map((faq) => (
                 <FAQItemCard
@@ -550,7 +527,7 @@ export default function FAQSection() {
                     }
                   }}
                   aria-expanded={isExpanded}
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl border border-primary/35 bg-primary/10 hover:bg-primary/20 hover:border-primary/50 text-primary text-xs sm:text-sm font-bold tracking-wide uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(197,160,89,0.15)] hover:shadow-[0_6px_22px_rgba(197,160,89,0.25)] hover:scale-[1.01] active:scale-[0.98] min-h-[46px] touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl border border-primary/35 bg-primary/10 hover:bg-primary/20 hover:border-primary/50 text-primary text-xs sm:text-sm font-bold tracking-wide uppercase transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 shadow-[0_4px_16px_rgba(197,160,89,0.15)] hover:shadow-[0_6px_22px_rgba(197,160,89,0.25)] hover:scale-[1.01] active:scale-[0.98] min-h-[46px] touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <span>
                     {isExpanded
@@ -590,7 +567,7 @@ export default function FAQSection() {
                       label: 'Reserve My Evaluation',
                     });
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-all sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <span>Reserve My Evaluation</span>
                   <Icon name="ArrowRightIcon" size={14} className="text-black shrink-0" />
@@ -605,7 +582,7 @@ export default function FAQSection() {
                       '(973) 322-0100';
                     trackPhoneClick('FAQ Call CTA', dialed);
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/40 bg-primary/15 text-primary text-xs sm:text-sm font-bold text-center leading-snug hover:bg-primary/25 transition-all sm:whitespace-nowrap min-h-[46px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/40 bg-primary/15 text-primary text-xs sm:text-sm font-bold text-center leading-snug hover:bg-primary/25 transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap min-h-[46px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <Icon name="PhoneIcon" size={14} className="shrink-0" />
                   <span suppressHydrationWarning>{office?.phoneDisplay || '(973) 322-0100'}</span>

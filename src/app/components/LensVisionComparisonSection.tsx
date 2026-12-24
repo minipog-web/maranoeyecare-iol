@@ -352,7 +352,11 @@ const nightVisionDescriptions: Record<string, string> = {
     'Mild halos or starburst rings around headlights due to trifocal rings; ENLIGHTEN® NXT cuts scatter by 50% and most patients adapt within weeks [1, 5].',
 };
 
-export default function LensVisionComparisonSection() {
+export default function LensVisionComparisonSection({
+  embedded = false,
+}: {
+  embedded?: boolean;
+} = {}) {
   const router = useRouter();
   const [activeDistance, setActiveDistance] = useState<Distance>('distance');
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>('day');
@@ -363,7 +367,7 @@ export default function LensVisionComparisonSection() {
   const [hoveredLensId, setHoveredLensId] = useState<string | null>(null);
   const ambientGlowRef = useRef<HTMLDivElement>(null);
 
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const mouseMoveRafRef = useRef<number | null>(null);
   const reducedMotionRef = useRef<boolean | null>(null);
 
@@ -668,8 +672,10 @@ export default function LensVisionComparisonSection() {
     });
   };
 
+  const WrapperTag = embedded ? 'div' : 'section';
+
   return (
-    <section
+    <WrapperTag
       ref={sectionRef}
       id="vision-simulator"
       className="py-12 sm:py-20 lg:py-24 relative overflow-x-clip scroll-mt-24 sm:scroll-mt-28 bg-section-simulator"
@@ -704,7 +710,7 @@ export default function LensVisionComparisonSection() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
                   {/* Column 1: Lighting Time */}
                   <div className="md:col-span-4 flex flex-col justify-center md:border-r border-white/[0.06] md:pr-6">
-                    <span className="text-[10px] text-primary/80 font-bold uppercase tracking-[0.2em] mb-2.5 block text-center md:text-left">
+                    <span className="text-xs text-primary/80 font-bold uppercase tracking-[0.2em] mb-2.5 block text-center md:text-left">
                       Lighting Environment
                     </span>
                     <div
@@ -754,7 +760,7 @@ export default function LensVisionComparisonSection() {
 
                   {/* Column 2: Focus Distance */}
                   <div className="md:col-span-8 flex flex-col justify-center">
-                    <span className="text-[10px] text-primary/80 font-bold uppercase tracking-[0.2em] mb-2.5 block text-center md:text-left">
+                    <span className="text-xs text-primary/80 font-bold uppercase tracking-[0.2em] mb-2.5 block text-center md:text-left">
                       Simulated Focus Distance
                     </span>
                     {timeOfDay === 'day' ? (
@@ -799,7 +805,7 @@ export default function LensVisionComparisonSection() {
                               <span className="block text-xs font-bold leading-none">
                                 {details.label}
                               </span>
-                              <span className="hidden sm:block text-[9px] text-slate-300 font-medium mt-1 truncate max-w-full">
+                              <span className="hidden sm:block text-xs text-slate-300 font-medium mt-1 truncate max-w-full">
                                 {details.desc.split('(')[0].trim()}
                               </span>
                             </button>
@@ -817,7 +823,7 @@ export default function LensVisionComparisonSection() {
                           <p className="text-xs font-bold text-white leading-none mb-1">
                             Distance Focus Locked
                           </p>
-                          <p className="text-[10px] text-muted-foreground/90 font-light leading-relaxed">
+                          <p className="text-xs text-muted-foreground/90 font-light leading-relaxed">
                             Night simulation focuses specifically on distance headlight glare and
                             halos (critical for driving safety).
                           </p>
@@ -839,7 +845,7 @@ export default function LensVisionComparisonSection() {
                     Baseline Vision
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-muted-foreground/80 uppercase tracking-widest bg-white/[0.04] border border-white/[0.06] px-2.5 py-0.5 rounded-lg">
+                <span className="text-xs font-bold text-muted-foreground/80 uppercase tracking-widest bg-white/[0.04] border border-white/[0.06] px-2.5 py-0.5 rounded-lg">
                   Standard Monofocal
                 </span>
               </div>
@@ -862,7 +868,7 @@ export default function LensVisionComparisonSection() {
                           aria-pressed={isActive}
                           onClick={() => selectPremiumLens(lens.id)}
                           data-lens={lens.id}
-                          className={`px-2.5 lg:px-3.5 py-2 md:min-h-[44px] rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-300 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none flex items-center gap-1.5 border ${
+                          className={`px-2.5 lg:px-3.5 py-2 md:min-h-[44px] rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none flex items-center gap-1.5 border ${
                             isActive
                               ? `scale-[1.02] ${styles.activePremiumBtn}`
                               : 'text-slate-200 hover:text-white border-transparent'
@@ -897,14 +903,8 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute bottom-14 right-2.5 w-3.5 h-3.5 border-b border-r border-white/30 pointer-events-none z-20" />
                 {/* Scene Tag */}
                 <div className="absolute top-3 left-3 pointer-events-none z-20">
-                  <span className="bg-black/80 text-white text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">
+                  <span className="bg-black/85 text-slate-100 text-xs px-2.5 py-1 rounded-full uppercase tracking-wider font-semibold border border-white/15">
                     {timeOfDay === 'day' ? 'Day' : 'Night'} · Monofocal
-                  </span>
-                </div>
-                {/* Spec Stamp */}
-                <div className="absolute top-3 right-3 pointer-events-none z-20 hidden xl:block">
-                  <span className="text-[9px] font-mono text-white/50 bg-black/80 px-2 py-0.5 rounded border border-white/10 uppercase tracking-wider">
-                    MONOFOCAL · 13.0MM · FIXED 1-PLANE
                   </span>
                 </div>
                 {/* In-Image Visual Explanation Overlay */}
@@ -937,7 +937,7 @@ export default function LensVisionComparisonSection() {
               {/* Right Image Viewport */}
               <div
                 data-lens={activePremiumLens.id}
-                className={`relative aspect-[4/3] rounded-b-2xl overflow-hidden bg-black/40 border border-t-0 transition-all duration-500 group ${styles.premiumViewport}`}
+                className={`relative aspect-[4/3] rounded-b-2xl overflow-hidden bg-black/40 border border-t-0 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 group ${styles.premiumViewport}`}
               >
                 {renderPremiumSimulatorImages()}
                 {/* Glass Reflection Overlay */}
@@ -951,7 +951,7 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute top-4 left-4 pointer-events-none z-20">
                   <span
                     data-lens={activePremiumLens.id}
-                    className={`bg-black/85 text-[10px] px-3 py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-2 transition-all duration-500 ${styles.sceneTag}`}
+                    className={`bg-black/85 text-xs px-3 py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-2 transition-colors duration-300 ${styles.sceneTag}`}
                   >
                     <span
                       data-lens={activePremiumLens.id}
@@ -962,16 +962,22 @@ export default function LensVisionComparisonSection() {
                     </span>
                   </span>
                 </div>
-                {/* Spec Stamp */}
-                <div className="absolute top-4 right-4 pointer-events-none z-20 hidden xl:block">
-                  <span className="text-[9px] font-mono text-primary/90 bg-black/85 px-2.5 py-1 rounded border border-primary/30 uppercase tracking-wider">
-                    {activePremiumLens.id === 'panoptix'
-                      ? 'PANOPTIX PRO · TRIPLE FOCI'
-                      : activePremiumLens.id === 'vivity'
-                        ? 'CLAREON VIVITY · X-WAVE™ · NON-DIFFRACTIVE'
-                        : 'TECNIS PURESEE · REFRACTIVE EDOF · 0 RINGS'}
-                  </span>
-                </div>
+                {activePremiumLens.id === 'puresee' && (
+                  <div className="absolute top-4 right-4 pointer-events-none z-20">
+                    <span className="text-xs font-semibold text-[#bae6fd] bg-black/85 px-2.5 py-1 rounded-lg border border-sky-400/40">
+                      {timeOfDay === 'night'
+                        ? 'Peak Low-Light Contrast · 0 Rings'
+                        : 'Abbe 55 · Zero Rings'}
+                    </span>
+                  </div>
+                )}
+                {activePremiumLens.id === 'vivity' && (
+                  <div className="absolute top-4 right-4 pointer-events-none z-20">
+                    <span className="text-xs font-semibold text-[#f8e4b4] bg-black/85 px-2.5 py-1 rounded-lg border border-primary/40">
+                      X-WAVE™ · 6-Yr Track Record
+                    </span>
+                  </div>
+                )}
                 {/* In-Image Visual Explanation Overlay */}
                 <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/90 via-black/70 to-transparent z-20">
                   <div className="flex items-center gap-2">
@@ -1052,7 +1058,7 @@ export default function LensVisionComparisonSection() {
                         aria-pressed={isActive}
                         onClick={() => selectMobileLens(lens.id)}
                         data-lens={lens.id}
-                        className={`min-w-0 flex flex-col items-center justify-center px-2 py-2.5 min-h-[56px] rounded-xl text-center transition-all duration-300 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none border ${
+                        className={`min-w-0 flex flex-col items-center justify-center px-2 py-2.5 min-h-[56px] rounded-xl text-center transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none border ${
                           isActive
                             ? `scale-[1.02] ${styles.mobileLensBtn}`
                             : 'text-slate-200 hover:text-white border-transparent'
@@ -1091,7 +1097,7 @@ export default function LensVisionComparisonSection() {
               {/* Mobile Viewport Image Box */}
               <div
                 data-lens={activeMobileConfigLens.id}
-                className={`relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/40 border transition-all duration-500 shadow-md ${styles.mobileViewport}`}
+                className={`relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/40 border transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 shadow-md ${styles.mobileViewport}`}
               >
                 {renderMobileSimulatorImages()}
                 {/* Glass Reflection Overlay */}
@@ -1102,36 +1108,30 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute bottom-14 left-2 w-3 h-3 border-b border-l border-white/30 pointer-events-none z-20" />
                 <div className="absolute bottom-14 right-2 w-3 h-3 border-b border-r border-white/30 pointer-events-none z-20" />
 
-                {/* Hold to Compare Floating Button (only when premium lens is selected) */}
+                {/* Single-Tap Compare Toggle (Senior-Friendly vs. Press-and-Hold) */}
                 {activeMobileLensId !== 'monofocal' && (
                   <button
                     type="button"
                     aria-pressed={isPeekingBaseline}
-                    onPointerDown={() => setIsPeekingBaseline(true)}
-                    onPointerUp={() => setIsPeekingBaseline(false)}
-                    onPointerCancel={() => setIsPeekingBaseline(false)}
-                    onPointerLeave={() => setIsPeekingBaseline(false)}
-                    onKeyDown={(e) => {
-                      if (e.key === ' ' || e.key === 'Enter') {
-                        e.preventDefault();
-                        setIsPeekingBaseline(true);
-                      }
-                    }}
-                    onKeyUp={(e) => {
-                      if (e.key === ' ' || e.key === 'Enter') {
-                        setIsPeekingBaseline(false);
-                      }
-                    }}
-                    onBlur={() => setIsPeekingBaseline(false)}
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-30 min-h-[44px] px-3.5 py-2 bg-black/85 hover:bg-black/95 active:bg-primary active:text-black text-xs font-bold text-white rounded-xl border border-white/25 transition-all shadow-lg active:scale-95 touch-none select-none flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-                    aria-label="Press and hold to compare with standard Monofocal lens"
+                    onClick={() => setIsPeekingBaseline((prev) => !prev)}
+                    className={`absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-30 min-h-[44px] px-3.5 py-2 text-xs font-bold rounded-xl border transition-colors shadow-lg touch-manipulation select-none flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                      isPeekingBaseline
+                        ? 'bg-primary text-[#050608] border-primary'
+                        : 'bg-black/85 hover:bg-black/95 text-white border-white/25'
+                    }`}
+                    aria-label={
+                      isPeekingBaseline
+                        ? 'Switch back to selected premium lens'
+                        : 'Compare with standard Monofocal lens'
+                    }
                   >
-                    <span className="relative flex h-2 w-2 shrink-0">
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                    </span>
-                    <span className="sm:hidden">Hold Compare</span>
-                    <span className="hidden sm:inline">Hold to Compare Monofocal</span>
+                    <span
+                      className={`inline-flex rounded-full h-2 w-2 shrink-0 ${
+                        isPeekingBaseline ? 'bg-[#050608]' : 'bg-primary'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>{isPeekingBaseline ? 'Show Premium' : 'Compare Monofocal'}</span>
                   </button>
                 )}
 
@@ -1139,7 +1139,7 @@ export default function LensVisionComparisonSection() {
                 <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 pointer-events-none z-20">
                   <span
                     data-lens={isPeekingBaseline ? 'monofocal' : activeMobileLensId}
-                    className={`bg-black/85 text-[10px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-1.5 sm:gap-2 transition-all duration-500 ${styles.mobileSceneTag}`}
+                    className={`bg-black/85 text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl uppercase tracking-wider font-bold border flex items-center gap-1.5 sm:gap-2 transition-colors duration-300 ${styles.mobileSceneTag}`}
                   >
                     <span
                       data-lens={isPeekingBaseline ? 'monofocal' : activeMobileLensId}
@@ -1206,224 +1206,226 @@ export default function LensVisionComparisonSection() {
           </div>
         </div>
 
-        {/* Detailed Specs Grid (Below Simulator) */}
-        <div id="lenses" className="scroll-mt-24 sm:scroll-mt-28 pt-6 sm:pt-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 items-stretch relative z-10">
-            {lenses.map((lens, i) => {
-              const isHovered = hoveredLensId === lens.id;
-              const isActive = hoveredLensId ? isHovered : lens.id === activeMobileLensId;
-              const delays = ['delay-75', 'delay-150', 'delay-300', 'delay-450'];
+        {/* Detailed Specs Grid (Hidden when embedded inside InteractiveMediaHubSection to prevent duplication) */}
+        {!embedded && (
+          <div id="lenses" className="scroll-mt-24 sm:scroll-mt-28 pt-6 sm:pt-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8 items-stretch relative z-10">
+              {lenses.map((lens, i) => {
+                const isHovered = hoveredLensId === lens.id;
+                const isActive = hoveredLensId ? isHovered : lens.id === activeMobileLensId;
+                const delays = ['delay-75', 'delay-150', 'delay-300', 'delay-450'];
 
-              return (
-                <div
-                  key={lens.id}
-                  className={`relative flex flex-col h-full ${styles.cardWrapper} animate-fade-up fill-both ${delays[i]}`}
-                >
-                  {/* Mild ambient glow behind each lens card */}
+                return (
                   <div
-                    data-lens={lens.id}
-                    className={`${styles.cardAmbientGlow} ${
-                      isActive ? styles.cardAmbientGlowActive : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-
-                  <div
-                    onMouseEnter={(e) => handleMouseEnter(e, lens.id)}
-                    onMouseLeave={handleMouseLeave}
-                    onMouseMove={handleMouseMove}
-                    onClick={(e) => {
-                      if ((e.target as HTMLElement)?.closest('a')) return;
-                      if (
-                        typeof window !== 'undefined' &&
-                        window.matchMedia('(hover: hover) and (pointer: fine)').matches
-                      ) {
-                        handleCardClick(lens.id);
-                      }
-                    }}
-                    data-lens={lens.id}
-                    className={`group relative rounded-[32px] p-[2px] transition-spring flex flex-col h-full lg:hover:-translate-y-2 lg:cursor-pointer border overflow-hidden z-10 ${
-                      isActive
-                        ? `bg-gradient-to-b from-white/[0.12] to-white/0 border-transparent ${styles.specCard}`
-                        : 'bg-gradient-to-b from-white/[0.08] to-white/0 border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.5)]'
-                    }`}
+                    key={lens.id}
+                    className={`relative flex flex-col h-full ${styles.cardWrapper} animate-fade-up fill-both ${delays[i]}`}
                   >
-                    {/* Dynamic Mouse Spotlight Glow */}
-                    <div data-lens={lens.id} className={styles.spotlightGlow} />
-                    <div className="relative rounded-[30px] p-5 lg:p-6 flex flex-col h-full bg-[#0c0e16] transition-spring shadow-[inset_0_1px_1px_rgba(255,255,255,0.07),0_8px_24px_rgba(0,0,0,0.4)] z-10">
-                      {/* Badge */}
-                      <div className="flex items-center justify-between mb-4">
-                        <span
-                          className={`inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider border ${lens.twBadgeBg} ${lens.twBadgeText} ${lens.twBadgeBorder}`}
-                        >
-                          {lens.badge}
-                        </span>
-                      </div>
+                    {/* Mild ambient glow behind each lens card */}
+                    <div
+                      data-lens={lens.id}
+                      className={`${styles.cardAmbientGlow} ${
+                        isActive ? styles.cardAmbientGlowActive : ''
+                      }`}
+                      aria-hidden="true"
+                    />
 
-                      {/* Lens Name */}
-                      <div className="mb-4 min-h-[64px]">
-                        <p className="text-xs sm:text-sm text-primary font-bold uppercase tracking-wider mb-1">
-                          {lens.manufacturer} · {lens.type}
-                        </p>
-                        <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-white">
-                          {lens.name}
-                        </h3>
-                      </div>
+                    <div
+                      onMouseEnter={(e) => handleMouseEnter(e, lens.id)}
+                      onMouseLeave={handleMouseLeave}
+                      onMouseMove={handleMouseMove}
+                      onClick={(e) => {
+                        if ((e.target as HTMLElement)?.closest('a')) return;
+                        if (
+                          typeof window !== 'undefined' &&
+                          window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                        ) {
+                          handleCardClick(lens.id);
+                        }
+                      }}
+                      data-lens={lens.id}
+                      className={`group relative rounded-[32px] p-[2px] transition-spring flex flex-col h-full lg:hover:-translate-y-2 lg:cursor-pointer border overflow-hidden z-10 ${
+                        isActive
+                          ? `bg-gradient-to-b from-white/[0.12] to-white/0 border-transparent ${styles.specCard}`
+                          : 'bg-gradient-to-b from-white/[0.08] to-white/0 border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.5)]'
+                      }`}
+                    >
+                      {/* Dynamic Mouse Spotlight Glow */}
+                      <div data-lens={lens.id} className={styles.spotlightGlow} />
+                      <div className="relative rounded-[30px] p-5 lg:p-6 flex flex-col h-full bg-[#0c0e16] transition-spring shadow-[inset_0_1px_1px_rgba(255,255,255,0.07),0_8px_24px_rgba(0,0,0,0.4)] z-10">
+                        {/* Badge */}
+                        <div className="flex items-center justify-between mb-4">
+                          <span
+                            className={`inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider border ${lens.twBadgeBg} ${lens.twBadgeText} ${lens.twBadgeBorder}`}
+                          >
+                            {lens.badge}
+                          </span>
+                        </div>
 
-                      {/* Specs bars */}
-                      <div className="space-y-4 mb-6">
-                        {lens.specs.map((spec) => (
-                          <div key={spec.label} className="space-y-1.5">
-                            <div className="flex justify-between items-baseline text-[14.5px] sm:text-sm gap-2">
-                              <span className="text-slate-100 font-semibold min-w-0">
-                                {spec.label}
-                              </span>
-                              <span className={`font-bold shrink-0 text-right ${lens.twColor}`}>
-                                {spec.value}
-                              </span>
-                            </div>
-                            <div
-                              className="h-2 bg-black/50 border border-white/10 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] rounded-full overflow-hidden"
-                              role="progressbar"
-                              aria-valuenow={spec.score}
-                              aria-valuemin={0}
-                              aria-valuemax={100}
-                              aria-label={`${spec.label} score`}
-                            >
+                        {/* Lens Name */}
+                        <div className="mb-4 min-h-[64px]">
+                          <p className="text-xs sm:text-sm text-primary font-bold uppercase tracking-wider mb-1">
+                            {lens.manufacturer} · {lens.type}
+                          </p>
+                          <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-white">
+                            {lens.name}
+                          </h3>
+                        </div>
+
+                        {/* Specs bars */}
+                        <div className="space-y-4 mb-6">
+                          {lens.specs.map((spec) => (
+                            <div key={spec.label} className="space-y-1.5">
+                              <div className="flex justify-between items-baseline text-[14.5px] sm:text-[15px] gap-2">
+                                <span className="text-slate-100 font-semibold min-w-0">
+                                  {spec.label}
+                                </span>
+                                <span className={`font-bold shrink-0 text-right ${lens.twColor}`}>
+                                  {spec.value}
+                                </span>
+                              </div>
                               <div
-                                className={`h-full rounded-full transition-spring opacity-95 ${lens.twSpecBar}`}
-                                style={{ width: `${spec.score}%` }}
-                              />
+                                className="h-2 bg-black/50 border border-white/10 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] rounded-full overflow-hidden"
+                                role="progressbar"
+                                aria-valuenow={spec.score}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                aria-label={`${spec.label} score`}
+                              >
+                                <div
+                                  className={`h-full rounded-full transition-spring opacity-95 ${lens.twSpecBar}`}
+                                  style={{ width: `${spec.score}%` }}
+                                />
+                              </div>
                             </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
+
+                        {/* Highlights */}
+                        <ul className="space-y-3 mb-6 flex-1">
+                          {lens.highlights.map((h) => (
+                            <li
+                              key={h}
+                              className="flex items-start gap-2.5 text-sm sm:text-base text-slate-200 font-medium leading-relaxed"
+                            >
+                              <AppIcon
+                                name="CheckCircleIcon"
+                                size={16}
+                                className={`mt-0.5 shrink-0 ${lens.twColor}`}
+                              />
+                              <span>{renderFootnoteText(h)}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {/* Best for */}
+                        <div className="border-t border-white/[0.08] pt-5 mb-5 lg:min-h-[136px] flex flex-col justify-start">
+                          <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-primary mb-1.5">
+                            Best for
+                          </p>
+                          <p className="text-sm sm:text-[15px] text-slate-200 font-normal leading-relaxed">
+                            {lens.bestFor}
+                          </p>
+                        </div>
+
+                        {lens.id === 'panoptix' ? (
+                          <Link
+                            href="/panoptix-pro"
+                            data-lens={lens.id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              trackEvent({
+                                action: 'panoptix_spec_card_cta_click',
+                                category: 'Navigation',
+                                label: 'PanOptix Spec CTA to /panoptix-pro',
+                              });
+                            }}
+                            className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
+                          >
+                            <span>PanOptix Pro Guide</span>
+                            <svg
+                              data-lens={lens.id}
+                              className={`w-3.5 h-3.5 transform transition-transform duration-300 shrink-0 ${styles.ctaArrow}`}
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"
+                              />
+                            </svg>
+                          </Link>
+                        ) : lens.id === 'vivity' ? (
+                          <Link
+                            href="/clareon-vivity"
+                            data-lens={lens.id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              trackEvent({
+                                action: 'vivity_spec_card_cta_click',
+                                category: 'Navigation',
+                                label: 'Vivity Spec CTA to /clareon-vivity',
+                              });
+                            }}
+                            className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
+                          >
+                            <span>Clareon Vivity Guide</span>
+                            <svg
+                              data-lens={lens.id}
+                              className={`w-3.5 h-3.5 transform transition-transform duration-300 shrink-0 ${styles.ctaArrow}`}
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"
+                              />
+                            </svg>
+                          </Link>
+                        ) : lens.id === 'puresee' ? (
+                          <Link
+                            href="/tecnis-puresee"
+                            data-lens={lens.id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              trackEvent({
+                                action: 'puresee_spec_card_cta_click',
+                                category: 'Navigation',
+                                label: 'PureSee Spec CTA to /tecnis-puresee',
+                              });
+                            }}
+                            className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
+                          >
+                            <span>TECNIS PureSee Guide</span>
+                            <svg
+                              data-lens={lens.id}
+                              className={`w-3.5 h-3.5 transform transition-transform duration-300 shrink-0 ${styles.ctaArrow}`}
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"
+                              />
+                            </svg>
+                          </Link>
+                        ) : null}
                       </div>
-
-                      {/* Highlights */}
-                      <ul className="space-y-3 mb-6 flex-1">
-                        {lens.highlights.map((h) => (
-                          <li
-                            key={h}
-                            className="flex items-start gap-2.5 text-sm sm:text-base text-slate-200 font-medium leading-relaxed"
-                          >
-                            <AppIcon
-                              name="CheckCircleIcon"
-                              size={16}
-                              className={`mt-0.5 shrink-0 ${lens.twColor}`}
-                            />
-                            <span>{renderFootnoteText(h)}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Best for */}
-                      <div className="border-t border-white/[0.08] pt-5 mb-5 lg:min-h-[136px] flex flex-col justify-start">
-                        <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-primary mb-1.5">
-                          Best for
-                        </p>
-                        <p className="text-[15px] sm:text-sm text-slate-200 font-normal leading-relaxed">
-                          {lens.bestFor}
-                        </p>
-                      </div>
-
-                      {lens.id === 'panoptix' ? (
-                        <Link
-                          href="/panoptix-pro"
-                          data-lens={lens.id}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            trackEvent({
-                              action: 'panoptix_spec_card_cta_click',
-                              category: 'Navigation',
-                              label: 'PanOptix Spec CTA to /panoptix-pro',
-                            });
-                          }}
-                          className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-all duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
-                        >
-                          <span>PanOptix Pro Guide</span>
-                          <svg
-                            data-lens={lens.id}
-                            className={`w-3.5 h-3.5 transform transition-transform duration-300 shrink-0 ${styles.ctaArrow}`}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M14 5l7 7m0 0l-7 7m7-7H3"
-                            />
-                          </svg>
-                        </Link>
-                      ) : lens.id === 'vivity' ? (
-                        <Link
-                          href="/clareon-vivity"
-                          data-lens={lens.id}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            trackEvent({
-                              action: 'vivity_spec_card_cta_click',
-                              category: 'Navigation',
-                              label: 'Vivity Spec CTA to /clareon-vivity',
-                            });
-                          }}
-                          className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-all duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
-                        >
-                          <span>Clareon Vivity Guide</span>
-                          <svg
-                            data-lens={lens.id}
-                            className={`w-3.5 h-3.5 transform transition-transform duration-300 shrink-0 ${styles.ctaArrow}`}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M14 5l7 7m0 0l-7 7m7-7H3"
-                            />
-                          </svg>
-                        </Link>
-                      ) : lens.id === 'puresee' ? (
-                        <Link
-                          href="/tecnis-puresee"
-                          data-lens={lens.id}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            trackEvent({
-                              action: 'puresee_spec_card_cta_click',
-                              category: 'Navigation',
-                              label: 'PureSee Spec CTA to /tecnis-puresee',
-                            });
-                          }}
-                          className={`mt-auto w-full h-[48px] px-4 rounded-xl text-[13px] xl:text-sm font-bold text-center whitespace-nowrap transition-all duration-300 active:scale-[0.97] flex items-center justify-center gap-2 border touch-manipulation relative overflow-hidden group/cta focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${styles.ctaButton}`}
-                        >
-                          <span>TECNIS PureSee Guide</span>
-                          <svg
-                            data-lens={lens.id}
-                            className={`w-3.5 h-3.5 transform transition-transform duration-300 shrink-0 ${styles.ctaArrow}`}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M14 5l7 7m0 0l-7 7m7-7H3"
-                            />
-                          </svg>
-                        </Link>
-                      ) : null}
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Legend / FAQ */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -1446,20 +1448,20 @@ export default function LensVisionComparisonSection() {
           ].map((item, i) => (
             <div
               key={i}
-              className="glass-card border border-white/[0.05] bg-white/[0.01] hover:border-primary/20 hover:bg-white/[0.03] rounded-2xl p-5 sm:p-6 transition-all duration-500 relative overflow-hidden group"
+              className="glass-card border border-white/[0.05] bg-white/[0.01] hover:border-primary/20 hover:bg-white/[0.03] rounded-2xl p-5 sm:p-6 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 relative overflow-hidden group"
             >
               {/* Radial background hover glow */}
               <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-[radial-gradient(circle,rgba(197,160,89,0.14)_0%,transparent_70%)] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/10 group-hover:border-primary/30 group-hover:bg-primary/20 transition-all duration-500">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/10 group-hover:border-primary/30 group-hover:bg-primary/20 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500">
                   <AppIcon name={item.icon} size={18} className="text-primary" />
                 </div>
                 <div className="space-y-1">
                   <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
                     {item.title}
                   </h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed font-light">
+                  <p className="text-sm text-muted-foreground leading-relaxed font-normal">
                     {renderFootnoteText(item.desc)}
                   </p>
                 </div>
@@ -1468,23 +1470,25 @@ export default function LensVisionComparisonSection() {
           ))}
         </div>
 
-        {/* Toric Astigmatism Section */}
-        <div className="mt-12 sm:mt-16 glass-card border border-primary/20 bg-primary/5 rounded-[2rem] p-6 sm:p-10 flex flex-col items-center text-center gap-6 relative overflow-hidden max-w-[1200px] mx-auto w-full">
-          {/* Subtle gold glow inside */}
-          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(197,160,89,0.14)_0%,transparent_70%)] pointer-events-none" />
-          <div className="space-y-4 max-w-full w-full">
-            <h4 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-foreground text-center">
-              Laser-Aligned Astigmatism Correction:{' '}
-              <span className="text-primary font-bold">Digital Toric Optics</span> Included at{' '}
-              <span className="text-primary font-bold">$0 Extra</span>
-            </h4>
-            <p className="text-sm sm:text-[15px] text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
-              {renderFootnoteText(
-                'Because LENSAR ALLY® maps your iris in 3D before surgery [7], Dr. Marano and Dr. Raouf align custom Toric optics to the exact degree, included at $0 additional upgrade fee with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
-              )}
-            </p>
+        {/* Toric Astigmatism Section (Hidden when embedded inside InteractiveMediaHubSection) */}
+        {!embedded && (
+          <div className="mt-12 sm:mt-16 glass-card border border-primary/20 bg-primary/5 rounded-[2rem] p-6 sm:p-10 flex flex-col items-center text-center gap-6 relative overflow-hidden max-w-[1200px] mx-auto w-full">
+            {/* Subtle gold glow inside */}
+            <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(197,160,89,0.14)_0%,transparent_70%)] pointer-events-none" />
+            <div className="space-y-4 max-w-full w-full">
+              <h4 className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-foreground text-center">
+                Laser-Aligned Astigmatism Correction:{' '}
+                <span className="text-primary font-bold">Digital Toric Optics</span> Included at{' '}
+                <span className="text-primary font-bold">$0 Extra</span>
+              </h4>
+              <p className="text-sm sm:text-[15px] text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
+                {renderFootnoteText(
+                  'Because LENSAR ALLY® maps your iris in 3D before surgery [7], Dr. Marano and Dr. Raouf align custom Toric optics to the exact degree, included at $0 additional upgrade fee with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
+                )}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Interactive Quiz Bridge Banner */}
         <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-primary/[0.12] via-primary/[0.04] to-transparent border border-primary/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
@@ -1493,13 +1497,13 @@ export default function LensVisionComparisonSection() {
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               Not Sure Which Lens Fits Your Routine?
             </span>
-            <h4 className="font-display text-xl sm:text-2xl font-light text-foreground">
+            <h4 className="font-display text-xl sm:text-2xl text-foreground">
               Take the{' '}
               <span className="font-semibold text-gradient-primary">60-Second Lens Match Quiz</span>
             </h4>
             <p className="text-sm text-muted-foreground mt-1 max-w-xl leading-relaxed">
-              Answer 3 quick lifestyle questions to discover whether PanOptix Pro, Clareon Vivity,
-              or TECNIS PureSee is engineered for your daily routine.
+              Answer 2–3 quick lifestyle questions to discover whether PanOptix® Pro, Clareon®
+              Vivity®, or TECNIS PureSee™ is engineered for your daily routine.
             </p>
           </div>
           <Link
@@ -1508,6 +1512,7 @@ export default function LensVisionComparisonSection() {
               e.preventDefault();
               const quizEl = document.getElementById('lens-quiz');
               if (quizEl) {
+                window.dispatchEvent(new CustomEvent('hero-switch-tab', { detail: 'quiz' }));
                 smoothScrollToElement('lens-quiz');
                 updateUrlHash('lens-quiz');
               } else {
@@ -1519,14 +1524,14 @@ export default function LensVisionComparisonSection() {
                 label: 'Bridge CTA - Interactive Quiz',
               });
             }}
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-primary text-[#000000] font-bold text-sm hover:bg-accent transition-all duration-300 shadow-md hover:shadow-primary/20 shrink-0 min-h-[48px] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="btn-premium-primary inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-primary text-[#000000] font-bold text-sm shrink-0 min-h-[48px] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <span>Start Lens Quiz</span>
             <AppIcon name="ArrowRightIcon" size={16} />
           </Link>
         </div>
 
-        <p className="text-center text-[10px] text-white/90 mt-8 sm:mt-10 max-w-4xl mx-auto px-4 uppercase tracking-[0.08em] leading-relaxed font-medium">
+        <p className="text-center text-xs text-slate-200 mt-8 sm:mt-10 max-w-4xl mx-auto px-4 leading-relaxed font-normal">
           Simulations are for educational purposes only. Chart ratings reflect published clinical
           data (PanOptix: 13-study meta-analysis of 513 patients on the original PanOptix platform
           while Pro studies mature; Vivity: Alcon FDA data; PureSee: J&amp;J MedTech FDA data).
@@ -1534,6 +1539,6 @@ export default function LensVisionComparisonSection() {
           for diagnosis and treatment planning.
         </p>
       </div>
-    </section>
+    </WrapperTag>
   );
 }

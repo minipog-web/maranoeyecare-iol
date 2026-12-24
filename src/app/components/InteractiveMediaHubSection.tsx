@@ -30,7 +30,7 @@ const LENS_CARDS = [
     name: 'Clareon® Vivity®',
     shortName: 'Vivity®',
     href: '/clareon-vivity',
-    category: 'Non-Diffractive Extended Depth of Focus (EDOF)',
+    category: 'Ring-Free Extended Range (EDOF)',
     badge: 'MOST POPULAR FOR NIGHT DRIVERS',
     image: '/assets/images/vivity_hero.jpg',
     alt: 'Clareon Vivity extended depth of focus intraocular lens',
@@ -106,7 +106,7 @@ const LENS_CARDS = [
     name: 'TECNIS PureSee™',
     shortName: 'PureSee™',
     href: '/tecnis-puresee',
-    category: 'Purely Refractive EDOF IOL',
+    category: 'Ring-Free Refractive EDOF',
     badge: 'NEXT-GENERATION REFRACTIVE EDOF',
     image: '/assets/images/puresee_hero.jpg',
     alt: 'TECNIS PureSee purely refractive EDOF intraocular lens',
@@ -175,14 +175,14 @@ export default function InteractiveMediaHubSection() {
       category: 'Conversion',
       label,
     });
-    smoothScrollToElement('booking');
-    updateUrlHash('booking');
+    smoothScrollToElement('bottom-booking');
+    updateUrlHash('bottom-booking');
   };
 
   return (
     <section
       id="vision"
-      className="py-12 sm:py-16 lg:py-20 relative overflow-x-clip bg-section-physics border-t border-white/[0.05] scroll-mt-20 sm:scroll-mt-24 content-auto"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-x-clip bg-section-physics border-t border-white/[0.05] scroll-mt-24 sm:scroll-mt-28 content-auto"
       aria-label="Interactive Lens and Laser Technology Showcase"
     >
       <div id="physics" className="sr-only" aria-hidden="true" />
@@ -228,7 +228,7 @@ export default function InteractiveMediaHubSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d1019] via-black/25 to-transparent" />
                   <span
-                    className={`absolute top-3.5 left-3.5 right-3.5 w-fit max-w-[calc(100%-1.75rem)] px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.12em] leading-snug shadow-lg ${lens.badgeClass}`}
+                    className={`absolute top-3.5 left-3.5 right-3.5 w-fit max-w-[calc(100%-1.75rem)] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-[0.08em] leading-snug shadow-lg ${lens.badgeClass}`}
                   >
                     {lens.badge}
                   </span>
@@ -241,10 +241,10 @@ export default function InteractiveMediaHubSection() {
                   <p className="text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.11em] text-primary mb-2.5">
                     {lens.category}
                   </p>
-                  <p className="text-[15px] sm:text-sm font-medium text-white leading-snug mb-2.5 lg:min-h-[40px]">
+                  <p className="text-sm sm:text-[15px] font-medium text-white leading-snug mb-2.5 lg:min-h-[40px]">
                     {renderFootnoteText(lens.tagline)}
                   </p>
-                  <p className="text-[15px] sm:text-sm text-slate-200 leading-relaxed mb-4 lg:min-h-[112px]">
+                  <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed mb-4 lg:min-h-[112px]">
                     {renderFootnoteText(lens.summary)}
                   </p>
 
@@ -258,10 +258,17 @@ export default function InteractiveMediaHubSection() {
                       ] as const
                     ).map(([label, pct]) => (
                       <div key={label} className="text-center">
-                        <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-300 mb-1">
+                        <span className="block text-xs font-bold uppercase tracking-[0.06em] text-slate-200 mb-1">
                           {label}
                         </span>
-                        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden mb-1">
+                        <div
+                          role="progressbar"
+                          aria-label={`${lens.name} ${label} clarity`}
+                          aria-valuenow={pct}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden mb-1"
+                        >
                           <div
                             className={`h-full rounded-full ${
                               pct >= 90
@@ -273,7 +280,7 @@ export default function InteractiveMediaHubSection() {
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="block text-[10px] font-semibold text-slate-200">
+                        <span className="block text-xs font-semibold text-slate-200">
                           {pct === 100 ? 'Full' : pct >= 75 ? 'Strong' : 'Functional'}
                         </span>
                       </div>
@@ -284,7 +291,7 @@ export default function InteractiveMediaHubSection() {
                     {lens.benefits.map((b) => (
                       <li
                         key={b.label}
-                        className="flex items-start gap-2 text-[15px] sm:text-sm text-slate-200 leading-relaxed"
+                        className="flex items-start gap-2 text-sm sm:text-[15px] text-slate-200 leading-relaxed"
                       >
                         <Icon name="CheckIcon" size={15} className="text-primary shrink-0 mt-0.5" />
                         <span>
@@ -335,10 +342,10 @@ export default function InteractiveMediaHubSection() {
             <Icon name="ShieldCheckIcon" size={18} className="text-primary" />
           </span>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-0.5">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary mb-0.5">
               The Marano Eye Care Standard
             </p>
-            <p className="text-[15px] sm:text-sm text-slate-200 leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
               <strong className="font-semibold text-white">Included Astigmatism Correction:</strong>{' '}
               {renderFootnoteText(
                 'Over 60% of cataract patients have astigmatism [7]. While most clinics charge extra per eye for Toric optics, we include custom Toric correction with every premium IOL at $0 additional fee.'
@@ -360,7 +367,7 @@ export default function InteractiveMediaHubSection() {
             loadOnScroll={false}
             forceActivate={forceSimulatorActivate}
             placeholder={<VisionSimulatorPreviewPlaceholder />}
-            render={() => <LensVisionComparisonSection />}
+            render={() => <LensVisionComparisonSection embedded />}
           />
         </div>
 
@@ -380,7 +387,7 @@ export default function InteractiveMediaHubSection() {
           <button
             type="button"
             onClick={() => handleBookWithLens(undefined, 'Media Hub Persistent Bar')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-[#000000] rounded-xl text-sm font-extrabold text-center leading-snug whitespace-normal sm:whitespace-nowrap hover:bg-accent active:scale-[0.99] transition-all min-h-[48px] shrink-0 touch-manipulation shadow-[0_4px_18px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="btn-premium-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-[#000000] rounded-full text-sm font-extrabold text-center leading-snug whitespace-normal sm:whitespace-nowrap min-h-[48px] shrink-0 touch-manipulation shadow-[0_4px_18px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <span>Reserve Your Evaluation</span>
             <Icon name="ArrowRightIcon" size={15} className="text-black" />

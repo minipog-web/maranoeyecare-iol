@@ -58,11 +58,12 @@ const costPillars: CostPillar[] = [
     badgeType: 'financing',
     title: '0% APR & Pre-Tax Savings',
     subtitle: 'CareCredit · HSA · FSA',
-    priceHeadline: 'From ~$170 / Month',
-    priceSub: '~$5.60/day over 24 months at 0% APR (or ~$66/mo for laser with standard monofocal)',
+    priceHeadline: 'From ~$170 / mo per eye',
+    priceSub:
+      '~$5.60/day per eye over 24 mo at 0% APR (or ~$66/mo per eye for laser with standard monofocal)',
     highlights: [
-      '24-month 0% APR CareCredit® plans (~$5.60/day for premium IOLs with laser)',
-      'Laser precision option for standard monofocal from ~$66/mo (laser included with all premium IOLs)',
+      '24-month 0% APR CareCredit® plans (~$5.60/day per eye for premium IOLs with laser)',
+      'Laser precision option for standard monofocal from ~$66/mo per eye (laser included with all premium IOLs)',
       '100% HSA & FSA eligible: save 20%–35% using pre-tax dollars',
       'Zero prepayment penalties or hidden administrative fees',
       '2-minute soft credit check with zero impact to your credit score',
@@ -122,7 +123,7 @@ export default function InsuranceCostSection() {
             return (
               <div
                 key={idx}
-                className={`luxury-glass-card relative overflow-visible rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                className={`luxury-glass-card relative overflow-visible rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-colors duration-300 ${
                   isFeatured
                     ? 'pt-8 sm:pt-8 border border-primary/65 bg-gradient-to-b from-primary/[0.06] to-transparent shadow-[0_18px_42px_-16px_rgba(0,0,0,0.75)]'
                     : 'border border-white/[0.10] hover:border-primary/40'
@@ -130,11 +131,8 @@ export default function InsuranceCostSection() {
               >
                 {/* Featured label */}
                 {isFeatured && (
-                  <div
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#e6c782] text-[#07080b] font-bold text-[10.5px] uppercase tracking-[0.1em] border border-[#f8e6bd]/60 z-20 max-w-[calc(100%-1.5rem)] text-center whitespace-nowrap"
-                    aria-hidden="true"
-                  >
-                    Recommended for Active Lifestyles
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#e6c782] text-[#07080b] font-bold text-xs uppercase tracking-[0.06em] border border-[#f8e6bd]/60 z-20 max-w-[calc(100%-1.5rem)] text-center whitespace-nowrap">
+                    Most Popular Upgrade
                   </div>
                 )}
 
@@ -142,7 +140,7 @@ export default function InsuranceCostSection() {
                   {/* Badge & Title */}
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span
-                      className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                      className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
                         isFeatured
                           ? 'bg-primary/20 text-primary border border-primary/40'
                           : pillar.badgeType === 'covered'
@@ -165,25 +163,25 @@ export default function InsuranceCostSection() {
                     />
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-1 min-h-[3.25rem] sm:min-h-[4rem] flex items-center">
+                  <h3 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-1 lg:min-h-[4rem] flex items-center">
                     {pillar.title}
                   </h3>
-                  <p className="text-[15px] sm:text-sm text-muted-foreground mb-5 min-h-[40px] flex items-center leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-muted-foreground mb-5 lg:min-h-[40px] flex items-center leading-relaxed">
                     {pillar.subtitle}
                   </p>
 
                   {/* Price Banner */}
-                  <div className="p-4 rounded-2xl bg-black/40 border border-white/[0.06] mb-6 min-h-[116px] flex flex-col justify-center">
+                  <div className="p-4 rounded-2xl bg-black/40 border border-white/[0.06] mb-6 lg:min-h-[116px] flex flex-col justify-center">
                     <div className="text-xl sm:text-2xl font-bold text-primary font-display leading-tight">
                       {pillar.priceHeadline}
                     </div>
-                    <p className="text-[14px] sm:text-xs text-muted-foreground mt-1">
+                    <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
                       {renderFootnoteText(pillar.priceSub)}
                     </p>
                   </div>
 
                   {/* Highlights Bullet List */}
-                  <ul className="space-y-3 text-[15px] sm:text-sm mb-6 flex-1">
+                  <ul className="space-y-3 text-sm sm:text-[15px] mb-6 flex-1">
                     {pillar.highlights.map((item, hIdx) => (
                       <li key={hIdx} className="flex items-start gap-2.5 min-h-[40px]">
                         <Icon
@@ -204,7 +202,7 @@ export default function InsuranceCostSection() {
                 {/* Footer Note & Direct Action CTA */}
                 <div className="space-y-3">
                   <div
-                    className={`p-3.5 rounded-xl border text-center text-[14.5px] sm:text-xs min-h-[64px] flex items-center justify-center leading-relaxed ${
+                    className={`p-3.5 rounded-xl border text-center text-sm lg:min-h-[64px] flex items-center justify-center leading-relaxed ${
                       isFeatured
                         ? 'bg-primary/10 border-primary/25 text-primary font-medium'
                         : 'bg-white/[0.02] border-white/[0.06] text-muted-foreground'
@@ -213,11 +211,11 @@ export default function InsuranceCostSection() {
                     {renderFootnoteText(pillar.footerNote)}
                   </div>
                   <a
-                    href="#booking"
+                    href="#bottom-booking"
                     data-track-action="cost_pillar_cta_click"
                     data-track-category="Conversion"
                     data-track-label={pillar.title}
-                    className={`w-full min-h-[46px] rounded-full px-4 py-2.5 text-sm font-bold flex items-center justify-center gap-2 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                    className={`w-full min-h-[48px] rounded-full px-4 py-2.5 text-sm font-bold flex items-center justify-center gap-2 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                       isFeatured
                         ? 'btn-premium-primary'
                         : 'bg-white/[0.05] hover:bg-primary/15 border border-white/15 hover:border-primary/50 text-white'
@@ -239,11 +237,9 @@ export default function InsuranceCostSection() {
               The Economics of Visual Freedom
             </p>
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 leading-tight">
-              <span className="block">One-Time Lens Upgrade</span>
-              <span className="block">vs.</span>
-              <span className="block">20 Years of Glasses</span>
+              One-Time Lens Upgrade vs. 20 Years of Glasses
             </h3>
-            <p className="text-[15px] sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               An advanced IOL isn&apos;t an added medical expense. It permanently ends a 20-year
               cycle of progressive frames, prescription sunglasses, and 18,000+ yearly reaches for
               readers.
@@ -264,7 +260,7 @@ export default function InsuranceCostSection() {
                   Standard Monofocal Lens + Lifetime Glasses
                 </h4>
 
-                <div className="space-y-3 text-xs sm:text-sm mb-6">
+                <div className="space-y-3 text-sm sm:text-[15px] mb-6">
                   <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
                     <span className="text-muted-foreground">
                       8–10 Pairs of Progressive Lenses &amp; Frames
@@ -310,7 +306,7 @@ export default function InsuranceCostSection() {
 
               <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                 <div className="min-w-0">
-                  <div className="text-[11px] uppercase tracking-wider text-red-400 font-bold">
+                  <div className="text-xs uppercase tracking-wider text-red-400 font-bold">
                     Estimated 20-Year Cost
                   </div>
                   <div className="text-xs text-muted-foreground mt-0.5">
@@ -338,7 +334,7 @@ export default function InsuranceCostSection() {
                   Advanced Lifestyle IOL Upgrade
                 </h4>
 
-                <div className="space-y-3.5 text-xs sm:text-sm mb-6">
+                <div className="space-y-3.5 text-sm sm:text-[15px] mb-6">
                   <div className="flex items-start gap-2.5">
                     <Icon
                       name="CheckCircleIcon"
@@ -382,8 +378,8 @@ export default function InsuranceCostSection() {
                     />
                     <span className="text-foreground/90">
                       <strong>0% APR financing:</strong> Spread your investment over 24 months from
-                      ~$170/mo for premium IOLs (robotic laser included) or ~$66/mo for laser with
-                      standard monofocal with zero interest.
+                      ~$170/mo per eye for premium IOLs (robotic laser included) or ~$66/mo per eye
+                      for laser with standard monofocal with zero interest.
                     </span>
                   </div>
                 </div>
@@ -391,7 +387,7 @@ export default function InsuranceCostSection() {
 
               <div className="p-4 rounded-xl bg-primary/15 border border-primary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                 <div className="min-w-0">
-                  <div className="text-[11px] uppercase tracking-wider text-primary font-bold">
+                  <div className="text-xs uppercase tracking-wider text-primary font-bold">
                     Ongoing Rx Eyewear Cost
                   </div>
                   <div className="text-xs text-primary/80 mt-0.5">
@@ -417,14 +413,14 @@ export default function InsuranceCostSection() {
                 <span className="text-xs font-bold uppercase tracking-wider text-primary">
                   The Marano Eye Care Guarantee
                 </span>
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.04] text-white/80 border border-white/[0.08] font-medium whitespace-nowrap">
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/[0.04] text-white/80 border border-white/[0.08] font-medium whitespace-nowrap">
                   Zero Surprise Billing
                 </span>
               </div>
               <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2">
                 Written Benefit Breakdown Before Every Procedure
               </h4>
-              <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
                 Before you pick a surgery date, our coordinators verify your exact Medicare or
                 commercial benefits and hand you a written cost breakdown. Zero surprise medical
                 bills, ever.
@@ -438,7 +434,7 @@ export default function InsuranceCostSection() {
               data-track-action="insurance_section_cta_click"
               data-track-category="Conversion"
               data-track-label="Reserve Consultation & Benefit Check"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-[#000000] font-bold text-sm sm:text-base hover:bg-accent transition-all hover:scale-[1.02] shrink-0 active:scale-95 touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-[#000000] font-bold text-sm sm:text-base hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] hover:scale-[1.02] shrink-0 active:scale-95 touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               <span>Reserve Consultation &amp; Benefit Check</span>
               <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />

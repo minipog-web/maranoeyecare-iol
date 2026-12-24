@@ -8,6 +8,7 @@ import { trackEvent } from '@/lib/gtag';
 export interface CataractEducation3DViewerProps {
   activeStageId?: number;
   onStageChange?: (stageId: number) => void;
+  hideStageDeck?: boolean;
   className?: string;
 }
 
@@ -58,6 +59,7 @@ const STAGES = [
 export default function CataractEducation3DViewer({
   activeStageId = 1,
   onStageChange,
+  hideStageDeck = false,
   className = '',
 }: CataractEducation3DViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -113,6 +115,10 @@ export default function CataractEducation3DViewer({
     }
     sceneRef.current = scene;
 
+    const hostEl = containerRef.current;
+    const handleContextLost = () => setWebglFailed(true);
+    hostEl.addEventListener('mec-webgl-context-lost', handleContextLost);
+
     let resizeRafId: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
       if (resizeRafId !== null) return;
@@ -142,6 +148,7 @@ export default function CataractEducation3DViewer({
       if (resizeRafId !== null) {
         cancelAnimationFrame(resizeRafId);
       }
+      hostEl.removeEventListener('mec-webgl-context-lost', handleContextLost);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       scene.dispose();
@@ -299,9 +306,9 @@ export default function CataractEducation3DViewer({
         <div className="grid grid-cols-2 md:flex items-stretch md:items-center gap-2.5 sm:gap-4 w-full md:w-auto shrink-0">
           {/* Light Transmission Meter */}
           <div className="px-3 sm:px-3.5 py-2 rounded-xl bg-black/60 border border-white/10 flex items-center gap-2.5 sm:gap-3 shadow-inner min-w-0">
-            <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shrink-0" />
+            <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0" />
             <div className="min-w-0">
-              <p className="text-[9.5px] sm:text-[10px] uppercase tracking-wider text-muted-foreground font-semibold truncate">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold truncate">
                 Light Transmission
               </p>
               <p className="text-xs sm:text-sm font-bold text-foreground font-mono">
@@ -322,7 +329,7 @@ export default function CataractEducation3DViewer({
               }`}
             />
             <div className="min-w-0">
-              <p className="text-[9.5px] sm:text-[10px] uppercase tracking-wider text-muted-foreground font-semibold truncate">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold truncate">
                 Protein Opacity
               </p>
               <p className="text-xs sm:text-sm font-bold text-foreground font-mono truncate">
@@ -496,7 +503,7 @@ export default function CataractEducation3DViewer({
                     className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center"
                     style={{ left: `${landmarks.cornea.x}%`, top: `${landmarks.cornea.y}%` }}
                   >
-                    <div className="w-3.5 h-3.5 rounded-full border border-cyan-400/80 bg-cyan-400/20 animate-ping absolute" />
+                    <div className="w-3.5 h-3.5 rounded-full border border-cyan-400/80 bg-cyan-400/20 absolute" />
                     <div className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8] border border-white" />
                   </div>
                 )}
@@ -507,7 +514,7 @@ export default function CataractEducation3DViewer({
                     className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center"
                     style={{ left: `${landmarks.lens.x}%`, top: `${landmarks.lens.y}%` }}
                   >
-                    <div className="w-4 h-4 rounded-full border border-primary/80 bg-primary/25 animate-pulse absolute" />
+                    <div className="w-4 h-4 rounded-full border border-primary/80 bg-primary/25 absolute" />
                     <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_12px_rgba(197,160,89,0.9)] border border-white" />
                   </div>
                 )}
@@ -521,7 +528,7 @@ export default function CataractEducation3DViewer({
                       top: `${landmarks.opticNerve.y}%`,
                     }}
                   >
-                    <div className="w-3.5 h-3.5 rounded-full border border-rose-400/80 bg-rose-400/20 animate-pulse absolute" />
+                    <div className="w-3.5 h-3.5 rounded-full border border-rose-400/80 bg-rose-400/20 absolute" />
                     <div className="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185] border border-white" />
                   </div>
                 )}
@@ -532,7 +539,7 @@ export default function CataractEducation3DViewer({
                     className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center"
                     style={{ left: `${landmarks.macula.x}%`, top: `${landmarks.macula.y}%` }}
                   >
-                    <div className="w-4 h-4 rounded-full border border-amber-400/80 bg-amber-400/25 animate-ping absolute" />
+                    <div className="w-4 h-4 rounded-full border border-amber-400/80 bg-amber-400/25 absolute" />
                     <div className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24] border border-white" />
                   </div>
                 )}
@@ -550,17 +557,17 @@ export default function CataractEducation3DViewer({
                         className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-[#070a12]/92 px-3 py-1.5 rounded-xl border border-cyan-500/35 text-[11px] shadow-2xl flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3 py-1.5 rounded-xl border border-cyan-500/35 text-xs shadow-2xl flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                            <span className="text-[9px] uppercase tracking-wider font-semibold text-cyan-400">
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                            <span className="text-xs uppercase tracking-wider font-semibold text-cyan-300">
                               Anterior Optics
                             </span>
                           </div>
                           <span className="font-bold text-white leading-tight">
                             Cornea &amp; Anterior Chamber
                           </span>
-                          <span className="text-[10px] text-cyan-200/80 leading-tight">
+                          <span className="text-xs text-cyan-200 leading-tight">
                             Initial Light Refraction
                           </span>
                         </div>
@@ -580,17 +587,17 @@ export default function CataractEducation3DViewer({
                         className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-[#070a12]/92 px-3.5 py-1.5 rounded-xl border border-primary/50 text-[11px] shadow-[0_0_20px_rgba(197,160,89,0.25)] flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3.5 py-1.5 rounded-xl border border-primary/50 text-xs shadow-[0_0_20px_rgba(197,160,89,0.25)] flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            <span className="text-[9px] uppercase tracking-wider font-bold text-primary">
+                            <span className="w-2 h-2 rounded-full bg-primary" />
+                            <span className="text-xs uppercase tracking-wider font-bold text-primary">
                               {isIOLActive ? 'Permanent Replacement' : 'Cataract Focus Site'}
                             </span>
                           </div>
                           <span className="font-bold text-white leading-tight">
                             {isIOLActive ? 'Clear Acrylic IOL' : 'Crystalline Lens'}
                           </span>
-                          <span className="text-[10px] text-amber-200/90 leading-tight">
+                          <span className="text-xs text-amber-200 leading-tight">
                             {isIOLActive
                               ? '100% Focused Transmission · Never Clouds'
                               : activeStageIdx === 0
@@ -614,17 +621,17 @@ export default function CataractEducation3DViewer({
                         className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-[#070a12]/92 px-3 py-1.5 rounded-xl border border-rose-500/35 text-[11px] shadow-2xl flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3 py-1.5 rounded-xl border border-rose-500/35 text-xs shadow-2xl flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse" />
-                            <span className="text-[9px] uppercase tracking-wider font-semibold text-rose-400">
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                            <span className="text-xs uppercase tracking-wider font-semibold text-rose-300">
                               Nasal Fundus
                             </span>
                           </div>
                           <span className="font-bold text-white leading-tight">
                             Optic Nerve Head &amp; Arcades
                           </span>
-                          <span className="text-[10px] text-rose-200/80 leading-tight">
+                          <span className="text-xs text-rose-200 leading-tight">
                             Retinal Vessels &amp; Cranial CN II
                           </span>
                         </div>
@@ -644,17 +651,17 @@ export default function CataractEducation3DViewer({
                         className="absolute pointer-events-auto"
                         style={{ left: `${cardLeft}%`, top: `${cardTop}%` }}
                       >
-                        <div className="bg-[#070a12]/92 px-3.5 py-1.5 rounded-xl border border-amber-500/40 text-[11px] shadow-[0_0_20px_rgba(251,191,36,0.2)] flex flex-col gap-0.5">
+                        <div className="bg-[#070a12]/92 px-3.5 py-1.5 rounded-xl border border-amber-500/40 text-xs shadow-[0_0_20px_rgba(251,191,36,0.2)] flex flex-col gap-0.5">
                           <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-                            <span className="text-[9px] uppercase tracking-wider font-bold text-amber-400">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                            <span className="text-xs uppercase tracking-wider font-bold text-amber-300">
                               Visual Axis Target
                             </span>
                           </div>
                           <span className="font-bold text-white leading-tight">
                             Macula &amp; Fovea Centralis
                           </span>
-                          <span className="text-[10px] text-amber-200/90 leading-tight">
+                          <span className="text-xs text-amber-200 leading-tight">
                             Collimated Focus Point
                           </span>
                         </div>
@@ -665,14 +672,14 @@ export default function CataractEducation3DViewer({
             )}
 
             {/* In-Canvas Floating Interactive Controls (Reset angle, toggle labels, camera viewpoints) */}
-            <div className="absolute top-3 inset-x-3 sm:inset-x-auto sm:top-4 sm:right-4 flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 z-20">
+            <div className="absolute top-3 inset-x-3 sm:inset-x-auto sm:top-4 sm:right-4 flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 z-20">
               {/* Camera Viewpoint Selector */}
-              <div className="flex items-center gap-1 bg-black/80 p-1 rounded-xl border border-white/10 md:backdrop-blur-md shadow-lg min-w-0">
+              <div className="flex flex-wrap items-center gap-1 bg-black/80 p-1 rounded-xl border border-white/10 md:backdrop-blur-md shadow-lg min-w-0">
                 <button
                   type="button"
                   aria-pressed={cameraView === 'crossSection'}
                   onClick={() => handleViewChange('crossSection')}
-                  className={`min-h-[44px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`min-h-[44px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     cameraView === 'crossSection'
                       ? 'bg-primary/25 border border-primary/50 text-primary shadow-[0_0_10px_rgba(197,160,89,0.25)]'
                       : 'text-slate-200 hover:text-white'
@@ -680,7 +687,7 @@ export default function CataractEducation3DViewer({
                   title="Anatomical Cutaway Overview"
                 >
                   {cameraView === 'crossSection' && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                   )}
                   <span>Overview</span>
                 </button>
@@ -688,7 +695,7 @@ export default function CataractEducation3DViewer({
                   type="button"
                   aria-pressed={cameraView === 'lensFocus'}
                   onClick={() => handleViewChange('lensFocus')}
-                  className={`min-h-[44px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`min-h-[44px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     cameraView === 'lensFocus'
                       ? 'bg-primary/30 border border-primary/60 text-primary shadow-[0_0_12px_rgba(197,160,89,0.35)]'
                       : 'text-slate-200 hover:text-white'
@@ -696,7 +703,7 @@ export default function CataractEducation3DViewer({
                   title="Zoom in directly onto Crystalline Lens"
                 >
                   {cameraView === 'lensFocus' && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
                   )}
                   <span>Lens Macro</span>
                 </button>
@@ -704,7 +711,7 @@ export default function CataractEducation3DViewer({
                   type="button"
                   aria-pressed={cameraView === 'anterior'}
                   onClick={() => handleViewChange('anterior')}
-                  className={`min-h-[44px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`min-h-[44px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     cameraView === 'anterior'
                       ? 'bg-primary/25 border border-primary/50 text-primary shadow-[0_0_10px_rgba(197,160,89,0.25)]'
                       : 'text-slate-200 hover:text-white'
@@ -712,7 +719,7 @@ export default function CataractEducation3DViewer({
                   title="Slit-Lamp Anterior Pupil View"
                 >
                   {cameraView === 'anterior' && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
                   )}
                   <span>Slit-Lamp</span>
                 </button>
@@ -725,7 +732,7 @@ export default function CataractEducation3DViewer({
                   onClick={() => setShowLabels(!showLabels)}
                   title="Toggle Anatomical Labels"
                   aria-label="Toggle Anatomical Labels"
-                  className={`hidden md:inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl border transition-all text-xs font-semibold backdrop-blur-md touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`hidden md:inline-flex items-center min-h-[44px] px-3 py-2 rounded-xl border transition-colors text-xs font-semibold backdrop-blur-md touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     showLabels
                       ? 'bg-primary/20 border-primary/50 text-primary'
                       : 'bg-black/50 border-white/10 text-muted-foreground hover:text-white'
@@ -740,7 +747,7 @@ export default function CataractEducation3DViewer({
                   onClick={handleResetAngle}
                   title="Reset 3D Angle"
                   aria-label="Reset 3D Angle"
-                  className="min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-black/80 border border-white/15 hover:border-white/30 text-slate-200 hover:text-white transition-all md:backdrop-blur-md flex items-center justify-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="min-w-[44px] min-h-[44px] p-2.5 rounded-xl bg-black/80 border border-white/15 hover:border-white/30 text-slate-200 hover:text-white transition-colors md:backdrop-blur-md flex items-center justify-center touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   <Icon name="ArrowPathIcon" size={15} />
                 </button>
@@ -748,7 +755,7 @@ export default function CataractEducation3DViewer({
             </div>
 
             {/* Drag Hint Watermark */}
-            <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 pointer-events-none flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-300/80 bg-black/65 px-3 py-1 rounded-full border border-white/10 whitespace-nowrap">
+            <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 pointer-events-none flex items-center gap-1.5 text-xs uppercase tracking-wider text-slate-200 bg-black/75 px-3 py-1 rounded-full border border-white/10 whitespace-nowrap">
               <Icon name="HandRaisedIcon" size={12} />
               <span className="sm:hidden">Swipe horizontally to orbit</span>
               <span className="hidden sm:inline">Click &amp; drag to orbit eye angle</span>
@@ -766,7 +773,7 @@ export default function CataractEducation3DViewer({
             <button
               type="button"
               onClick={togglePlay}
-              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-primary text-black flex items-center justify-center font-bold hover:bg-accent transition-all shrink-0 shadow-[0_0_15px_rgba(197,160,89,0.3)] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-primary text-black flex items-center justify-center font-bold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] shrink-0 shadow-[0_0_15px_rgba(197,160,89,0.3)] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               title={isPlaying ? 'Pause Time-Lapse' : 'Play Time-Lapse'}
               aria-label={isPlaying ? 'Pause Time-Lapse' : 'Play Time-Lapse'}
             >
@@ -777,7 +784,7 @@ export default function CataractEducation3DViewer({
             <button
               type="button"
               onClick={handleSpeedCycle}
-              className="sm:hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/[0.12] text-xs font-mono font-semibold text-slate-200 active:bg-white/10 transition-all shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="sm:hidden min-h-[44px] px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/[0.12] text-xs font-mono font-semibold text-slate-200 active:bg-white/10 transition-[transform,opacity,color,background-color,border-color,box-shadow] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label={`Playback Speed ${playbackSpeed}x`}
             >
               {playbackSpeed}x Speed
@@ -786,7 +793,7 @@ export default function CataractEducation3DViewer({
 
           {/* Continuous Timeline Slider */}
           <div className="flex-1 w-full flex items-center gap-2.5 sm:gap-3 min-h-[44px]">
-            <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider shrink-0">
+            <span className="text-xs font-mono text-slate-300 uppercase tracking-wider shrink-0">
               Youth (20s)
             </span>
             <div className="relative flex-1 flex items-center py-2">
@@ -802,7 +809,7 @@ export default function CataractEducation3DViewer({
                 className="w-full h-2.5 rounded-lg bg-white/15 appearance-none cursor-pointer accent-primary touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               />
             </div>
-            <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider shrink-0">
+            <span className="text-xs font-mono text-slate-300 uppercase tracking-wider shrink-0">
               Mature (70s+)
             </span>
           </div>
@@ -811,7 +818,7 @@ export default function CataractEducation3DViewer({
           <button
             type="button"
             onClick={handleSpeedCycle}
-            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono font-semibold text-muted-foreground hover:text-white transition-all shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-mono font-semibold text-muted-foreground hover:text-white transition-[transform,opacity,color,background-color,border-color,box-shadow] shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             title="Playback Speed"
             aria-label={`Playback Speed ${playbackSpeed}x`}
           >
@@ -819,45 +826,45 @@ export default function CataractEducation3DViewer({
           </button>
         </div>
 
-        {/* 5 Stage Quick Selection Deck */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-white/[0.06]">
-          {STAGES.map((stage) => {
-            const isSelected = isIOLActive ? stage.isIOL : activeStageIdx === stage.id - 1;
+        {/* 5 Stage Quick Selection Deck (hidden when page provides unified stage deck) */}
+        {!hideStageDeck && (
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-white/[0.06]">
+            {STAGES.map((stage) => {
+              const isSelected = isIOLActive ? stage.isIOL : activeStageIdx === stage.id - 1;
 
-            return (
-              <button
-                key={stage.id}
-                type="button"
-                aria-pressed={Boolean(isSelected)}
-                onClick={() => handleStageClick(stage)}
-                className={`flex flex-col items-start p-3 rounded-xl border text-left transition-all min-h-[64px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                  stage.isIOL ? 'col-span-2 sm:col-span-1' : ''
-                } ${
-                  isSelected
-                    ? stage.isIOL
-                      ? 'bg-primary/20 border-primary text-foreground shadow-[0_0_15px_rgba(197,160,89,0.3)]'
-                      : 'bg-white/[0.1] border-primary/70 text-foreground shadow-md'
-                    : 'bg-black/30 border-white/[0.06] hover:border-white/20 text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                <div className="flex items-center justify-between w-full mb-1">
-                  <span className="text-[9.5px] font-bold uppercase tracking-wider opacity-85">
-                    {stage.isIOL ? 'Stage 05' : `Stage 0${stage.id}`}
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  aria-pressed={Boolean(isSelected)}
+                  onClick={() => handleStageClick(stage)}
+                  className={`flex flex-col items-start p-3 rounded-xl border text-left transition-colors min-h-[64px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                    stage.isIOL ? 'col-span-2 sm:col-span-1' : ''
+                  } ${
+                    isSelected
+                      ? stage.isIOL
+                        ? 'bg-primary/20 border-primary text-foreground shadow-[0_0_15px_rgba(197,160,89,0.3)]'
+                        : 'bg-white/[0.1] border-primary/70 text-foreground shadow-md'
+                      : 'bg-black/30 border-white/[0.06] hover:border-white/20 text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <div className="flex items-center justify-between w-full mb-1">
+                    <span className="text-xs font-bold uppercase tracking-wider opacity-90">
+                      {stage.isIOL ? 'Stage 05' : `Stage 0${stage.id}`}
+                    </span>
+                    <span className={`text-xs font-bold ${stage.color}`}>{stage.transmission}</span>
+                  </div>
+                  <span className="text-xs font-semibold text-foreground leading-tight">
+                    {stage.name}
                   </span>
-                  <span className={`text-[10.5px] font-bold ${stage.color}`}>
-                    {stage.transmission}
+                  <span className="text-xs text-slate-200 truncate w-full mt-0.5">
+                    {stage.status}
                   </span>
-                </div>
-                <span className="text-xs font-semibold text-foreground leading-tight">
-                  {stage.name}
-                </span>
-                <span className="text-[10.5px] text-muted-foreground truncate w-full mt-0.5">
-                  {stage.status}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Active Stage Clinical Explanation Callout */}
         <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs">
@@ -868,11 +875,11 @@ export default function CataractEducation3DViewer({
             </span>
           </div>
           {isIOLActive ? (
-            <span className="w-fit text-primary font-bold text-[11px] shrink-0 bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
+            <span className="w-fit text-primary font-bold text-xs shrink-0 bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
               ✓ Acrylic Permanent Replacement Active
             </span>
           ) : (
-            <span className="text-amber-400 font-medium text-[11px] shrink-0">
+            <span className="text-amber-300 font-medium text-xs shrink-0">
               Phase 0{activeStage.id} In Progress
             </span>
           )}

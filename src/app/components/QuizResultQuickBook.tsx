@@ -71,6 +71,10 @@ export default function QuizResultQuickBook({
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [officeIdx, setOfficeIdx] = useState(0);
+  const [officePhone, setOfficePhone] = useState({
+    display: OFFICES[0].phone,
+    href: OFFICES[0].href,
+  });
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
     isSameDayCallback: false,
@@ -82,11 +86,22 @@ export default function QuizResultQuickBook({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setOfficeStatus(getNjOfficeStatus());
-    const ctx = getOfficeContext();
-    if (ctx.city === 'Denville') setOfficeIdx(1);
-    else if (ctx.city === 'Newark') setOfficeIdx(2);
-    else setOfficeIdx(0);
+    const syncOffice = () => {
+      setOfficeStatus(getNjOfficeStatus());
+      const ctx = getOfficeContext();
+      if (ctx.city === 'Denville') setOfficeIdx(1);
+      else if (ctx.city === 'Newark') setOfficeIdx(2);
+      else setOfficeIdx(0);
+      setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+      applyStoredGoogleForwardingNumbers();
+    };
+    syncOffice();
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    window.addEventListener('mec-office-change', syncOffice);
+    return () => {
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+      window.removeEventListener('mec-office-change', syncOffice);
+    };
   }, []);
 
   const selectedOffice = OFFICES[officeIdx];
@@ -216,11 +231,11 @@ export default function QuizResultQuickBook({
           lastName,
         });
       } else {
-        setError(`Unable to submit right now. Please call ${selectedOffice.phone} directly.`);
+        setError(`Unable to submit right now. Please call ${officePhone.display} directly.`);
       }
     } catch {
       clearTimeout(timeoutId);
-      setError(`Connection issue. Please try again or call ${selectedOffice.phone}.`);
+      setError(`Connection issue. Please try again or call ${officePhone.display}.`);
     } finally {
       setLoading(false);
     }
@@ -237,23 +252,30 @@ export default function QuizResultQuickBook({
           <Icon name="CheckCircleIcon" size={18} className="text-emerald-400 shrink-0" />
           <span>{result.name} Evaluation Request Received</span>
         </div>
-        <p className="text-xs text-slate-200 leading-relaxed">
+        <p className="text-sm text-slate-200 leading-relaxed">
           Our {selectedOffice.label} coordinator will call{' '}
           {officeStatus.isSameDayCallback ? 'shortly' : 'first thing next business morning'} to
           confirm your time and verify Medicare benefits.
         </p>
         <a
-          href={selectedOffice.href}
+          key={officePhone.href}
+          href={officePhone.href}
+          suppressHydrationWarning
           onClick={(e) =>
             trackPhoneClick(
               'Quiz Inline Confirmation Call',
-              extractDialedPhone(e.currentTarget, selectedOffice.phone)
+              extractDialedPhone(e.currentTarget, officePhone.display)
             )
           }
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] px-2"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-primary hover:underline min-h-[44px] px-2 rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="PhoneIcon" size={13} />
-          <span>Need a time right now? Call {selectedOffice.phone}</span>
+          <span>
+            Need a time right now? Call{' '}
+            <span suppressHydrationWarning className="tabular-nums">
+              {officePhone.display}
+            </span>
+          </span>
         </a>
       </div>
     );
@@ -265,15 +287,15 @@ export default function QuizResultQuickBook({
       noValidate
       className="rounded-2xl bg-[#0a0e18]/90 border border-primary/35 p-3.5 space-y-2.5"
     >
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-bold text-white">Lock In Your {result.name} Evaluation</p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+        <p className="text-sm font-bold text-white">Lock In Your {result.name} Evaluation</p>
         {officeStatus.badgeText && (
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-slate-200">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200">
             <span
-              className={`w-1.5 h-1.5 rounded-full ${officeStatus.isOpen ? 'bg-emerald-400' : 'bg-primary'}`}
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${officeStatus.isOpen ? 'bg-emerald-400' : 'bg-primary'}`}
               aria-hidden="true"
             />
-            <span className="hidden xs:inline">
+            <span>
               {officeStatus.isSameDayCallback
                 ? officeStatus.shortStatus.includes('8 AM')
                   ? 'Same-Day Callback (8 AM–4 PM ET)'
@@ -284,33 +306,55 @@ export default function QuizResultQuickBook({
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <input
-          type="text"
-          aria-label="Full Name"
-          autoComplete="name"
-          autoCapitalize="words"
-          placeholder="Full Name *"
-          value={fullName}
-          onChange={(e) => {
-            setFullName(e.target.value);
-            if (error) setError(null);
-          }}
-          className={`w-full px-3 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-sm min-h-[44px] focus:outline-none`}
-        />
-        <input
-          type="tel"
-          aria-label="Phone Number"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="Phone (973) 555-0123 *"
-          value={phone}
-          onChange={(e) => {
-            setPhone(formatPhone(e.target.value));
-            if (error) setError(null);
-          }}
-          className={`w-full px-3 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-sm min-h-[44px] focus:outline-none`}
-        />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label
+            htmlFor="quickbook-fullName"
+            className="block text-xs sm:text-[13px] font-bold text-white mb-1"
+          >
+            Full Name *
+          </label>
+          <input
+            id="quickbook-fullName"
+            type="text"
+            autoComplete="name"
+            autoCapitalize="words"
+            placeholder="Jane Smith"
+            value={fullName}
+            required
+            aria-invalid={error && !fullName.trim() ? 'true' : 'false'}
+            aria-describedby={error ? 'quickbook-error' : undefined}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              if (error) setError(null);
+            }}
+            className={`w-full px-3 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-[15px] min-h-[44px] focus:outline-none`}
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="quickbook-phone"
+            className="block text-xs sm:text-[13px] font-bold text-white mb-1"
+          >
+            Phone Number *
+          </label>
+          <input
+            id="quickbook-phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="(973) 555-0123"
+            value={phone}
+            required
+            aria-invalid={error && phone.trim().length < 7 ? 'true' : 'false'}
+            aria-describedby={error ? 'quickbook-error' : undefined}
+            onChange={(e) => {
+              setPhone(formatPhone(e.target.value));
+              if (error) setError(null);
+            }}
+            className={`w-full px-3 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-[15px] min-h-[44px] focus:outline-none`}
+          />
+        </div>
       </div>
 
       <div
@@ -320,16 +364,40 @@ export default function QuizResultQuickBook({
       >
         {OFFICES.map((office, idx) => (
           <button
+            id={`quickbook-office-${idx}`}
             key={office.label}
             type="button"
             role="radio"
             aria-checked={officeIdx === idx}
+            tabIndex={officeIdx === idx ? 0 : -1}
+            onKeyDown={(e) => {
+              if (
+                e.key === 'ArrowRight' ||
+                e.key === 'ArrowDown' ||
+                e.key === 'ArrowLeft' ||
+                e.key === 'ArrowUp'
+              ) {
+                e.preventDefault();
+                const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+                const nextIdx = (idx + step + OFFICES.length) % OFFICES.length;
+                setOfficeIdx(nextIdx);
+                setUrlLocationParam(OFFICES[nextIdx].label);
+                const ctx = getOfficeContext();
+                setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+                applyStoredGoogleForwardingNumbers();
+                requestAnimationFrame(() =>
+                  document.getElementById(`quickbook-office-${nextIdx}`)?.focus()
+                );
+              }
+            }}
             onClick={() => {
               setOfficeIdx(idx);
               setUrlLocationParam(office.label);
+              const ctx = getOfficeContext();
+              setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
               applyStoredGoogleForwardingNumbers();
             }}
-            className={`min-h-[44px] rounded-xl border text-xs font-bold transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+            className={`min-h-[44px] rounded-xl border text-xs sm:text-[13px] font-bold transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
               officeIdx === idx
                 ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white'
                 : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'
@@ -341,7 +409,7 @@ export default function QuizResultQuickBook({
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-red-400 font-medium">
+        <p id="quickbook-error" role="alert" className="text-[13px] text-red-300 font-medium">
           {error}
         </p>
       )}
@@ -367,20 +435,24 @@ export default function QuizResultQuickBook({
         </span>
       </button>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs sm:text-[13px] text-slate-200">
         {officeStatus.isOpen ? (
           <a
-            href={selectedOffice.href}
+            key={`inline-${officePhone.href}`}
+            href={officePhone.href}
+            suppressHydrationWarning
             onClick={(e) =>
               trackPhoneClick(
                 'Quiz Inline Direct Call',
-                extractDialedPhone(e.currentTarget, selectedOffice.phone)
+                extractDialedPhone(e.currentTarget, officePhone.display)
               )
             }
             className="inline-flex items-center gap-1 font-semibold text-[#F5E4C3] hover:text-primary hover:underline min-h-[44px] px-1 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           >
-            <Icon name="PhoneIcon" size={12} className="text-primary shrink-0" />
-            <span className="tabular-nums">Or call {selectedOffice.phone}</span>
+            <Icon name="PhoneIcon" size={13} className="text-primary shrink-0" />
+            <span className="tabular-nums">
+              Or call <span suppressHydrationWarning>{officePhone.display}</span>
+            </span>
           </a>
         ) : (
           <span>Medicare check included · Zero pressure</span>

@@ -378,9 +378,9 @@ export default function HeroConsultationForm({
   };
 
   // 16px (text-base) on mobile prevents iOS Safari forced viewport auto-zoom on input focus
-  const inputClass = `w-full px-3.5 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-sm focus:outline-none min-h-[46px] sm:min-h-[44px] touch-manipulation`;
+  const inputClass = `w-full px-3.5 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-[15px] focus:outline-none min-h-[46px] sm:min-h-[44px] touch-manipulation`;
   const labelClass =
-    'block text-xs font-bold text-white mb-1.5 uppercase tracking-[0.08em] sm:tracking-[0.12em]';
+    'block text-xs sm:text-[13px] font-bold text-white mb-1.5 uppercase tracking-[0.06em] sm:tracking-[0.08em]';
 
   const content = (
     <>
@@ -430,7 +430,7 @@ export default function HeroConsultationForm({
             <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight">
               Reserve Your 1-on-1 Surgeon Evaluation
             </h2>
-            <p className="text-[13.5px] sm:text-xs text-slate-200 mt-0.5">
+            <p className="text-[13px] sm:text-sm text-slate-200 mt-0.5">
               Direct 3D corneal scan with Dr. Marano or Dr. Raouf · Medicare Accepted
             </p>
           </div>
@@ -457,7 +457,7 @@ export default function HeroConsultationForm({
                 </button>
               </div>
               {matchedAnswers.length > 0 && (
-                <p className="text-[11px] text-slate-300 leading-snug">
+                <p className="text-xs text-slate-200 leading-snug">
                   Priorities: {matchedAnswers.join(' · ')}
                 </p>
               )}
@@ -511,14 +511,18 @@ export default function HeroConsultationForm({
                 className={`${inputClass} ${errors.fullName ? 'border-red-500/60' : ''}`}
               />
               {errors.fullName && (
-                <p id="hero-fullName-error" role="alert" className="text-red-400 text-[11px] mt-1">
+                <p
+                  id="hero-fullName-error"
+                  role="alert"
+                  className="text-red-300 text-[13px] font-medium mt-1"
+                >
                   {errors.fullName}
                 </p>
               )}
             </div>
 
-            {/* Phone + Best Way to Reach You */}
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            {/* Phone + Contact Preference */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
               <div className="sm:col-span-7">
                 <label htmlFor="hero-phone" className={labelClass}>
                   Phone Number *
@@ -540,14 +544,18 @@ export default function HeroConsultationForm({
                   className={`${inputClass} ${errors.phone ? 'border-red-500/60' : ''}`}
                 />
                 {errors.phone && (
-                  <p id="hero-phone-error" role="alert" className="text-red-400 text-[11px] mt-1">
+                  <p
+                    id="hero-phone-error"
+                    role="alert"
+                    className="text-red-300 text-[13px] font-medium mt-1"
+                  >
                     {errors.phone}
                   </p>
                 )}
               </div>
               <div className="sm:col-span-5">
                 <span id="hero-contact-label" className={labelClass}>
-                  Best Way to Reach You
+                  Contact Via
                 </span>
                 <div
                   role="radiogroup"
@@ -583,7 +591,7 @@ export default function HeroConsultationForm({
                           }
                         }}
                         onClick={() => setForm((prev) => ({ ...prev, preferredContact: m.value }))}
-                        className={`min-h-[44px] rounded-xl border text-xs font-bold transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                        className={`min-h-[44px] rounded-xl border text-xs sm:text-[13px] font-bold transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                           checked
                             ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
                             : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'
@@ -621,7 +629,11 @@ export default function HeroConsultationForm({
                   className={`${inputClass} ${errors.email ? 'border-red-500/60' : ''}`}
                 />
                 {errors.email && (
-                  <p id="hero-email-error" role="alert" className="text-red-400 text-[11px] mt-1">
+                  <p
+                    id="hero-email-error"
+                    role="alert"
+                    className="text-red-300 text-[13px] font-medium mt-1"
+                  >
                     {errors.email}
                   </p>
                 )}
@@ -680,7 +692,7 @@ export default function HeroConsultationForm({
                         applyStoredGoogleForwardingNumbers();
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}
-                      className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-xs sm:text-[13px] font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                         selected
                           ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
                           : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'
@@ -697,7 +709,11 @@ export default function HeroConsultationForm({
                 })}
               </div>
               {errors.location && (
-                <p id="hero-location-error" role="alert" className="text-red-400 text-[11px] mt-1">
+                <p
+                  id="hero-location-error"
+                  role="alert"
+                  className="text-red-300 text-[13px] font-medium mt-1"
+                >
                   {errors.location}
                 </p>
               )}
@@ -734,7 +750,7 @@ export default function HeroConsultationForm({
 
             {/* Live Office Callback Status Indicator */}
             {officeStatus.badgeText && (
-              <div className="flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11.5px] font-semibold text-slate-200">
+              <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-[13px] font-semibold text-slate-200 text-center">
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
                     officeStatus.isOpen
@@ -778,7 +794,7 @@ export default function HeroConsultationForm({
               )}
             </button>
 
-            <p className="text-center text-[clamp(8px,2.15vw,10.25px)] tracking-[-0.015em] sm:tracking-[-0.005em] text-slate-300/90 font-medium leading-snug pt-0.5 whitespace-nowrap">
+            <p className="text-center text-xs sm:text-[13px] text-slate-200 font-medium leading-relaxed pt-1 whitespace-normal">
               Written Medicare &amp; benefit check included · Zero sales pressure · HIPAA Protected
             </p>
             <div className="text-center pt-0.5">
@@ -792,7 +808,7 @@ export default function HeroConsultationForm({
                     extractDialedPhone(e.currentTarget, officePhone.display)
                   )
                 }
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs font-semibold text-primary hover:text-accent hover:underline transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs sm:text-[13px] font-semibold text-primary hover:text-accent hover:underline transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <Icon name="PhoneIcon" size={13} className="shrink-0" />
                 <span>

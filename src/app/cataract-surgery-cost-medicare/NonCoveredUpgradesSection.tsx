@@ -32,7 +32,7 @@ export default function NonCoveredUpgradesSection() {
           </h2>
           <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
             {renderFootnoteText(
-              'Under federal CMS/Medicare rules, Medicare pays solely for medically necessary cataract removal and a conventional single-focus lens [4, 8]. Elective refractive upgrades—Robotic Laser-Assisted Cataract Surgery and/or a Premium Multifocal lens—are legally non-covered and exclusively patient-paid out-of-pocket.'
+              'Under federal CMS/Medicare rules, Medicare pays solely for medically necessary cataract removal and a conventional single-focus lens [4, 8]. Elective refractive upgrades—Robotic Laser-Assisted Cataract Surgery (with a standard monofocal lens) or an all-inclusive Premium Multifocal/EDOF package (LENSAR ALLY® robotic laser included)—are legally non-covered and exclusively patient-paid out-of-pocket.'
             )}
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function NonCoveredUpgradesSection() {
         {/* CMS Non-Covered Notice Bar */}
         <div className="rounded-2xl bg-[#141009] border border-primary/40 p-4 sm:p-5 flex items-start gap-3 mb-8 sm:mb-10">
           <Icon name="ExclamationCircleIcon" size={20} className="text-primary shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-[#f8e7c4] leading-relaxed">
+          <p className="text-sm text-[#f8e7c4] leading-relaxed">
             <strong className="text-white">Exclusively Out-of-Pocket Billing Rule:</strong> Neither
             Medicare Part B, Medigap supplements, Medicare Advantage, nor commercial health
             insurance plans cover the upgrade fees below. These fees are never billed to insurance
@@ -48,7 +48,7 @@ export default function NonCoveredUpgradesSection() {
           </p>
         </div>
 
-        {/* 3 Stacked Horizontal Architectural Rows (Distinct from Homepage 3-Column Tier Grid) */}
+        {/* Stacked Horizontal Architectural Rows */}
         <div className="space-y-5 sm:space-y-6 mb-10">
           {NON_COVERED_UPGRADES.map((upgrade) => (
             <article
@@ -66,10 +66,10 @@ export default function NonCoveredUpgradesSection() {
                 <div className="lg:col-span-8 flex flex-col justify-between min-w-0">
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5 mb-3">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-slate-200">
+                      <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-slate-200">
                         {upgrade.code}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-primary/15 border border-primary/45 text-[#f2d69b] text-[11px] font-bold uppercase tracking-[0.06em]">
+                      <span className="inline-flex items-center gap-1.5 rounded-xl sm:rounded-full px-3 py-1 bg-primary/15 border border-primary/45 text-[#f2d69b] text-xs font-bold uppercase tracking-[0.04em]">
                         <Icon name="BanknotesIcon" size={13} className="text-primary shrink-0" />
                         <span>{upgrade.badge}</span>
                       </span>
@@ -113,7 +113,7 @@ export default function NonCoveredUpgradesSection() {
                 {/* Right Column: Out-of-Pocket Payment & Financing Block */}
                 <div className="lg:col-span-4 rounded-2xl bg-[#070a12]/90 border border-white/[0.09] p-5 flex flex-col justify-between gap-4">
                   <div>
-                    <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#e5c98c] mb-1.5">
+                    <p className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#e5c98c] mb-1.5">
                       Out-of-Pocket Upgrade Fee
                     </p>
                     <p className="font-display text-2xl font-semibold text-[#f2d69b] leading-tight">
@@ -159,7 +159,7 @@ export default function NonCoveredUpgradesSection() {
             </h3>
             <p className="text-sm text-slate-200 leading-relaxed max-w-4xl">
               {renderFootnoteText(
-                'Even if you elect Robotic Laser-Assisted Cataract Surgery and/or a Premium Multifocal lens, Medicare Part B (or your commercial insurance plan) continues to cover your core cataract surgery, Ridgedale Surgery Center facility fee, anesthesia, and baseline lens allowance—subject to your annual deductible and coinsurance [8]. You pay out-of-pocket exclusively for the non-covered upgrade fees.'
+                'Even if you elect Robotic Laser-Assisted Cataract Surgery (with a standard monofocal lens) or an all-inclusive Premium Multifocal/EDOF lens package (laser included), Medicare Part B (or your commercial insurance plan) continues to cover your core cataract surgery, Ridgedale Surgery Center facility fee, anesthesia, and baseline lens allowance—subject to your annual deductible and coinsurance [8]. You pay out-of-pocket exclusively for the non-covered upgrade fees.'
               )}
             </p>
           </div>

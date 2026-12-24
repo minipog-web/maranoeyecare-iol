@@ -64,8 +64,8 @@ const panoptixSchemas = [
     description:
       'Detailed clinical overview of the Alcon Clareon PanOptix Pro trifocal intraocular lens, ENLIGHTEN NXT optical design, 94% light utilization, and 3-way comparisons.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
-    lastReviewed: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastReviewed: '2026-12-24',
+    dateModified: '2026-12-24',
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
@@ -155,6 +155,14 @@ const panoptixSchemas = [
       },
       {
         '@type': 'Question',
+        name: 'What does Medicare cover, and what is out of pocket?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia. Your elective PanOptix Pro package includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (from ~$170/mo per eye), and a written benefit breakdown before surgery.',
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'How fast is recovery after PanOptix Pro laser surgery?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -189,12 +197,12 @@ export default async function ClareonPanOptixPage() {
           <RelatedClinicalGuides currentSlug="panoptix-pro" />
 
           {/* Dedicated Booking Section with PanOptix Pre-Selected */}
-          <div id="consultation" className="scroll-mt-20">
+          <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
               preselectedLens="panoptix"
               bookingHeadline="Schedule Your Clareon® PanOptix® Pro Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"
-              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with custom Toric astigmatism correction included at $0 extra upgrade fee."
+              bookingUrgencyText="Meet 1-on-1 with Matthew Marano Jr., MD or Sherief Raouf, MD for 3D LENSAR ALLY® biometry, with both the robotic laser and custom Toric astigmatism correction included at $0 extra upgrade fee."
             />
           </div>
         </main>

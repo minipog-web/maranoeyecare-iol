@@ -17,7 +17,7 @@ const CONTEXTUAL_LINKS = [
   {
     href: '/cataract-surgery-cost-medicare',
     label: 'Cost & Medicare Guide',
-    detail: 'Coverage, HSA/FSA & 0% APR (~$170/mo)',
+    detail: 'Coverage, HSA/FSA & 0% APR (~$170/mo per eye)',
     icon: 'CreditCardIcon',
     accent: 'text-emerald-300 border-emerald-400/30 hover:border-emerald-400/65',
   },
@@ -35,6 +35,13 @@ const CONTEXTUAL_LINKS = [
     icon: 'MapPinIcon',
     accent: 'text-[#F5E4C3] border-white/15 hover:border-primary/55',
   },
+  {
+    href: '/newark-cataract-surgery',
+    label: 'Newark, NJ Office',
+    detail: 'Essex County · 306 Martin L. King Blvd',
+    icon: 'MapPinIcon',
+    accent: 'text-[#F5E4C3] border-white/15 hover:border-primary/55',
+  },
 ] as const;
 
 export default function LensContextualLinks({ lensName }: LensContextualLinksProps) {
@@ -43,10 +50,10 @@ export default function LensContextualLinks({ lensName }: LensContextualLinksPro
       aria-label={`${lensName} planning resources`}
       className="mt-8 rounded-2xl bg-white/[0.025] border border-white/[0.09] p-4 sm:p-5"
     >
-      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-300 mb-3">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-200 mb-3">
         Plan Your {lensName} Consultation
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {CONTEXTUAL_LINKS.map((item) => (
           <Link
             key={item.href}
@@ -55,10 +62,10 @@ export default function LensContextualLinks({ lensName }: LensContextualLinksPro
           >
             <Icon name={item.icon} size={16} className="shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <span className="block text-xs sm:text-sm font-bold text-white group-hover:text-primary transition-colors leading-snug">
+              <span className="block text-sm font-bold text-white group-hover:text-primary transition-colors leading-snug">
                 {item.label}
               </span>
-              <span className="block text-[11.5px] text-slate-300 leading-snug mt-0.5">
+              <span className="block text-xs sm:text-[13px] text-slate-200 leading-snug mt-0.5">
                 {item.detail}
               </span>
             </div>

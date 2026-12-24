@@ -115,6 +115,11 @@ const faqs = [
       'Never. Your clouded biological lens is permanently replaced with Alcon’s 0.0-glistening Clareon® acrylic, an optical polymer that never yellows, clouds, or shifts power for the rest of your life [4, 6].',
   },
   {
+    question: 'What does Medicare cover, and what is out of pocket?',
+    answer:
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia [8]. Your elective Clareon PanOptix Pro package ALWAYS includes both the LENSAR ALLY® 3D robotic laser [7] and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (from ~$170/mo per eye), and a written benefit breakdown upfront.',
+  },
+  {
     question: 'How fast is recovery after PanOptix Pro laser surgery?',
     answer:
       'Performed in ~10 minutes under gentle numbing drops at Ridgedale Surgery Center (zero needles, zero stitches), most patients see vivid brightness within 24 to 48 hours and resume normal daily routines the next day.',
@@ -167,9 +172,9 @@ export default function PanOptixPageClient() {
   };
 
   return (
-    <div className="flex flex-col w-full pt-20 sm:pt-24 lg:pt-28">
+    <div className="flex flex-col w-full pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6rem+env(safe-area-inset-top,0px))] lg:pt-24">
       {/* ── Top Breadcrumb & Back Navigation ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-6 sm:mb-10 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-4 sm:mb-6 w-full">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-white/[0.06]">
           <nav
             aria-label="Breadcrumb"
@@ -189,10 +194,9 @@ export default function PanOptixPageClient() {
               Clareon® PanOptix® Pro Clinical Guide
             </span>
           </nav>
-          <div
-            role="navigation"
+          <nav
             aria-label="Section jump links"
-            className="flex items-center gap-2 md:gap-2.5 text-xs font-mono font-semibold md:font-medium overflow-x-auto md:overflow-visible scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 py-0.5"
+            className="flex flex-wrap items-center gap-2 md:gap-2.5 text-xs font-mono font-semibold md:font-medium py-0.5"
           >
             {[
               { id: 'enlighten', key: 'subnav_enlighten', label: 'ENLIGHTEN® Tech' },
@@ -210,12 +214,12 @@ export default function PanOptixPageClient() {
                 {item.label}
               </a>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
 
       {/* ── HERO SECTION: Clinical Authority & Doppelrand Physical Showcase ── */}
-      <section className="relative overflow-hidden py-12 sm:py-24 lg:py-28 bg-[#08090e]">
+      <section className="relative overflow-hidden pt-6 pb-14 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 bg-[#08090e]">
         {/* Signature PanOptix Amber & Violet Ray Pattern */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-gradient-to-tr from-[#8b5cf6]/[0.08] via-primary/[0.08] to-transparent rounded-full blur-[160px] pointer-events-none" />
         <div className="absolute inset-0 grid-lines-bg opacity-15 pointer-events-none" />
@@ -225,8 +229,8 @@ export default function PanOptixPageClient() {
             {/* Left Column: Clinical Positioning Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left min-w-0">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/15 border border-[#a78bfa]/35 text-[#ddd6fe] text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.22em] mb-6 shadow-[0_0_20px_rgba(139,92,246,0.2)] max-w-full">
-                <span className="w-2 h-2 rounded-full bg-[#a78bfa] animate-pulse shrink-0" />
+              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/15 border border-[#c4b5fd]/40 text-[#ddd6fe] text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] mb-5 shadow-[0_0_20px_rgba(139,92,246,0.2)] max-w-full">
+                <span className="w-2 h-2 rounded-full bg-[#c4b5fd] shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">
                   FDA-Approved Trifocal Optical Innovation
                 </span>
@@ -253,7 +257,7 @@ export default function PanOptixPageClient() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full mb-10 max-w-xl">
                 <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
                   <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#a78bfa]">
+                    <div className="w-8 h-8 rounded-xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#c4b5fd]">
                       <Icon name="BoltIcon" size={16} />
                     </div>
                     <div>
@@ -342,7 +346,7 @@ export default function PanOptixPageClient() {
                       }
                     }
                   }}
-                  className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>Reserve Your Consultation</span>
                   <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
@@ -352,7 +356,7 @@ export default function PanOptixPageClient() {
                 <a
                   href="#comparison"
                   onClick={(e) => handleAnchorClick(e, 'comparison', 'hero_compare_jump')}
-                  className="group inline-flex items-center justify-between sm:justify-center rounded-full border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-white/[0.08] hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="group inline-flex items-center justify-between sm:justify-center rounded-full border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:bg-white/[0.08] hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   <span>Compare with Vivity &amp; PureSee</span>
                   <div className="ml-3 flex h-6 w-6 items-center justify-center rounded-full bg-white/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-1">
@@ -378,10 +382,10 @@ export default function PanOptixPageClient() {
                   />
 
                   {/* Optical Feature Floating Glass Pills */}
-                  <div className="absolute top-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-[#8b5cf6]/40 backdrop-blur-xl text-[10px] font-mono font-bold text-[#a78bfa] tracking-widest uppercase shadow-lg">
+                  <div className="absolute top-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-[#8b5cf6]/40 backdrop-blur-xl text-xs font-mono font-bold text-[#c4b5fd] tracking-widest uppercase shadow-lg">
                     ENLIGHTEN® NXT Trifocal Design
                   </div>
-                  <div className="absolute bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 backdrop-blur-xl text-[10px] font-mono font-medium text-white/90 tracking-widest uppercase shadow-lg">
+                  <div className="absolute bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 backdrop-blur-xl text-xs font-mono font-medium text-white/90 tracking-widest uppercase shadow-lg">
                     STABLEFORCE® Haptics
                   </div>
                 </div>
@@ -401,7 +405,7 @@ export default function PanOptixPageClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#a78bfa] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Optical Physics &amp; Bio-Engineering
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -419,23 +423,23 @@ export default function PanOptixPageClient() {
             {/* Pillar 1 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-[#8b5cf6]/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-[#8b5cf6]/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center mb-6 text-[#a78bfa]">
+                <div className="w-12 h-12 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center mb-6 text-[#c4b5fd]">
                   <Icon name="ComputerDesktopIcon" size={22} />
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     1. Arm’s-Length Screen Focus (24 in / 60 cm)
                   </h3>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'Unlike older trifocals set for an awkward 32-inch (80 cm) reach, PanOptix Pro places intermediate focus at natural arm’s-length screen distance (24 inches / 60 cm), ideal for computer monitors, tablets, and car instrument panels [1].'
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono font-bold text-[#a78bfa] uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-[#c4b5fd] uppercase tracking-widest flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8b5cf6]" />
                   Natural Ergonomic Comfort
                 </div>
@@ -445,7 +449,7 @@ export default function PanOptixPageClient() {
             {/* Pillar 2 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-primary/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-primary/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 text-primary">
@@ -455,13 +459,13 @@ export default function PanOptixPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     2. Natural Reading Focus (16 in / 40 cm)
                   </h3>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A dedicated focal point at natural reading distance (16 inches / 40 cm) delivers crisp 20/20 to 20/25 vision for paperback books, smartwatches, text messages, and menus without reading glasses [1].'
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                   High Spectacle Independence
                 </div>
@@ -471,7 +475,7 @@ export default function PanOptixPageClient() {
             {/* Pillar 3 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-emerald-500/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-emerald-500/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 text-emerald-400">
@@ -481,13 +485,13 @@ export default function PanOptixPageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     3. Clareon® 0.0 Glistening Acrylic
                   </h3>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'Cast from Alcon’s purest hydrophobic acrylic polymer. Tested to yield a 0.0 glistening grade for lifelong optical clarity with blue-light filtering chromophores [6].'
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   Permanent Clarity Guarantee
                 </div>
@@ -504,7 +508,7 @@ export default function PanOptixPageClient() {
       >
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Real-World Vision Simulator
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -557,7 +561,7 @@ export default function PanOptixPageClient() {
                       label: 'near',
                     });
                   }}
-                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'near'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
@@ -598,7 +602,7 @@ export default function PanOptixPageClient() {
                       label: 'intermediate',
                     });
                   }}
-                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'intermediate'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
@@ -639,7 +643,7 @@ export default function PanOptixPageClient() {
                       label: 'distance',
                     });
                   }}
-                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     selectedDistanceTab === 'distance'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
@@ -686,6 +690,7 @@ export default function PanOptixPageClient() {
                       src="/assets/images/panoptix_day_near_pro.jpg"
                       alt="Clareon PanOptix Pro crisp daytime near reading simulation"
                       fill
+                      sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-primary border border-white/10">
@@ -703,7 +708,7 @@ export default function PanOptixPageClient() {
                   className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
                 >
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/30 text-[#a78bfa] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/30 text-[#c4b5fd] text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       20/20 at Arm’s-Length Distance (24 in / 60 cm)
                     </div>
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
@@ -719,7 +724,7 @@ export default function PanOptixPageClient() {
                         <Icon
                           name="CheckCircleIcon"
                           size={16}
-                          className="text-[#a78bfa] shrink-0"
+                          className="text-[#c4b5fd] shrink-0"
                         />
                         <span>All-day computer work, zoom meetings, and spreadsheets</span>
                       </li>
@@ -727,7 +732,7 @@ export default function PanOptixPageClient() {
                         <Icon
                           name="CheckCircleIcon"
                           size={16}
-                          className="text-[#a78bfa] shrink-0"
+                          className="text-[#c4b5fd] shrink-0"
                         />
                         <span>Automotive dashboard instruments and GPS navigation</span>
                       </li>
@@ -738,9 +743,10 @@ export default function PanOptixPageClient() {
                       src="/assets/images/sharp_day_intermediate_pro.jpg"
                       alt="Clareon PanOptix Pro daytime intermediate computer and dashboard simulation"
                       fill
+                      sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
-                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#a78bfa] border border-white/10">
+                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#c4b5fd] border border-white/10">
                       Screens: 20/20 (24 in / 60 cm)
                     </div>
                   </div>
@@ -790,6 +796,7 @@ export default function PanOptixPageClient() {
                       src="/assets/images/day_driving_pro.jpg"
                       alt="Clareon PanOptix Pro daytime clear distance driving simulation"
                       fill
+                      sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-emerald-400 border border-white/10">
@@ -812,7 +819,7 @@ export default function PanOptixPageClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#a78bfa] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Head-to-Head Comparison
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -828,16 +835,16 @@ export default function PanOptixPageClient() {
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-14 pt-4">
             {/* PanOptix Card (Featured Spotlight) */}
             <div className="p-1.5 rounded-[2rem] bg-gradient-to-b from-[#8b5cf6]/30 via-[#8b5cf6]/10 to-transparent border border-[#8b5cf6]/40 shadow-[0_0_50px_rgba(139,92,246,0.2)] relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#c4b5fd] text-[#090714] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#c4b5fd] text-[#090714] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Full Trifocal Range
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#090a12] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div>
-                  <h3 className="text-xl font-bold text-[#a78bfa] mt-2 mb-1">PanOptix® Pro</h3>
+                  <h3 className="text-xl font-bold text-[#c4b5fd] mt-2 mb-1">PanOptix® Pro</h3>
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Trifocal Diffractive IOL
                   </p>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for patients whose highest priority is reading novels, menus, and
                     smartphones without glasses, and are comfortable with brief neuroadaptation.
                   </p>
@@ -851,7 +858,7 @@ export default function PanOptixPageClient() {
                   </div>
                   <div className="flex justify-between gap-3 py-1">
                     <span className="text-muted-foreground shrink-0">Spectacle Freedom:</span>
-                    <span className="font-bold text-[#a78bfa] font-mono text-right">
+                    <span className="font-bold text-[#c4b5fd] font-mono text-right">
                       {renderFootnoteText('91.6% Complete Glasses Freedom (Meta-analysis) [1]')}
                     </span>
                   </div>
@@ -867,7 +874,7 @@ export default function PanOptixPageClient() {
 
             {/* Vivity Card */}
             <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-primary/30 shadow-lg relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-primary text-[#060709] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-primary text-[#060709] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Non-Diffractive EDOF
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
@@ -876,7 +883,7 @@ export default function PanOptixPageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Extended Depth of Focus (EDOF)
                   </p>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for frequent night drivers and screen workers wanting continuous
                     intermediate focus with an exceptional low-glare night safety profile.
                   </p>
@@ -904,16 +911,16 @@ export default function PanOptixPageClient() {
 
             {/* PureSee Card */}
             <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-[#00a3ff]/30 shadow-lg relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#38bdf8] text-[#04080e] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#38bdf8] text-[#04080e] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Latest EDOF
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div>
-                  <h3 className="text-xl font-bold text-[#38bdf8] mt-2 mb-1">TECNIS PureSee™</h3>
+                  <h3 className="text-xl font-bold text-[#7dd3fc] mt-2 mb-1">TECNIS PureSee™</h3>
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Latest Refractive Extended Depth
                   </p>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] mb-6 font-normal">
                     {renderFootnoteText(
                       'Best for patients seeking Johnson & Johnson’s next-generation purely refractive EDOF lens, offering uncompromised contrast sensitivity (no FDA contrast loss warning) and crisp night clarity [3].'
                     )}
@@ -928,7 +935,7 @@ export default function PanOptixPageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
-                    <span className="font-bold text-[#38bdf8] font-mono">
+                    <span className="font-bold text-[#7dd3fc] font-mono">
                       {renderFootnoteText('No FDA warning [3]')}
                     </span>
                   </div>
@@ -955,7 +962,7 @@ export default function PanOptixPageClient() {
                 </h4>
                 <div className="space-y-2 text-xs">
                   <div className="rounded-xl bg-[#8b5cf6]/[0.12] border border-[#a78bfa]/40 p-2.5">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#ddd6fe] mb-0.5">
+                    <span className="block text-xs font-mono font-bold uppercase tracking-wider text-[#ddd6fe] mb-0.5">
                       Clareon® PanOptix® Pro
                     </span>
                     <span className="text-white font-medium leading-snug block">
@@ -963,7 +970,7 @@ export default function PanOptixPageClient() {
                     </span>
                   </div>
                   <div className="rounded-xl bg-white/[0.025] border border-white/[0.07] p-2.5">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-primary mb-0.5">
+                    <span className="block text-xs font-mono font-bold uppercase tracking-wider text-primary mb-0.5">
                       Clareon® Vivity®
                     </span>
                     <span className="text-slate-200 leading-snug block">
@@ -971,7 +978,7 @@ export default function PanOptixPageClient() {
                     </span>
                   </div>
                   <div className="rounded-xl bg-white/[0.025] border border-white/[0.07] p-2.5">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#bae6fd] mb-0.5">
+                    <span className="block text-xs font-mono font-bold uppercase tracking-wider text-[#bae6fd] mb-0.5">
                       TECNIS PureSee™
                     </span>
                     <span className="text-slate-200 leading-snug block">
@@ -986,29 +993,45 @@ export default function PanOptixPageClient() {
           {/* Desktop Full Side-by-Side Specifications Matrix Table (Luxury Glass Container) */}
           <div className="hidden md:block w-full overflow-x-auto rounded-[2rem] border border-white/10 bg-[#07090d] backdrop-blur-xl shadow-2xl p-1">
             <table className="w-full text-left border-collapse min-w-[720px]">
+              <caption className="sr-only">
+                Clinical comparison of PanOptix Pro, Clareon Vivity, and TECNIS PureSee intraocular
+                lenses
+              </caption>
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.03]">
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground w-1/4">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground w-1/4"
+                  >
                     Comparison Parameter
                   </th>
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#a78bfa] w-1/4 bg-[#8b5cf6]/[0.08] border-x border-[#8b5cf6]/30">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#ddd6fe] w-1/4 bg-[#8b5cf6]/[0.1] border-x border-[#c4b5fd]/35"
+                  >
                     PanOptix® Pro
                   </th>
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-primary w-1/4">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-primary w-1/4"
+                  >
                     Clareon® Vivity®
                   </th>
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8] w-1/4">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#7dd3fc] w-1/4"
+                  >
                     TECNIS PureSee™
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06] text-xs sm:text-sm">
+              <tbody className="divide-y divide-white/[0.06] text-sm">
                 {comparisonMetrics.map((row, idx) => (
                   <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="p-5 font-semibold text-white/90">
+                    <th scope="row" className="p-5 font-semibold text-white/95">
                       {renderFootnoteText(row.title)}
-                    </td>
-                    <td className="p-5 text-[#a78bfa] font-medium bg-[#8b5cf6]/[0.03] border-x border-[#8b5cf6]/20 font-mono text-xs sm:text-[13px]">
+                    </th>
+                    <td className="p-5 text-[#c4b5fd] font-medium bg-[#8b5cf6]/[0.03] border-x border-[#8b5cf6]/20 font-mono text-xs sm:text-[13px]">
                       {renderFootnoteText(row.panoptix)}
                     </td>
                     <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
@@ -1035,7 +1058,7 @@ export default function PanOptixPageClient() {
       >
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#a78bfa] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Patient Matching
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -1053,20 +1076,20 @@ export default function PanOptixPageClient() {
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#090b14] p-7 sm:p-9 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3.5 mb-8">
-                    <div className="w-11 h-11 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 text-[#a78bfa]">
+                    <div className="w-11 h-11 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 text-[#c4b5fd]">
                       <Icon name="CheckCircleIcon" size={24} />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-foreground">
                         You Are an Ideal PanOptix Candidate If:
                       </h3>
-                      <p className="text-xs text-[#a78bfa]/90 font-mono uppercase tracking-wider">
+                      <p className="text-xs text-[#c4b5fd]/90 font-mono uppercase tracking-wider">
                         Maximum reading independence
                       </p>
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
+                  <ul className="space-y-4 text-sm sm:text-[15px] text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#a78bfa] mt-2 shrink-0" />
                       <span>
@@ -1126,7 +1149,7 @@ export default function PanOptixPageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
+                  <ul className="space-y-4 text-sm sm:text-[15px] text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                       <span>
@@ -1170,7 +1193,7 @@ export default function PanOptixPageClient() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#a78bfa] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
                 Precision Astigmatism Alignment
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -1186,13 +1209,13 @@ export default function PanOptixPageClient() {
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-[#8b5cf6]/30 to-transparent border border-[#8b5cf6]/30 shadow-lg mb-4 max-w-xl">
                 <div className="p-4 rounded-[calc(1rem-2px)] bg-[#0a0c12] flex items-center gap-3.5">
-                  <Icon name="SparklesIcon" size={24} className="text-[#a78bfa] shrink-0" />
-                  <p className="text-sm font-medium text-white">
-                    <strong className="text-[#a78bfa] font-bold">
-                      Included Astigmatism Correction:
+                  <Icon name="SparklesIcon" size={24} className="text-[#c4b5fd] shrink-0" />
+                  <p className="text-sm font-medium text-white leading-relaxed">
+                    <strong className="text-[#c4b5fd] font-bold">
+                      Laser &amp; Astigmatism Included ($0 Extra):
                     </strong>{' '}
                     {renderFootnoteText(
-                      'Because over 60% of cataract patients have astigmatism [7], we include custom Toric lens technology with every premium IOL at no additional upgrade fee.'
+                      'Every Clareon® PanOptix® Pro package includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction (over 60% of patients qualify) [7] at $0 additional fee.'
                     )}
                   </p>
                 </div>
@@ -1202,16 +1225,16 @@ export default function PanOptixPageClient() {
             <div className="lg:col-span-5 flex flex-col gap-4">
               <div className="p-1.5 rounded-[1.75rem] bg-white/[0.02] border border-white/10 shadow-lg">
                 <div className="p-5 rounded-[calc(1.75rem-6px)] bg-[#07090d] flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 text-[#a78bfa] font-mono font-bold text-sm">
+                  <div className="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#c4b5fd]/30 flex items-center justify-center shrink-0 text-[#ddd6fe] font-mono font-bold text-sm">
                     3D
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white mb-1">
-                      3D High-Res Corneal Reconstruction
+                      3D Corneal &amp; Rotation Mapping
                     </h3>
-                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
-                      Automated Iris Registration and Streamline IV cyclotorsion tracking ensure
-                      exact-degree rotational alignment.
+                    <p className="text-sm text-slate-200 leading-relaxed font-normal">
+                      Automated iris tracking accounts for natural eye rotation when you lie flat so
+                      astigmatism correction aligns to the exact degree.
                     </p>
                   </div>
                 </div>
@@ -1219,14 +1242,14 @@ export default function PanOptixPageClient() {
 
               <div className="p-1.5 rounded-[1.75rem] bg-white/[0.02] border border-white/10 shadow-lg">
                 <div className="p-5 rounded-[calc(1.75rem-6px)] bg-[#07090d] flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary font-mono font-bold text-sm">
-                    0N
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary">
+                    <Icon name="SparklesIcon" size={20} />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white mb-1">
                       Zero-Needle Topical Comfort
                     </h3>
-                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
+                    <p className="text-sm text-slate-200 leading-relaxed font-normal">
                       Gentle numbing eye drops make the 10-minute outpatient procedure completely
                       comfortable without injections.
                     </p>
@@ -1246,7 +1269,7 @@ export default function PanOptixPageClient() {
         <span id="faqs" className="sr-only top-0 left-0" aria-hidden="true" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#a78bfa] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Clinical Questions Answered
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 tracking-tight">
@@ -1264,7 +1287,7 @@ export default function PanOptixPageClient() {
               return (
                 <div
                   key={index}
-                  className="p-1 rounded-[1.75rem] bg-white/[0.02] border border-white/[0.08] transition-all duration-300 shadow-md"
+                  className="p-1 rounded-[1.75rem] bg-white/[0.02] border border-white/[0.08] transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 shadow-md"
                 >
                   <div className="rounded-[calc(1.75rem-4px)] bg-[#090b10] overflow-hidden">
                     <button
@@ -1294,7 +1317,7 @@ export default function PanOptixPageClient() {
                       role="region"
                       aria-labelledby={`panoptix-faq-button-${index}`}
                       aria-hidden={!isOpen}
-                      className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      className={`grid transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen
                           ? 'grid-rows-[1fr] opacity-100 visible'
                           : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'

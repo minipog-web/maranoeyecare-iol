@@ -85,6 +85,7 @@ export class CataractEyeScene {
   private lastFrameTime = 0;
   private lastParticleStage = -1;
   private isMobile = false;
+  private userLandmarksPref = true;
   private touchStartX = 0;
   private touchStartY = 0;
   private isTouchIntentDecided = false;
@@ -150,7 +151,7 @@ export class CataractEyeScene {
     this.updateCameraPosition();
 
     this.isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    this.landmarksEnabled = !this.isMinimal && !this.isMobile;
+    this.landmarksEnabled = !this.isMinimal && !this.isMobile && this.userLandmarksPref;
     this.reducedMotion =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
@@ -169,6 +170,11 @@ export class CataractEyeScene {
     // Enable GPU-accelerated local clipping plane
     this.renderer.localClippingEnabled = true;
     this.renderer.domElement.style.touchAction = 'pan-y';
+    this.renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this.stopLoop();
+      this.container.dispatchEvent(new CustomEvent('mec-webgl-context-lost'));
+    });
     this.container.appendChild(this.renderer.domElement);
 
     this.setupEnvironment();
@@ -1839,7 +1845,7 @@ export class CataractEyeScene {
     this.viewportWidth = width;
     this.viewportHeight = height;
     this.isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    this.landmarksEnabled = !this.isMinimal && !this.isMobile;
+    this.landmarksEnabled = !this.isMinimal && !this.isMobile && this.userLandmarksPref;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     // Cap mobile DPR at 1.5 to cut fragment shading load by ~44% with imperceptible visual difference

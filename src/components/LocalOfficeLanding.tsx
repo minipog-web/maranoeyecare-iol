@@ -3,7 +3,9 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
+import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import LocalOfficeHeroActions from '@/components/LocalOfficeHeroActions';
+import LocalOfficeHeroShowcase from '@/components/LocalOfficeHeroShowcase';
 import LocalOfficeMapCard from '@/components/LocalOfficeMapCard';
 import BookingSection from '@/app/components/BookingSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
@@ -128,6 +130,21 @@ function buildLocalSchemas(office: LocalOfficeData, reviews: GoogleReviewsSummar
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'MedicalWebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: office.metaTitle,
+      description: office.metaDescription,
+      dateModified: '2026-12-24',
+      lastReviewed: '2026-12-24',
+      reviewedBy: [
+        { '@type': 'Physician', name: 'Matthew Marano Jr., MD' },
+        { '@type': 'Physician', name: 'Sherief Raouf, MD' },
+      ],
+      about: { '@id': `${pageUrl}#clinic` },
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
       mainEntity: office.faqs.map((faq) => ({
@@ -159,70 +176,112 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
         <Header />
 
         <main id="main-content" className="overflow-x-clip">
-          {/* 1. Compact Above-the-Fold Hero (Optimized for 390×844 Mobile) */}
-          <section className="relative pt-24 sm:pt-28 pb-10 sm:pb-14 border-b border-white/[0.06] bg-gradient-to-b from-[#0b101b] via-[#070a12] to-[#05070d]">
+          {/* 1. Asymmetric Luxury Clinical Atelier Hero */}
+          <section className="relative overflow-hidden pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-14 sm:pb-20 border-b border-white/[0.08] hero-atelier-backdrop">
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[360px] opacity-40"
+              className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/45 to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -top-20 right-[-8%] w-[520px] h-[520px] rounded-full opacity-55"
               aria-hidden="true"
               style={{
                 background:
-                  'radial-gradient(ellipse 65% 55% at 50% 0%, rgba(197,160,89,0.28), transparent 72%)',
+                  'radial-gradient(circle, rgba(212,175,105,0.2) 0%, rgba(197,160,89,0.06) 42%, transparent 72%)',
               }}
             />
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-              {/* Breadcrumb */}
-              <nav aria-label="Breadcrumb" className="mb-4 text-xs text-slate-300">
-                <ol className="flex flex-wrap items-center gap-1.5">
-                  <li>
-                    <Link href="/" className="hover:text-primary transition-colors">
-                      Home
-                    </Link>
-                  </li>
-                  <li aria-hidden="true" className="text-slate-500">
-                    /
-                  </li>
-                  <li className="text-primary font-semibold">{office.city}, NJ</li>
-                </ol>
-              </nav>
-
-              <div className="max-w-3xl space-y-4">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                  {office.eyebrow}
-                </p>
-
-                <h1 className="font-display text-3xl xs:text-4xl sm:text-5xl font-medium text-white leading-[1.12] tracking-tight">
-                  {office.h1}
-                </h1>
-
-                <p className="text-[15px] sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-                  {office.heroSummary}
-                </p>
-
-                {/* 3 Concise Reassurance Chips */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {['Medicare Covers Core Surgery', '10-Min Numbing Drops', '$0 Toric Upgrade'].map(
-                    (chip) => (
-                      <span
-                        key={chip}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-primary/25 px-3 py-1.5 text-xs font-semibold text-slate-100"
+              {/* Top Breadcrumb + Location Pill Row */}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-7">
+                <nav aria-label="Breadcrumb" className="text-xs text-slate-300">
+                  <ol className="flex flex-wrap items-center gap-1.5">
+                    <li>
+                      <Link
+                        href="/"
+                        className="inline-flex items-center min-h-[44px] py-1 rounded hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                       >
-                        <Icon name="CheckCircleIcon" size={14} className="text-primary shrink-0" />
-                        {chip}
-                      </span>
-                    )
-                  )}
+                        Home
+                      </Link>
+                    </li>
+                    <li aria-hidden="true" className="text-slate-500">
+                      /
+                    </li>
+                    <li className="text-primary font-semibold">{office.city}, NJ</li>
+                  </ol>
+                </nav>
+
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#111623] border border-primary/40 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FFF3D6] shadow-[inset_0_1px_0_rgba(255,240,200,0.18)]">
+                  <span
+                    className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{office.eyebrow}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+                {/* Left: Editorial Display Headline, Proof Strip & Primary Actions */}
+                <div className="lg:col-span-7 space-y-5 min-w-0">
+                  <h1 className="font-display text-[clamp(2rem,1.35rem+3vw,3.75rem)] font-medium leading-[1.08] tracking-display-tight text-white">
+                    <span className="block text-white">{office.heroTitleLine1}</span>
+                    <span className="block hero-display-gold font-semibold mt-1 pb-0.5">
+                      {office.heroTitleLine2}
+                    </span>
+                  </h1>
+
+                  <p className="text-[15.5px] sm:text-lg text-slate-100 leading-[1.65] max-w-2xl">
+                    {office.heroSummary}
+                  </p>
+
+                  {/* 3-Column Proof Metric Strip */}
+                  <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 max-w-2xl pt-1">
+                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
+                      <div className="specular-top-light" aria-hidden="true" />
+                      <p className="font-display text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
+                        40,000+
+                      </p>
+                      <p className="text-xs font-medium text-slate-200 mt-0.5">NJ Eye Surgeries</p>
+                    </div>
+                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
+                      <div className="specular-top-light" aria-hidden="true" />
+                      <p className="font-display text-2xl font-semibold text-[#FFF3D6] leading-tight">
+                        $0 Extra
+                      </p>
+                      <p className="text-xs font-medium text-slate-200 mt-0.5">
+                        Laser &amp; Toric on Premium IOLs
+                      </p>
+                    </div>
+                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
+                      <div className="specular-top-light" aria-hidden="true" />
+                      <p className="font-display text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
+                        ~$170/mo
+                      </p>
+                      <p className="text-xs font-medium text-slate-200 mt-0.5">
+                        0% APR Financing Per Eye
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-1">
+                    <LocalOfficeHeroActions
+                      city={office.city}
+                      officeLabel={office.officeLabel}
+                      phoneDisplay={office.phoneDisplay}
+                      phoneHref={office.phoneHref}
+                      directionsUrl={office.directionsUrl}
+                      fullAddress={office.fullAddress}
+                    />
+                  </div>
+
+                  <div className="pt-1">
+                    <MedicalReviewBadge compact />
+                  </div>
                 </div>
 
-                <div className="pt-2">
-                  <LocalOfficeHeroActions
-                    city={office.city}
-                    officeLabel={office.officeLabel}
-                    phoneDisplay={office.phoneDisplay}
-                    phoneHref={office.phoneHref}
-                    directionsUrl={office.directionsUrl}
-                    fullAddress={office.fullAddress}
-                  />
+                {/* Right: Interactive Visual Atelier Showcase */}
+                <div className="lg:col-span-5 min-w-0">
+                  <LocalOfficeHeroShowcase office={office} reviews={reviews} />
                 </div>
               </div>
             </div>
@@ -232,7 +291,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
           <section
             id="location"
             aria-labelledby="location-heading"
-            className="py-12 sm:py-16 bg-[#06080f] border-b border-white/[0.06] scroll-mt-24"
+            className="py-14 sm:py-20 bg-[#06080f] border-b border-white/[0.06] scroll-mt-24 sm:scroll-mt-28"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
               <div className="mb-6 sm:mb-8 max-w-2xl">
@@ -254,7 +313,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
           {/* 3. What Happens Here vs. Surgery Day (3-Step Visual Strip) */}
           <section
             aria-labelledby="care-journey-heading"
-            className="py-12 sm:py-16 bg-[#080c15] border-b border-white/[0.06]"
+            className="py-14 sm:py-20 bg-[#080c15] border-b border-white/[0.06]"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
               <div className="mb-7 sm:mb-9 max-w-2xl">
@@ -340,7 +399,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
           {/* 4. Local Surgeons & Verified Patient Proof */}
           <section
             aria-labelledby="surgeons-proof-heading"
-            className="py-12 sm:py-16 bg-[#06080f] border-b border-white/[0.06]"
+            className="py-14 sm:py-20 bg-[#06080f] border-b border-white/[0.06]"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -434,7 +493,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                             />
                           ))}
                         </div>
-                        <span className="text-[11px] font-bold text-slate-200 bg-white/[0.06] border border-white/10 px-2.5 py-0.5 rounded-full">
+                        <span className="text-xs font-bold text-slate-200 bg-white/[0.06] border border-white/10 px-2.5 py-0.5 rounded-full">
                           {t.lens}
                         </span>
                       </div>
@@ -468,7 +527,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
           {/* 5. Compact 3-Lens Overview + Comparison & Cost Links */}
           <section
             aria-labelledby="lenses-heading"
-            className="py-12 sm:py-16 bg-[#080c15] border-b border-white/[0.06]"
+            className="py-14 sm:py-20 bg-[#080c15] border-b border-white/[0.06]"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
@@ -485,14 +544,14 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs sm:text-sm font-bold">
                   <Link
-                    href="/#vision"
+                    href="/compare-premium-iols"
                     className="inline-flex items-center gap-1.5 text-primary hover:underline min-h-[44px] py-2 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
                     <span>Compare All Lenses</span>
                     <Icon name="ArrowRightIcon" size={14} />
                   </Link>
                   <Link
-                    href="/#financing"
+                    href="/cataract-surgery-cost-medicare"
                     className="inline-flex items-center gap-1.5 text-slate-200 hover:text-primary transition-colors min-h-[44px] py-2 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
                     <span>Medicare &amp; Cost Guide</span>
@@ -509,7 +568,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     className={`group rounded-3xl bg-white/[0.03] border p-6 flex flex-col justify-between gap-4 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${lens.accent}`}
                   >
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.16em] opacity-95">
+                      <span className="text-xs font-bold uppercase tracking-[0.14em] opacity-95">
                         {lens.badge}
                       </span>
                       <h3 className="font-display text-xl font-semibold text-white mt-1.5 mb-2 group-hover:text-primary transition-colors">
@@ -535,7 +594,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
           <section
             id="faq"
             aria-labelledby="local-faq-heading"
-            className="py-12 sm:py-16 bg-[#06080f] border-b border-white/[0.06] scroll-mt-24"
+            className="py-14 sm:py-20 bg-[#06080f] border-b border-white/[0.06] scroll-mt-24 sm:scroll-mt-28"
           >
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
               <div className="mb-7 text-center">
@@ -557,7 +616,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     open={idx === 0}
                     className="group rounded-2xl bg-white/[0.03] border border-white/10 open:border-primary/40 overflow-hidden"
                   >
-                    <summary className="cursor-pointer list-none flex items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-white min-h-[56px] hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
+                    <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-white min-h-[56px] hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
                       <span>{faq.question}</span>
                       <Icon
                         name="ChevronDownIcon"
@@ -584,8 +643,8 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
             bookingUrgencyText={office.bookingUrgencyText}
           />
 
-          {/* Cross-links to Clinical Guides & Other Local Office */}
-          <RelatedClinicalGuides />
+          {/* Cross-links to Clinical Guides & Other Local Offices */}
+          <RelatedClinicalGuides excludeLensCards />
         </main>
 
         <StickyCTABar initialReviews={reviews} />

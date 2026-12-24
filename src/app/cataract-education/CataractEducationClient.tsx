@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Icon from '@/components/ui/AppIcon';
+import WebGLErrorBoundary from '@/components/ui/WebGLErrorBoundary';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { Cataract3DPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
@@ -261,7 +262,7 @@ export default function CataractEducationClient() {
         </nav>
 
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] mb-5 max-w-full">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] mb-5 max-w-full">
             <Icon name="EyeIcon" size={14} className="shrink-0" />
             <span className="min-w-0 break-words">
               Clinical Education · Ocular Anatomy &amp; Pathology
@@ -288,7 +289,7 @@ export default function CataractEducationClient() {
 
         {/* 4 Clinical Takeaway Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-5xl mx-auto">
-          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5">
+          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:border-white/20 hover:-translate-y-0.5">
             <div className="p-3.5 rounded-[calc(1rem-2px)] bg-black/40 h-full flex items-start gap-3">
               <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5 text-primary">
                 <Icon name="ClockIcon" size={16} />
@@ -304,7 +305,7 @@ export default function CataractEducationClient() {
             </div>
           </div>
 
-          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-all duration-300 hover:border-emerald-500/30 hover:-translate-y-0.5">
+          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:border-emerald-500/30 hover:-translate-y-0.5">
             <div className="p-3.5 rounded-[calc(1rem-2px)] bg-black/40 h-full flex items-start gap-3">
               <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
                 <Icon name="SparklesIcon" size={16} />
@@ -320,7 +321,7 @@ export default function CataractEducationClient() {
             </div>
           </div>
 
-          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-all duration-300 hover:border-primary/30 hover:-translate-y-0.5">
+          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:border-primary/30 hover:-translate-y-0.5">
             <div className="p-3.5 rounded-[calc(1rem-2px)] bg-black/40 h-full flex items-start gap-3">
               <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5 text-primary">
                 <Icon name="ShieldCheckIcon" size={16} />
@@ -336,7 +337,7 @@ export default function CataractEducationClient() {
             </div>
           </div>
 
-          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-all duration-300 hover:border-cyan-500/30 hover:-translate-y-0.5">
+          <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:border-cyan-500/30 hover:-translate-y-0.5">
             <div className="p-3.5 rounded-[calc(1rem-2px)] bg-black/40 h-full flex items-start gap-3">
               <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 mt-0.5 text-cyan-400">
                 <Icon name="BoltIcon" size={16} />
@@ -352,6 +353,37 @@ export default function CataractEducationClient() {
             </div>
           </div>
         </div>
+        {/* Above-the-Fold Primary & Secondary Conversion Actions */}
+        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-xl mx-auto">
+          <Link
+            href="#consultation"
+            onClick={(e) => {
+              const targetEl =
+                document.getElementById('consultation') || document.getElementById('booking');
+              if (targetEl) {
+                e.preventDefault();
+                smoothScrollToElement(targetEl.id);
+                updateUrlHash(targetEl.id);
+              }
+            }}
+            className="btn-premium-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-extrabold min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            <span>Schedule Cataract Evaluation</span>
+            <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
+          </Link>
+          <a
+            href="#cataract-3d-simulator"
+            onClick={(e) => {
+              e.preventDefault();
+              smoothScrollToElement('cataract-3d-simulator');
+              updateUrlHash('cataract-3d-simulator');
+            }}
+            className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            <span>Explore 3D Eye Model</span>
+            <Icon name="ArrowDownIcon" size={15} className="text-primary shrink-0" />
+          </a>
+        </div>
       </section>
 
       {/* ── 5-STAGE PROGRESSION SIMULATOR & 3D TIME-LAPSE ── */}
@@ -361,22 +393,25 @@ export default function CataractEducationClient() {
       >
         {/* 3D Anatomical Time-Lapse Viewer */}
         <div className="max-w-5xl mx-auto mb-10">
-          <LazySimulatorGate
-            rootMargin="400px"
-            forceActivate={force3DActivate}
-            placeholder={<Cataract3DPreviewPlaceholder variant="full" />}
-            render={() => (
-              <CataractEducation3DViewer
-                activeStageId={activeStageId}
-                onStageChange={(newStageId) => {
-                  const matchedStage = progressionStages.find((s) => s.id === newStageId);
-                  if (matchedStage) {
-                    handleStageSelect(matchedStage.id, matchedStage.stageName, false);
-                  }
-                }}
-              />
-            )}
-          />
+          <WebGLErrorBoundary>
+            <LazySimulatorGate
+              rootMargin="400px"
+              forceActivate={force3DActivate}
+              placeholder={<Cataract3DPreviewPlaceholder variant="full" />}
+              render={() => (
+                <CataractEducation3DViewer
+                  activeStageId={activeStageId}
+                  hideStageDeck
+                  onStageChange={(newStageId) => {
+                    const matchedStage = progressionStages.find((s) => s.id === newStageId);
+                    if (matchedStage) {
+                      handleStageSelect(matchedStage.id, matchedStage.stageName, false);
+                    }
+                  }}
+                />
+              )}
+            />
+          </WebGLErrorBoundary>
         </div>
 
         {/* Unified Master Interactive Simulator Card */}
@@ -431,7 +466,7 @@ export default function CataractEducationClient() {
                         (i) => `stage-tab-${progressionStages[i].id}`
                       )
                     }
-                    className={`relative flex flex-col items-center text-center p-3 sm:p-3 lg:p-4 rounded-2xl transition-all duration-300 touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer ${
+                    className={`relative flex flex-col items-center text-center p-3 sm:p-3 lg:p-4 rounded-2xl transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer ${
                       isPermanentSolution ? 'col-span-2 sm:col-span-1' : ''
                     } ${
                       isSelected
@@ -443,8 +478,8 @@ export default function CataractEducationClient() {
                   >
                     <div className="flex items-center justify-between w-full mb-2">
                       <span
-                        className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${
-                          isPermanentSolution ? 'text-primary' : 'text-muted-foreground/80'
+                        className={`text-xs font-bold uppercase tracking-wider ${
+                          isPermanentSolution ? 'text-primary' : 'text-slate-300'
                         }`}
                       >
                         {stage.id === 5 ? 'Permanent Replacement' : `Stage 0${stage.id}`}
@@ -459,14 +494,14 @@ export default function CataractEducationClient() {
                                 ? 'bg-amber-500'
                                 : stage.id === 4
                                   ? 'bg-amber-800'
-                                  : 'bg-primary animate-pulse'
+                                  : 'bg-primary'
                         }`}
                       />
                     </div>
 
                     <div className="relative w-20 h-20 sm:w-[5.5rem] sm:h-[5.5rem] rounded-full my-1.5 flex items-center justify-center bg-black/80 p-1 border border-white/10 shadow-inner group-hover:scale-105 transition-transform duration-300">
                       <div
-                        className={`relative w-full h-full rounded-full transition-all duration-500 flex items-center justify-center overflow-hidden ${
+                        className={`relative w-full h-full rounded-full transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 flex items-center justify-center overflow-hidden ${
                           stage.id === 1
                             ? 'bg-gradient-to-br from-cyan-300/25 via-blue-400/15 to-cyan-500/10 border-2 border-cyan-300/50 shadow-[0_0_18px_rgba(34,211,238,0.25)]'
                             : stage.id === 2
@@ -508,7 +543,7 @@ export default function CataractEducationClient() {
                     </span>
 
                     <span
-                      className={`text-[10px] sm:text-[11px] font-bold mt-1.5 px-2.5 py-0.5 rounded-full ${
+                      className={`text-xs font-bold mt-1.5 px-2.5 py-0.5 rounded-full ${
                         stage.id === 1
                           ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                           : stage.id === 2
@@ -534,12 +569,12 @@ export default function CataractEducationClient() {
                     {/* Action Indicator on Button */}
                     <div className="mt-2.5 w-full">
                       {isSelected ? (
-                        <span className="inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/20 border border-primary/30 px-2 py-0.5 rounded-full w-full shadow-sm">
+                        <span className="inline-flex items-center justify-center gap-1 text-xs font-bold uppercase tracking-wider text-primary bg-primary/20 border border-primary/30 px-2 py-0.5 rounded-full w-full shadow-sm">
                           <span>Viewing Below</span>
                           <span className="text-xs">↓</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center justify-center gap-1 text-[10px] font-semibold text-muted-foreground/80 group-hover:text-foreground bg-white/[0.04] group-hover:bg-white/10 px-2 py-0.5 rounded-full w-full transition-colors">
+                        <span className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-300 group-hover:text-foreground bg-white/[0.04] group-hover:bg-white/10 px-2 py-0.5 rounded-full w-full transition-colors">
                           <span>Tap to Inspect</span>
                           <span className="text-xs group-hover:translate-y-0.5 transition-transform">
                             ↓
@@ -570,17 +605,16 @@ export default function CataractEducationClient() {
           >
             <div className="flex items-center gap-2.5 text-xs">
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              <span className="text-muted-foreground uppercase tracking-wider font-semibold text-[11px]">
+              <span className="text-slate-300 uppercase tracking-wider font-semibold text-xs">
                 Active Clinical Breakdown:
               </span>
               <span className="font-bold font-display text-sm text-gradient-primary">
                 Stage 0{activeStage.id}: {activeStage.stageName}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-muted-foreground/80">
+            <div className="flex items-center gap-2 text-xs text-slate-300">
               <Icon name="SparklesIcon" size={13} className="text-primary" />
               <span>Select any stage above to instantly switch data &amp; vision simulation</span>
             </div>
@@ -591,7 +625,7 @@ export default function CataractEducationClient() {
             id={`stage-panel-${activeStage.id}`}
             role="tabpanel"
             aria-labelledby={`stage-tab-${activeStage.id}`}
-            className="p-6 sm:p-8 lg:p-10 bg-gradient-to-b from-[#0b0e17]/95 via-[#090b12]/95 to-[#07080d]/95 transition-all duration-500"
+            className="p-6 sm:p-8 lg:p-10 bg-gradient-to-b from-[#0b0e17]/95 via-[#090b12]/95 to-[#07080d]/95 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border/60 mb-8">
               <div>
@@ -632,7 +666,7 @@ export default function CataractEducationClient() {
                     <Icon name="BeakerIcon" size={14} />
                     Biological Protein State
                   </h5>
-                  <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
                     {renderFootnoteText(activeStage.biologicalMechanism)}
                   </p>
                 </div>
@@ -645,7 +679,7 @@ export default function CataractEducationClient() {
                     <p className="text-xs font-bold text-primary uppercase tracking-wider mb-1">
                       Clinical Surgeon Perspective
                     </p>
-                    <p className="text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-slate-100 font-normal leading-relaxed">
                       &ldquo;{activeStage.doctorNote}&rdquo;
                     </p>
                   </div>
@@ -657,24 +691,24 @@ export default function CataractEducationClient() {
                 <div className="p-5 rounded-2xl bg-[#07080c] border border-white/[0.08] relative overflow-hidden space-y-4">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                         <Icon name="EyeIcon" size={13} className="text-primary" />
                         Physical Lens State
                       </span>
-                      <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+                      <span className="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
                         {activeStage.opticalTransmission}
                       </span>
                     </div>
 
                     <div className="relative h-24 w-full rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-white/10 flex items-center justify-center overflow-hidden">
                       <div
-                        className={`absolute inset-2.5 rounded-full bg-gradient-to-br ${activeStage.lensVisualClass} border flex items-center justify-center transition-all duration-700`}
+                        className={`absolute inset-2.5 rounded-full bg-gradient-to-br ${activeStage.lensVisualClass} border flex items-center justify-center transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-700`}
                       >
                         <div className="text-center px-4">
                           <span className="text-xs font-bold tracking-wider uppercase text-foreground block">
                             {activeStage.lensState}
                           </span>
-                          <span className="text-[10px] text-muted-foreground mt-0.5 block">
+                          <span className="text-xs text-slate-300 mt-0.5 block">
                             {activeStage.colorGrade}
                           </span>
                         </div>
@@ -684,39 +718,37 @@ export default function CataractEducationClient() {
 
                   <div className="pt-3 border-t border-white/[0.06]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                         <Icon name="SparklesIcon" size={13} className="text-primary" />
                         What The Patient Sees
                       </span>
-                      <span className="text-[10px] text-muted-foreground/80 font-medium">
-                        Simulated View
-                      </span>
+                      <span className="text-xs text-slate-300 font-medium">Simulated View</span>
                     </div>
 
                     <div className="relative h-20 w-full rounded-xl overflow-hidden border border-white/10 bg-black flex items-center justify-center">
                       <div
-                        className={`w-full h-full p-2.5 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 flex items-center justify-between transition-all duration-500 ${activeStage.patientVisionClass}`}
+                        className={`w-full h-full p-2.5 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 flex items-center justify-between transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 ${activeStage.patientVisionClass}`}
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full bg-amber-400/90 flex items-center justify-center text-[9px] font-bold text-black">
+                            <span className="w-5 h-5 rounded-full bg-amber-400/90 flex items-center justify-center text-xs font-bold text-black">
                               ☼
                             </span>
                             <span className="text-xs font-bold text-white tracking-wide">
                               Road &amp; Sign View
                             </span>
                           </div>
-                          <p className="text-[10px] text-white/90 font-medium font-mono">
+                          <p className="text-xs text-white/90 font-medium font-mono">
                             20/20 Optical Target • Edge Contrast
                           </p>
                         </div>
                         <div className="text-right">
-                          <span className="text-[11px] font-bold text-primary block">
+                          <span className="text-xs font-bold text-primary block">
                             {activeStage.id === 1 || activeStage.id === 5
                               ? '100% Crisp'
                               : 'Degraded'}
                           </span>
-                          <span className="text-[9px] text-white/70">
+                          <span className="text-xs text-slate-200">
                             {activeStage.id === 5 ? 'Permanent' : `Phase 0${activeStage.id}`}
                           </span>
                         </div>
@@ -732,7 +764,7 @@ export default function CataractEducationClient() {
                         <div className="absolute inset-0 bg-[#2b1104]/[0.45] pointer-events-none" />
                       )}
                     </div>
-                    <p className="text-[11px] text-foreground/80 mt-1.5 font-medium">
+                    <p className="text-xs text-slate-200 mt-1.5 font-medium">
                       → {activeStage.patientVisionLabel}
                     </p>
                   </div>
@@ -776,13 +808,13 @@ export default function CataractEducationClient() {
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
           {/* Natural Biological Lens */}
-          <div className="glass-card border border-amber-500/20 bg-amber-500/[0.01] rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-amber-500/40 hover:-translate-y-0.5">
+          <div className="glass-card border border-amber-500/20 bg-amber-500/[0.01] rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:border-amber-500/40 hover:-translate-y-0.5">
             <div>
               <div className="flex items-center justify-between gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0 text-amber-400">
                   <Icon name="ClockIcon" size={20} />
                 </div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full">
                   Biological &amp; Aging
                 </span>
               </div>
@@ -790,13 +822,13 @@ export default function CataractEducationClient() {
               <h3 className="text-lg font-bold text-foreground mb-3">
                 The Natural Crystalline Lens
               </h3>
-              <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed mb-6">
+              <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed mb-6">
                 Living biological tissue made of water and crystallin proteins. While pristine in
                 youth, cumulative oxidative stress causes proteins to clump and yellow over time,
                 blocking light and rendering updated glasses ineffective.
               </p>
 
-              <ul className="space-y-3.5 text-[15px] sm:text-sm mb-6">
+              <ul className="space-y-3.5 text-sm sm:text-[15px] mb-6">
                 {[
                   'Subject to continuous oxidative stress and protein breakdown',
                   'Loses focus flexibility around age 45 (presbyopia / reading glasses)',
@@ -821,7 +853,7 @@ export default function CataractEducationClient() {
           </div>
 
           {/* Clear Acrylic IOL */}
-          <div className="glass-card border border-primary/40 bg-primary/[0.02] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_0_30px_rgba(197,160,89,0.08)] transition-all duration-300 hover:border-primary/60 hover:-translate-y-0.5">
+          <div className="glass-card border border-primary/40 bg-primary/[0.02] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_0_30px_rgba(197,160,89,0.08)] transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:border-primary/60 hover:-translate-y-0.5">
             <div>
               <div className="flex items-center justify-between gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
@@ -835,13 +867,13 @@ export default function CataractEducationClient() {
               <h3 className="text-lg font-bold text-foreground mb-3">
                 The Clear Acrylic IOL Replacement
               </h3>
-              <p className="text-[15px] sm:text-sm text-muted-foreground leading-relaxed mb-6">
+              <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed mb-6">
                 {renderFootnoteText(
                   'Engineered from high-purity, medical-grade hydrophobic acrylic polymer. Once positioned inside your natural capsular bag, it becomes a permanent optical component that never fogs, degrades, or yellows [4, 6].'
                 )}
               </p>
 
-              <ul className="space-y-3.5 text-[15px] sm:text-sm mb-6">
+              <ul className="space-y-3.5 text-sm sm:text-[15px] mb-6">
                 {[
                   'Never breaks down, denatures, or clouds again [4, 6]',
                   'Prescription remains permanently stable for the rest of your life [4]',
@@ -863,9 +895,10 @@ export default function CataractEducationClient() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-primary/10 border border-primary/20 text-center">
-              <p className="text-xs text-primary font-semibold">
-                <strong>Lifetime Guarantee:</strong> An acrylic IOL can never develop a cataract. It
-                is a permanent, once-in-a-lifetime visual transformation.
+              <p className="text-xs sm:text-sm text-primary font-semibold leading-relaxed">
+                <strong>Permanent Optical Material:</strong> An acrylic IOL can never develop a
+                cataract. If the natural supporting capsule ever becomes hazy years later, a quick
+                60-second YAG laser clears it permanently.
               </p>
             </div>
           </div>
@@ -894,7 +927,7 @@ export default function CataractEducationClient() {
               return (
                 <div
                   key={index}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.02] overflow-hidden transition-all duration-300 hover:border-white/20"
+                  className="rounded-2xl border border-white/[0.08] bg-white/[0.02] overflow-hidden transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:border-white/20"
                 >
                   <button
                     type="button"
@@ -933,7 +966,7 @@ export default function CataractEducationClient() {
                     role="region"
                     aria-labelledby={`cataract-faq-button-${index}`}
                     aria-hidden={!isOpen}
-                    className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`grid transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       isOpen
                         ? 'grid-rows-[1fr] opacity-100 visible'
                         : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
@@ -971,15 +1004,8 @@ export default function CataractEducationClient() {
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
             <Link
-              href="/#vision"
-              onClick={() => {
-                try {
-                  sessionStorage.setItem('pending-scroll-hash', 'vision');
-                } catch {
-                  // Ignore storage write issues
-                }
-              }}
-              className="w-full sm:w-auto px-5 py-3 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-foreground text-xs sm:text-sm font-semibold transition-all text-center touch-manipulation min-h-[48px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              href="/compare-premium-iols"
+              className="w-full sm:w-auto px-5 py-3 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-foreground text-sm font-semibold transition-colors text-center touch-manipulation min-h-[48px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               Compare Lens Options
             </Link>
@@ -1000,10 +1026,10 @@ export default function CataractEducationClient() {
                   }
                 }
               }}
-              className="w-full sm:w-auto group inline-flex items-center justify-center pl-6 pr-3 py-3 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-bold hover:bg-accent transition-all hover:scale-[1.02] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="w-full sm:w-auto group inline-flex items-center justify-center pl-6 pr-3 py-3 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-bold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] hover:scale-[1.02] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               <span>Reserve Evaluation</span>
-              <div className="ml-3 w-6 h-6 rounded-full bg-black/10 flex items-center justify-center transition-all duration-500 group-hover:translate-x-1 shrink-0">
+              <div className="ml-3 w-6 h-6 rounded-full bg-black/10 flex items-center justify-center transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 group-hover:translate-x-1 shrink-0">
                 <Icon name="ArrowRightIcon" size={14} className="text-black" />
               </div>
             </Link>

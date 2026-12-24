@@ -88,7 +88,7 @@ const faqs = [
   {
     question: 'What makes TECNIS PureSee different from other EDOF lenses?',
     answer:
-      'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the first FDA-approved EDOF lens with Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3].',
+      'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the only FDA-approved EDOF lens in our lineup with no FDA contrast sensitivity loss warning [3].',
   },
   {
     question: 'How does night driving feel with TECNIS PureSee?',
@@ -114,6 +114,11 @@ const faqs = [
     question: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
     answer:
       'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again, locking in stable optical clarity for life [3, 4].',
+  },
+  {
+    question: 'What does Medicare cover, and what is out of pocket?',
+    answer:
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia [8]. Your elective TECNIS PureSee package ALWAYS includes both the LENSAR ALLY® 3D robotic laser [7] and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (from ~$170/mo per eye), and a written benefit breakdown upfront.',
   },
   {
     question: 'How fast is recovery after TECNIS PureSee laser surgery?',
@@ -168,9 +173,9 @@ export default function PureSeePageClient() {
   };
 
   return (
-    <div className="flex flex-col w-full pt-20 sm:pt-24 lg:pt-28">
+    <div className="flex flex-col w-full pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6rem+env(safe-area-inset-top,0px))] lg:pt-24">
       {/* ── Top Breadcrumb & Back Navigation ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-6 sm:mb-10 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-4 sm:mb-6 w-full">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-white/[0.06]">
           <nav
             aria-label="Breadcrumb"
@@ -190,10 +195,9 @@ export default function PureSeePageClient() {
               TECNIS PureSee™ Clinical Guide
             </span>
           </nav>
-          <div
-            role="navigation"
+          <nav
             aria-label="Section jump links"
-            className="flex items-center gap-2 md:gap-2.5 text-xs font-mono font-semibold md:font-medium overflow-x-auto md:overflow-visible scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 py-0.5"
+            className="flex flex-wrap items-center gap-2 md:gap-2.5 text-xs font-mono font-semibold md:font-medium py-0.5"
           >
             {[
               { id: 'optics', key: 'subnav_optics', label: 'Refractive Optics' },
@@ -211,12 +215,12 @@ export default function PureSeePageClient() {
                 {item.label}
               </a>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
 
       {/* ── HERO SECTION: Clinical Authority & Doppelrand Physical Showcase ── */}
-      <section className="relative overflow-hidden py-12 sm:py-24 lg:py-28 bg-[#08090e]">
+      <section className="relative overflow-hidden pt-6 pb-14 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 bg-[#08090e]">
         {/* Signature PureSee Crystalline Cyan & Violet Pattern */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-gradient-to-tr from-[#00a3ff]/[0.08] via-[#38bdf8]/[0.06] to-transparent rounded-full blur-[160px] pointer-events-none" />
         <div className="absolute inset-0 grid-lines-bg opacity-15 pointer-events-none" />
@@ -226,8 +230,8 @@ export default function PureSeePageClient() {
             {/* Left Column: Clinical Positioning Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left min-w-0">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#00a3ff]/15 border border-[#38bdf8]/35 text-[#bae6fd] text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.22em] mb-6 shadow-[0_0_20px_rgba(0,163,255,0.2)] max-w-full">
-                <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse shrink-0" />
+              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#00a3ff]/15 border border-[#38bdf8]/35 text-[#bae6fd] text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] mb-5 shadow-[0_0_20px_rgba(0,163,255,0.2)] max-w-full">
+                <span className="w-2 h-2 rounded-full bg-[#7dd3fc] shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">
                   Next-Generation Purely Refractive EDOF · FDA Approved
                 </span>
@@ -254,7 +258,7 @@ export default function PureSeePageClient() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full mb-10 max-w-xl">
                 <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
                   <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#38bdf8]">
+                    <div className="w-8 h-8 rounded-xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#7dd3fc]">
                       <Icon name="ShieldCheckIcon" size={16} />
                     </div>
                     <div>
@@ -343,7 +347,7 @@ export default function PureSeePageClient() {
                       }
                     }
                   }}
-                  className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>Reserve Your Consultation</span>
                   <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
@@ -353,7 +357,7 @@ export default function PureSeePageClient() {
                 <a
                   href="#comparison"
                   onClick={(e) => handleAnchorClick(e, 'comparison', 'hero_compare_jump')}
-                  className="group inline-flex items-center justify-between sm:justify-center rounded-full border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-white/[0.08] hover:border-[#00a3ff]/40 focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none"
+                  className="group inline-flex items-center justify-between sm:justify-center rounded-full border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:bg-white/[0.08] hover:border-[#00a3ff]/40 focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none"
                 >
                   <span>Compare with PanOptix &amp; Vivity</span>
                   <div className="ml-3 flex h-6 w-6 items-center justify-center rounded-full bg-white/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-1">
@@ -379,10 +383,10 @@ export default function PureSeePageClient() {
                   />
 
                   {/* Optical Feature Floating Glass Pills */}
-                  <div className="absolute top-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-[#00a3ff]/40 backdrop-blur-xl text-[10px] font-mono font-bold text-[#38bdf8] tracking-widest uppercase shadow-lg">
+                  <div className="absolute top-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-[#00a3ff]/40 backdrop-blur-xl text-xs font-mono font-bold text-[#7dd3fc] tracking-widest uppercase shadow-lg">
                     Pure Refractive Zonal Optics
                   </div>
-                  <div className="absolute bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 backdrop-blur-xl text-[10px] font-mono font-medium text-white/90 tracking-widest uppercase shadow-lg">
+                  <div className="absolute bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 backdrop-blur-xl text-xs font-mono font-medium text-white/90 tracking-widest uppercase shadow-lg">
                     360° Clarity Edge Design
                   </div>
                 </div>
@@ -402,7 +406,7 @@ export default function PureSeePageClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#38bdf8] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#7dd3fc] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Optical Physics &amp; Bio-Engineering
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -420,23 +424,23 @@ export default function PureSeePageClient() {
             {/* Pillar 1 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-[#00a3ff]/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-[#00a3ff]/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center mb-6 text-[#38bdf8]">
+                <div className="w-12 h-12 rounded-2xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center mb-6 text-[#7dd3fc]">
                   <Icon name="SparklesIcon" size={22} />
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     1. Continuous Refractive Zonal Profile
                   </h3>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A smoothly curved posterior refractive surface creates an extended depth of focus without sharp diffractive steps, delivering continuous distance and intermediate vision with crystal-clear night comfort [3].'
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono font-bold text-[#38bdf8] uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-[#7dd3fc] uppercase tracking-widest flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00a3ff]" />
                   Zero Diffractive Rings
                 </div>
@@ -446,7 +450,7 @@ export default function PureSeePageClient() {
             {/* Pillar 2 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-primary/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-primary/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 text-primary">
@@ -456,13 +460,13 @@ export default function PureSeePageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     2. Abbe 55 Chromatic Clarity
                   </h3>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'Engineered with Johnson & Johnson’s patented hydrophobic acrylic material featuring an industry-leading Abbe number of 55 for minimum chromatic aberration and superior edge contrast in low-light settings [3].'
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                   Full Contrast Preservation
                 </div>
@@ -472,7 +476,7 @@ export default function PureSeePageClient() {
             {/* Pillar 3 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-emerald-500/40 transition-all duration-500"
+              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-emerald-500/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
             >
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 text-emerald-400">
@@ -482,13 +486,13 @@ export default function PureSeePageClient() {
                   <h3 className="text-lg font-semibold text-foreground mb-3">
                     3. 360° Continuous Square Edge
                   </h3>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] font-normal">
                     {renderFootnoteText(
                       'A continuous 360-degree frosted posterior square edge acts as a physical barrier against lens epithelial cell migration, dramatically reducing long-term capsular opacification (PCO) rates [3].'
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   Long-Term Capsular Stability
                 </div>
@@ -505,7 +509,7 @@ export default function PureSeePageClient() {
       >
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#38bdf8] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#7dd3fc] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Real-World Vision Simulator
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -558,7 +562,7 @@ export default function PureSeePageClient() {
                       label: 'distance',
                     });
                   }}
-                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
                     selectedDistanceTab === 'distance'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
@@ -599,7 +603,7 @@ export default function PureSeePageClient() {
                       label: 'intermediate',
                     });
                   }}
-                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
                     selectedDistanceTab === 'intermediate'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
@@ -640,7 +644,7 @@ export default function PureSeePageClient() {
                       label: 'near',
                     });
                   }}
-                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-all duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
+                  className={`md:flex-1 min-h-[48px] py-2.5 md:py-3 px-2 md:px-4 rounded-xl md:rounded-full text-xs font-mono font-bold uppercase tracking-wide md:tracking-wider whitespace-nowrap transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 touch-manipulation active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none ${
                     selectedDistanceTab === 'near'
                       ? 'btn-premium-primary text-black'
                       : 'text-slate-200 hover:text-foreground hover:bg-white/[0.04]'
@@ -660,7 +664,7 @@ export default function PureSeePageClient() {
                   className="grid md:grid-cols-2 gap-8 items-center animate-fade-in"
                 >
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/30 text-[#38bdf8] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/30 text-[#7dd3fc] text-xs font-mono font-bold uppercase tracking-wider mb-4">
                       Visual Acuity: 20/20 Crisp
                     </div>
                     <h3 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-4">
@@ -676,7 +680,7 @@ export default function PureSeePageClient() {
                         <Icon
                           name="CheckCircleIcon"
                           size={16}
-                          className="text-[#38bdf8] shrink-0"
+                          className="text-[#7dd3fc] shrink-0"
                         />
                         <span>Clear highway signs, traffic, and open-road driving</span>
                       </li>
@@ -684,7 +688,7 @@ export default function PureSeePageClient() {
                         <Icon
                           name="CheckCircleIcon"
                           size={16}
-                          className="text-[#38bdf8] shrink-0"
+                          className="text-[#7dd3fc] shrink-0"
                         />
                         <span>Outdoor sports, tennis, golf tracking, and panoramic views</span>
                       </li>
@@ -695,9 +699,10 @@ export default function PureSeePageClient() {
                       src="/assets/images/day_driving_pro.jpg"
                       alt="TECNIS PureSee daytime crisp distance driving simulation"
                       fill
+                      sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
-                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#38bdf8] border border-white/10">
+                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#7dd3fc] border border-white/10">
                       Distance: 20/20 Clarity
                     </div>
                   </div>
@@ -739,6 +744,7 @@ export default function PureSeePageClient() {
                       src="/assets/images/sharp_day_intermediate_pro.jpg"
                       alt="TECNIS PureSee daytime intermediate workspace and dashboard simulation"
                       fill
+                      sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-primary border border-white/10">
@@ -791,6 +797,7 @@ export default function PureSeePageClient() {
                       src="/assets/images/puresee_day_near_pro.jpg"
                       alt="TECNIS PureSee daytime near reading smartphone and menu clarity"
                       fill
+                      sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
                     <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-amber-400 border border-white/10">
@@ -813,7 +820,7 @@ export default function PureSeePageClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#38bdf8] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#7dd3fc] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Head-to-Head Comparison
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -829,16 +836,16 @@ export default function PureSeePageClient() {
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-14 pt-4">
             {/* PureSee Card (Featured Spotlight) */}
             <div className="p-1.5 rounded-[2rem] bg-gradient-to-b from-[#00a3ff]/30 via-[#00a3ff]/10 to-transparent border border-[#00a3ff]/40 shadow-[0_0_50px_rgba(0,163,255,0.2)] relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#38bdf8] text-[#04080e] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#38bdf8] text-[#04080e] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Latest EDOF
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#080d16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div>
-                  <h3 className="text-xl font-bold text-[#38bdf8] mt-2 mb-1">TECNIS PureSee™</h3>
+                  <h3 className="text-xl font-bold text-[#7dd3fc] mt-2 mb-1">TECNIS PureSee™</h3>
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Latest Refractive Extended Depth
                   </p>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] mb-6 font-normal">
                     {renderFootnoteText(
                       'Johnson & Johnson’s next-generation purely refractive EDOF lens, ideal for patients who prize uncompromised low-light contrast, zero diffractive rings, and effortless clarity from dashboards to dark highways [3].'
                     )}
@@ -853,7 +860,7 @@ export default function PureSeePageClient() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Contrast Sensitivity:</span>
-                    <span className="font-bold text-[#38bdf8] font-mono">
+                    <span className="font-bold text-[#7dd3fc] font-mono">
                       {renderFootnoteText('No FDA warning [3]')}
                     </span>
                   </div>
@@ -869,7 +876,7 @@ export default function PureSeePageClient() {
 
             {/* Vivity Card */}
             <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-primary/30 shadow-lg relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-primary text-[#060709] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-primary text-[#060709] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Non-Diffractive EDOF
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
@@ -878,7 +885,7 @@ export default function PureSeePageClient() {
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Extended Depth of Focus (EDOF)
                   </p>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for active drivers and screen workers wanting smooth wavefront-extended
                     focus with an exceptional low-halo safety record.
                   </p>
@@ -906,16 +913,16 @@ export default function PureSeePageClient() {
 
             {/* PanOptix Card */}
             <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-[#8b5cf6]/30 shadow-lg relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#c4b5fd] text-[#090714] text-[10px] font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#c4b5fd] text-[#090714] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Full Trifocal Range
               </div>
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                 <div>
-                  <h3 className="text-xl font-bold text-[#a78bfa] mt-2 mb-1">PanOptix® Pro</h3>
+                  <h3 className="text-xl font-bold text-[#c4b5fd] mt-2 mb-1">PanOptix® Pro</h3>
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
                     Trifocal Diffractive IOL
                   </p>
-                  <p className="text-[15.5px] sm:text-sm text-slate-100 leading-[1.7] mb-6 font-normal">
+                  <p className="text-[15px] sm:text-[15.5px] text-slate-100 leading-[1.7] mb-6 font-normal">
                     Best for patients who prioritize reading novels and fine print without glasses
                     and are comfortable with minor night halos.
                   </p>
@@ -935,7 +942,7 @@ export default function PureSeePageClient() {
                   </div>
                   <div className="flex justify-between gap-3 py-1">
                     <span className="text-muted-foreground shrink-0">Spectacle Freedom:</span>
-                    <span className="font-bold text-[#a78bfa] font-mono text-right">
+                    <span className="font-bold text-[#c4b5fd] font-mono text-right">
                       {renderFootnoteText('91.6% Complete Glasses Freedom (Meta-analysis) [1]')}
                     </span>
                   </div>
@@ -956,7 +963,7 @@ export default function PureSeePageClient() {
                 </h4>
                 <div className="space-y-2 text-xs">
                   <div className="rounded-xl bg-[#00a3ff]/[0.12] border border-[#38bdf8]/40 p-2.5">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#bae6fd] mb-0.5">
+                    <span className="block text-xs font-mono font-bold uppercase tracking-wider text-[#bae6fd] mb-0.5">
                       TECNIS PureSee™
                     </span>
                     <span className="text-white font-medium leading-snug block">
@@ -964,7 +971,7 @@ export default function PureSeePageClient() {
                     </span>
                   </div>
                   <div className="rounded-xl bg-white/[0.025] border border-white/[0.07] p-2.5">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-primary mb-0.5">
+                    <span className="block text-xs font-mono font-bold uppercase tracking-wider text-primary mb-0.5">
                       Clareon® Vivity®
                     </span>
                     <span className="text-slate-200 leading-snug block">
@@ -972,7 +979,7 @@ export default function PureSeePageClient() {
                     </span>
                   </div>
                   <div className="rounded-xl bg-white/[0.025] border border-white/[0.07] p-2.5">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#ddd6fe] mb-0.5">
+                    <span className="block text-xs font-mono font-bold uppercase tracking-wider text-[#ddd6fe] mb-0.5">
                       PanOptix® Pro
                     </span>
                     <span className="text-slate-200 leading-snug block">
@@ -987,18 +994,34 @@ export default function PureSeePageClient() {
           {/* Desktop Full Side-by-Side Specifications Matrix Table (Luxury Glass Container) */}
           <div className="hidden md:block w-full overflow-x-auto rounded-[2rem] border border-white/10 bg-[#07090d] backdrop-blur-xl shadow-2xl p-1">
             <table className="w-full text-left border-collapse min-w-[720px]">
+              <caption className="sr-only">
+                Clinical comparison of TECNIS PureSee, Clareon Vivity, and PanOptix Pro intraocular
+                lenses
+              </caption>
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.03]">
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground w-1/4">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground w-1/4"
+                  >
                     Comparison Parameter
                   </th>
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8] w-1/4 bg-[#00a3ff]/[0.08] border-x border-[#00a3ff]/30">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#7dd3fc] w-1/4 bg-[#00a3ff]/[0.08] border-x border-[#00a3ff]/30"
+                  >
                     TECNIS PureSee™
                   </th>
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-primary w-1/4">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-primary w-1/4"
+                  >
                     Clareon® Vivity®
                   </th>
-                  <th className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#a78bfa] w-1/4">
+                  <th
+                    scope="col"
+                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#c4b5fd] w-1/4"
+                  >
                     PanOptix® Pro
                   </th>
                 </tr>
@@ -1009,7 +1032,7 @@ export default function PureSeePageClient() {
                     <td className="p-5 font-semibold text-white/90">
                       {renderFootnoteText(row.title)}
                     </td>
-                    <td className="p-5 text-[#38bdf8] font-medium bg-[#00a3ff]/[0.03] border-x border-[#00a3ff]/20 font-mono text-xs sm:text-[13px]">
+                    <td className="p-5 text-[#7dd3fc] font-medium bg-[#00a3ff]/[0.03] border-x border-[#00a3ff]/20 font-mono text-xs sm:text-[13px]">
                       {renderFootnoteText(row.puresee)}
                     </td>
                     <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
@@ -1036,7 +1059,7 @@ export default function PureSeePageClient() {
       >
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#38bdf8] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#7dd3fc] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Patient Matching
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -1054,20 +1077,20 @@ export default function PureSeePageClient() {
               <div className="h-full rounded-[calc(2rem-6px)] bg-[#080d16] p-7 sm:p-9 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3.5 mb-8">
-                    <div className="w-11 h-11 rounded-2xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center shrink-0 text-[#38bdf8]">
+                    <div className="w-11 h-11 rounded-2xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center shrink-0 text-[#7dd3fc]">
                       <Icon name="CheckCircleIcon" size={24} />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-foreground">
                         You Are an Ideal PureSee Candidate If:
                       </h3>
-                      <p className="text-xs text-[#38bdf8]/90 font-mono uppercase tracking-wider">
+                      <p className="text-xs text-[#7dd3fc]/90 font-mono uppercase tracking-wider">
                         High contrast &amp; glare-sensitive
                       </p>
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
+                  <ul className="space-y-4 text-sm sm:text-[15px] text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] mt-2 shrink-0" />
                       <span>
@@ -1124,7 +1147,7 @@ export default function PureSeePageClient() {
                     </div>
                   </div>
 
-                  <ul className="space-y-4 text-[15px] sm:text-sm text-slate-100 font-normal leading-relaxed">
+                  <ul className="space-y-4 text-sm sm:text-[15px] text-slate-100 font-normal leading-relaxed">
                     <li className="flex items-start gap-3">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                       <span>
@@ -1168,7 +1191,7 @@ export default function PureSeePageClient() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#38bdf8] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#7dd3fc] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
                 Precision Astigmatism Alignment
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -1184,13 +1207,13 @@ export default function PureSeePageClient() {
               </p>
               <div className="p-1 rounded-2xl bg-gradient-to-r from-[#00a3ff]/30 to-transparent border border-[#00a3ff]/30 shadow-lg mb-4 max-w-xl">
                 <div className="p-4 rounded-[calc(1rem-2px)] bg-[#0a0c12] flex items-center gap-3.5">
-                  <Icon name="SparklesIcon" size={24} className="text-[#38bdf8] shrink-0" />
-                  <p className="text-sm font-medium text-white">
-                    <strong className="text-[#38bdf8] font-bold">
-                      Included Astigmatism Correction:
+                  <Icon name="SparklesIcon" size={24} className="text-[#7dd3fc] shrink-0" />
+                  <p className="text-sm font-medium text-white leading-relaxed">
+                    <strong className="text-[#7dd3fc] font-bold">
+                      Laser &amp; Astigmatism Included ($0 Extra):
                     </strong>{' '}
                     {renderFootnoteText(
-                      'Because over 60% of cataract patients have astigmatism [7], we include custom Toric lens technology with every premium IOL at no additional upgrade fee.'
+                      'Every TECNIS PureSee™ package includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction (over 60% of patients qualify) [7] at $0 additional fee.'
                     )}
                   </p>
                 </div>
@@ -1200,16 +1223,16 @@ export default function PureSeePageClient() {
             <div className="lg:col-span-5 flex flex-col gap-4">
               <div className="p-1.5 rounded-[1.75rem] bg-white/[0.02] border border-white/10 shadow-lg">
                 <div className="p-5 rounded-[calc(1.75rem-6px)] bg-[#07090d] flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center shrink-0 text-[#38bdf8] font-mono font-bold text-sm">
+                  <div className="w-11 h-11 rounded-xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center shrink-0 text-[#7dd3fc] font-mono font-bold text-sm">
                     3D
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white mb-1">
-                      3D High-Res Corneal Reconstruction
+                      3D Corneal &amp; Rotation Mapping
                     </h3>
-                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
-                      Automated Iris Registration and Streamline IV cyclotorsion tracking guarantee
-                      precision alignment.
+                    <p className="text-sm text-slate-200 leading-relaxed font-normal">
+                      Automated iris tracking accounts for natural eye rotation when you lie flat so
+                      astigmatism correction aligns to the exact degree.
                     </p>
                   </div>
                 </div>
@@ -1217,14 +1240,14 @@ export default function PureSeePageClient() {
 
               <div className="p-1.5 rounded-[1.75rem] bg-white/[0.02] border border-white/10 shadow-lg">
                 <div className="p-5 rounded-[calc(1.75rem-6px)] bg-[#07090d] flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary font-mono font-bold text-sm">
-                    0N
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary">
+                    <Icon name="SparklesIcon" size={20} />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white mb-1">
                       Zero-Needle Topical Comfort
                     </h3>
-                    <p className="text-[14.5px] sm:text-xs text-slate-200 leading-relaxed font-normal">
+                    <p className="text-sm text-slate-200 leading-relaxed font-normal">
                       Gentle numbing eye drops make the 10-minute outpatient procedure completely
                       comfortable without injections.
                     </p>
@@ -1244,7 +1267,7 @@ export default function PureSeePageClient() {
         <span id="faqs" className="sr-only top-0 left-0" aria-hidden="true" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#38bdf8] text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00a3ff]/10 border border-[#00a3ff]/20 text-[#7dd3fc] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
               Clinical Questions Answered
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 tracking-tight">
@@ -1262,7 +1285,7 @@ export default function PureSeePageClient() {
               return (
                 <div
                   key={index}
-                  className="p-1 rounded-[1.75rem] bg-white/[0.02] border border-white/[0.08] transition-all duration-300 shadow-md"
+                  className="p-1 rounded-[1.75rem] bg-white/[0.02] border border-white/[0.08] transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 shadow-md"
                 >
                   <div className="rounded-[calc(1.75rem-4px)] bg-[#090b10] overflow-hidden">
                     <button
@@ -1292,7 +1315,7 @@ export default function PureSeePageClient() {
                       role="region"
                       aria-labelledby={`puresee-faq-button-${index}`}
                       aria-hidden={!isOpen}
-                      className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      className={`grid transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen
                           ? 'grid-rows-[1fr] opacity-100 visible'
                           : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'

@@ -118,6 +118,10 @@ export default function CataractLandingHook3D({
     }
     sceneRef.current = scene;
 
+    const hostEl = containerRef.current;
+    const handleContextLost = () => setWebglFailed(true);
+    hostEl.addEventListener('mec-webgl-context-lost', handleContextLost);
+
     let resizeRafId: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
       if (resizeRafId !== null) return;
@@ -147,6 +151,7 @@ export default function CataractLandingHook3D({
       if (resizeRafId !== null) {
         cancelAnimationFrame(resizeRafId);
       }
+      hostEl.removeEventListener('mec-webgl-context-lost', handleContextLost);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       scene.dispose();
@@ -190,7 +195,7 @@ export default function CataractLandingHook3D({
 
   return (
     <div
-      className="relative w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#090c14] via-[#06080e] to-[#030406] border border-white/[0.12] hover:border-primary/45 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.12)] overflow-hidden transition-all duration-500 group select-none"
+      className="relative w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#090c14] via-[#06080e] to-[#030406] border border-white/[0.12] hover:border-primary/45 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.12)] overflow-hidden transition-[border-color,box-shadow] duration-500 group select-none"
       aria-label="3D Anatomical Cataract Formation Over Time and IOL Optical Simulation"
     >
       {/* Top Hairline Shimmer Accent */}
@@ -230,18 +235,15 @@ export default function CataractLandingHook3D({
               <div className="pointer-events-auto min-w-0 bg-[#060810]/95 border border-white/10 px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-full shadow-xl flex items-center gap-2 sm:gap-2.5 transition-colors">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span
-                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${current.dotColor}`}
-                  />
-                  <span
                     className={`relative inline-flex rounded-full h-2 w-2 ${current.dotColor}`}
                   />
                 </span>
-                <span className="hidden sm:inline text-[10px] font-mono uppercase tracking-[0.16em] text-white/50 shrink-0">
+                <span className="hidden sm:inline text-xs font-mono uppercase tracking-[0.12em] text-slate-200 shrink-0">
                   {current.ageRange}
                 </span>
                 <span className="hidden sm:inline text-white/20 text-xs">•</span>
                 <span
-                  className={`min-w-0 text-[10.5px] sm:text-[11px] font-semibold tracking-wide truncate ${
+                  className={`min-w-0 text-xs font-semibold tracking-wide truncate ${
                     current.isCure ? 'text-primary font-bold' : 'text-white'
                   }`}
                 >
@@ -254,7 +256,7 @@ export default function CataractLandingHook3D({
                 <button
                   type="button"
                   onClick={handleSpeedCycle}
-                  className="min-w-[44px] min-h-[44px] px-2.5 rounded-full flex items-center justify-center text-[11px] font-mono font-bold text-white/90 hover:text-primary active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="min-w-[44px] min-h-[44px] px-2.5 rounded-full flex items-center justify-center text-xs font-mono font-bold text-white/90 hover:text-primary active:bg-white/10 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   title={`Playback Speed: ${playbackSpeed}x (Click to cycle)`}
                   aria-label={`Playback Speed ${playbackSpeed}x`}
                 >
@@ -281,33 +283,31 @@ export default function CataractLandingHook3D({
               </div>
             </div>
 
-            {/* BOTTOM CLINICAL TELEMETRY GLASS CARD */}
-            <div className="absolute bottom-2.5 inset-x-2.5 sm:bottom-4 sm:inset-x-4 z-20 pointer-events-none">
-              <div className="pointer-events-auto bg-[#05070e]/95 border border-white/[0.12] hover:border-white/20 px-3.5 sm:px-4 py-2.5 rounded-xl sm:rounded-2xl shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 transition-colors">
+            {/* BOTTOM CLINICAL TELEMETRY GLASS CARD (docked below canvas on <sm to avoid occluding 3D eye) */}
+            <div className="relative sm:absolute sm:bottom-4 sm:inset-x-4 z-20 sm:pointer-events-none bg-[#05070e] sm:bg-transparent border-t border-white/[0.08] sm:border-t-0">
+              <div className="pointer-events-auto bg-[#05070e]/95 border-0 sm:border sm:border-white/[0.12] px-3.5 sm:px-4 py-3 sm:py-2.5 sm:rounded-2xl sm:shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 transition-colors">
                 {/* Clinical Telemetry Readout */}
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                      className={`text-[11px] sm:text-xs font-mono font-bold ${current.metricColor}`}
-                    >
+                    <span className={`text-xs font-mono font-bold ${current.metricColor}`}>
                       {current.metric}
                     </span>
                     <span className="text-white/20 text-xs hidden sm:inline">•</span>
-                    <span className="text-[10.5px] sm:text-[11px] font-semibold text-white/95 leading-snug sm:truncate">
+                    <span className="text-xs font-semibold text-white/95 leading-snug sm:truncate">
                       {current.stageLabel}: {current.name} ({current.ageRange})
                     </span>
                   </div>
-                  <p className="text-[10.5px] sm:text-[11px] text-muted-foreground leading-snug line-clamp-2 sm:truncate">
+                  <p className="text-xs text-slate-200 leading-snug line-clamp-2 sm:truncate">
                     {current.finding}
                   </p>
                 </div>
 
                 {/* Seamless Pathway to Deeper Dive on Dedicated Cataract Guide */}
                 <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto shrink-0 pt-1 sm:pt-0 border-t border-white/[0.06] sm:border-t-0">
-                  <span className="sm:hidden text-[10px] font-mono text-slate-300/80 uppercase tracking-wider">
-                    Swipe eye to orbit
+                  <span className="sm:hidden text-xs font-mono text-slate-200 uppercase tracking-wider">
+                    Swipe to orbit
                   </span>
-                  <span className="hidden xl:inline text-[10px] font-mono text-slate-300 uppercase tracking-widest">
+                  <span className="hidden xl:inline text-xs font-mono text-slate-200 uppercase tracking-wider">
                     Drag to orbit
                   </span>
                   <Link
@@ -324,7 +324,7 @@ export default function CataractLandingHook3D({
                         label: 'Explore Full 3D Simulator',
                       });
                     }}
-                    className="group/cta inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-primary text-[#000000] hover:bg-accent text-xs font-bold tracking-wide transition-all shrink-0 active:scale-[0.98] shadow-md shadow-primary/20 whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    className="group/cta inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-primary text-[#000000] hover:bg-accent text-xs font-bold tracking-wide transition-[transform,opacity,color,background-color,border-color,box-shadow] shrink-0 active:scale-[0.98] shadow-md shadow-primary/20 whitespace-nowrap touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
                     <span>Full 3D Simulator</span>
                     <Icon

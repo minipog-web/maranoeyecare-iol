@@ -613,7 +613,7 @@ export function getHeroMessageMatch(
       intentTag: 'cost',
       badgeText: `MEDICARE & 0% FINANCING · ${cityLabel}`,
       heroTitleLine1: 'Medicare Covers Your Surgery.',
-      heroTitleLine2: 'Upgrade Vision From ~$170/Mo.',
+      heroTitleLine2: 'Upgrade Vision From ~$170/Mo Per Eye.',
       contextCallout:
         'Standard cataract removal is covered by Medicare and major plans, with 0% APR CareCredit financing for premium lens upgrades.',
     };
@@ -715,6 +715,6 @@ export function getHeroMessageMatch(
 
   return {
     intentTag: 'default',
-    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & DENVILLE, NJ',
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
   };
 }

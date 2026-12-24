@@ -67,14 +67,14 @@ export default function GoogleReviewPill({
       href="/#testimonials"
       onClick={handleClick}
       aria-label={`Rated ${reviews.ratingFormatted} out of 5 stars across ${reviews.displayCount} Google reviews — Read patient stories`}
-      className={`group relative inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 xs:gap-2 min-h-[30px] sm:min-h-[32px] pl-1.5 xs:pl-2 pr-2 xs:pr-2.5 py-1 rounded-full bg-gradient-to-r from-[#151a28]/95 via-[#101420]/95 to-[#0c0f18]/95 hover:from-[#1b2234] hover:via-[#141a29] hover:to-[#0f131f] border border-primary/40 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.34),0_10px_24px_rgba(0,0,0,0.6),0_0_20px_rgba(197,160,89,0.16)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[0.5px] active:translate-y-0 touch-manipulation after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none ${className}`.trim()}
+      className={`group relative inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 xs:gap-2 min-h-[34px] px-3 py-1.5 rounded-full bg-gradient-to-r from-[#151a28]/95 via-[#101420]/95 to-[#0c0f18]/95 hover:from-[#1b2234] hover:via-[#141a29] hover:to-[#0f131f] border border-primary/40 hover:border-primary/70 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,245,220,0.34),0_10px_24px_rgba(0,0,0,0.6),0_0_20px_rgba(197,160,89,0.16)] transition-[transform,border-color,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[0.5px] active:translate-y-0 touch-manipulation after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none ${className}`.trim()}
     >
       <span className="w-[18px] h-[18px] rounded-full bg-white/[0.07] border border-white/[0.14] flex items-center justify-center shrink-0">
         <GoogleGIcon className="w-[11px] h-[11px] shrink-0" />
       </span>
 
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <span className="text-[11px] sm:text-xs font-extrabold tracking-tight text-white tabular-nums">
+        <span className="text-xs sm:text-[13px] font-extrabold tracking-tight text-white tabular-nums">
           {reviews.ratingFormatted}
         </span>
         <span className="inline-flex items-center gap-[1px]" aria-hidden="true">
@@ -83,7 +83,7 @@ export default function GoogleReviewPill({
               key={i}
               name="StarIcon"
               variant="solid"
-              size={10}
+              size={12}
               className="text-primary shrink-0"
             />
           ))}
@@ -92,7 +92,7 @@ export default function GoogleReviewPill({
 
       <span className="w-[1px] h-3 bg-primary/30 shrink-0" aria-hidden="true" />
 
-      <span className="text-[10.5px] sm:text-[11.5px] font-semibold tracking-[0.02em] text-[#F6E6C4]/95 tabular-nums whitespace-nowrap">
+      <span className="text-xs sm:text-[13px] font-semibold tracking-[0.01em] text-[#F6E6C4]/95 tabular-nums whitespace-nowrap">
         <strong className="font-bold text-white">{reviews.displayCount}</strong> Google Reviews
       </span>
 
@@ -107,8 +107,8 @@ export default function GoogleReviewPill({
 
       <Icon
         name="ChevronRightIcon"
-        size={11}
-        className="text-primary/75 group-hover:text-[#F6E6C4] group-hover:translate-x-0.5 transition-all duration-300 shrink-0 -ml-0.5"
+        size={12}
+        className="text-primary/75 group-hover:text-[#F6E6C4] group-hover:translate-x-0.5 transition-[transform,color] duration-300 shrink-0 -ml-0.5"
       />
     </Link>
   );

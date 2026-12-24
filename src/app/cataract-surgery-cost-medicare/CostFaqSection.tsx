@@ -25,7 +25,7 @@ export default function CostFaqSection() {
   return (
     <section
       id="faq"
-      className="py-16 sm:py-24 relative overflow-hidden bg-section-faq border-t border-white/[0.06] scroll-mt-24 sm:scroll-mt-28"
+      className="py-16 sm:py-24 relative overflow-x-clip bg-section-faq border-t border-white/[0.06] scroll-mt-24 sm:scroll-mt-28"
       aria-label="Medicare Coverage and Non-Covered Out-of-Pocket Billing FAQs"
     >
       <div
@@ -75,7 +75,7 @@ export default function CostFaqSection() {
                   <div key={office.city} className="py-3 first:pt-0 last:pb-0">
                     <div className="flex items-baseline justify-between gap-2 mb-0.5">
                       <span className="text-sm font-semibold text-white">{office.city}</span>
-                      <span className="text-[11px] font-mono text-slate-300">{office.county}</span>
+                      <span className="text-xs font-mono text-slate-300">{office.county}</span>
                     </div>
                     <p className="text-xs text-slate-300 leading-snug mb-1.5">{office.address}</p>
                     <a
@@ -134,7 +134,7 @@ export default function CostFaqSection() {
                       role="region"
                       aria-labelledby={`cost-faq-button-${index}`}
                       aria-hidden={!isOpen}
-                      className={`grid transition-all duration-300 ease-out ${
+                      className={`grid transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 ease-out ${
                         isOpen
                           ? 'grid-rows-[1fr] opacity-100 visible'
                           : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'

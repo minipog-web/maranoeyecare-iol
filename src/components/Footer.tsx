@@ -19,7 +19,52 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <FooterTopBar />
 
-        <div className="my-6 py-6 border-t border-b border-border/40 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-3 text-xs text-muted-foreground">
+        {/* Verified 3-Office NJ NAP Strip */}
+        <div className="my-5 py-5 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-200">
+          <div>
+            <p className="font-bold text-white">Livingston Office</p>
+            <p className="text-slate-300 mt-0.5">200 South Orange Ave, Suite 209</p>
+            <p className="text-slate-300">Livingston, NJ 07039</p>
+            <a
+              href="tel:9733220100"
+              className="inline-flex items-center min-h-[44px] text-primary font-semibold hover:underline tabular-nums rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              (973) 322-0100
+            </a>
+          </div>
+          <div>
+            <p className="font-bold text-white">Denville Office</p>
+            <p className="text-slate-300 mt-0.5">16 Pocono Rd, Suite 301</p>
+            <p className="text-slate-300">Denville, NJ 07834</p>
+            <a
+              href="tel:9736257970"
+              className="inline-flex items-center min-h-[44px] text-primary font-semibold hover:underline tabular-nums rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              (973) 625-7970
+            </a>
+          </div>
+          <div>
+            <p className="font-bold text-white">Newark Office</p>
+            <p className="text-slate-300 mt-0.5">306 Martin L. King Blvd</p>
+            <p className="text-slate-300">Newark, NJ 07102</p>
+            <a
+              href="tel:9738775534"
+              className="inline-flex items-center min-h-[44px] text-primary font-semibold hover:underline tabular-nums rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              (973) 877-5534
+            </a>
+          </div>
+          <div>
+            <p className="font-bold text-white">Surgical Suite</p>
+            <p className="text-slate-300 mt-0.5">Ridgedale Surgery Center</p>
+            <p className="text-slate-300">Cedar Knolls, NJ</p>
+            <p className="text-slate-300 text-xs mt-2 leading-snug">
+              All LENSAR ALLY® procedures performed outpatient by Dr. Marano &amp; Dr. Raouf.
+            </p>
+          </div>
+        </div>
+
+        <div className="my-6 py-6 border-t border-b border-border/40 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-3 text-sm text-muted-foreground">
           <p>
             © 2026 Marano Eye Care. Matthew Marano Jr., MD &amp; Sherief Raouf, MD. All rights
             reserved.
@@ -66,7 +111,7 @@ export default function Footer() {
         </div>
 
         {/* Clinical References & Footnotes */}
-        <div className="pt-2 text-[14px] sm:text-sm text-white/95 leading-[1.65] max-w-5xl mx-auto">
+        <div className="pt-2 text-sm text-white/95 leading-[1.65] max-w-5xl mx-auto">
           <p className="font-bold uppercase tracking-wider text-xs sm:text-sm text-primary mb-4 select-none text-center sm:text-left">
             Clinical References &amp; Study Data Disclosures
           </p>
@@ -229,19 +274,22 @@ export default function Footer() {
                 cataract removal, ambulatory surgical facility fees, anesthesia, and a conventional
                 single-focus monofocal IOL (subject to Part B deductible and coinsurance).
                 Presbyopia-correcting (EDOF/trifocal) and astigmatism-correcting (Toric) IOLs are
-                elective patient-paid upgrades.{' '}
+                elective patient-paid upgrades. (At Marano Eye Care, Toric astigmatism correction
+                and LENSAR ALLY® 3D laser precision are included at $0 extra within premium lens
+                packages.){' '}
                 <a
                   href="https://www.medicare.gov/coverage/cataract-surgery"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  aria-label="View Medicare.gov cataract surgery coverage (opens in new tab)"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   [View Medicare.gov Coverage]
                 </a>
               </p>
             </div>
           </div>
-          <p className="text-[13.5px] sm:text-xs text-slate-200 border-t border-border/30 pt-4 mt-6 leading-relaxed">
+          <p className="text-sm text-slate-200 border-t border-border/30 pt-4 mt-6 leading-relaxed">
             Simulations are for illustrative/educational purposes only. Individual patient visual
             outcomes, recovery speeds, and clinical experiences may vary. A comprehensive biometric
             consultation with Dr. Marano or Dr. Raouf is required for medical diagnosis and

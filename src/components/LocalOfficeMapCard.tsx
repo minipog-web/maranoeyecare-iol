@@ -84,7 +84,9 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-white leading-snug">{item.label}</p>
-                <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{item.detail}</p>
+                <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed mt-0.5">
+                  {item.detail}
+                </p>
               </div>
             </div>
           ))}
@@ -96,14 +98,14 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
         <div className="space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
                 Marano Eye Care · {office.county}
               </p>
               <h3 className="font-display text-2xl font-semibold text-white mt-1 leading-tight">
                 {office.officeLabel}
               </h3>
             </div>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full shrink-0">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full shrink-0">
               <Icon name="CheckBadgeIcon" size={13} className="text-emerald-400" />
               Accepting Patients
             </span>
@@ -163,22 +165,20 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
             </button>
           </div>
 
-          <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
-            {office.convenientLocationCopy}
-          </p>
+          <p className="text-sm text-slate-200 leading-relaxed">{office.convenientLocationCopy}</p>
 
           {/* Office Hours Table */}
           <div className="rounded-2xl bg-black/35 border border-white/[0.08] p-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary mb-2">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary mb-2">
               {office.city} Office Hours
             </p>
-            <dl className="space-y-1.5 text-xs">
+            <dl className="space-y-1.5 text-sm">
               {SHARED_OFFICE_HOURS.map((row) => (
                 <div key={row.days} className="flex items-center justify-between gap-2">
-                  <dt className="text-slate-300">{row.days}</dt>
+                  <dt className="text-slate-200">{row.days}</dt>
                   <dd
                     className={`font-semibold tabular-nums ${
-                      row.hours === 'Closed' ? 'text-slate-400' : 'text-white'
+                      row.hours === 'Closed' ? 'text-slate-300' : 'text-white'
                     }`}
                   >
                     {row.hours}
@@ -186,7 +186,7 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
                 </div>
               ))}
             </dl>
-            <p className="text-[11.5px] text-slate-300 mt-2.5 pt-2 border-t border-white/[0.08] leading-snug">
+            <p className="text-xs text-slate-200 mt-2.5 pt-2 border-t border-white/[0.08] leading-snug">
               Consultations, 3D corneal scans, and post-op visits happen here in {office.city}.
               Closed Sat/Sun.
             </p>
@@ -196,7 +196,7 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
         <div className="space-y-4 pt-2 border-t border-white/[0.08]">
           {/* Nearby Towns */}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-300 mb-2">
               Nearby Communities We Serve
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -220,7 +220,7 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
               <p className="text-xs font-bold text-primary">
                 Closer to {office.siblingOffice.city} ({office.siblingOffice.county})?
               </p>
-              <p className="text-[11.5px] text-slate-300 leading-snug mt-0.5">
+              <p className="text-xs sm:text-[13px] text-slate-200 leading-snug mt-0.5">
                 {office.siblingOffice.description}
               </p>
             </div>

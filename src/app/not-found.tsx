@@ -6,7 +6,11 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Icon from '@/components/ui/AppIcon';
-import { trackPhoneClick } from '@/lib/gtag';
+import {
+  applyStoredGoogleForwardingNumbers,
+  extractDialedPhone,
+  trackPhoneClick,
+} from '@/lib/gtag';
 import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 
 export default function NotFound() {
@@ -21,7 +25,10 @@ export default function NotFound() {
   });
 
   useEffect(() => {
-    const syncOffice = () => setOffice(getOfficeContext());
+    const syncOffice = () => {
+      setOffice(getOfficeContext());
+      applyStoredGoogleForwardingNumbers();
+    };
     syncOffice();
     window.addEventListener('mec-office-change', syncOffice);
     window.addEventListener('mec-forwarded-number', syncOffice);
@@ -63,18 +70,18 @@ export default function NotFound() {
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary mb-3">
             Error 404
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-light text-foreground mb-4 leading-tight">
+          <h1 className="font-display text-4xl sm:text-5xl text-foreground mb-4 leading-tight">
             This page isn&apos;t{' '}
             <span className="font-semibold text-gradient-primary">in focus</span>
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-10 max-w-sm mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 max-w-md mx-auto">
             That link has drifted out of focus. Let&apos;s bring you right back to clear ground.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-primary text-[#000000] rounded-xl text-sm sm:text-base font-bold hover:bg-accent transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[52px] shadow-[0_0_28px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="btn-premium-primary inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-extrabold min-h-[52px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               <Icon name="HomeIcon" size={16} className="text-black" />
               <span>Return Home</span>
@@ -82,22 +89,41 @@ export default function NotFound() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border-bright bg-muted/40 rounded-xl text-sm font-semibold text-foreground hover:border-primary/50 hover:bg-muted/80 transition-all min-h-[52px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm font-semibold text-foreground min-h-[52px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               <Icon name="ArrowLeftIcon" size={16} />
               Go Back
             </button>
           </div>
 
-          <p className="mt-10 text-xs text-muted-foreground">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm">
+            <Link
+              href="/compare-premium-iols"
+              className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-full border border-white/15 bg-white/[0.04] text-slate-100 hover:border-primary/60 hover:text-primary font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              Compare Premium Lenses
+            </Link>
+            <Link
+              href="/cataract-surgery-cost-medicare"
+              className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-full border border-white/15 bg-white/[0.04] text-slate-100 hover:border-primary/60 hover:text-primary font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              Cost &amp; Medicare
+            </Link>
+            <Link
+              href="/#bottom-booking"
+              className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            >
+              Reserve Evaluation
+            </Link>
+          </div>
+
+          <p className="mt-8 text-sm text-muted-foreground">
             Need help? Call us at{' '}
             <a
               href={office.phoneHref}
               suppressHydrationWarning
               onClick={(e) => {
-                const dialed =
-                  e.currentTarget.getAttribute('href')?.replace(/^tel:/i, '').trim() ||
-                  office.phoneDisplay;
+                const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
                 trackPhoneClick('404 Help Call', dialed);
               }}
               className="inline-flex items-center min-h-[44px] px-2 rounded-lg text-primary hover:underline font-semibold focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"

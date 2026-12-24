@@ -457,7 +457,7 @@ export default function BookingSection({
     }
   };
 
-  const inputClass = `w-full px-4 py-3.5 ${styles.premiumInput} rounded-2xl text-base sm:text-sm focus:outline-none min-h-[52px] touch-manipulation`;
+  const inputClass = `w-full px-4 py-3.5 ${styles.premiumInput} rounded-2xl text-base focus:outline-none min-h-[52px] touch-manipulation`;
   const labelClass =
     'block text-xs font-bold text-white mb-2 uppercase tracking-[0.08em] sm:tracking-[0.14em]';
 
@@ -524,7 +524,7 @@ export default function BookingSection({
             <div className="lg:mb-6 p-3.5 lg:p-4 rounded-2xl bg-gradient-to-r from-primary/[0.22] via-[#161824] to-[#11131c] border border-primary/70 lg:border-2 lg:border-primary/85 lg:shadow-[0_4px_24px_rgba(0,0,0,0.7),0_0_28px_rgba(197,160,89,0.25),inset_0_1px_2px_rgba(255,255,255,0.2)] relative overflow-hidden">
               <div className="flex items-start gap-2.5 lg:gap-3 relative z-10">
                 <span className="w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full bg-primary shrink-0 mt-1.5 lg:mt-1 lg:shadow-[0_0_10px_rgba(197,160,89,1)]" />
-                <p className="text-[14.5px] sm:text-sm text-foreground font-medium leading-relaxed">
+                <p className="text-[14.5px] sm:text-[15px] text-foreground font-medium leading-relaxed">
                   {bookingUrgencyTitle && bookingUrgencyText ? (
                     <>
                       <strong className="text-primary font-semibold mr-1">
@@ -555,7 +555,7 @@ export default function BookingSection({
 
             {/* What happens next */}
             <div className="mb-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted-foreground mb-3.5">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground mb-3.5">
                 {`What Happens When You Submit`}
               </p>
               <div className="grid grid-cols-1 gap-3">
@@ -565,12 +565,10 @@ export default function BookingSection({
                       {item.step}
                     </div>
                     <div className="pt-0.5">
-                      <p className="text-[14.5px] sm:text-sm font-semibold text-foreground leading-tight mb-0.5">
+                      <p className="text-[14.5px] sm:text-[15px] font-semibold text-foreground leading-tight mb-0.5">
                         {item.title}
                       </p>
-                      <p className="text-[14px] sm:text-xs text-muted-foreground leading-relaxed">
-                        {item.desc}
-                      </p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -609,11 +607,11 @@ export default function BookingSection({
                     <span className="font-bold text-foreground text-xs sm:text-sm">
                       Surgeon Direct Care Pledge
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25 font-bold uppercase tracking-wider">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25 font-bold uppercase tracking-wider">
                       Dr. Marano &amp; Dr. Raouf
                     </span>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed text-[14.5px] sm:text-xs">
+                  <p className="text-muted-foreground leading-relaxed text-sm">
                     Dr. Matthew Marano Jr. or Dr. Sherief Raouf personally conducts every
                     evaluation, never delegated. If an advanced lens won&apos;t clearly outperform a
                     Medicare-covered monofocal in your eyes, they will tell you not to spend a
@@ -659,6 +657,11 @@ export default function BookingSection({
                           offices.length,
                           (nextIdx) => {
                             setActiveOfficeTab(nextIdx);
+                            setForm((prev) => ({ ...prev, location: locations[nextIdx] }));
+                            setOfficePhone({
+                              display: offices[nextIdx].phone,
+                              href: `tel:${offices[nextIdx].phone.replace(/[^\d]/g, '')}`,
+                            });
                             if (!lockUrlLocationParam) {
                               setUrlLocationParam(offices[nextIdx].city);
                             }
@@ -668,11 +671,16 @@ export default function BookingSection({
                       }
                       onClick={() => {
                         setActiveOfficeTab(idx);
+                        setForm((prev) => ({ ...prev, location: locations[idx] }));
+                        setOfficePhone({
+                          display: loc.phone,
+                          href: `tel:${loc.phone.replace(/[^\d]/g, '')}`,
+                        });
                         if (!lockUrlLocationParam) {
                           setUrlLocationParam(loc.city);
                         }
                       }}
-                      className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm md:text-base text-center !rounded-xl transition-[transform,border-color,background-color,color] duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                      className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1.5 sm:px-3 text-xs sm:text-sm md:text-base text-center !rounded-xl transition-[transform,border-color,background-color,color] duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         isActive
                           ? 'btn-premium-primary !rounded-xl text-black font-extrabold scale-[1.02] z-10'
                           : 'btn-neumorphic-secondary !rounded-xl font-bold hover:scale-[1.01]'
@@ -707,11 +715,11 @@ export default function BookingSection({
                         <Icon name="MapPinIcon" size={15} className="text-primary shrink-0" />
                         {offices[activeOfficeTab].city} Office
                       </span>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25 font-semibold">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25 font-semibold">
                         {offices[activeOfficeTab].badge}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-xs text-slate-200 mt-1">
+                    <p className="text-sm text-slate-200 mt-1">
                       {offices[activeOfficeTab].address}
                     </p>
                   </div>
@@ -725,7 +733,7 @@ export default function BookingSection({
                         extractDialedPhone(e.currentTarget, offices[activeOfficeTab].phone)
                       )
                     }
-                    className="btn-premium-primary inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-black font-extrabold text-xs sm:text-sm transition-all shrink-0 active:scale-95 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                    className="btn-premium-primary inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-black font-extrabold text-xs sm:text-sm transition-[transform,opacity,color,background-color,border-color,box-shadow] shrink-0 active:scale-95 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                   >
                     <Icon name="PhoneIcon" size={13} className="text-black shrink-0" />
                     <span>
@@ -756,7 +764,7 @@ export default function BookingSection({
                 <div className="text-xs space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-foreground">Surgical Center:</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25 font-semibold uppercase tracking-wider">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25 font-semibold uppercase tracking-wider">
                       Cedar Knolls, NJ
                     </span>
                   </div>
@@ -884,10 +892,10 @@ export default function BookingSection({
                         </div>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary bg-primary/20 px-2.5 py-0.5 rounded-full border border-primary/30">
+                            <span className="text-xs font-extrabold uppercase tracking-widest text-primary bg-primary/20 px-2.5 py-0.5 rounded-full border border-primary/30">
                               Personalized Lens Focus
                             </span>
-                            <span className="text-[11px] text-muted-foreground">
+                            <span className="text-xs text-muted-foreground">
                               Pre-Configured for Your Visit
                             </span>
                           </div>
@@ -1021,7 +1029,7 @@ export default function BookingSection({
                         type="tel"
                         inputMode="tel"
                         autoComplete="tel"
-                        enterKeyHint="done"
+                        enterKeyHint="next"
                         value={form.phone}
                         onChange={handleChange}
                         onBlur={(e) =>
@@ -1121,7 +1129,7 @@ export default function BookingSection({
                                 Email Address{form.preferredContact === 'email' ? ' *' : ''}
                               </span>
                               {form.preferredContact !== 'email' && (
-                                <span className="text-[11px] text-muted-foreground normal-case font-normal tracking-normal shrink-0">
+                                <span className="text-xs text-muted-foreground normal-case font-normal tracking-normal shrink-0">
                                   Optional
                                 </span>
                               )}
@@ -1160,7 +1168,7 @@ export default function BookingSection({
                               className={`${labelClass} flex items-baseline justify-between gap-2`}
                             >
                               <span className="truncate">Lens Preference</span>
-                              <span className="text-[11px] text-muted-foreground normal-case font-normal tracking-normal shrink-0">
+                              <span className="text-xs text-muted-foreground normal-case font-normal tracking-normal shrink-0">
                                 Optional
                               </span>
                             </label>
@@ -1224,11 +1232,11 @@ export default function BookingSection({
                     <div className="flex items-center justify-between mb-2">
                       <span
                         id="location-group-label"
-                        className="text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.15em]"
+                        className="text-xs sm:text-[13px] font-bold text-white uppercase tracking-[0.1em]"
                       >
                         Preferred Office Location *
                       </span>
-                      <span className="text-[11px] text-muted-foreground/80 font-medium">
+                      <span className="text-xs text-muted-foreground/80 font-medium">
                         Select 1 of 3 offices
                       </span>
                     </div>
@@ -1269,6 +1277,7 @@ export default function BookingSection({
                                 const nextVal = locations[nextIdx];
                                 const nextOffice = offices[nextIdx];
                                 setForm((prev) => ({ ...prev, location: nextVal }));
+                                setActiveOfficeTab(nextIdx);
                                 if (!lockUrlLocationParam) {
                                   setUrlLocationParam(nextVal);
                                 }
@@ -1288,6 +1297,7 @@ export default function BookingSection({
                             }}
                             onClick={() => {
                               setForm((prev) => ({ ...prev, location: loc.value }));
+                              setActiveOfficeTab(loc.idx);
                               if (!lockUrlLocationParam) {
                                 setUrlLocationParam(loc.label);
                               }
@@ -1325,7 +1335,7 @@ export default function BookingSection({
                                 </span>
                               </div>
                               <span
-                                className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
+                                className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-[transform,opacity,color,background-color,border-color,box-shadow] ${
                                   isSelected
                                     ? 'border-primary bg-primary shadow-[0_0_8px_rgba(197,160,89,0.8)]'
                                     : 'border-white/30 bg-black/20 group-hover:border-primary/50'
@@ -1338,7 +1348,7 @@ export default function BookingSection({
                               </span>
                             </div>
                             <span
-                              className={`block text-[11px] mt-1.5 font-medium transition-colors ${
+                              className={`block text-xs mt-1.5 font-medium transition-colors ${
                                 isSelected
                                   ? 'text-primary/95 font-semibold'
                                   : 'text-white/65 group-hover:text-white/85'
@@ -1422,7 +1432,7 @@ export default function BookingSection({
                     </a>
                   </div>
 
-                  <div className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] sm:text-xs font-semibold text-center leading-snug">
+                  <div className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold text-center leading-snug">
                     <Icon name="LockClosedIcon" size={14} className="shrink-0 text-emerald-400" />
                     <span>Zero Sales Pressure · HIPAA Protected</span>
                   </div>

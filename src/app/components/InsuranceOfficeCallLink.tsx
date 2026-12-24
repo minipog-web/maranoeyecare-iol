@@ -22,7 +22,7 @@ export default function InsuranceOfficeCallLink() {
   const phoneHref = office?.phoneHref || 'tel:9733220100';
 
   return (
-    <p className="text-center text-[14px] sm:text-xs text-muted-foreground">
+    <p className="text-center text-sm text-muted-foreground">
       Or call {office?.city || 'Livingston'}:{' '}
       <a
         key={phoneHref}

@@ -174,6 +174,12 @@ interface IconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 function Icon({ name, variant = 'outline', size = 24, className = '', ...props }: IconProps) {
+  const isDecorative = !props['aria-label'] && !props['aria-labelledby'];
+  const a11yProps = {
+    'aria-hidden': isDecorative ? true : props['aria-hidden'],
+    focusable: false as const,
+  };
+
   if (name === 'Brain' || name === 'BrainIcon') {
     return (
       <svg
@@ -187,6 +193,7 @@ function Icon({ name, variant = 'outline', size = 24, className = '', ...props }
         strokeLinecap="round"
         strokeLinejoin="round"
         className={className}
+        {...a11yProps}
         {...props}
       >
         <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
@@ -207,12 +214,15 @@ function Icon({ name, variant = 'outline', size = 24, className = '', ...props }
         width={size}
         height={size}
         className={`text-gray-400 ${className}`}
+        {...a11yProps}
         {...props}
       />
     );
   }
 
-  return <IconComponent width={size} height={size} className={className} {...props} />;
+  return (
+    <IconComponent width={size} height={size} className={className} {...a11yProps} {...props} />
+  );
 }
 
 export default Icon;

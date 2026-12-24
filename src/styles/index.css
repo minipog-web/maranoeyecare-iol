@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --radius: 0.75rem;
   --background: #0d0e12; /* Rich dark warm-tinted slate/charcoal background */
   --foreground: #ffffff;
   --primary: #c5a059; /* Luxury clinical platinum gold/bronze */

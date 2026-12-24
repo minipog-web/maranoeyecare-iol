@@ -17,11 +17,13 @@ interface DeferredSectionProps {
  * or triggers an idle background warm-up. Preserves accessible static SSR HTML
  * and reserved height so CLS stays 0 and SEO content remains readable.
  */
+const EMPTY_TRIGGERS: string[] = [];
+
 export default function DeferredSection({
   id,
   minHeightClass = '',
   rootMargin = '600px 0px',
-  hashTriggers = [],
+  hashTriggers = EMPTY_TRIGGERS,
   placeholder,
   children,
 }: DeferredSectionProps) {

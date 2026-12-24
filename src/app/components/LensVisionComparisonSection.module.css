@@ -42,11 +42,24 @@
   box-shadow: 0 12px 36px -4px rgba(var(--lens-color-rgb), 0.13);
 }
 
-/* ── Scene tag ── */
+/* ── Scene tag (WCAG AAA high-contrast pastel tokens on dark backdrop) ── */
 .sceneTag {
-  border-color: rgba(var(--lens-color-rgb), 0.31);
-  box-shadow: 0 4px 12px rgba(var(--lens-color-rgb), 0.08);
-  color: var(--lens-color);
+  border-color: rgba(var(--lens-color-rgb), 0.42);
+  box-shadow: 0 4px 12px rgba(var(--lens-color-rgb), 0.12);
+  color: #f8fafc;
+}
+
+.sceneTag[data-lens='panoptix'] {
+  color: #ddd6fe;
+}
+.sceneTag[data-lens='vivity'] {
+  color: #f8e4b4;
+}
+.sceneTag[data-lens='puresee'] {
+  color: #bae6fd;
+}
+.sceneTag[data-lens='monofocal'] {
+  color: #e2e8f0;
 }
 
 .sceneTagDot {
@@ -254,11 +267,24 @@
   box-shadow: 0 8px 24px -4px rgba(var(--lens-color-rgb), 0.09);
 }
 
-/* ── Mobile status tag ── */
+/* ── Mobile status tag (WCAG AAA high-contrast pastel tokens) ── */
 .mobileSceneTag {
-  border-color: rgba(var(--lens-color-rgb), 0.31);
-  box-shadow: 0 4px 12px rgba(var(--lens-color-rgb), 0.08);
-  color: var(--lens-color);
+  border-color: rgba(var(--lens-color-rgb), 0.42);
+  box-shadow: 0 4px 12px rgba(var(--lens-color-rgb), 0.12);
+  color: #f8fafc;
+}
+
+.mobileSceneTag[data-lens='panoptix'] {
+  color: #ddd6fe;
+}
+.mobileSceneTag[data-lens='vivity'] {
+  color: #f8e4b4;
+}
+.mobileSceneTag[data-lens='puresee'] {
+  color: #bae6fd;
+}
+.mobileSceneTag[data-lens='monofocal'] {
+  color: #e2e8f0;
 }
 
 .mobileSceneTagDot {
