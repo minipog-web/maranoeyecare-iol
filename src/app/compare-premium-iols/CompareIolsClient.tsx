@@ -243,7 +243,9 @@ export default function CompareIolsClient() {
                     >
                       <Icon name="PhoneIcon" variant="solid" size={13} className="text-[#F5E4C3]" />
                       <span className="text-[#F5E4C3] font-bold">{office.city}:</span>
-                      <span className="tabular-nums">{office.phoneDisplay}</span>
+                      <span className="tabular-nums" suppressHydrationWarning>
+                        {office.phoneDisplay}
+                      </span>
                     </a>
                   ))}
                 </div>
