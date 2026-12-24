@@ -497,22 +497,19 @@ window.gtag('set', 'linker', {
 });
 var isProdHost = window.location.hostname === 'premium-iol.maranoeye.com';
 var isHttps = window.location.protocol === 'https:';
+var cleanPageLocation = window.location.href;
+window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
+  allow_enhanced_conversions: true
+});
 window.gtag('config', '${GA_MEASUREMENT_ID}', {
-  send_page_view: false,
+  send_page_view: true,
+  page_path: window.location.pathname || '/',
+  page_location: cleanPageLocation,
+  page_title: document.title,
   anonymize_ip: true,
   cookie_prefix: 'mec_iol',
   cookie_domain: isProdHost ? 'premium-iol.maranoeye.com' : 'auto',
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
-});
-var cleanPageLocation = window.location.href;
-window.gtag('event', 'page_view', {
-  send_to: '${GA_MEASUREMENT_ID}',
-  page_path: window.location.pathname || '/',
-  page_location: cleanPageLocation,
-  page_title: document.title
-});
-window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
-  allow_enhanced_conversions: true
 });
 window.__mec_forwarded_numbers = window.__mec_forwarded_numbers || {};
 var mecRecordGfn = function(original, formatted, mobile) {
