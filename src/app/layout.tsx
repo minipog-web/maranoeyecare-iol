@@ -12,6 +12,12 @@ import '../styles/index.css';
 
 export const revalidate = 86400;
 
+// Phone tracking provider switch:
+// Set to false to immediately revert from CallRail swap.js back to Google Forwarding Numbers (GFN).
+const USE_CALLRAIL_SWAP = true;
+const CALLRAIL_SWAP_SCRIPT_URL =
+  'https://cdn.callrail.com/companies/570973368/3348eb3c5c72e54f1c23/12/swap.js';
+
 const dmSans = DM_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
@@ -533,7 +539,10 @@ var mecRecordGfn = function(original, formatted, mobile) {
     }));
   }
 };
-window.gtag('config', 'AW-17962563730/3e7vCK70ic0dEJLxm_VC', {
+${
+  USE_CALLRAIL_SWAP
+    ? ''
+    : `window.gtag('config', 'AW-17962563730/3e7vCK70ic0dEJLxm_VC', {
   phone_conversion_number: '(973) 322-0100',
   phone_conversion_callback: function(formatted, mobile) {
     mecRecordGfn('(973) 322-0100', formatted, mobile);
@@ -550,9 +559,15 @@ window.gtag('config', 'AW-17962563730/jY2ECKjlvscdEJLxm_VC', {
   phone_conversion_callback: function(formatted, mobile) {
     mecRecordGfn('(973) 877-5534', formatted, mobile);
   }
-});`}
+});`
+}`}
         </Script>
         {/* End Google tag (gtag.js) */}
+
+        {/* CallRail dynamic number insertion (flip USE_CALLRAIL_SWAP to false to revert to GFN) */}
+        {USE_CALLRAIL_SWAP && (
+          <Script id="callrail-swap" src={CALLRAIL_SWAP_SCRIPT_URL} strategy="afterInteractive" />
+        )}
 
         {schemas.map((schema, index) => (
           <script
