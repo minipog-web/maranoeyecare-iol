@@ -602,20 +602,23 @@ export function getHeroMessageMatch(
   const term = (params.utm_term || '').toLowerCase();
   const inferredCity = inferCityFromTerm(term);
   const resolvedCity = office.city ?? inferredCity;
+  const isPaid = Boolean(params.is_paid || office.isPaid);
   const cityLabel = resolvedCity
     ? `${resolvedCity.toUpperCase()}, NJ`
-    : 'LIVINGSTON, DENVILLE & NEWARK, NJ';
+    : isPaid
+      ? 'LIVINGSTON & DENVILLE, NJ'
+      : 'LIVINGSTON, DENVILLE & NEWARK, NJ';
 
   if (
     /\b(cost|price|pricing|financing|carecredit|medicare|insurance|afford|payment)\b/.test(term)
   ) {
     return {
       intentTag: 'cost',
-      badgeText: `MEDICARE & 0% FINANCING · ${cityLabel}`,
-      heroTitleLine1: 'Medicare Covers Your Surgery.',
-      heroTitleLine2: 'Upgrade Vision From ~$170/Mo Per Eye.',
+      badgeText: `MEDICARE & UPFRONT PRICING · ${cityLabel}`,
+      heroTitleLine1: 'Medicare Covers Core Surgery.',
+      heroTitleLine2: 'Written Cost Summary Upfront.',
       contextCallout:
-        'Standard cataract removal is covered by Medicare and major plans, with 0% APR CareCredit financing for premium lens upgrades.',
+        'Medicare Part B covers standard cataract surgery; optional premium IOL upgrades include written upfront pricing and 24-mo 0% APR financing from $170/mo.',
     };
   }
 
@@ -677,11 +680,11 @@ export function getHeroMessageMatch(
   if (/\b(marano|raouf|ophthalmologist|cataract surgeon|best cataract)\b/.test(term)) {
     return {
       intentTag: 'surgeon',
-      badgeText: `BOARD-CERTIFIED SURGEONS · ${cityLabel}`,
+      badgeText: `15X NJ TOP DOC SURGEONS · ${cityLabel}`,
       heroTitleLine1: 'Matthew Marano Jr., MD',
       heroTitleLine2: '& Sherief Raouf, MD.',
       contextCallout:
-        'Trusted Northern NJ cataract specialists pairing blade-free LENSAR ALLY® laser precision with FDA-approved Vivity®, PanOptix® Pro, and PureSee™ lenses.',
+        '4.9-star rated (700+ reviews) with 40,000+ NJ procedures. Unhurried 1-on-1 consultations, Medicare-covered core surgery, and written upfront pricing.',
     };
   }
 
@@ -715,6 +718,6 @@ export function getHeroMessageMatch(
 
   return {
     intentTag: 'default',
-    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
+    badgeText: `LASER CATARACT SURGERY · ${cityLabel}`,
   };
 }

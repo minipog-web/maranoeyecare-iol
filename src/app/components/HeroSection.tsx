@@ -107,23 +107,46 @@ export default function HeroSection({
               </span>
             </h1>
 
-            <p className="text-[15.5px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.58] sm:leading-[1.7] mb-4 sm:mb-6 font-normal">
+            <p className="text-[15px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.52] sm:leading-[1.68] mb-3.5 sm:mb-5 font-normal">
               {heroDesc ? (
                 heroDesc.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
               ) : heroMatch.contextCallout ? (
                 heroMatch.contextCallout
               ) : (
                 <>
-                  10-minute laser procedure under{' '}
-                  <span className="text-white font-medium">numbing drops</span> with{' '}
-                  <span className="text-white font-medium">Matthew Marano Jr., MD</span> &amp;{' '}
-                  <span className="text-white font-medium">Sherief Raouf, MD</span>.{' '}
-                  <span className="text-white font-medium">Medicare covers core surgery</span> with
-                  no hidden fees and unhurried exams (not a 10-minute clock); upgrade to Vivity®,
-                  PanOptix® Pro, or PureSee™ in Livingston, Denville &amp; Newark.
+                  <span className="text-white font-medium">Medicare covers core care</span> with
+                  written upfront pricing &amp; unhurried 1-on-1 exams with{' '}
+                  <span className="text-white font-medium">Dr. Marano</span> &amp;{' '}
+                  <span className="text-white font-medium">Dr. Raouf</span>.{' '}
+                  <span className="hidden sm:inline">
+                    10-minute blade-free laser procedure under numbing drops; compare Vivity®,
+                    PanOptix® Pro &amp; PureSee™ in{' '}
+                    {office.isPaid
+                      ? 'Livingston & Denville, NJ.'
+                      : 'Livingston, Denville & Newark.'}
+                  </span>
                 </>
               )}
             </p>
+
+            {/* Compact Scannable Value Chips (Matches Top-Converting Ad Copy) */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-[13px] font-semibold text-slate-200 mb-3.5 sm:mb-5">
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Medicare Covers Core Care</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                <span>Written Cost Summary Upfront</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                <span>No-Needle 10-Min Laser</span>
+              </span>
+            </div>
 
             <div className="mb-3 sm:mb-4 lg:hidden">
               <GoogleReviewPill initialSummary={initialReviews} />

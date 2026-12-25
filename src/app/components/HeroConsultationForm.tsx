@@ -7,6 +7,7 @@ import {
   applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
   trackConsultationBooking,
+  trackEvent,
   trackPhoneClick,
 } from '@/lib/gtag';
 import {
@@ -16,6 +17,7 @@ import {
   getTrackingParams,
   setUrlLocationParam,
   type NjOfficeStatus,
+  type OfficeCity,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
 import { getPreferredScrollBehavior, smoothScrollToElement } from '@/lib/ui';
@@ -69,6 +71,12 @@ interface HeroConsultationFormProps {
   externalLensKey?: string | null;
   externalQuizNote?: string;
   matchedAnswers?: string[];
+  defaultCity?: OfficeCity;
+  heading?: string;
+  subheading?: string;
+  submitLabel?: string;
+  sourceTag?: string;
+  idPrefix?: string;
 }
 
 function splitFullName(fullName: string): { firstName: string; lastName: string } {
@@ -87,16 +95,25 @@ export default function HeroConsultationForm({
   externalLensKey = null,
   externalQuizNote = '',
   matchedAnswers = [],
+  defaultCity,
+  heading,
+  subheading,
+  submitLabel,
+  sourceTag = 'Hero Consultation Form',
+  idPrefix = 'hero',
 }: HeroConsultationFormProps) {
+  const defaultOfficeIdx = defaultCity === 'Denville' ? 1 : defaultCity === 'Newark' ? 2 : 0;
   const [form, setForm] = useState<FormState>({
     fullName: '',
     email: '',
     phone: '',
     preferredContact: 'phone',
-    location: OFFICES[0].value,
+    location: OFFICES[defaultOfficeIdx].value,
     lens: '',
     message: '',
   });
+  const [isPaidSession, setIsPaidSession] = useState(false);
+  const [formStarted, setFormStarted] = useState(false);
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
     isSameDayCallback: false,
@@ -104,8 +121,8 @@ export default function HeroConsultationForm({
     shortStatus: '',
   });
   const [officePhone, setOfficePhone] = useState({
-    display: '(973) 322-0100',
-    href: 'tel:9733220100',
+    display: OFFICES[defaultOfficeIdx].phoneDisplay,
+    href: OFFICES[defaultOfficeIdx].phoneHref,
   });
   const [showNotes, setShowNotes] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -125,13 +142,17 @@ export default function HeroConsultationForm({
 
   useEffect(() => {
     const officeCtx = getOfficeContext();
+    setIsPaidSession(Boolean(officeCtx.isPaid));
     setOfficeStatus(getNjOfficeStatus());
     setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
     applyStoredGoogleForwardingNumbers();
 
-    if (officeCtx.city === 'Denville') {
+    if (defaultCity) {
+      const idx = defaultCity === 'Denville' ? 1 : defaultCity === 'Newark' ? 2 : 0;
+      setForm((prev) => ({ ...prev, location: OFFICES[idx].value }));
+    } else if (officeCtx.city === 'Denville') {
       setForm((prev) => ({ ...prev, location: OFFICES[1].value }));
-    } else if (officeCtx.city === 'Newark') {
+    } else if (officeCtx.city === 'Newark' && !officeCtx.isPaid) {
       setForm((prev) => ({ ...prev, location: OFFICES[2].value }));
     } else if (officeCtx.city === 'Livingston') {
       setForm((prev) => ({ ...prev, location: OFFICES[0].value }));
@@ -182,7 +203,7 @@ export default function HeroConsultationForm({
 
     window.addEventListener('select-lens', handleSelectLens);
     return () => window.removeEventListener('select-lens', handleSelectLens);
-  }, []);
+  }, [defaultCity]);
 
   useEffect(() => {
     if (externalLensKey && LENS_KEY_TO_LABEL[externalLensKey]) {
@@ -200,8 +221,19 @@ export default function HeroConsultationForm({
     return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
   };
 
+  const fireFormStartOnce = (fieldName: string) => {
+    if (formStarted) return;
+    setFormStarted(true);
+    trackEvent({
+      action: 'form_start',
+      category: 'Conversion',
+      label: `${sourceTag} (${fieldName})`,
+    });
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    fireFormStartOnce(name);
     const nextVal = name === 'phone' ? formatPhone(value) : value;
     setForm((prev) => ({ ...prev, [name]: nextVal }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
@@ -241,7 +273,9 @@ export default function HeroConsultationForm({
       );
       if (firstErrorField) {
         const targetId =
-          firstErrorField === 'location' ? 'hero-office-0' : `hero-${firstErrorField}`;
+          firstErrorField === 'location'
+            ? `${idPrefix}-office-0`
+            : `${idPrefix}-${firstErrorField}`;
         const el = document.getElementById(targetId);
         if (el) {
           el.scrollIntoView({ behavior: getPreferredScrollBehavior(), block: 'center' });
@@ -377,6 +411,11 @@ export default function HeroConsultationForm({
     }
   };
 
+  const visibleOffices =
+    isPaidSession && defaultCity !== 'Newark'
+      ? OFFICES.filter((o) => o.label !== 'Newark')
+      : OFFICES;
+
   // 16px (text-base) on mobile prevents iOS Safari forced viewport auto-zoom on input focus
   const inputClass = `w-full px-3.5 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-[15px] focus:outline-none min-h-[46px] sm:min-h-[44px] touch-manipulation`;
   const labelClass =
@@ -428,10 +467,11 @@ export default function HeroConsultationForm({
         <>
           <div className="mb-3.5">
             <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight">
-              Reserve Your 1-on-1 Surgeon Evaluation
+              {heading || 'Book Your 1-on-1 MD Consultation'}
             </h2>
             <p className="text-[13px] sm:text-sm text-slate-200 mt-0.5">
-              Direct 3D corneal scan with Dr. Marano or Dr. Raouf · Medicare Accepted
+              {subheading ||
+                'Unhurried exam with Dr. Marano or Dr. Raouf · Written cost summary upfront'}
             </p>
           </div>
 
@@ -491,28 +531,29 @@ export default function HeroConsultationForm({
 
             {/* Full Name (Single Low-Friction Input) */}
             <div>
-              <label htmlFor="hero-fullName" className={labelClass}>
+              <label htmlFor={`${idPrefix}-fullName`} className={labelClass}>
                 Full Name *
               </label>
               <input
-                id="hero-fullName"
+                id={`${idPrefix}-fullName`}
                 name="fullName"
                 type="text"
                 autoComplete="name"
                 autoCapitalize="words"
                 enterKeyHint="next"
                 value={form.fullName}
+                onFocus={() => fireFormStartOnce('fullName')}
                 onChange={handleChange}
                 placeholder="Jane Smith"
                 maxLength={100}
                 required
                 aria-invalid={errors.fullName ? 'true' : 'false'}
-                aria-describedby={errors.fullName ? 'hero-fullName-error' : undefined}
+                aria-describedby={errors.fullName ? `${idPrefix}-fullName-error` : undefined}
                 className={`${inputClass} ${errors.fullName ? 'border-red-500/60' : ''}`}
               />
               {errors.fullName && (
                 <p
-                  id="hero-fullName-error"
+                  id={`${idPrefix}-fullName-error`}
                   role="alert"
                   className="text-red-300 text-[13px] font-medium mt-1"
                 >
@@ -524,28 +565,29 @@ export default function HeroConsultationForm({
             {/* Phone + Contact Preference */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
               <div className="sm:col-span-7">
-                <label htmlFor="hero-phone" className={labelClass}>
+                <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
                   Phone Number *
                 </label>
                 <input
-                  id="hero-phone"
+                  id={`${idPrefix}-phone`}
                   name="phone"
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
                   enterKeyHint="done"
                   value={form.phone}
+                  onFocus={() => fireFormStartOnce('phone')}
                   onChange={handleChange}
                   placeholder="(973) 555-0123"
                   maxLength={25}
                   required
                   aria-invalid={errors.phone ? 'true' : 'false'}
-                  aria-describedby={errors.phone ? 'hero-phone-error' : undefined}
+                  aria-describedby={errors.phone ? `${idPrefix}-phone-error` : undefined}
                   className={`${inputClass} ${errors.phone ? 'border-red-500/60' : ''}`}
                 />
                 {errors.phone && (
                   <p
-                    id="hero-phone-error"
+                    id={`${idPrefix}-phone-error`}
                     role="alert"
                     className="text-red-300 text-[13px] font-medium mt-1"
                   >
@@ -554,19 +596,19 @@ export default function HeroConsultationForm({
                 )}
               </div>
               <div className="sm:col-span-5">
-                <span id="hero-contact-label" className={labelClass}>
+                <span id={`${idPrefix}-contact-label`} className={labelClass}>
                   Contact Via
                 </span>
                 <div
                   role="radiogroup"
-                  aria-labelledby="hero-contact-label"
+                  aria-labelledby={`${idPrefix}-contact-label`}
                   className="grid grid-cols-3 gap-1.5"
                 >
                   {CONTACT_METHODS.map((m, idx) => {
                     const checked = form.preferredContact === m.value;
                     return (
                       <button
-                        id={`hero-contact-${m.value}`}
+                        id={`${idPrefix}-contact-${m.value}`}
                         key={m.value}
                         type="button"
                         role="radio"
@@ -586,7 +628,9 @@ export default function HeroConsultationForm({
                             const nextMethod = CONTACT_METHODS[nextIdx];
                             setForm((prev) => ({ ...prev, preferredContact: nextMethod.value }));
                             requestAnimationFrame(() =>
-                              document.getElementById(`hero-contact-${nextMethod.value}`)?.focus()
+                              document
+                                .getElementById(`${idPrefix}-contact-${nextMethod.value}`)
+                                ?.focus()
                             );
                           }
                         }}
@@ -608,11 +652,11 @@ export default function HeroConsultationForm({
             {/* Conditional Email Input when user selects Email contact method */}
             {form.preferredContact === 'email' && (
               <div>
-                <label htmlFor="hero-email" className={labelClass}>
+                <label htmlFor={`${idPrefix}-email`} className={labelClass}>
                   Email Address *
                 </label>
                 <input
-                  id="hero-email"
+                  id={`${idPrefix}-email`}
                   name="email"
                   type="email"
                   inputMode="email"
@@ -620,17 +664,18 @@ export default function HeroConsultationForm({
                   autoComplete="email"
                   enterKeyHint="done"
                   value={form.email}
+                  onFocus={() => fireFormStartOnce('email')}
                   onChange={handleChange}
                   placeholder="jane.smith@example.com"
                   maxLength={100}
                   required
                   aria-invalid={errors.email ? 'true' : 'false'}
-                  aria-describedby={errors.email ? 'hero-email-error' : undefined}
+                  aria-describedby={errors.email ? `${idPrefix}-email-error` : undefined}
                   className={`${inputClass} ${errors.email ? 'border-red-500/60' : ''}`}
                 />
                 {errors.email && (
                   <p
-                    id="hero-email-error"
+                    id={`${idPrefix}-email-error`}
                     role="alert"
                     className="text-red-300 text-[13px] font-medium mt-1"
                   >
@@ -642,21 +687,21 @@ export default function HeroConsultationForm({
 
             {/* Preferred Office Location */}
             <div>
-              <span id="hero-office-label" className={labelClass}>
+              <span id={`${idPrefix}-office-label`} className={labelClass}>
                 Preferred Office Location *
               </span>
               <div
                 role="radiogroup"
-                aria-labelledby="hero-office-label"
+                aria-labelledby={`${idPrefix}-office-label`}
                 aria-invalid={errors.location ? 'true' : 'false'}
-                aria-describedby={errors.location ? 'hero-location-error' : undefined}
-                className="grid grid-cols-3 gap-2"
+                aria-describedby={errors.location ? `${idPrefix}-location-error` : undefined}
+                className={`grid gap-2 ${visibleOffices.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}
               >
-                {OFFICES.map((office, idx) => {
+                {visibleOffices.map((office, idx) => {
                   const selected = form.location === office.value;
                   return (
                     <button
-                      id={`hero-office-${idx}`}
+                      id={`${idPrefix}-office-${idx}`}
                       key={office.label}
                       type="button"
                       role="radio"
@@ -671,8 +716,9 @@ export default function HeroConsultationForm({
                         ) {
                           e.preventDefault();
                           const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-                          const nextIdx = (idx + step + OFFICES.length) % OFFICES.length;
-                          const nextOffice = OFFICES[nextIdx];
+                          const nextIdx =
+                            (idx + step + visibleOffices.length) % visibleOffices.length;
+                          const nextOffice = visibleOffices[nextIdx];
                           setForm((prev) => ({ ...prev, location: nextOffice.value }));
                           setUrlLocationParam(nextOffice.label);
                           const ctx = getOfficeContext();
@@ -680,7 +726,7 @@ export default function HeroConsultationForm({
                           applyStoredGoogleForwardingNumbers();
                           if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                           requestAnimationFrame(() =>
-                            document.getElementById(`hero-office-${nextIdx}`)?.focus()
+                            document.getElementById(`${idPrefix}-office-${nextIdx}`)?.focus()
                           );
                         }
                       }}
@@ -710,7 +756,7 @@ export default function HeroConsultationForm({
               </div>
               {errors.location && (
                 <p
-                  id="hero-location-error"
+                  id={`${idPrefix}-location-error`}
                   role="alert"
                   className="text-red-300 text-[13px] font-medium mt-1"
                 >
@@ -725,7 +771,7 @@ export default function HeroConsultationForm({
                 type="button"
                 onClick={() => setShowNotes((prev) => !prev)}
                 aria-expanded={showNotes}
-                aria-controls="hero-message"
+                aria-controls={`${idPrefix}-message`}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-accent transition-colors min-h-[44px] py-2 px-1 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <Icon name={showNotes ? 'ChevronUpIcon' : 'PlusCircleIcon'} size={14} />
@@ -735,7 +781,7 @@ export default function HeroConsultationForm({
               </button>
               {showNotes && (
                 <textarea
-                  id="hero-message"
+                  id={`${idPrefix}-message`}
                   name="message"
                   aria-label="Optional questions or notes"
                   rows={2}
@@ -771,7 +817,7 @@ export default function HeroConsultationForm({
               className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
             >
               <span className="text-left">
-                {loading ? 'Reserving Request...' : 'Reserve My 1-on-1 Surgeon Evaluation'}
+                {loading ? 'Sending Request...' : submitLabel || 'Book My 1-on-1 MD Consult'}
               </span>
               {loading ? (
                 <span

@@ -238,7 +238,7 @@ export default function StickyCTABar({
               onClick={handleBookClick}
               className="btn-premium-primary flex-[1.35] flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2.5 rounded-full text-[13.5px] xs:text-[15px] text-center leading-tight touch-manipulation min-h-[48px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <span>Reserve Evaluation</span>
+              <span>Book MD Consult</span>
               <Icon
                 name="ArrowRightIcon"
                 size={14}
@@ -300,7 +300,10 @@ export default function StickyCTABar({
                     aria-label="Select NJ office"
                     className="hidden xl:inline-flex items-center gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/10"
                   >
-                    {STICKY_OFFICES.map((item) => {
+                    {(office.isPaid
+                      ? STICKY_OFFICES.filter((item) => item.city !== 'Newark')
+                      : STICKY_OFFICES
+                    ).map((item) => {
                       const active = (office.city || 'Livingston') === item.city;
                       return (
                         <button
@@ -363,7 +366,7 @@ export default function StickyCTABar({
               onClick={handleBookClick}
               className="btn-premium-primary inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-extrabold hover:bg-accent transition-[transform,background-color] whitespace-nowrap min-h-[44px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <span>Reserve Evaluation</span>
+              <span>Book MD Consult</span>
               <Icon
                 name="ArrowRightIcon"
                 size={15}

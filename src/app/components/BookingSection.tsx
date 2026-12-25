@@ -7,6 +7,7 @@ import {
   applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
   trackConsultationBooking,
+  trackEvent,
   trackPhoneClick,
 } from '@/lib/gtag';
 import {
@@ -147,6 +148,9 @@ export default function BookingSection({
     };
   });
   const [showOptionalDetails, setShowOptionalDetails] = useState(false);
+  const [isPaidSession, setIsPaidSession] = useState(false);
+  const [formStarted, setFormStarted] = useState(false);
+  const [fullName, setFullName] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -167,6 +171,8 @@ export default function BookingSection({
   React.useEffect(() => {
     // Auto-select office from ?loc= or persisted TrackingParams unless locked to a dedicated office page
     if (typeof window !== 'undefined') {
+      const officeCtx = getOfficeContext();
+      setIsPaidSession(Boolean(officeCtx.isPaid));
       setOfficeStatus(getNjOfficeStatus());
       if (defaultOffice && lockUrlLocationParam) {
         const idx = OFFICE_CITY_TO_INDEX[defaultOffice];
@@ -178,12 +184,11 @@ export default function BookingSection({
         });
         return;
       }
-      const officeCtx = getOfficeContext();
       setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
       if (officeCtx.city === 'Denville') {
         setForm((prev) => ({ ...prev, location: locations[1] }));
         setActiveOfficeTab(1);
-      } else if (officeCtx.city === 'Newark') {
+      } else if (officeCtx.city === 'Newark' && !officeCtx.isPaid) {
         setForm((prev) => ({ ...prev, location: locations[2] }));
         setActiveOfficeTab(2);
       } else if (officeCtx.city === 'Livingston') {
@@ -257,21 +262,37 @@ export default function BookingSection({
     }
   };
 
-  const validateField = (name: string, value: string): string => {
-    const singleFieldBooking = { ...form, [name]: value };
-    const allErrors = validateConsultationBooking(singleFieldBooking, {
-      requireEmail: form.preferredContact === 'email',
+  const fireFormStartOnce = (fieldName: string) => {
+    if (formStarted) return;
+    setFormStarted(true);
+    trackEvent({
+      action: 'form_start',
+      category: 'Conversion',
+      label: `Bottom Booking Section (${fieldName})`,
     });
-    return allErrors[name] || '';
+  };
+
+  const splitBookingName = (raw: string): { firstName: string; lastName: string } => {
+    const cleaned = raw.trim().replace(/\s+/g, ' ');
+    if (!cleaned) return { firstName: '', lastName: '' };
+    const idx = cleaned.indexOf(' ');
+    if (idx === -1) return { firstName: cleaned, lastName: '' };
+    return { firstName: cleaned.slice(0, idx), lastName: cleaned.slice(idx + 1) };
   };
 
   const validateAllRequiredFields = (): Record<string, string> => {
-    const newErrors: Record<string, string> = {};
-    const fieldsToValidate = ['firstName', 'lastName', 'phone', 'location', 'email', 'message'];
-    fieldsToValidate.forEach((field) => {
-      const err = validateField(field, form[field as keyof FormState] || '');
-      if (err) newErrors[field] = err;
+    const { firstName, lastName } = splitBookingName(fullName);
+    const bookingSnapshot = { ...form, firstName, lastName };
+    const allErrors = validateConsultationBooking(bookingSnapshot, {
+      requireEmail: form.preferredContact === 'email',
+      requireLastName: false,
     });
+    const newErrors: Record<string, string> = { ...allErrors };
+    if (allErrors.firstName || allErrors.lastName) {
+      newErrors.fullName = 'Please enter your full name.';
+      delete newErrors.firstName;
+      delete newErrors.lastName;
+    }
     return newErrors;
   };
 
@@ -286,10 +307,22 @@ export default function BookingSection({
     return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
   };
 
+  const handleFullNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value;
+    fireFormStartOnce('fullName');
+    setFullName(val);
+    const { firstName, lastName } = splitBookingName(val);
+    setForm((prev) => ({ ...prev, firstName, lastName }));
+    if (errors.fullName) {
+      setErrors((prev) => ({ ...prev, fullName: '' }));
+    }
+  };
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    fireFormStartOnce(name);
     const finalValue = name === 'phone' ? formatPhoneInput(value) : value;
     setForm((prev) => ({ ...prev, [name]: finalValue }));
     if (errors[name]) {
@@ -306,14 +339,9 @@ export default function BookingSection({
       if (newErrors.email || newErrors.message) {
         setShowOptionalDetails(true);
       }
-      const firstErrorField = [
-        'firstName',
-        'lastName',
-        'phone',
-        'location',
-        'email',
-        'message',
-      ].find((key) => newErrors[key]);
+      const firstErrorField = ['fullName', 'phone', 'location', 'email', 'message'].find(
+        (key) => newErrors[key]
+      );
       if (firstErrorField) {
         requestAnimationFrame(() => {
           const targetId = firstErrorField === 'location' ? 'radio-loc-0' : firstErrorField;
@@ -330,10 +358,11 @@ export default function BookingSection({
     setLoading(true);
     setErrorMessage(null);
 
+    const parsedName = splitBookingName(fullName);
     const trimmedForm = {
       ...form,
-      firstName: form.firstName.trim(),
-      lastName: form.lastName.trim(),
+      firstName: parsedName.firstName,
+      lastName: parsedName.lastName,
       email: form.email.trim(),
       phone: form.phone.trim(),
       message: form.message.trim(),
@@ -947,74 +976,38 @@ export default function BookingSection({
                     </label>
                   </p>
 
-                  {/* Name */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="firstName" className={labelClass}>
-                        First Name *
-                      </label>
-                      <input
-                        id="firstName"
-                        name="firstName"
-                        type="text"
-                        autoComplete="given-name"
-                        autoCapitalize="words"
-                        enterKeyHint="next"
-                        value={form.firstName}
-                        onChange={handleChange}
-                        onBlur={(e) =>
-                          setForm((prev) => ({ ...prev, firstName: e.target.value.trim() }))
-                        }
-                        placeholder="Jane"
-                        maxLength={50}
-                        required
-                        aria-invalid={errors.firstName ? 'true' : 'false'}
-                        aria-describedby={errors.firstName ? 'firstName-error' : undefined}
-                        className={inputClass}
-                      />
-                      {errors.firstName && (
-                        <p
-                          id="firstName-error"
-                          role="alert"
-                          className="text-red-400 text-xs mt-1.5 font-medium"
-                        >
-                          {errors.firstName}
-                        </p>
-                      )}
-                    </div>
-                    <div>
-                      <label htmlFor="lastName" className={labelClass}>
-                        Last Name *
-                      </label>
-                      <input
-                        id="lastName"
-                        name="lastName"
-                        type="text"
-                        autoComplete="family-name"
-                        autoCapitalize="words"
-                        enterKeyHint="next"
-                        value={form.lastName}
-                        onChange={handleChange}
-                        onBlur={(e) =>
-                          setForm((prev) => ({ ...prev, lastName: e.target.value.trim() }))
-                        }
-                        placeholder="Smith"
-                        maxLength={50}
-                        required
-                        aria-invalid={errors.lastName ? 'true' : 'false'}
-                        aria-describedby={errors.lastName ? 'lastName-error' : undefined}
-                        className={inputClass}
-                      />
-                      {errors.lastName && (
-                        <p
-                          id="lastName-error"
-                          role="alert"
-                          className="text-red-400 text-xs mt-1.5 font-medium"
-                        >
-                          {errors.lastName}
-                        </p>
-                      )}
-                    </div>
+                  {/* Full Name (Single Low-Friction Input) */}
+                  <div>
+                    <label htmlFor="fullName" className={labelClass}>
+                      Full Name *
+                    </label>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      autoComplete="name"
+                      autoCapitalize="words"
+                      enterKeyHint="next"
+                      value={fullName}
+                      onFocus={() => fireFormStartOnce('fullName')}
+                      onChange={handleFullNameChange}
+                      onBlur={(e) => setFullName(e.target.value.trim())}
+                      placeholder="Jane Smith"
+                      maxLength={100}
+                      required
+                      aria-invalid={errors.fullName ? 'true' : 'false'}
+                      aria-describedby={errors.fullName ? 'fullName-error' : undefined}
+                      className={inputClass}
+                    />
+                    {errors.fullName && (
+                      <p
+                        id="fullName-error"
+                        role="alert"
+                        className="text-red-400 text-xs mt-1.5 font-medium"
+                      >
+                        {errors.fullName}
+                      </p>
+                    )}
                   </div>
 
                   {/* Phone + Preferred Contact Method */}
@@ -1228,148 +1221,164 @@ export default function BookingSection({
                   </div>
 
                   {/* Office Location */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span
-                        id="location-group-label"
-                        className="text-xs sm:text-[13px] font-bold text-white uppercase tracking-[0.1em]"
-                      >
-                        Preferred Office Location *
-                      </span>
-                      <span className="text-xs text-muted-foreground/80 font-medium">
-                        Select 1 of 3 offices
-                      </span>
-                    </div>
-                    <div
-                      role="radiogroup"
-                      aria-labelledby="location-group-label"
-                      aria-invalid={errors.location ? 'true' : 'false'}
-                      aria-describedby={errors.location ? 'location-error' : undefined}
-                      className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3"
-                    >
-                      {[
-                        { label: 'Livingston', sub: 'Essex County', value: locations[0], idx: 0 },
-                        { label: 'Denville', sub: 'Morris County', value: locations[1], idx: 1 },
-                        { label: 'Newark', sub: 'Essex County', value: locations[2], idx: 2 },
-                      ].map((loc) => {
-                        const isSelected = form.location === loc.value;
-                        const matchedOffice = offices[loc.idx];
-                        return (
-                          <button
-                            id={`radio-loc-${loc.idx}`}
-                            key={loc.value}
-                            type="button"
-                            role="radio"
-                            aria-checked={isSelected}
-                            tabIndex={isSelected ? 0 : -1}
-                            onKeyDown={(e) => {
-                              if (
-                                e.key === 'ArrowRight' ||
-                                e.key === 'ArrowDown' ||
-                                e.key === 'ArrowLeft' ||
-                                e.key === 'ArrowUp'
-                              ) {
-                                e.preventDefault();
-                                const step =
-                                  e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-                                const nextIdx =
-                                  (loc.idx + step + locations.length) % locations.length;
-                                const nextVal = locations[nextIdx];
-                                const nextOffice = offices[nextIdx];
-                                setForm((prev) => ({ ...prev, location: nextVal }));
-                                setActiveOfficeTab(nextIdx);
-                                if (!lockUrlLocationParam) {
-                                  setUrlLocationParam(nextVal);
-                                }
-                                if (nextOffice) {
-                                  setOfficePhone({
-                                    display: nextOffice.phone,
-                                    href: `tel:${nextOffice.phone.replace(/[^\d]/g, '')}`,
-                                  });
-                                }
-                                if (errors.location) {
-                                  setErrors((prev) => ({ ...prev, location: '' }));
-                                }
-                                requestAnimationFrame(() =>
-                                  document.getElementById(`radio-loc-${nextIdx}`)?.focus()
-                                );
-                              }
-                            }}
-                            onClick={() => {
-                              setForm((prev) => ({ ...prev, location: loc.value }));
-                              setActiveOfficeTab(loc.idx);
-                              if (!lockUrlLocationParam) {
-                                setUrlLocationParam(loc.label);
-                              }
-                              if (matchedOffice) {
-                                setOfficePhone({
-                                  display: matchedOffice.phone,
-                                  href: `tel:${matchedOffice.phone.replace(/[^\d]/g, '')}`,
-                                });
-                              }
-                              if (errors.location) {
-                                setErrors((prev) => ({ ...prev, location: '' }));
-                              }
-                            }}
-                            className={`p-3.5 rounded-2xl border text-left transition-[transform,border-color,background-color] duration-200 touch-manipulation min-h-[64px] flex flex-col justify-between relative group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                              isSelected
-                                ? 'bg-gradient-to-b from-primary/25 via-primary/15 to-primary/5 border-primary text-white shadow-[0_0_20px_rgba(197,160,89,0.3),0_4px_12px_rgba(0,0,0,0.4)] ring-1 ring-primary/50 translate-y-[-1px]'
-                                : errors.location
-                                  ? 'bg-slate-900/90 border-red-500/60 text-slate-200 hover:border-red-400'
-                                  : 'bg-slate-900/80 hover:bg-slate-800/90 border-white/20 hover:border-primary/60 text-slate-100 hover:text-white shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
-                            }`}
+                  {(() => {
+                    const visibleLocationOptions = [
+                      { label: 'Livingston', sub: 'Essex County', value: locations[0], idx: 0 },
+                      { label: 'Denville', sub: 'Morris County', value: locations[1], idx: 1 },
+                      { label: 'Newark', sub: 'Essex County', value: locations[2], idx: 2 },
+                    ].filter(
+                      (loc) =>
+                        !(isPaidSession && defaultOffice !== 'Newark' && loc.label === 'Newark')
+                    );
+                    return (
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <span
+                            id="location-group-label"
+                            className="text-xs sm:text-[13px] font-bold text-white uppercase tracking-[0.1em]"
                           >
-                            <div className="flex items-center justify-between gap-2 w-full">
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                <Icon
-                                  name="MapPinIcon"
-                                  size={15}
-                                  className={`shrink-0 transition-colors ${
-                                    isSelected
-                                      ? 'text-primary'
-                                      : 'text-primary/70 group-hover:text-primary'
-                                  }`}
-                                />
-                                <span className="text-sm font-bold leading-tight truncate text-white">
-                                  {loc.label}
-                                </span>
-                              </div>
-                              <span
-                                className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-[transform,opacity,color,background-color,border-color,box-shadow] ${
+                            Preferred Office Location *
+                          </span>
+                          <span className="text-xs text-muted-foreground/80 font-medium">
+                            Select 1 of {visibleLocationOptions.length} offices
+                          </span>
+                        </div>
+                        <div
+                          role="radiogroup"
+                          aria-labelledby="location-group-label"
+                          aria-invalid={errors.location ? 'true' : 'false'}
+                          aria-describedby={errors.location ? 'location-error' : undefined}
+                          className={`grid grid-cols-1 gap-2.5 sm:gap-3 ${
+                            visibleLocationOptions.length === 2
+                              ? 'sm:grid-cols-2'
+                              : 'sm:grid-cols-3'
+                          }`}
+                        >
+                          {visibleLocationOptions.map((loc, vIdx) => {
+                            const isSelected = form.location === loc.value;
+                            const matchedOffice = offices[loc.idx];
+                            return (
+                              <button
+                                id={`radio-loc-${loc.idx}`}
+                                key={loc.value}
+                                type="button"
+                                role="radio"
+                                aria-checked={isSelected}
+                                tabIndex={isSelected ? 0 : -1}
+                                onKeyDown={(e) => {
+                                  if (
+                                    e.key === 'ArrowRight' ||
+                                    e.key === 'ArrowDown' ||
+                                    e.key === 'ArrowLeft' ||
+                                    e.key === 'ArrowUp'
+                                  ) {
+                                    e.preventDefault();
+                                    const step =
+                                      e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+                                    const nextOpt =
+                                      visibleLocationOptions[
+                                        (vIdx + step + visibleLocationOptions.length) %
+                                          visibleLocationOptions.length
+                                      ];
+                                    const nextIdx = nextOpt.idx;
+                                    const nextVal = locations[nextIdx];
+                                    const nextOffice = offices[nextIdx];
+                                    setForm((prev) => ({ ...prev, location: nextVal }));
+                                    setActiveOfficeTab(nextIdx);
+                                    if (!lockUrlLocationParam) {
+                                      setUrlLocationParam(nextVal);
+                                    }
+                                    if (nextOffice) {
+                                      setOfficePhone({
+                                        display: nextOffice.phone,
+                                        href: `tel:${nextOffice.phone.replace(/[^\d]/g, '')}`,
+                                      });
+                                    }
+                                    if (errors.location) {
+                                      setErrors((prev) => ({ ...prev, location: '' }));
+                                    }
+                                    requestAnimationFrame(() =>
+                                      document.getElementById(`radio-loc-${nextIdx}`)?.focus()
+                                    );
+                                  }
+                                }}
+                                onClick={() => {
+                                  setForm((prev) => ({ ...prev, location: loc.value }));
+                                  setActiveOfficeTab(loc.idx);
+                                  if (!lockUrlLocationParam) {
+                                    setUrlLocationParam(loc.label);
+                                  }
+                                  if (matchedOffice) {
+                                    setOfficePhone({
+                                      display: matchedOffice.phone,
+                                      href: `tel:${matchedOffice.phone.replace(/[^\d]/g, '')}`,
+                                    });
+                                  }
+                                  if (errors.location) {
+                                    setErrors((prev) => ({ ...prev, location: '' }));
+                                  }
+                                }}
+                                className={`p-3.5 rounded-2xl border text-left transition-[transform,border-color,background-color] duration-200 touch-manipulation min-h-[64px] flex flex-col justify-between relative group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                                   isSelected
-                                    ? 'border-primary bg-primary shadow-[0_0_8px_rgba(197,160,89,0.8)]'
-                                    : 'border-white/30 bg-black/20 group-hover:border-primary/50'
+                                    ? 'bg-gradient-to-b from-primary/25 via-primary/15 to-primary/5 border-primary text-white shadow-[0_0_20px_rgba(197,160,89,0.3),0_4px_12px_rgba(0,0,0,0.4)] ring-1 ring-primary/50 translate-y-[-1px]'
+                                    : errors.location
+                                      ? 'bg-slate-900/90 border-red-500/60 text-slate-200 hover:border-red-400'
+                                      : 'bg-slate-900/80 hover:bg-slate-800/90 border-white/20 hover:border-primary/60 text-slate-100 hover:text-white shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
                                 }`}
-                                aria-hidden="true"
                               >
-                                {isSelected && (
-                                  <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                                )}
-                              </span>
-                            </div>
-                            <span
-                              className={`block text-xs mt-1.5 font-medium transition-colors ${
-                                isSelected
-                                  ? 'text-primary/95 font-semibold'
-                                  : 'text-white/65 group-hover:text-white/85'
-                              }`}
-                            >
-                              {loc.sub}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {errors.location && (
-                      <p
-                        id="location-error"
-                        role="alert"
-                        className="text-red-400 text-xs mt-1.5 font-medium"
-                      >
-                        {errors.location}
-                      </p>
-                    )}
-                  </div>
+                                <div className="flex items-center justify-between gap-2 w-full">
+                                  <div className="flex items-center gap-1.5 min-w-0">
+                                    <Icon
+                                      name="MapPinIcon"
+                                      size={15}
+                                      className={`shrink-0 transition-colors ${
+                                        isSelected
+                                          ? 'text-primary'
+                                          : 'text-primary/70 group-hover:text-primary'
+                                      }`}
+                                    />
+                                    <span className="text-sm font-bold leading-tight truncate text-white">
+                                      {loc.label}
+                                    </span>
+                                  </div>
+                                  <span
+                                    className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-[transform,opacity,color,background-color,border-color,box-shadow] ${
+                                      isSelected
+                                        ? 'border-primary bg-primary shadow-[0_0_8px_rgba(197,160,89,0.8)]'
+                                        : 'border-white/30 bg-black/20 group-hover:border-primary/50'
+                                    }`}
+                                    aria-hidden="true"
+                                  >
+                                    {isSelected && (
+                                      <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                                    )}
+                                  </span>
+                                </div>
+                                <span
+                                  className={`block text-xs mt-1.5 font-medium transition-colors ${
+                                    isSelected
+                                      ? 'text-primary/95 font-semibold'
+                                      : 'text-white/65 group-hover:text-white/85'
+                                  }`}
+                                >
+                                  {loc.sub}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.location && (
+                          <p
+                            id="location-error"
+                            role="alert"
+                            className="text-red-400 text-xs mt-1.5 font-medium"
+                          >
+                            {errors.location}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {officeStatus.badgeText && (
                     <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs font-semibold text-slate-200">
@@ -1394,11 +1403,11 @@ export default function BookingSection({
                     {loading ? (
                       <span className="flex items-center gap-2.5 text-sm font-bold">
                         <span className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                        Reserving Request...
+                        Sending Request...
                       </span>
                     ) : (
                       <>
-                        <span>Reserve My 1-on-1 Surgeon Evaluation</span>
+                        <span>Book My 1-on-1 MD Consult</span>
                         <Icon
                           name="ArrowRightIcon"
                           size={18}

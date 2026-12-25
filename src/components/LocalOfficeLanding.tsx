@@ -8,6 +8,7 @@ import LocalOfficeHeroActions from '@/components/LocalOfficeHeroActions';
 import LocalOfficeHeroShowcase from '@/components/LocalOfficeHeroShowcase';
 import LocalOfficeMapCard from '@/components/LocalOfficeMapCard';
 import BookingSection from '@/app/components/BookingSection';
+import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
@@ -234,31 +235,33 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     {office.heroSummary}
                   </p>
 
-                  {/* 3-Column Proof Metric Strip */}
+                  {/* 3-Column Proof Metric Strip (Aligned with Top-Converting Ad Copy) */}
                   <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 max-w-2xl pt-1">
-                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
+                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-emerald-400/30">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
-                        40,000+
-                      </p>
-                      <p className="text-xs font-medium text-slate-200 mt-0.5">NJ Eye Surgeries</p>
-                    </div>
-                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
-                      <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-2xl font-semibold text-[#FFF3D6] leading-tight">
-                        $0 Extra
+                      <p className="font-display text-xl sm:text-2xl font-semibold text-emerald-300 leading-tight">
+                        Medicare
                       </p>
                       <p className="text-xs font-medium text-slate-200 mt-0.5">
-                        Laser &amp; Toric on Premium IOLs
+                        Covers Core Surgery
                       </p>
                     </div>
                     <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
-                        ~$170/mo
+                      <p className="font-display text-xl sm:text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
+                        {reviews.ratingFormatted}★ Rated
                       </p>
                       <p className="text-xs font-medium text-slate-200 mt-0.5">
-                        0% APR Financing Per Eye
+                        {reviews.displayCount} Verified Reviews
+                      </p>
+                    </div>
+                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
+                      <div className="specular-top-light" aria-hidden="true" />
+                      <p className="font-display text-xl sm:text-2xl font-semibold text-[#FFF3D6] leading-tight">
+                        Written Quote
+                      </p>
+                      <p className="text-xs font-medium text-slate-200 mt-0.5">
+                        Upfront · Zero Hidden Fees
                       </p>
                     </div>
                   </div>
@@ -279,34 +282,56 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                   </div>
                 </div>
 
-                {/* Right: Interactive Visual Atelier Showcase */}
+                {/* Right: Above-the-Fold 3-Field Consultation Form (Pre-locked to This Office) */}
                 <div className="lg:col-span-5 min-w-0">
-                  <LocalOfficeHeroShowcase office={office} reviews={reviews} />
+                  <div className="relative hero-doppel-frame">
+                    <div className="relative hero-doppel-core p-4 sm:p-6 overflow-hidden">
+                      <div
+                        className="absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/80 to-transparent pointer-events-none z-10"
+                        aria-hidden="true"
+                      />
+                      <HeroConsultationForm
+                        embedded
+                        defaultCity={office.city}
+                        heading={`Book Your ${office.city} 1-on-1 MD Consult`}
+                        subheading="Unhurried exam with Dr. Marano or Dr. Raouf · Written cost summary upfront"
+                        submitLabel={`Book My ${office.city} Consult`}
+                        sourceTag={`${office.city} Hero Form`}
+                        idPrefix={`local-${office.city.toLowerCase()}-hero`}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 2. Embedded Google Map & Convenient Location Card */}
+          {/* 2. Embedded Google Map, Local Showcase & Convenient Location Card */}
           <section
             id="location"
             aria-labelledby="location-heading"
             className="py-14 sm:py-20 bg-[#06080f] border-b border-white/[0.06] scroll-mt-24 sm:scroll-mt-28"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-              <div className="mb-6 sm:mb-8 max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
-                  Directions, Hours &amp; Parking
-                </p>
-                <h2
-                  id="location-heading"
-                  className="font-display text-2xl sm:text-4xl font-medium text-white leading-tight"
-                >
-                  {office.convenientLocationHeadline}
-                </h2>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div className="lg:col-span-7 space-y-6">
+                  <div className="max-w-2xl">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
+                      Directions, Hours &amp; Parking
+                    </p>
+                    <h2
+                      id="location-heading"
+                      className="font-display text-2xl sm:text-4xl font-medium text-white leading-tight"
+                    >
+                      {office.convenientLocationHeadline}
+                    </h2>
+                  </div>
+                  <LocalOfficeMapCard office={office} />
+                </div>
+                <div className="lg:col-span-5">
+                  <LocalOfficeHeroShowcase office={office} reviews={reviews} />
+                </div>
               </div>
-
-              <LocalOfficeMapCard office={office} />
             </div>
           </section>
 

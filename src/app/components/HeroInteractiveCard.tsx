@@ -31,6 +31,7 @@ type HeroTab = 'quiz' | 'booking';
 export default function HeroInteractiveCard() {
   const [activeTab, setActiveTab] = useState<HeroTab>('quiz');
   const [hasOpenedBooking, setHasOpenedBooking] = useState(false);
+  const [isPaidSession, setIsPaidSession] = useState(false);
   const [matchedLensKey, setMatchedLensKey] = useState<string | null>(null);
   const [matchedAnswers, setMatchedAnswers] = useState<string[]>([]);
   const [quizSummaryNote, setQuizSummaryNote] = useState<string>('');
@@ -47,13 +48,27 @@ export default function HeroInteractiveCard() {
 
   useEffect(() => {
     const tracking = getSessionTrackingParams();
+    const isPaid = Boolean(
+      tracking.is_paid ||
+      tracking.gclid ||
+      tracking.gbraid ||
+      tracking.wbraid ||
+      tracking.utm_medium?.toLowerCase() === 'cpc'
+    );
+    setIsPaidSession(isPaid);
+
     const utmTerm = (tracking.utm_term || '').toLowerCase();
-    const isDirectBookingIntent =
-      Boolean(utmTerm) &&
-      /\b(surgeon|doctor|ophthalmologist|consultation|appointment|schedule|book|marano|livingston|denville|newark|near me|cost|price|pricing|medicare|financing|carecredit|best cataract)\b/.test(
+    const isResearchQuizIntent =
+      /\b(vivity|panoptix|puresee|compare|comparison|options|types|quiz|trifocal|edof)\b/.test(
         utmTerm
-      ) &&
-      !/\b(vivity|panoptix|puresee|compare|comparison|options|types|quiz)\b/.test(utmTerm);
+      );
+    const isDirectBookingIntent =
+      (isPaid && !isResearchQuizIntent) ||
+      (Boolean(utmTerm) &&
+        /\b(surgeon|doctor|ophthalmologist|consultation|appointment|schedule|book|marano|livingston|denville|newark|near me|cost|price|pricing|medicare|financing|carecredit|best cataract|cataract surgery|laser cataract)\b/.test(
+          utmTerm
+        ) &&
+        !isResearchQuizIntent);
 
     if (window.location.hash === '#booking' || isDirectBookingIntent) {
       preloadHeroConsultationForm();
@@ -191,7 +206,7 @@ export default function HeroInteractiveCard() {
               <span>Match Your Lens · Reserve Your Visit</span>
             </span>
             <span className="text-xs font-semibold text-slate-300 whitespace-nowrap">
-              Livingston · Denville · Newark
+              {isPaidSession ? 'Livingston · Denville, NJ' : 'Livingston · Denville · Newark'}
             </span>
           </div>
 
@@ -247,7 +262,7 @@ export default function HeroInteractiveCard() {
                 size={15}
                 className={`shrink-0 ${activeTab === 'booking' ? 'text-primary' : 'text-slate-400'}`}
               />
-              <span>Reserve Evaluation</span>
+              <span>Book MD Consult</span>
               {matchedLensKey && activeTab !== 'booking' && (
                 <span
                   className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] shrink-0"

@@ -59,7 +59,7 @@ export default function HeroMobileDock({
           className="btn-premium-primary w-full sm:w-auto sm:inline-flex rounded-full min-h-[50px] px-5 text-[15px] font-extrabold flex items-center justify-center gap-2 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <Icon name="CalendarDaysIcon" size={16} className="text-black shrink-0" />
-          <span>Reserve Evaluation</span>
+          <span>Book My 1-on-1 MD Consult</span>
         </a>
 
         <a
@@ -87,18 +87,14 @@ export default function HeroMobileDock({
         </a>
       </div>
 
-      <p className="mt-2.5 text-[13.5px] sm:text-sm text-slate-200 leading-relaxed max-w-xl">
-        <span className="block">Includes a complimentary 15-minute lens review.</span>
-        <span className="block">
-          Medicare covers core surgery &amp; exams.
-          {officeStatus.shortStatus ? (
-            <span className="lg:hidden text-slate-300">
-              {' '}
-              Hours:{' '}
-              {officeStatus.isHoliday ? 'Closed today (Holiday).' : 'Mon–Thu 9–5, Fri 8–4 ET.'}
-            </span>
-          ) : null}
-        </span>
+      <p className="mt-2 text-xs sm:text-sm text-slate-200 leading-snug max-w-xl">
+        Written Medicare benefit check included · Zero sales pressure.
+        {officeStatus.shortStatus ? (
+          <span className="lg:hidden text-slate-300">
+            {' '}
+            {officeStatus.isHoliday ? 'Closed today (Holiday).' : 'Mon–Thu 9–5, Fri 8–4 ET.'}
+          </span>
+        ) : null}
       </p>
     </div>
   );

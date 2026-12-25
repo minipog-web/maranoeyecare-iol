@@ -12,6 +12,7 @@ import CostFaqSection from './CostFaqSection';
 import MedicareBreakdownSection from './MedicareBreakdownSection';
 import NonCoveredUpgradesSection from './NonCoveredUpgradesSection';
 import PaymentVerificationSection from './PaymentVerificationSection';
+import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 
 const JUMP_LINKS = [
   { id: 'medicare-breakdown', label: 'Medicare Breakdown' },
@@ -38,11 +39,6 @@ export default function CostMedicareClient() {
     });
     smoothScrollToElement('consultation');
     updateUrlHash('consultation');
-  };
-
-  const handleScrollToConsultation = (e: React.MouseEvent<HTMLAnchorElement>, label: string) => {
-    e.preventDefault();
-    scrollToConsultation(label);
   };
 
   const handleSectionJump = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
@@ -101,54 +97,76 @@ export default function CostMedicareClient() {
             </nav>
           </div>
 
-          {/* Focused Single-Column Editorial Masthead */}
-          <div className="max-w-4xl mb-10 sm:mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-6 h-[1px] bg-primary shrink-0" aria-hidden="true" />
-              <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e5c98c]">
-                Medicare Part B Billing Guide · New Jersey
+          {/* 2-Column Editorial Masthead + Above-the-Fold Written Cost Summary Form */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10 sm:mb-12">
+            <div className="lg:col-span-7 min-w-0">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-6 h-[1px] bg-primary shrink-0" aria-hidden="true" />
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e5c98c]">
+                  Medicare Part B Billing Guide · New Jersey
+                </p>
+              </div>
+
+              <h1 className="font-display text-[clamp(2.05rem,1.25rem+3vw,3.5rem)] font-medium leading-[1.09] tracking-display-tight text-white mb-4">
+                Medicare Coverage &amp;{' '}
+                <span className="hero-display-gold font-semibold">
+                  Cataract Surgery Cost Breakdown
+                </span>
+              </h1>
+
+              <p className="text-[15px] sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-6">
+                {renderFootnoteText(
+                  'Does Medicare cover cataract surgery? Yes—Medicare Part B covers standard medically necessary cataract surgery (surgeon, facility, anesthesia, and baseline monofocal lens), subject to your deductible and coinsurance [8], with written upfront pricing and zero hidden fees. Optional Robotic Laser or Premium Multifocal/EDOF upgrades are out-of-pocket and 100% HSA/FSA eligible.'
+                )}
               </p>
+
+              {/* Primary Actions & Review Credit */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-5">
+                <a
+                  href="#cost-estimator"
+                  onClick={(e) => handleSectionJump(e, 'cost-estimator')}
+                  className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold min-h-[48px] w-full sm:w-auto touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  <span>Try Interactive Bill Split Tool</span>
+                  <Icon name="ChevronDownIcon" size={15} className="text-primary shrink-0" />
+                </a>
+
+                <a
+                  href="#medicare-breakdown"
+                  onClick={(e) => handleSectionJump(e, 'medicare-breakdown')}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-slate-200 hover:text-[#f2d69b] text-sm font-semibold min-h-[44px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg"
+                >
+                  <span>See Medicare Line Items</span>
+                  <Icon name="ArrowRightIcon" size={14} className="text-primary shrink-0" />
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <MedicalReviewBadge compact lastUpdated="December 2026" />
+                <span className="text-xs font-mono text-slate-300">
+                  40,000+ NJ surgeries · Written quote upfront · No hidden fees
+                </span>
+              </div>
             </div>
 
-            <h1 className="font-display text-[clamp(2.1rem,1.25rem+3.2vw,3.9rem)] font-medium leading-[1.09] tracking-display-tight text-white mb-5">
-              Medicare Coverage &amp;{' '}
-              <span className="hero-display-gold font-semibold">
-                Cataract Surgery Cost Breakdown
-              </span>
-            </h1>
-
-            <p className="text-[15.5px] sm:text-lg text-slate-200 leading-relaxed max-w-3xl mb-7">
-              {renderFootnoteText(
-                'Does Medicare cover cataract surgery? Yes—Medicare Part B covers standard medically necessary cataract surgery (surgeon, facility, anesthesia, equipment, and a baseline monofocal lens), subject to your annual deductible and coinsurance [8], with written upfront pricing and no hidden fees. Optional upgrades for Robotic Laser-Assisted Cataract Surgery (with a standard monofocal lens) or an all-inclusive Premium Multifocal/EDOF lens package (LENSAR ALLY® robotic laser included at $0 extra) are not covered by insurance and are exclusively out-of-pocket.'
-              )}
-            </p>
-
-            {/* Primary Actions & Review Credit */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 mb-6">
-              <a
-                href="#consultation"
-                onClick={(e) => handleScrollToConsultation(e, 'Masthead Verify Medicare Benefits')}
-                className="btn-premium-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-extrabold min-h-[50px] w-full sm:w-auto touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0e12] focus-visible:outline-none"
-              >
-                <span>Verify My Medicare Benefits</span>
-                <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
-              </a>
-
-              <a
-                href="#cost-estimator"
-                onClick={(e) => handleSectionJump(e, 'cost-estimator')}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-slate-200 hover:text-[#f2d69b] text-sm font-semibold min-h-[44px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg"
-              >
-                <span>Jump to Bill Split Tool</span>
-                <Icon name="ChevronDownIcon" size={15} className="text-primary shrink-0" />
-              </a>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <MedicalReviewBadge compact lastUpdated="December 2026" />
-              <span className="text-xs font-mono text-slate-300">
-                40,000+ NJ surgeries · Written quote upfront · No hidden fees
-              </span>
+            {/* Right: Above-the-Fold 3-Field Medicare & Cost Summary Form */}
+            <div className="lg:col-span-5 min-w-0">
+              <div className="relative hero-doppel-frame">
+                <div className="relative hero-doppel-core p-4 sm:p-6 overflow-hidden">
+                  <div
+                    className="absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/80 to-transparent pointer-events-none z-10"
+                    aria-hidden="true"
+                  />
+                  <HeroConsultationForm
+                    embedded
+                    heading="Get Your Written Medicare & Cost Summary"
+                    subheading="Our coordinator checks your Part B / Medigap coverage & provides an itemized quote upfront."
+                    submitLabel="Request My Written Cost Summary"
+                    sourceTag="Cost & Medicare Hero Form"
+                    idPrefix="cost-hero"
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
