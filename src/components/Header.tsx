@@ -203,10 +203,10 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 safe-area-pt transition-[background-color,border-color,box-shadow] duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 safe-area-pt luxury-nav-blur transition-[border-color,box-shadow] duration-300 ${
         scrolled
-          ? 'luxury-nav-blur border-b border-white/[0.08] shadow-[0_8px_28px_rgba(0,0,0,0.45)]'
-          : 'bg-gradient-to-b from-[#05070d]/85 via-[#05070d]/40 to-transparent'
+          ? 'border-b border-white/[0.1] shadow-[0_10px_32px_rgba(0,0,0,0.55)]'
+          : 'border-b border-white/[0.06]'
       }`}
     >
       <div
