@@ -2,7 +2,7 @@ export const HERO_TRUST_METRICS = [
   {
     icon: 'CpuChipIcon',
     value: 'LENSAR ALLY® Robotic Laser',
-    label: 'Included ($0 extra) with every premium lens',
+    label: 'Included at $0 extra on premium IOLs',
   },
   {
     icon: 'CheckBadgeIcon',

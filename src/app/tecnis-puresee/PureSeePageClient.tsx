@@ -226,36 +226,32 @@ export default function PureSeePageClient() {
         <div className="absolute inset-0 grid-lines-bg opacity-15 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-12 gap-12 sm:gap-14 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 items-start">
             {/* Left Column: Clinical Positioning Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left min-w-0">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#00a3ff]/15 border border-[#38bdf8]/35 text-[#bae6fd] text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] mb-5 shadow-[0_0_20px_rgba(0,163,255,0.2)] max-w-full">
+              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#00a3ff]/15 border border-[#38bdf8]/35 text-[#bae6fd] text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] mb-4 shadow-[0_0_20px_rgba(0,163,255,0.2)] max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#7dd3fc] shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">
                   Next-Generation Purely Refractive EDOF · FDA Approved
                 </span>
               </div>
 
-              <div className="mb-5">
-                <MedicalReviewBadge compact />
-              </div>
-
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal sm:font-medium text-foreground leading-[1.12] mb-6 tracking-tight">
+              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-normal sm:font-medium text-foreground leading-[1.12] mb-4 tracking-tight">
                 TECNIS PureSee™:{' '}
                 <span className="font-semibold text-gradient-primary block mt-1">
                   Continuous Vision. Zero Contrast Compromise.
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
+              <p className="text-base sm:text-lg text-slate-100 leading-[1.65] mb-6 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Johnson & Johnson’s next-generation purely refractive EDOF lens, engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity with exceptional night vision [3].'
+                  'Johnson & Johnson’s next-generation purely refractive EDOF lens, engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity [3].'
                 )}
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full mb-10 max-w-xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-6 max-w-xl">
                 <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
                   <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
                     <div className="w-8 h-8 rounded-xl bg-[#00a3ff]/10 border border-[#00a3ff]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#7dd3fc]">
@@ -314,7 +310,7 @@ export default function PureSeePageClient() {
                         Toric Astigmatism Included
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        Included at no extra fee at Marano Eye Care
+                        $0 extra fee on premium IOLs
                       </p>
                     </div>
                   </div>
@@ -322,7 +318,7 @@ export default function PureSeePageClient() {
               </div>
 
               {/* Action Buttons (Button-in-Button Island Architecture) */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
                 <Link
                   href="#consultation"
                   onClick={(e) => {
@@ -349,7 +345,7 @@ export default function PureSeePageClient() {
                   }}
                   className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Reserve Your Consultation</span>
+                  <span>Book Your PureSee Consult</span>
                   <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
                     <Icon name="ArrowRightIcon" size={14} className="text-black" />
                   </div>
@@ -366,11 +362,15 @@ export default function PureSeePageClient() {
                 </a>
               </div>
 
+              <div className="mt-5">
+                <MedicalReviewBadge compact />
+              </div>
+
               <SubpageHeroConversionStrip lensName="TECNIS PureSee" />
             </div>
 
             {/* Right Column: Double-Bezel Hardware Showcase */}
-            <div className="lg:col-span-5 flex justify-center">
+            <div className="lg:col-span-5 flex justify-center lg:pt-6">
               <div className="relative w-full max-w-[390px] sm:max-w-[440px] aspect-square rounded-[40px] bg-white/[0.03] p-2.5 ring-1 ring-white/10 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.85)] overflow-hidden group">
                 <div className="w-full h-full rounded-[calc(40px-10px)] bg-[#07080b] border border-white/[0.08] relative overflow-hidden flex items-center justify-center">
                   <AppImage

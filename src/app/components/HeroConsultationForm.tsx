@@ -840,8 +840,8 @@ export default function HeroConsultationForm({
               )}
             </button>
 
-            <p className="text-center text-xs sm:text-[13px] text-slate-200 font-medium leading-relaxed pt-1 whitespace-normal">
-              Written Medicare &amp; benefit check included · Zero sales pressure · HIPAA Protected
+            <p className="text-center text-xs text-slate-200 font-medium leading-relaxed pt-1 whitespace-normal">
+              Written Medicare check · Zero pressure · HIPAA Protected
             </p>
             <div className="text-center pt-0.5">
               <a

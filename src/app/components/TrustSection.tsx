@@ -377,7 +377,7 @@ export default function TrustSection() {
             data-track-label="Reserve Consult With Dr. Marano or Dr. Raouf"
             className="btn-premium-primary group inline-flex items-center justify-center gap-3 px-7 py-4 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-extrabold min-h-[54px] touch-manipulation shadow-[0_8px_28px_rgba(197,160,89,0.32)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
-            <span>Reserve Evaluation With Dr. Marano or Dr. Raouf</span>
+            <span>Book Your 1-on-1 Consult With Dr. Marano or Dr. Raouf</span>
             <Icon
               name="ArrowRightIcon"
               size={17}

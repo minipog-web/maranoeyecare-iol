@@ -299,7 +299,7 @@ export default function CataractEducationClient() {
                   100% Inevitable
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                  Natural protein aging over decades
+                  Natural lens aging over time
                 </p>
               </div>
             </div>
@@ -315,7 +315,7 @@ export default function CataractEducationClient() {
                   10-Min Procedure
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                  Gentle numbing drops, no needles
+                  Numbing drops, zero needles
                 </p>
               </div>
             </div>
@@ -331,7 +331,7 @@ export default function CataractEducationClient() {
                   Lifetime Stability
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                  {renderFootnoteText('Acrylic IOL never develops cataracts [4, 6]')}
+                  {renderFootnoteText('Acrylic lens never clouds [4, 6]')}
                 </p>
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function CataractEducationClient() {
                   LENSAR ALLY® Laser
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                  {renderFootnoteText('Femtosecond 3D corneal alignment [7]')}
+                  {renderFootnoteText('3D iris-guided laser precision [7]')}
                 </p>
               </div>
             </div>
@@ -1028,7 +1028,7 @@ export default function CataractEducationClient() {
               }}
               className="w-full sm:w-auto group inline-flex items-center justify-center pl-6 pr-3 py-3 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-bold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] hover:scale-[1.02] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
-              <span>Reserve Evaluation</span>
+              <span>Book MD Consult</span>
               <div className="ml-3 w-6 h-6 rounded-full bg-black/10 flex items-center justify-center transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 group-hover:translate-x-1 shrink-0">
                 <Icon name="ArrowRightIcon" size={14} className="text-black" />
               </div>

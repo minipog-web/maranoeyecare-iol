@@ -12,7 +12,7 @@ export default function MedicalReviewBadge({
 }: MedicalReviewBadgeProps) {
   return (
     <div
-      className={`inline-flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1.5 max-w-full rounded-2xl border border-white/[0.09] bg-[#0c101b]/95 md:bg-white/[0.03] md:backdrop-blur-md ${
+      className={`inline-flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 w-fit max-w-full rounded-2xl border border-white/[0.09] bg-[#0c101b]/95 md:bg-white/[0.03] md:backdrop-blur-md ${
         compact ? 'px-3.5 py-2 text-xs' : 'px-4 py-2.5 text-xs sm:text-[13px]'
       } text-slate-200 leading-relaxed shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]`}
     >

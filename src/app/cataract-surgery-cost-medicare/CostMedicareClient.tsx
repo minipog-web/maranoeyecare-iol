@@ -116,7 +116,7 @@ export default function CostMedicareClient() {
 
               <p className="text-[15px] sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-6">
                 {renderFootnoteText(
-                  'Does Medicare cover cataract surgery? Yes—Medicare Part B covers standard medically necessary cataract surgery (surgeon, facility, anesthesia, and baseline monofocal lens), subject to your deductible and coinsurance [8], with written upfront pricing and zero hidden fees. Optional Robotic Laser or Premium Multifocal/EDOF upgrades are out-of-pocket and 100% HSA/FSA eligible.'
+                  'Does Medicare cover cataract surgery? Yes—Medicare Part B covers standard medically necessary cataract surgery (surgeon, facility, anesthesia, and baseline monofocal lens), subject to your deductible and coinsurance [8], with written upfront pricing and zero hidden fees. Optional Robotic Laser & Premium IOL upgrades are out-of-pocket and HSA/FSA eligible.'
                 )}
               </p>
 

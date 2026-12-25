@@ -235,33 +235,33 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     {office.heroSummary}
                   </p>
 
-                  {/* 3-Column Proof Metric Strip (Aligned with Top-Converting Ad Copy) */}
-                  <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 max-w-2xl pt-1">
-                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-emerald-400/30">
+                  {/* 3-Column Proof Metric Strip (Crisp 2-Line Cards, Balanced on Mobile & Desktop) */}
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl pt-1">
+                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-3 sm:py-3.5 border border-emerald-400/30">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-xl sm:text-2xl font-semibold text-emerald-300 leading-tight">
+                      <p className="font-display text-[15px] sm:text-2xl font-semibold text-emerald-300 leading-tight">
                         Medicare
                       </p>
-                      <p className="text-xs font-medium text-slate-200 mt-0.5">
-                        Covers Core Surgery
+                      <p className="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug mt-0.5">
+                        Core Care Covered
                       </p>
                     </div>
-                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
+                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-3 sm:py-3.5 border border-primary/25">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-xl sm:text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
-                        {reviews.ratingFormatted}★ Rated
+                      <p className="font-display text-[15px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
+                        {reviews.ratingFormatted}★
                       </p>
-                      <p className="text-xs font-medium text-slate-200 mt-0.5">
-                        {reviews.displayCount} Verified Reviews
+                      <p className="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug mt-0.5">
+                        {reviews.displayCount} Reviews
                       </p>
                     </div>
-                    <div className="luxury-glass-card rounded-2xl px-4 py-3.5 border border-primary/25">
+                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-3 sm:py-3.5 border border-primary/25">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-xl sm:text-2xl font-semibold text-[#FFF3D6] leading-tight">
+                      <p className="font-display text-[15px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight">
+                        Upfront
+                      </p>
+                      <p className="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug mt-0.5">
                         Written Quote
-                      </p>
-                      <p className="text-xs font-medium text-slate-200 mt-0.5">
-                        Upfront · Zero Hidden Fees
                       </p>
                     </div>
                   </div>
@@ -283,7 +283,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                 </div>
 
                 {/* Right: Above-the-Fold 3-Field Consultation Form (Pre-locked to This Office) */}
-                <div className="lg:col-span-5 min-w-0">
+                <div id="local-hero-form" className="lg:col-span-5 min-w-0 scroll-mt-24">
                   <div className="relative hero-doppel-frame">
                     <div className="relative hero-doppel-core p-4 sm:p-6 overflow-hidden">
                       <div

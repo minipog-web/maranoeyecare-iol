@@ -86,6 +86,7 @@ export default function Header() {
         ticking = true;
       }
     };
+    setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -406,7 +407,7 @@ export default function Header() {
             onClick={(e) => handleBookingClick(e, 'desktop')}
             className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 lg:px-4 py-2.5 xl:px-6 xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0"
           >
-            Reserve Evaluation
+            Book MD Consult
           </Link>
         </div>
 
@@ -533,7 +534,7 @@ export default function Header() {
                   setMenuOpen(false);
                 }}
               >
-                <span>Reserve Evaluation</span>
+                <span>Book MD Consult</span>
                 <Icon name="ArrowRightIcon" size={15} className="text-black shrink-0" />
               </Link>
             </div>

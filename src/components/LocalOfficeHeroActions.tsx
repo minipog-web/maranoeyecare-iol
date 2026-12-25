@@ -41,7 +41,16 @@ export default function LocalOfficeHeroActions({
       category: 'Conversion',
       label: officeLabel,
     });
-    smoothScrollToElement('booking');
+    const heroForm = document.getElementById('local-hero-form');
+    if (heroForm) {
+      smoothScrollToElement('local-hero-form');
+      setTimeout(() => {
+        const nameInput = heroForm.querySelector<HTMLInputElement>('input[name="fullName"]');
+        nameInput?.focus({ preventScroll: true });
+      }, 350);
+    } else {
+      smoothScrollToElement('booking');
+    }
   };
 
   const handleDirectionsClick = () => {
@@ -74,11 +83,11 @@ export default function LocalOfficeHeroActions({
       {/* Primary + Secondary CTAs */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
         <a
-          href="#booking"
+          href="#local-hero-form"
           onClick={handleBookClick}
           className="btn-premium-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-black font-extrabold text-sm sm:text-[15px] min-h-[52px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
-          <span>Book My {city} Evaluation</span>
+          <span>Book My {city} Consult</span>
           <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
         </a>
 

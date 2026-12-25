@@ -1136,7 +1136,9 @@ textarea:focus {
 }
 
 .luxury-nav-blur {
-  background: rgba(10, 12, 20, 0.95);
+  background: rgba(7, 9, 15, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 /* ── Accessibility: WCAG AAA High-Contrast Overrides on Dark Backgrounds ── */

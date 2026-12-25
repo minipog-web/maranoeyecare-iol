@@ -7,7 +7,7 @@ import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { updateUrlHash } from '@/lib/tracking-params';
+import { getOfficeContext, updateUrlHash } from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 import type { LensResult } from '@/lib/lens-quiz-data';
 import {
@@ -32,9 +32,11 @@ const HeroLensQuiz = dynamic(() => import('@/app/components/HeroLensQuiz'), {
 export default function CompareIolsClient() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [quizMounted, setQuizMounted] = useState(false);
+  const [isPaidSession, setIsPaidSession] = useState(false);
   const quizSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setIsPaidSession(Boolean(getOfficeContext().isPaid));
     trackEvent({
       action: 'compare_iols_view',
       category: 'Lens Guide',
@@ -185,11 +187,7 @@ export default function CompareIolsClient() {
                 <span>Side-by-Side Clinical Guide · NJ</span>
               </div>
 
-              <div className="mb-3.5">
-                <MedicalReviewBadge compact />
-              </div>
-
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.1rem] font-medium text-foreground leading-[1.12] tracking-tight mb-4">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3rem] font-medium text-foreground leading-[1.18] tracking-tight mb-4">
                 Compare Premium Cataract Lenses:{' '}
                 <span className="text-gradient-primary font-semibold">
                   Vivity vs. PanOptix Pro vs. PureSee
@@ -203,7 +201,7 @@ export default function CompareIolsClient() {
               </p>
 
               {/* Primary & Secondary CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-6">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-5">
                 <a
                   href="#lens-quiz"
                   onClick={(e) => handleAnchorClick(e, 'lens-quiz', 'hero_quiz_cta')}
@@ -223,13 +221,20 @@ export default function CompareIolsClient() {
                 </a>
               </div>
 
-              {/* All 3 Office tel: Links */}
+              <div className="mb-5">
+                <MedicalReviewBadge compact />
+              </div>
+
+              {/* Direct Office tel: Links */}
               <div className="w-full pt-4 border-t border-white/[0.08]">
                 <p className="text-xs font-mono uppercase tracking-[0.14em] text-slate-300 mb-2.5">
                   Direct Office Scheduling (Mon–Thu 9–5 · Fri 8–4 ET):
                 </p>
                 <div className="flex flex-wrap gap-2.5">
-                  {COMPARE_OFFICES.map((office) => (
+                  {(isPaidSession
+                    ? COMPARE_OFFICES.filter((office) => office.city !== 'Newark')
+                    : COMPARE_OFFICES
+                  ).map((office) => (
                     <a
                       key={office.city}
                       href={office.phoneHref}
@@ -268,21 +273,21 @@ export default function CompareIolsClient() {
                         }
                         className="group rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/45 p-2 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                       >
-                        <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#07090f] border border-white/10 mb-2">
+                        <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#0e131e] border border-white/10 mb-2">
                           <AppImage
                             src={item.imageSrc}
                             alt={item.imageAlt}
                             fill
-                            priority={item.lensKey === 'vivity' || item.lensKey === 'panoptix'}
+                            priority
                             sizes="(max-width: 1024px) 42vw, 180px"
-                            className="object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-500"
+                            className="object-cover scale-[1.04] group-hover:scale-[1.09] transition-transform duration-500"
                           />
                         </div>
-                        <p className="text-xs font-bold text-white leading-tight line-clamp-2">
-                          {item.lensName}
+                        <p className="text-[11.5px] font-bold text-white leading-tight truncate">
+                          {item.lensName.replace('Clareon® ', '')}
                         </p>
                         <p
-                          className={`text-xs font-medium leading-tight mt-0.5 ${item.accentText}`}
+                          className={`text-[11px] font-medium leading-tight mt-0.5 truncate ${item.accentText}`}
                         >
                           {item.lensType}
                         </p>

@@ -113,7 +113,7 @@ export default function NotFound() {
               href="/#bottom-booking"
               className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              Reserve Evaluation
+              Book MD Consult
             </Link>
           </div>
 

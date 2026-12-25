@@ -87,11 +87,11 @@ export default function HeroSection({
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3 sm:mb-5 max-w-full">
-                <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3.5 py-1 rounded-full bg-[#111623] sm:bg-gradient-to-r sm:from-[#151a28] sm:to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] max-w-full">
+                <div className="inline-flex items-center gap-2 min-h-[30px] sm:min-h-[32px] px-3 sm:px-3.5 py-1 rounded-full bg-[#111623] sm:bg-gradient-to-r sm:from-[#151a28] sm:to-[#0d101a] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,240,200,0.22),0_8px_20px_rgba(0,0,0,0.45)] max-w-full">
                   <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_10px_rgba(197,160,89,0.95)]" />
                   </span>
-                  <span className="min-w-0 break-words text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] xl:tracking-[0.14em] text-[#FFF3D6] leading-snug">
+                  <span className="min-w-0 break-words text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.04em] sm:tracking-[0.12em] xl:tracking-[0.14em] text-[#FFF3D6] leading-snug">
                     {heroMatch.badgeText}
                   </span>
                 </div>
@@ -114,23 +114,17 @@ export default function HeroSection({
                 heroMatch.contextCallout
               ) : (
                 <>
-                  <span className="text-white font-medium">Medicare covers core care</span> with
-                  written upfront pricing &amp; unhurried 1-on-1 exams with{' '}
+                  Unhurried 1-on-1 surgeon exams with{' '}
                   <span className="text-white font-medium">Dr. Marano</span> &amp;{' '}
-                  <span className="text-white font-medium">Dr. Raouf</span>.{' '}
-                  <span className="hidden sm:inline">
-                    10-minute blade-free laser procedure under numbing drops; compare Vivity®,
-                    PanOptix® Pro &amp; PureSee™ in{' '}
-                    {office.isPaid
-                      ? 'Livingston & Denville, NJ.'
-                      : 'Livingston, Denville & Newark.'}
-                  </span>
+                  <span className="text-white font-medium">Dr. Raouf</span>. Compare Vivity®,
+                  PanOptix® Pro &amp; PureSee™ in{' '}
+                  {office.isPaid ? 'Livingston & Denville, NJ.' : 'Livingston, Denville & Newark.'}
                 </>
               )}
             </p>
 
             {/* Compact Scannable Value Chips (Matches Top-Converting Ad Copy) */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-[13px] font-semibold text-slate-200 mb-3.5 sm:mb-5">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs sm:text-[13px] font-semibold text-slate-200 mb-3.5 sm:mb-5">
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
@@ -140,7 +134,7 @@ export default function HeroSection({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
-                <span>Written Cost Summary Upfront</span>
+                <span>Written Quote Upfront</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />

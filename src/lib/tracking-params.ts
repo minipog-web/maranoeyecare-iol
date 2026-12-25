@@ -560,7 +560,7 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
       badgeText = `Call Desk Opens ${todayOpen} · Same-Day Callback`;
       shortStatus = `Calls Open ${todayOpen} · Same-Day`;
     } else {
-      badgeText = 'After Hours · Next-Morning Callback (Mon–Thu 9–5, Fri 8–4 ET)';
+      badgeText = 'After Hours · Next-Business-Day Callback';
       shortStatus = `Calls Resume ${nextOpen}`;
     }
 

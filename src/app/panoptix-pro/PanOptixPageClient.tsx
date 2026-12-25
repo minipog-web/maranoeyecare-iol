@@ -225,36 +225,34 @@ export default function PanOptixPageClient() {
         <div className="absolute inset-0 grid-lines-bg opacity-15 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-12 gap-12 sm:gap-14 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 items-start">
             {/* Left Column: Clinical Positioning Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left min-w-0">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/15 border border-[#c4b5fd]/40 text-[#ddd6fe] text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] mb-5 shadow-[0_0_20px_rgba(139,92,246,0.2)] max-w-full">
+              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/15 border border-[#c4b5fd]/40 text-[#ddd6fe] text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] mb-4 shadow-[0_0_20px_rgba(139,92,246,0.2)] max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#c4b5fd] shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">
                   FDA-Approved Trifocal Optical Innovation
                 </span>
               </div>
 
-              <div className="mb-5">
-                <MedicalReviewBadge compact />
-              </div>
-
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal sm:font-medium text-foreground leading-[1.12] mb-6 tracking-tight">
-                Clareon<sup>®</sup> PanOptix<sup>®</sup> Pro:{' '}
+              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-normal sm:font-medium text-foreground leading-[1.12] mb-4 tracking-tight">
+                Clareon<sup className="text-[0.38em] align-super font-normal opacity-80">®</sup>{' '}
+                PanOptix<sup className="text-[0.38em] align-super font-normal opacity-80">®</sup>{' '}
+                Pro:{' '}
                 <span className="font-semibold text-gradient-primary block mt-1">
                   Full-Range Trifocal Clarity
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-[1.7] mb-10 max-w-2xl font-normal">
+              <p className="text-base sm:text-lg text-slate-100 leading-[1.65] mb-6 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization, cutting scatter in half [5] while putting natural reading distance (16 in / 40 cm), arm’s-length screens (24 in / 60 cm), and distant horizons sharply in focus [1].'
+                  'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization, cutting scatter in half [5] while putting reading (16 in), screens (24 in), and distant horizons sharply in focus [1].'
                 )}
               </p>
 
               {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full mb-10 max-w-xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-6 max-w-xl">
                 <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
                   <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
                     <div className="w-8 h-8 rounded-xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#c4b5fd]">
@@ -265,7 +263,7 @@ export default function PanOptixPageClient() {
                         94% Light Utilization
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        {renderFootnoteText('50% less scatter than original PanOptix [5]')}
+                        {renderFootnoteText('50% less scatter vs. original [5]')}
                       </p>
                     </div>
                   </div>
@@ -281,7 +279,7 @@ export default function PanOptixPageClient() {
                         Natural Reading Peak
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        {renderFootnoteText('Crisp 16 in (40 cm) books, phones & menus [1]')}
+                        {renderFootnoteText('Crisp 16 in books, phones & menus [1]')}
                       </p>
                     </div>
                   </div>
@@ -297,7 +295,7 @@ export default function PanOptixPageClient() {
                         99% Patient Satisfaction
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        {renderFootnoteText('Original PanOptix US FDA PMA questionnaire [5]')}
+                        {renderFootnoteText('US FDA PMA patient survey [5]')}
                       </p>
                     </div>
                   </div>
@@ -313,7 +311,7 @@ export default function PanOptixPageClient() {
                         Toric Astigmatism Included
                       </p>
                       <p className="text-xs text-muted-foreground leading-tight mt-0.5">
-                        Included at no extra fee at Marano Eye Care
+                        $0 extra fee on premium IOLs
                       </p>
                     </div>
                   </div>
@@ -321,7 +319,7 @@ export default function PanOptixPageClient() {
               </div>
 
               {/* Action Buttons (Button-in-Button Island Architecture) */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
                 <Link
                   href="#consultation"
                   onClick={(e) => {
@@ -348,7 +346,7 @@ export default function PanOptixPageClient() {
                   }}
                   className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Reserve Your Consultation</span>
+                  <span>Book Your PanOptix Consult</span>
                   <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
                     <Icon name="ArrowRightIcon" size={14} className="text-black" />
                   </div>
@@ -365,11 +363,15 @@ export default function PanOptixPageClient() {
                 </a>
               </div>
 
+              <div className="mt-5">
+                <MedicalReviewBadge compact />
+              </div>
+
               <SubpageHeroConversionStrip lensName="PanOptix Pro" />
             </div>
 
             {/* Right Column: Double-Bezel Hardware Showcase */}
-            <div className="lg:col-span-5 flex justify-center">
+            <div className="lg:col-span-5 flex justify-center lg:pt-6">
               <div className="relative w-full max-w-[390px] sm:max-w-[440px] aspect-square rounded-[40px] bg-white/[0.03] p-2.5 ring-1 ring-white/10 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.85)] overflow-hidden group">
                 <div className="w-full h-full rounded-[calc(40px-10px)] bg-[#07080b] border border-white/[0.08] relative overflow-hidden flex items-center justify-center">
                   <AppImage
