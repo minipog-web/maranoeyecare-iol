@@ -246,7 +246,7 @@ export default function PureSeePageClient() {
 
               <p className="text-base sm:text-lg text-slate-100 leading-[1.65] mb-6 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Johnson & Johnson’s next-generation purely refractive EDOF lens, engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity [3].'
+                  'Johnson & Johnson’s next-generation purely refractive EDOF lens, engineered for Uncompromised Contrast Sensitivity (no FDA contrast loss warning) [3]. PureSee shapes light across a smooth, ring-free surface for seamless highway, dashboard, and everyday phone clarity [3]. Custom PureSee Toric astigmatism correction is included at $0 extra.'
                 )}
               </p>
 

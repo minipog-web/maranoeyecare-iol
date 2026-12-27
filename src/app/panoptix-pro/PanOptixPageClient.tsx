@@ -247,7 +247,7 @@ export default function PanOptixPageClient() {
 
               <p className="text-base sm:text-lg text-slate-100 leading-[1.65] mb-6 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization, cutting scatter in half [5] while putting reading (16 in), screens (24 in), and distant horizons sharply in focus [1].'
+                  'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization, cutting scatter in half [5] while putting reading (16 in), screens (24 in), and distant horizons sharply in focus [1]. Custom PanOptix Toric astigmatism correction is included at $0 extra.'
                 )}
               </p>
 

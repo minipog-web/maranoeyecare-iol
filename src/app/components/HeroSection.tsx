@@ -114,11 +114,13 @@ export default function HeroSection({
                 heroMatch.contextCallout
               ) : (
                 <>
-                  Unhurried 1-on-1 surgeon exams with{' '}
+                  Unhurried 1-on-1 exams with board-certified cataract &amp; eye surgeons{' '}
                   <span className="text-white font-medium">Dr. Marano</span> &amp;{' '}
-                  <span className="text-white font-medium">Dr. Raouf</span>. Compare Vivity®,
-                  PanOptix® Pro &amp; PureSee™ in{' '}
-                  {office.isPaid ? 'Livingston & Denville, NJ.' : 'Livingston, Denville & Newark.'}
+                  <span className="text-white font-medium">Dr. Raouf</span>. Compare laser cataract
+                  surgery &amp; Vivity®, PanOptix® Pro &amp; PureSee™ lenses in{' '}
+                  {office.isPaid
+                    ? 'Livingston & Denville, NJ.'
+                    : 'Livingston, Denville & Newark, NJ.'}
                 </>
               )}
             </p>

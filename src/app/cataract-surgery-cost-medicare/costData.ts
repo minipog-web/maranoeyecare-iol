@@ -158,7 +158,8 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
       'Laser arcuate incisions to refine corneal astigmatism (when indicated)',
     ],
     financingHeadline: 'From ~$66 / mo per eye',
-    financingDetail: '24-month 0% APR CareCredit® financing option per eye (laser with monofocal)',
+    financingDetail:
+      '~$1,584 total equivalent over 24 months at 0% APR via CareCredit® (laser with monofocal; exact written quote confirmed at consult)',
     taxNote: '100% HSA & FSA eligible (typical 20%–35% pre-tax savings)',
     medicareNote:
       'Core cataract surgery, facility & anesthesia remain billed to Medicare/insurance.',
@@ -181,7 +182,7 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
     ],
     financingHeadline: 'From ~$170 / mo per eye',
     financingDetail:
-      '~$5.60/day per eye over 24 months at 0% APR via CareCredit® (robotic laser included)',
+      '~$4,080 total equivalent (~$5.60/day per eye) over 24 months at 0% APR via CareCredit® (robotic laser & Toric included; exact written quote confirmed at consult)',
     taxNote: '100% HSA & FSA eligible (typical 20%–35% pre-tax savings)',
     medicareNote:
       'Medicare covers core medical surgery & facility; premium optic & laser are bundled out-of-pocket.',

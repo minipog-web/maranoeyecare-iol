@@ -116,7 +116,7 @@ export default function CostMedicareClient() {
 
               <p className="text-[15px] sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-6">
                 {renderFootnoteText(
-                  'Does Medicare cover cataract surgery? Yes—Medicare Part B covers standard medically necessary cataract surgery (surgeon, facility, anesthesia, and baseline monofocal lens), subject to your deductible and coinsurance [8], with written upfront pricing and zero hidden fees. Optional Robotic Laser & Premium IOL upgrades are out-of-pocket and HSA/FSA eligible.'
+                  'Does Medicare cover cataract surgery? Yes—Medicare Part B covers 80% of approved core cataract surgery charges (surgeon, facility, anesthesia, and baseline monofocal lens) after your annual deductible; Medigap typically covers the remaining 20% [8]. Optional upgrades start around ~$66/mo per eye (laser + monofocal) or ~$170/mo per eye (premium IOL + laser, 24-mo 0% APR; ~$1,584–$4,080 equivalent), HSA/FSA eligible, with an itemized written quote upfront.'
                 )}
               </p>
 

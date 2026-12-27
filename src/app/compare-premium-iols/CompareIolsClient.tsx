@@ -195,8 +195,9 @@ export default function CompareIolsClient() {
               </h1>
 
               <p className="text-sm sm:text-base lg:text-[17px] text-slate-200 leading-[1.65] mb-6 max-w-2xl">
-                All 3 FDA-approved optics · Honest MD guidance (we recommend standard lenses for
-                ~20% of eyes when safer) ·{' '}
+                Compare EDOF (Vivity &amp; PureSee), Trifocal (PanOptix Pro), and Medicare-covered
+                monofocal cataract lens options side by side. Honest MD guidance (we recommend
+                standard lenses for ~20% of eyes when safer) ·{' '}
                 <strong className="text-emerald-300 font-semibold">$0 Toric upgrade</strong>.
               </p>
 

@@ -249,7 +249,7 @@ export default function VivityPageClient() {
 
               <p className="text-base sm:text-lg text-slate-100 leading-[1.65] mb-6 max-w-2xl font-normal">
                 {renderFootnoteText(
-                  'Built for active adults and frequent night drivers. America’s #1 implanted EDOF lens shapes incoming light without diffractive rings, delivering effortless clarity from highway signs to dashboards and laptops with minimal night glare [2].'
+                  'Built for active adults and frequent night drivers. America’s #1 implanted EDOF lens shapes incoming light without diffractive rings, delivering effortless clarity from highway signs to dashboards and laptops with minimal night glare [2]. Custom Vivity Toric astigmatism correction is included at $0 extra.'
                 )}
               </p>
 
