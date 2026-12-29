@@ -4,15 +4,12 @@ import { useState, useEffect } from 'react';
 import GoogleReviewPill from '@/app/components/GoogleReviewPill';
 import HeroAuthorityDock from '@/app/components/HeroAuthorityDock';
 import HeroInteractiveCard from '@/app/components/HeroInteractiveCard';
-import HeroMobileDock from '@/app/components/HeroMobileDock';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import {
   getHeroMessageMatch,
-  getNjOfficeStatus,
   getOfficeContext,
   getSessionTrackingParams,
   type HeroMessageMatch,
-  type NjOfficeStatus,
   type OfficeContext,
 } from '@/lib/tracking-params';
 
@@ -36,20 +33,13 @@ export default function HeroSection({
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
     conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    heroLocationText: 'Livingston & Denville, NJ',
     isPaid: false,
   });
 
   const [heroMatch, setHeroMatch] = useState<HeroMessageMatch>({
-    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & DENVILLE, NJ',
     intentTag: 'default',
-  });
-
-  const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
-    isOpen: true,
-    isSameDayCallback: false,
-    badgeText: '',
-    shortStatus: '',
   });
 
   useEffect(() => {
@@ -57,7 +47,6 @@ export default function HeroSection({
       const nextOffice = getOfficeContext();
       setOffice(nextOffice);
       setHeroMatch(getHeroMessageMatch(getSessionTrackingParams(), nextOffice));
-      setOfficeStatus(getNjOfficeStatus());
     };
     syncOffice();
     window.addEventListener('mec-office-change', syncOffice);
@@ -69,7 +58,7 @@ export default function HeroSection({
   }, []);
 
   return (
-    <section className="relative overflow-hidden pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6.75rem+env(safe-area-inset-top,0px))] lg:pt-32 xl:pt-36 pb-10 sm:pb-16 lg:pb-20 xl:pb-24 hero-atelier-backdrop">
+    <section className="relative overflow-hidden pt-[calc(4.75rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6.25rem+env(safe-area-inset-top,0px))] lg:pt-28 xl:pt-32 pb-10 sm:pb-16 lg:pb-20 xl:pb-24 hero-atelier-backdrop">
       <div
         className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
         aria-hidden="true"
@@ -115,18 +104,16 @@ export default function HeroSection({
               ) : (
                 <>
                   Unhurried 1-on-1 exams with board-certified cataract &amp; eye surgeons{' '}
-                  <span className="text-white font-medium">Dr. Marano</span> &amp;{' '}
-                  <span className="text-white font-medium">Dr. Raouf</span>. Compare laser cataract
-                  surgery &amp; Vivity®, PanOptix® Pro &amp; PureSee™ lenses in{' '}
-                  {office.isPaid
-                    ? 'Livingston & Denville, NJ.'
-                    : 'Livingston, Denville & Newark, NJ.'}
+                  <span className="text-white font-medium">Dr. Matthew Marano Jr.</span> &amp;{' '}
+                  <span className="text-white font-medium">Dr. Sherief Raouf</span>. Compare laser
+                  cataract surgery &amp; Vivity®, PanOptix® Pro &amp; PureSee™ lenses in{' '}
+                  {office.heroLocationText}.
                 </>
               )}
             </p>
 
             {/* Compact Scannable Value Chips (Matches Top-Converting Ad Copy) */}
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs sm:text-[13px] font-semibold text-slate-200 mb-3.5 sm:mb-5">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs sm:text-[13px] font-semibold text-slate-200 mb-2 sm:mb-4 lg:mb-5">
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
@@ -143,25 +130,19 @@ export default function HeroSection({
                 <span>No-Needle 10-Min Laser</span>
               </span>
             </div>
-
-            <div className="mb-3 sm:mb-4 lg:hidden">
-              <GoogleReviewPill initialSummary={initialReviews} />
-            </div>
-
-            <HeroMobileDock office={office} officeStatus={officeStatus} />
           </div>
 
-          {/* Block 2: Interactive Lens Quiz & Consultation Card (Above Authority Dock on Mobile, Right Column on Desktop) */}
+          {/* Block 2: Live Above-the-Fold Consultation Form Card */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5 lg:col-start-7 xl:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center print:hidden">
             <HeroInteractiveCard />
-            <div className="hidden lg:flex mt-4 justify-center">
+            <div className="mt-3.5 flex justify-center">
               <GoogleReviewPill initialSummary={initialReviews} />
             </div>
           </div>
 
           {/* Block 3: Surgeon Authority & Trust Matrix */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-7 lg:row-start-2 flex flex-col items-start">
-            <HeroAuthorityDock office={office} officeStatus={officeStatus} />
+            <HeroAuthorityDock />
           </div>
         </div>
       </div>

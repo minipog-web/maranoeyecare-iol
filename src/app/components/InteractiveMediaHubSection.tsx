@@ -9,8 +9,8 @@ import LensComparisonMatrix from '@/app/components/LensComparisonMatrix';
 import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import { VisionSimulatorPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
-import { updateUrlHash } from '@/lib/tracking-params';
-import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
+import { openConsultModal } from '@/lib/consult-modal';
+import { renderFootnoteText } from '@/lib/ui';
 
 const LensVisionComparisonSection = dynamic(
   () => import('@/app/components/LensVisionComparisonSection'),
@@ -175,8 +175,7 @@ export default function InteractiveMediaHubSection() {
       category: 'Conversion',
       label,
     });
-    smoothScrollToElement('bottom-booking');
-    updateUrlHash('bottom-booking');
+    openConsultModal({ source: label, lensKey: lensKey ?? null });
   };
 
   return (

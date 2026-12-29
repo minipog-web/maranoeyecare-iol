@@ -4,6 +4,7 @@ import Script from 'next/script';
 
 import { DM_Sans, Fraunces } from 'next/font/google';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
+import ConsultSlideOver from '@/components/ConsultSlideOver';
 import HashScrollHandler from '@/components/HashScrollHandler';
 import { GA_MEASUREMENT_ID, GOOGLE_ADS_PRIMARY_ID } from '@/lib/gtag';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
@@ -584,6 +585,7 @@ window.gtag('config', 'AW-17962563730/jY2ECKjlvscdEJLxm_VC', {
 
         <AnalyticsTracker />
         <HashScrollHandler />
+        <ConsultSlideOver />
         {children}
       </body>
     </html>

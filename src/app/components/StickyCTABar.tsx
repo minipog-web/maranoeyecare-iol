@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
 import { GoogleGIcon } from '@/app/components/GoogleReviewPill';
+import { openConsultModal } from '@/lib/consult-modal';
 import {
   applyStoredGoogleForwardingNumbers,
   extractDialedPhone,
@@ -18,12 +19,10 @@ import {
   getOfficeCityFromPathname,
   getOfficeContext,
   setUrlLocationParam,
-  updateUrlHash,
   type NjOfficeStatus,
   type OfficeCity,
   type OfficeContext,
 } from '@/lib/tracking-params';
-import { resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 const STICKY_OFFICES: Array<{
   city: OfficeCity;
@@ -41,7 +40,6 @@ export default function StickyCTABar({
   initialReviews?: GoogleReviewsSummary;
 } = {}) {
   const reviews = useGoogleReviews(initialReviews);
-  const router = useRouter();
   const pathname = usePathname();
   const routeCity = getOfficeCityFromPathname(pathname);
   const [visible, setVisible] = useState(false);
@@ -155,7 +153,6 @@ export default function StickyCTABar({
     const nextOffice = getOfficeContext();
     setOffice(nextOffice);
     applyStoredGoogleForwardingNumbers();
-    window.dispatchEvent(new CustomEvent('mec-office-change', { detail: city }));
     trackEvent({
       action: 'sticky_office_switch',
       category: 'Engagement',
@@ -169,28 +166,13 @@ export default function StickyCTABar({
   };
 
   const handleBookClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
     trackEvent({
       action: 'sticky_booking_click',
       category: 'Conversion',
       label: 'Book Consultation',
     });
-    const el =
-      resolveScrollTarget('bottom-booking') ||
-      resolveScrollTarget('booking') ||
-      document.getElementById('consultation');
-    if (el) {
-      e.preventDefault();
-      smoothScrollToElement(el.id);
-      updateUrlHash(el.id);
-    } else {
-      e.preventDefault();
-      try {
-        sessionStorage.setItem('pending-scroll-hash', 'bottom-booking');
-      } catch {
-        // Ignore storage write issues
-      }
-      router.push('/#bottom-booking');
-    }
+    openConsultModal({ source: 'Sticky CTA Bar' });
   };
 
   const fallbackHref = pathname === '/' ? '#bottom-booking' : '#consultation';
@@ -300,9 +282,8 @@ export default function StickyCTABar({
                     aria-label="Select NJ office"
                     className="hidden xl:inline-flex items-center gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/10"
                   >
-                    {(office.isPaid
-                      ? STICKY_OFFICES.filter((item) => item.city !== 'Newark')
-                      : STICKY_OFFICES
+                    {STICKY_OFFICES.filter(
+                      (item) => office.city === 'Newark' || item.city !== 'Newark'
                     ).map((item) => {
                       const active = (office.city || 'Livingston') === item.city;
                       return (

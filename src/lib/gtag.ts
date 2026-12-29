@@ -37,6 +37,7 @@ declare global {
     __lastMecTransactionId?: string;
     __mec_forwarded_numbers?: Record<string, { formatted: string; mobile?: string }>;
     __mecApplyGfnDom?: (original: string, formatted: string, mobile?: string) => void;
+    CallTrk?: { swap?: () => void };
   }
 }
 
@@ -44,6 +45,27 @@ declare global {
 if (typeof window !== 'undefined') {
   window.__mec_forwarded_numbers = window.__mec_forwarded_numbers || {};
 }
+
+// Ensures gtag commands always queue onto window.dataLayer as Arguments even if gtag.js is still loading
+const callGtag = (
+  command: 'event' | 'config' | 'js' | 'set' | 'consent',
+  action: string,
+  params?: Record<string, unknown>
+) => {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+  }
+  if (params !== undefined) {
+    window.gtag(command, action, params);
+  } else {
+    window.gtag(command, action);
+  }
+};
 
 // ─── GA4 Page View Tracking for Next.js App Router ───────────────────────────
 export const pageview = (url: string, title?: string) => {
@@ -55,25 +77,13 @@ export const pageview = (url: string, title?: string) => {
   const pagePath = parsedTarget.pathname || '/';
   const pageLocation = `${cleanLocation.origin}${pagePath}${cleanLocation.search}`;
 
-  // 1. Push to dataLayer for GTM GA4 Configuration Tag
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'page_view',
+  // Direct gtag page_view event on SPA route transitions (initial page_view fires in layout.tsx)
+  callGtag('event', 'page_view', {
     page_path: pagePath,
     page_location: pageLocation,
     page_title: pageTitle,
     send_to: GA_MEASUREMENT_ID,
   });
-
-  // 2. Direct gtag page_view event on SPA route transitions (initial page_view fires in layout.tsx)
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'page_view', {
-      page_path: pagePath,
-      page_location: pageLocation,
-      page_title: pageTitle,
-      send_to: GA_MEASUREMENT_ID,
-    });
-  }
 };
 
 // ─── Track custom GA4 / GTM events ───────────────────────────────────────────
@@ -104,80 +114,66 @@ export const trackEvent = ({
     ...customParams,
   };
 
-  // Primary: push to GTM dataLayer
-  window.dataLayer = window.dataLayer || [];
-  const eventPayload: Record<string, unknown> = {
-    event: action,
-    eventCategory: category,
-    eventLabel: label,
-    eventValue: value,
-    measurement_id: GA_MEASUREMENT_ID,
+  // Direct gtag execution targeting configured GA4 Measurement ID
+  callGtag('event', action, {
+    event_category: category,
+    event_label: label,
+    value: value,
+    send_to: GA_MEASUREMENT_ID,
     ...mergedCustomParams,
-  };
-  window.dataLayer.push(eventPayload);
+  });
 
-  // Fallback / Direct gtag execution targeting configured GA4 Measurement ID
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', action, {
+  // Automatically map to GA4 Recommended Standard Events
+  if (action === CONVERSION_EVENTS.BOOKING_COMPLETE) {
+    callGtag('event', 'schedule_appointment', {
       event_category: category,
       event_label: label,
-      value: value,
+      currency: 'USD',
+      value: value ?? 500,
+      appointment_type: 'cataract_iol_consultation',
       send_to: GA_MEASUREMENT_ID,
       ...mergedCustomParams,
     });
-
-    // Automatically map to GA4 Recommended Standard Events
-    if (action === CONVERSION_EVENTS.BOOKING_COMPLETE) {
-      window.gtag('event', 'schedule_appointment', {
-        event_category: category,
-        event_label: label,
-        currency: 'USD',
-        value: value ?? 500,
-        appointment_type: 'cataract_iol_consultation',
-        send_to: GA_MEASUREMENT_ID,
-        ...mergedCustomParams,
-      });
-      window.gtag('event', 'generate_lead', {
-        event_category: category,
-        event_label: label,
-        currency: 'USD',
-        value: value ?? 500,
-        lead_type: 'consultation_complete',
-        send_to: GA_MEASUREMENT_ID,
-        ...mergedCustomParams,
-      });
-    } else if (action === CONVERSION_EVENTS.PHONE_CLICK) {
-      window.gtag('event', 'contact', {
-        method: 'phone',
-        event_category: category,
-        event_label: label,
-        phone_number: label,
-        currency: 'USD',
-        value: value ?? 200,
-        send_to: GA_MEASUREMENT_ID,
-        ...mergedCustomParams,
-      });
-    } else if (action === CONVERSION_EVENTS.LENS_QUIZ_COMPLETE || action === 'quiz_complete') {
-      window.gtag('event', 'select_content', {
-        content_type: 'lens_quiz_recommendation',
-        item_id: label,
-        send_to: GA_MEASUREMENT_ID,
-        ...mergedCustomParams,
-      });
-    } else if (action === CONVERSION_EVENTS.LENS_QUIZ_START) {
-      window.gtag('event', 'tutorial_begin', {
-        tutorial_id: 'lens_selection_quiz',
-        send_to: GA_MEASUREMENT_ID,
-        ...mergedCustomParams,
-      });
-    } else if (action === CONVERSION_EVENTS.SIMULATOR_INTERACTION) {
-      window.gtag('event', 'select_content', {
-        content_type: 'vision_simulator',
-        item_id: label,
-        send_to: GA_MEASUREMENT_ID,
-        ...mergedCustomParams,
-      });
-    }
+    callGtag('event', 'generate_lead', {
+      event_category: category,
+      event_label: label,
+      currency: 'USD',
+      value: value ?? 500,
+      lead_type: 'consultation_complete',
+      send_to: GA_MEASUREMENT_ID,
+      ...mergedCustomParams,
+    });
+  } else if (action === CONVERSION_EVENTS.PHONE_CLICK) {
+    callGtag('event', 'contact', {
+      method: 'phone',
+      event_category: category,
+      event_label: label,
+      phone_number: label,
+      currency: 'USD',
+      value: value ?? 200,
+      send_to: GA_MEASUREMENT_ID,
+      ...mergedCustomParams,
+    });
+  } else if (action === CONVERSION_EVENTS.LENS_QUIZ_COMPLETE || action === 'quiz_complete') {
+    callGtag('event', 'select_content', {
+      content_type: 'lens_quiz_recommendation',
+      item_id: label,
+      send_to: GA_MEASUREMENT_ID,
+      ...mergedCustomParams,
+    });
+  } else if (action === CONVERSION_EVENTS.LENS_QUIZ_START) {
+    callGtag('event', 'tutorial_begin', {
+      tutorial_id: 'lens_selection_quiz',
+      send_to: GA_MEASUREMENT_ID,
+      ...mergedCustomParams,
+    });
+  } else if (action === CONVERSION_EVENTS.SIMULATOR_INTERACTION) {
+    callGtag('event', 'select_content', {
+      content_type: 'vision_simulator',
+      item_id: label,
+      send_to: GA_MEASUREMENT_ID,
+      ...mergedCustomParams,
+    });
   }
 };
 
@@ -194,7 +190,7 @@ export const setEnhancedConversionsUserData = (userData: UserDataForConversions)
 
   const normalizedData: Record<string, unknown> = {};
 
-  if (userData.email) {
+  if (userData.email?.trim()) {
     normalizedData.email = userData.email.trim().toLowerCase();
   }
 
@@ -210,26 +206,11 @@ export const setEnhancedConversionsUserData = (userData: UserDataForConversions)
     }
   }
 
-  if (userData.firstName || userData.lastName) {
-    const address: Record<string, string> = { country: 'US' };
-    if (userData.firstName?.trim()) address.first_name = userData.firstName.trim().toLowerCase();
-    if (userData.lastName?.trim()) address.last_name = userData.lastName.trim().toLowerCase();
-    normalizedData.address = address;
-  }
+  // Enhanced Conversions requires postal_code whenever address is included; our forms only collect email/phone as primary identifiers.
 
   if (Object.keys(normalizedData).length === 0) return;
 
-  // 1. Set directly on gtag for Google Ads Enhanced Conversions
-  if (typeof window.gtag === 'function') {
-    window.gtag('set', 'user_data', normalizedData);
-  }
-
-  // 2. Push to dataLayer for GTM User-Provided Data variable
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'enhanced_conversion_data',
-    user_data: normalizedData,
-  });
+  callGtag('set', 'user_data', normalizedData);
 };
 
 let lastPhoneClickTime = 0;
@@ -374,13 +355,28 @@ export const recordGoogleForwardingNumber = (
   }
 };
 
+let lastCallRailSwapAt = 0;
+
 export const applyStoredGoogleForwardingNumbers = () => {
-  if (typeof window === 'undefined' || !window.__mec_forwarded_numbers) return;
-  const entries = Object.entries(window.__mec_forwarded_numbers);
-  for (const [original, value] of entries) {
-    if (value?.formatted) {
-      applyForwardedNumberToDom(original, value.formatted, value.mobile);
+  if (typeof window === 'undefined') return;
+  if (window.__mec_forwarded_numbers) {
+    const entries = Object.entries(window.__mec_forwarded_numbers);
+    for (const [original, value] of entries) {
+      if (value?.formatted) {
+        applyForwardedNumberToDom(original, value.formatted, value.mobile);
+      }
     }
+  }
+  const now = Date.now();
+  if (typeof window.CallTrk?.swap === 'function' && now - lastCallRailSwapAt > 300) {
+    lastCallRailSwapAt = now;
+    window.requestAnimationFrame(() => {
+      try {
+        window.CallTrk?.swap?.();
+      } catch {
+        // Ignore CallRail swap errors
+      }
+    });
   }
 };
 
@@ -420,42 +416,40 @@ export const trackConsultationBooking = (
   quizResult?: string | null,
   userData?: UserDataForConversions
 ) => {
-  if (userData) {
-    setEnhancedConversionsUserData(userData);
-  }
-
   const transactionId = `mec_book_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
-  // Clean GTM dataLayer event for consultation_form_submit triggers & Google Ads tags
   if (typeof window !== 'undefined') {
     window.__lastMecTransactionId = transactionId;
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: CONVERSION_EVENTS.CONSULTATION_FORM_SUBMIT,
-      form_name: 'consultation',
-      preferred_location: location,
-      selected_lens: lens || 'Not specified',
-      transaction_id: transactionId,
-      value: 500,
-      currency: 'USD',
-      ...(quizResult ? { quiz_recommendation: quizResult } : {}),
-    });
   }
 
-  trackEvent({
-    action: CONVERSION_EVENTS.BOOKING_COMPLETE,
-    category: 'Conversion',
-    label: `${location}${lens ? ` - ${lens}` : ''}`,
-    value: 500,
-    customParams: {
-      location,
-      selected_lens: lens,
-      transaction_id: transactionId,
-      ...(quizResult ? { quiz_recommendation: quizResult } : {}),
-      ...(userData?.email || userData?.phone ? { has_contact_data: true } : {}),
-    },
-  });
-  trackAdsConversion(GOOGLE_ADS_CONVERSIONS.BOOK_APPOINTMENT, 500, 'USD', transactionId);
+  if (userData) {
+    try {
+      setEnhancedConversionsUserData(userData);
+    } catch {
+      // Never block conversion firing on user_data normalization issues
+    }
+  }
+
+  // Fire Google Ads conversion first so secondary GA4 tracking cannot delay or block it
+  trackAdsConversion(GOOGLE_ADS_CONVERSIONS.BOOK_APPOINTMENT, 500.0, 'USD', transactionId);
+
+  try {
+    trackEvent({
+      action: CONVERSION_EVENTS.BOOKING_COMPLETE,
+      category: 'Conversion',
+      label: `${location}${lens ? ` - ${lens}` : ''}`,
+      value: 500,
+      customParams: {
+        location,
+        selected_lens: lens,
+        transaction_id: transactionId,
+        ...(quizResult ? { quiz_recommendation: quizResult } : {}),
+        ...(userData?.email || userData?.phone ? { has_contact_data: true } : {}),
+      },
+    });
+  } catch {
+    // Isolate secondary GA4 errors from form completion flow
+  }
 };
 
 export const trackScrollDepth = (percent: number) => {
@@ -519,7 +513,7 @@ export const GOOGLE_ADS_CONVERSIONS = {
   PHONE_CALL_FORWARDING_NEWARK: 'AW-17962563730/jY2ECKjlvscdEJLxm_VC',
 } as const;
 
-// ─── Track Google Ads conversion via gtag and GTM dataLayer ──────────────────
+// ─── Track Google Ads conversion via gtag ────────────────────────────────────
 export const trackAdsConversion = (
   conversionIdOrLabel: string,
   value?: number,
@@ -533,24 +527,12 @@ export const trackAdsConversion = (
       ? GOOGLE_ADS_CONVERSIONS.PHONE_CALL
       : conversionIdOrLabel.startsWith('AW-')
         ? conversionIdOrLabel
-        : `AW-17962563730/${conversionIdOrLabel}`;
+        : `${GOOGLE_ADS_PRIMARY_ID}/${conversionIdOrLabel}`;
 
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: 'ads_conversion',
-    conversionLabel: conversionIdOrLabel,
+  callGtag('event', 'conversion', {
     send_to: sendTo,
-    value: value,
-    currency: currency,
+    ...(value !== undefined ? { value } : {}),
+    currency,
     ...(transactionId ? { transaction_id: transactionId } : {}),
   });
-
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'conversion', {
-      send_to: sendTo,
-      value: value,
-      currency: currency,
-      ...(transactionId ? { transaction_id: transactionId } : {}),
-    });
-  }
 };

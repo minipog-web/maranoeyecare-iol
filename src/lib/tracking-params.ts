@@ -311,6 +311,11 @@ export function setUrlLocationParam(selectedLocation: string): void {
     const nextParams: TrackingParams = { ...existingParams, loc: canonicalLoc };
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(nextParams));
     localStorage.setItem(STORAGE_KEY, JSON.stringify(nextParams));
+
+    const dtrStored = sessionStorage.getItem(DTR_SESSION_KEY);
+    const existingDtr: TrackingParams = dtrStored ? JSON.parse(dtrStored) : {};
+    const nextDtr: TrackingParams = { ...existingDtr, loc: canonicalLoc };
+    sessionStorage.setItem(DTR_SESSION_KEY, JSON.stringify(nextDtr));
   } catch {
     // Ignore storage restrictions
   }
@@ -325,6 +330,12 @@ export function setUrlLocationParam(selectedLocation: string): void {
     );
   } catch {
     // Ignore history API restrictions
+  }
+
+  try {
+    window.dispatchEvent(new CustomEvent('mec-office-change', { detail: canonicalLoc }));
+  } catch {
+    // Ignore event dispatch restrictions
   }
 }
 
@@ -469,6 +480,12 @@ export function getSessionTrackingParams(): TrackingParams {
       ? cleanUrl.searchParams
       : new URLSearchParams(window.location.search);
     const hasFreshDtrParam = Boolean(
+      urlParams.get('gclid') ||
+      urlParams.get('gbraid') ||
+      urlParams.get('wbraid') ||
+      urlParams.get('utm_medium') ||
+      urlParams.get('utm_source') ||
+      urlParams.get('utm_campaign') ||
       urlParams.get('utm_term') ||
       urlParams.get('keyword') ||
       urlParams.get('loc') ||
@@ -504,6 +521,9 @@ export function getOfficeCityFromPathname(pathname?: string | null): OfficeCity 
     clean.startsWith('/livingston-cataract-surgery/')
   ) {
     return 'Livingston';
+  }
+  if (clean === '/newark-cataract-surgery' || clean.startsWith('/newark-cataract-surgery/')) {
+    return 'Newark';
   }
   return null;
 }
@@ -544,7 +564,7 @@ export function getDefaultOfficeContextForCity(city: OfficeCity | null): OfficeC
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
     conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    heroLocationText: 'Livingston & Denville, NJ',
     isPaid: false,
   };
 }
@@ -554,16 +574,39 @@ export function getOfficeContext(): OfficeContext {
     return getDefaultOfficeContextForCity(null);
   }
 
-  const params = captureTrackingParams();
+  captureTrackingParams();
+  const sessionParams = getSessionTrackingParams();
+  const explicitUrlLoc = normalizeOfficeLoc(new URLSearchParams(window.location.search).get('loc'));
   const routeCity = getOfficeCityFromPathname(window.location.pathname);
   const city =
     routeCity ??
-    params.loc ??
-    resolveOfficeCityFromGeoId(params.loc_int) ??
-    resolveOfficeCityFromGeoId(params.loc_phys) ??
-    inferCityFromTerm((params.utm_term || '').toLowerCase()) ??
+    explicitUrlLoc ??
+    sessionParams.loc ??
+    resolveOfficeCityFromGeoId(sessionParams.loc_int) ??
+    resolveOfficeCityFromGeoId(sessionParams.loc_phys) ??
+    inferCityFromTerm((sessionParams.utm_term || '').toLowerCase()) ??
     null;
-  const isPaid = Boolean(params.is_paid);
+  let sessionIsPaid = false;
+  try {
+    const dtrStored = sessionStorage.getItem(DTR_SESSION_KEY);
+    if (dtrStored) {
+      const parsed = JSON.parse(dtrStored) as TrackingParams;
+      sessionIsPaid = Boolean(parsed.is_paid);
+    }
+    if (!sessionIsPaid) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const utmMedium = urlParams.get('utm_medium');
+      sessionIsPaid = Boolean(
+        urlParams.get('gclid') ||
+        urlParams.get('gbraid') ||
+        urlParams.get('wbraid') ||
+        (utmMedium && /^(cpc|ppc|paid)$/i.test(utmMedium.trim()))
+      );
+    }
+  } catch {
+    // Ignore storage read restrictions
+  }
+  const isPaid = sessionIsPaid;
 
   const getForwardedOrOriginal = (original: string): { display: string; href: string } => {
     const rawDigits = original.replace(/\D/g, '');
@@ -626,7 +669,7 @@ export function getOfficeContext(): OfficeContext {
     phoneDisplay: phone.display,
     phoneHref: phone.href,
     conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    heroLocationText: 'Livingston & Denville, NJ',
     isPaid,
   };
 }
@@ -795,12 +838,9 @@ export function getHeroMessageMatch(
   const term = (params.utm_term || '').toLowerCase();
   const inferredCity = inferCityFromTerm(term);
   const resolvedCity = office.city ?? inferredCity;
-  const isPaid = Boolean(params.is_paid || office.isPaid);
   const cityLabel = resolvedCity
     ? `${resolvedCity.toUpperCase()}, NJ`
-    : isPaid
-      ? 'LIVINGSTON & DENVILLE, NJ'
-      : 'LIVINGSTON, DENVILLE & NEWARK, NJ';
+    : 'LIVINGSTON & DENVILLE, NJ';
 
   if (
     /\b(cost|price|pricing|financing|carecredit|medicare|insurance|afford|payment)\b/.test(term)

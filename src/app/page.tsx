@@ -215,7 +215,7 @@ export default async function HomePage() {
           <TrustSection />
           <CertificationLogos />
           <DeferredTestimonials reviews={reviews} />
-          <InsuranceCostSection />
+          <InsuranceCostSection initialReviews={reviews} />
           <DeferredCataractEducation />
           <DeferredInteractiveMediaHub />
           <hr className="section-divider" aria-hidden="true" />
@@ -224,7 +224,7 @@ export default async function HomePage() {
           <CandidacySection />
           <DeferredFAQ />
           <hr className="section-divider" aria-hidden="true" />
-          <BookingSection sectionId="bottom-booking" />
+          <BookingSection sectionId="bottom-booking" initialReviews={reviews} />
         </main>
         <DeferredStickyCTABar reviews={reviews} />
         <Footer />

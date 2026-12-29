@@ -676,9 +676,9 @@ export default function TestimonialsSection({
 
             <div className="relative z-10">
               <p className="text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-primary mb-4 sm:mb-6 text-center">
-                Three Convenient New Jersey Locations
+                Convenient Livingston &amp; Denville Locations
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto gap-3 sm:gap-4">
                 {[
                   {
                     city: 'Livingston',
@@ -689,11 +689,6 @@ export default function TestimonialsSection({
                     city: 'Denville',
                     phone: '(973) 625-7970',
                     address: '16 Pocono Rd, Suite 301, Denville, NJ 07834',
-                  },
-                  {
-                    city: 'Newark',
-                    phone: '(973) 877-5534',
-                    address: '306 Martin L. King Blvd, Newark, NJ 07102',
                   },
                 ].map((loc) => (
                   <a
@@ -739,6 +734,22 @@ export default function TestimonialsSection({
                   </a>
                 ))}
               </div>
+              <p className="mt-4 text-center text-xs text-muted-foreground">
+                Additional Essex County clinic: Newark — 306 Martin L. King Blvd ·{' '}
+                <a
+                  href="tel:9738775534"
+                  suppressHydrationWarning
+                  onClick={(e) => {
+                    const dialed =
+                      e.currentTarget.getAttribute('href')?.replace(/^tel:/i, '').trim() ||
+                      '(973) 877-5534';
+                    trackPhoneClick('Testimonials Location: Newark', dialed);
+                  }}
+                  className="inline-flex items-center min-h-[44px] px-1 text-primary/90 hover:text-primary hover:underline font-medium rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  (973) 877-5534
+                </a>
+              </p>
             </div>
           </div>
         </div>

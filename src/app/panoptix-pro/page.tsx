@@ -199,6 +199,7 @@ export default async function ClareonPanOptixPage() {
           {/* Dedicated Booking Section with PanOptix Pre-Selected */}
           <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
+              sectionId="bottom-booking"
               preselectedLens="panoptix"
               bookingHeadline="Schedule Your Clareon® PanOptix® Pro Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"

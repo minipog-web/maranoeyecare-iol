@@ -1,6 +1,8 @@
 import React from 'react';
+import CataractReviewStrip from '@/components/CataractReviewStrip';
 import Icon from '@/components/ui/AppIcon';
 import InsuranceOfficeCallLink from '@/app/components/InsuranceOfficeCallLink';
+import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { renderFootnoteText } from '@/lib/ui';
 
 interface CostPillar {
@@ -74,7 +76,11 @@ const costPillars: CostPillar[] = [
   },
 ];
 
-export default function InsuranceCostSection() {
+export default function InsuranceCostSection({
+  initialReviews,
+}: {
+  initialReviews?: GoogleReviewsSummary;
+} = {}) {
   return (
     <section
       id="financing"
@@ -401,6 +407,9 @@ export default function InsuranceCostSection() {
             </div>
           </div>
         </div>
+
+        {/* Verified Cataract Patient Reviews Near Pricing & Guarantee */}
+        <CataractReviewStrip variant="pricing" initialReviews={initialReviews} className="mb-12" />
 
         {/* Written Guarantee & Insurance Verification Card */}
         <div className="rounded-3xl bg-[#0c0e15]/96 border border-white/[0.08] p-5 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-[0_12px_40px_rgba(0,0,0,0.45)]">

@@ -20,7 +20,7 @@ export default function NotFound() {
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
     conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston, Denville & Newark, NJ',
+    heroLocationText: 'Livingston & Denville, NJ',
     isPaid: false,
   });
 

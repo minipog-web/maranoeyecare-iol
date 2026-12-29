@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
+import { openConsultModal } from '@/lib/consult-modal';
 import { updateUrlHash } from '@/lib/tracking-params';
 
 const LAZY_HASHES = new Set([
@@ -147,6 +148,18 @@ export default function HashScrollHandler() {
         url.hash
       ) {
         const hashId = url.hash.replace(/^#/, '');
+        if (
+          (hashId === 'booking' || hashId === 'bottom-booking' || hashId === 'consultation') &&
+          !anchor.closest('#bottom-booking') &&
+          !anchor.closest('#consultation') &&
+          anchor.getAttribute('data-scroll-booking') !== 'true'
+        ) {
+          e.preventDefault();
+          openConsultModal({
+            source: anchor.dataset.trackLabel || anchor.textContent?.trim() || 'Page CTA',
+          });
+          return;
+        }
         if (LAZY_HASHES.has(hashId)) {
           window.dispatchEvent(new CustomEvent('activate-lazy-target', { detail: hashId }));
         }

@@ -191,6 +191,7 @@ export default async function ClareonVivityPage() {
           {/* Dedicated Booking Section with Vivity Pre-Selected */}
           <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
+              sectionId="bottom-booking"
               preselectedLens="vivity"
               bookingHeadline="Schedule Your Clareon® Vivity® Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"

@@ -286,6 +286,7 @@ export function smoothScrollToElement(targetId: string, customOffset?: number) {
   const triggersTabSwitch =
     cleanId === 'booking' || cleanId === 'hero-quiz' || cleanId === 'lens-quiz';
   const triggersLazyMount = LAZY_SIMULATOR_TARGETS.has(cleanId);
+  const triggersFootnoteExpand = cleanId.startsWith('footnote-');
 
   if (cleanId === 'booking') {
     window.dispatchEvent(new CustomEvent('hero-switch-tab', { detail: 'booking' }));
@@ -295,6 +296,10 @@ export function smoothScrollToElement(targetId: string, customOffset?: number) {
 
   if (triggersLazyMount) {
     window.dispatchEvent(new CustomEvent('activate-lazy-target', { detail: cleanId }));
+  }
+
+  if (triggersFootnoteExpand) {
+    window.dispatchEvent(new CustomEvent('open-clinical-references', { detail: cleanId }));
   }
 
   document.documentElement.classList.add('force-scroll-layout');
@@ -406,7 +411,7 @@ export function smoothScrollToElement(targetId: string, customOffset?: number) {
   window.addEventListener('touchmove', onUserInterrupt, { once: true, passive: true });
   window.addEventListener('keydown', onUserInterrupt, { once: true, passive: true });
 
-  if (triggersTabSwitch || triggersLazyMount) {
+  if (triggersTabSwitch || triggersLazyMount || triggersFootnoteExpand) {
     initialRafId = requestAnimationFrame(() => {
       initialRafId = null;
       if (!cancelled) {
@@ -417,8 +422,8 @@ export function smoothScrollToElement(targetId: string, customOffset?: number) {
     scrollToTarget();
   }
 
-  // Re-align only when switching hero tabs or activating a lazy-loaded simulator
-  if (triggersTabSwitch || triggersLazyMount) {
+  // Re-align when switching hero tabs, activating a lazy-loaded simulator, or expanding footer references
+  if (triggersTabSwitch || triggersLazyMount || triggersFootnoteExpand) {
     const id = window.setTimeout(() => {
       if (cancelled) return;
       const targetTop = computeTargetScrollTop();

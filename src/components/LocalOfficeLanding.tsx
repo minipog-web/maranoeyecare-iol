@@ -285,7 +285,10 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                 {/* Right: Above-the-Fold 3-Field Consultation Form (Pre-locked to This Office) */}
                 <div id="local-hero-form" className="lg:col-span-5 min-w-0 scroll-mt-24">
                   <div className="relative hero-doppel-frame">
-                    <div className="relative hero-doppel-core p-4 sm:p-6 overflow-hidden">
+                    <div
+                      id="booking"
+                      className="relative hero-doppel-core p-4 sm:p-6 scroll-mt-24 overflow-hidden"
+                    >
                       <div
                         className="absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/80 to-transparent pointer-events-none z-10"
                         aria-hidden="true"
@@ -660,7 +663,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
 
           {/* 7. Embedded BookingSection (pre-selects office WITHOUT mutating ?loc= URL param) */}
           <BookingSection
-            sectionId="booking"
+            sectionId="bottom-booking"
             defaultOffice={office.city}
             lockUrlLocationParam
             bookingHeadline={office.bookingHeadline}

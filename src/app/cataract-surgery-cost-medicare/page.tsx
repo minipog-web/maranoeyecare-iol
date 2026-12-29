@@ -126,12 +126,14 @@ export default async function CataractSurgeryCostMedicarePage() {
         <Header />
 
         <main id="main-content" className="overflow-x-clip">
-          <CostMedicareClient />
+          <CostMedicareClient initialReviews={reviews} />
 
           <RelatedClinicalGuides currentSlug="cost-medicare" />
 
           <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
+              sectionId="bottom-booking"
+              initialReviews={reviews}
               bookingHeadline="Verify Your Medicare & Cost Breakdown"
               bookingUrgencyTitle="Itemized Written Cost Summary Before You Schedule"
               bookingUrgencyText="Our surgical coordinators verify your Medicare Part B deductible, Medigap, or commercial plan benefits and provide a separate written breakdown of any out-of-pocket Robotic Laser or Premium Multifocal fees before you pick a surgery date."

@@ -21,27 +21,6 @@ export const HERO_TRUST_METRICS = [
   },
 ] as const;
 
-export const HERO_TRANSPARENCY_ROWS = [
-  {
-    id: 'financing',
-    action: 'hero_financing_click',
-    eventLabel: 'Hero Medicare & 0% APR Financing Link',
-    icon: 'CreditCardIcon',
-    iconClass: 'text-primary',
-    title: 'Medicare Covers Core Surgery',
-    body: '· Upgrades from ~$170/mo per eye (0% APR) & HSA/FSA',
-  },
-  {
-    id: 'candidacy',
-    action: 'hero_candidacy_pledge_click',
-    eventLabel: 'Hero 20% Candor Pledge',
-    icon: 'ShieldCheckIcon',
-    iconClass: 'text-emerald-400',
-    title: '20% Surgeon Candor Pledge:',
-    body: 'We recommend standard lenses whenever safer for your eyes',
-  },
-] as const;
-
 export const HERO_SURGEONS = [
   { src: '/assets/images/Marano-1777328574709.jpg', alt: 'Matthew Marano Jr., MD' },
   { src: '/assets/images/Raouf.jpg', alt: 'Sherief Raouf, MD' },

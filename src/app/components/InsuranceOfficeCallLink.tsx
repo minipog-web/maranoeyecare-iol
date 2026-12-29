@@ -1,14 +1,21 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { extractDialedPhone, trackPhoneClick } from '@/lib/gtag';
+import {
+  applyStoredGoogleForwardingNumbers,
+  extractDialedPhone,
+  trackPhoneClick,
+} from '@/lib/gtag';
 import { getOfficeContext, type OfficeContext } from '@/lib/tracking-params';
 
 export default function InsuranceOfficeCallLink() {
   const [office, setOffice] = useState<OfficeContext | null>(null);
 
   useEffect(() => {
-    const syncOffice = () => setOffice(getOfficeContext());
+    const syncOffice = () => {
+      setOffice(getOfficeContext());
+      applyStoredGoogleForwardingNumbers();
+    };
     syncOffice();
     window.addEventListener('mec-office-change', syncOffice);
     window.addEventListener('mec-forwarded-number', syncOffice);

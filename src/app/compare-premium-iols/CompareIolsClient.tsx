@@ -6,17 +6,13 @@ import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
-import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, updateUrlHash } from '@/lib/tracking-params';
+import HeroConsultationForm from '@/app/components/HeroConsultationForm';
+import { trackEvent } from '@/lib/gtag';
+import { openConsultModal } from '@/lib/consult-modal';
+import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
-import type { LensResult } from '@/lib/lens-quiz-data';
-import {
-  COMPARE_FAQS,
-  COMPARE_OFFICES,
-  COMPARISON_ROWS,
-  LENS_PROFILES,
-  type LensKey,
-} from './compareData';
+import { saveQuizLensSelection, type LensResult } from '@/lib/lens-quiz-data';
+import { COMPARE_FAQS, COMPARISON_ROWS, LENS_PROFILES, type LensKey } from './compareData';
 import LensProfileCard from './LensProfileCard';
 
 const HeroLensQuiz = dynamic(() => import('@/app/components/HeroLensQuiz'), {
@@ -32,11 +28,21 @@ const HeroLensQuiz = dynamic(() => import('@/app/components/HeroLensQuiz'), {
 export default function CompareIolsClient() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [quizMounted, setQuizMounted] = useState(false);
-  const [isPaidSession, setIsPaidSession] = useState(false);
+  const [office, setOffice] = useState<OfficeContext | null>(null);
   const quizSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setIsPaidSession(Boolean(getOfficeContext().isPaid));
+    const syncOffice = () => setOffice(getOfficeContext());
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
+  }, []);
+
+  useEffect(() => {
     trackEvent({
       action: 'compare_iols_view',
       category: 'Lens Guide',
@@ -76,15 +82,16 @@ export default function CompareIolsClient() {
     updateUrlHash(targetId);
   };
 
-  const handleLockInLens = (lens: LensResult) => {
-    try {
-      sessionStorage.setItem('preselect-lens', lens.key);
-    } catch {
-      // ignore storage errors
-    }
-    window.dispatchEvent(new CustomEvent('select-lens', { detail: lens.key }));
-    smoothScrollToElement('consultation');
-    updateUrlHash('consultation');
+  const handleLockInLens = (lens: LensResult, answers: string[]) => {
+    const { quizNote } = saveQuizLensSelection(lens, answers);
+    openConsultModal({
+      source: 'Compare IOLs Quiz Match',
+      lensKey: lens.key,
+      quizNote,
+      matchedAnswers: answers,
+      heading: `Request Your 1-on-1 ${lens.shortName} Consult`,
+      submitLabel: `Request My ${lens.shortName} Consult`,
+    });
   };
 
   const handleSelectLensForConsult = (lensKey: LensKey) => {
@@ -99,8 +106,7 @@ export default function CompareIolsClient() {
       // ignore storage errors
     }
     window.dispatchEvent(new CustomEvent('select-lens', { detail: lensKey }));
-    smoothScrollToElement('consultation');
-    updateUrlHash('consultation');
+    openConsultModal({ source: `Compare IOLs CTA (${lensKey})`, lensKey });
   };
 
   const handleJumpToLens = (lensKey: LensKey) => {
@@ -127,9 +133,9 @@ export default function CompareIolsClient() {
 
   return (
     <div className="pt-20 sm:pt-24 lg:pt-28">
-      {/* ── Breadcrumb & Jump Links ── */}
+      {/* ── Breadcrumb ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-4 sm:mb-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-white/[0.06]">
+        <div className="flex items-center pb-3 border-b border-white/[0.06]">
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground"
@@ -146,28 +152,6 @@ export default function CompareIolsClient() {
             </span>
             <span className="text-primary font-medium tracking-wide">Compare Premium IOLs</span>
           </nav>
-
-          <nav
-            aria-label="Section jump links"
-            className="flex items-center gap-2 text-xs font-mono font-semibold md:font-medium overflow-x-auto md:overflow-visible scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 py-0.5"
-          >
-            {[
-              { id: 'comparison-table', label: 'Comparison Table' },
-              { id: 'lens-breakdowns', label: 'Lens Breakdowns' },
-              { id: 'lens-quiz', label: '60-Sec Quiz' },
-              { id: 'surgeon-care', label: 'Surgeon Pledge' },
-              { id: 'faq', label: 'FAQs' },
-            ].map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleAnchorClick(e, item.id, `subnav_${item.id}`)}
-                className="inline-flex items-center min-h-[44px] whitespace-nowrap shrink-0 text-slate-200 md:text-white/75 hover:text-primary transition-colors px-3 py-2 md:px-2.5 md:py-1.5 rounded-full md:rounded-lg bg-white/[0.04] md:bg-transparent border border-white/10 md:border-transparent hover:bg-white/[0.06] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
         </div>
       </div>
 
@@ -180,11 +164,14 @@ export default function CompareIolsClient() {
         <div className="absolute inset-0 grid-lines-bg opacity-15 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-8 flex flex-col items-start min-w-0">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-7 flex flex-col items-start min-w-0">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-[#F5E4C3] text-xs font-mono font-semibold uppercase tracking-[0.14em] mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                <span>Side-by-Side Clinical Guide · NJ</span>
+                <span>
+                  Side-by-Side Clinical Guide ·{' '}
+                  {office?.city ? `${office.city}, NJ` : 'Livingston & Denville, NJ'}
+                </span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3rem] font-medium text-foreground leading-[1.18] tracking-tight mb-4">
@@ -201,100 +188,40 @@ export default function CompareIolsClient() {
                 <strong className="text-emerald-300 font-semibold">$0 Toric upgrade</strong>.
               </p>
 
-              {/* Primary & Secondary CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-5">
-                <a
-                  href="#lens-quiz"
-                  onClick={(e) => handleAnchorClick(e, 'lens-quiz', 'hero_quiz_cta')}
-                  className="group inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-6 py-3.5 text-sm font-bold text-black min-h-[48px] transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <span>Take the 60-Sec Lens Quiz</span>
-                  <span className="ml-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 group-hover:translate-y-0.5">
-                    <Icon name="ArrowDownIcon" size={14} className="text-black" />
-                  </span>
-                </a>
+              {/* Single quiet secondary anchor */}
+              <div className="mb-5">
                 <a
                   href="#comparison-table"
                   onClick={(e) => handleAnchorClick(e, 'comparison-table', 'hero_table_cta')}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.08] hover:border-primary/45 px-5 py-3.5 text-sm font-semibold text-white min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="btn-premium-secondary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>View Comparison Table</span>
+                  <span>Jump to 4-Lens Comparison Table</span>
+                  <Icon name="ArrowDownIcon" size={14} className="text-primary shrink-0" />
                 </a>
               </div>
 
-              <div className="mb-5">
-                <MedicalReviewBadge compact />
-              </div>
-
-              {/* Direct Office tel: Links */}
-              <div className="w-full pt-4 border-t border-white/[0.08]">
-                <p className="text-xs font-mono uppercase tracking-[0.14em] text-slate-300 mb-2.5">
-                  Direct Office Scheduling (Mon–Thu 9–5 · Fri 8–4 ET):
-                </p>
-                <div className="flex flex-wrap gap-2.5">
-                  {(isPaidSession
-                    ? COMPARE_OFFICES.filter((office) => office.city !== 'Newark')
-                    : COMPARE_OFFICES
-                  ).map((office) => (
-                    <a
-                      key={office.city}
-                      href={office.phoneHref}
-                      aria-label={`Call Marano Eye Care ${office.city} office at ${office.phoneDisplay}`}
-                      onClick={(e) => {
-                        const dialed = extractDialedPhone(e.currentTarget, office.phoneDisplay);
-                        trackPhoneClick(`Compare Hero ${office.city}`, dialed);
-                      }}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#131724] hover:bg-[#1a2033] border border-primary/40 hover:border-primary/75 text-white text-xs font-semibold min-h-[44px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                    >
-                      <Icon name="PhoneIcon" variant="solid" size={13} className="text-[#F5E4C3]" />
-                      <span className="text-[#F5E4C3] font-bold">{office.city}:</span>
-                      <span className="tabular-nums" suppressHydrationWarning>
-                        {office.phoneDisplay}
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
+              <MedicalReviewBadge compact />
             </div>
 
-            {/* Compact 4-Lens Optical Lineup Card */}
-            <div className="lg:col-span-4">
-              <div className="p-1.5 rounded-[2rem] bg-white/[0.03] border border-white/[0.1] shadow-2xl">
-                <div className="rounded-[calc(2rem-6px)] bg-[#0b0e15] p-4 border border-white/[0.06]">
-                  <p className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#F5E4C3] mb-3 text-center">
-                    3 Premium Optics + Honest Baseline
-                  </p>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {LENS_PROFILES.map((item) => (
-                      <a
-                        key={item.id}
-                        href={`#lens-${item.lensKey}`}
-                        onClick={(e) =>
-                          handleAnchorClick(e, `lens-${item.lensKey}`, `hero_card_${item.lensKey}`)
-                        }
-                        className="group rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-primary/45 p-2 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                      >
-                        <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#0e131e] border border-white/10 mb-2">
-                          <AppImage
-                            src={item.imageSrc}
-                            alt={item.imageAlt}
-                            fill
-                            priority
-                            sizes="(max-width: 1024px) 42vw, 180px"
-                            className="object-cover scale-[1.04] group-hover:scale-[1.09] transition-transform duration-500"
-                          />
-                        </div>
-                        <p className="text-[11.5px] font-bold text-white leading-tight truncate">
-                          {item.lensName.replace('Clareon® ', '')}
-                        </p>
-                        <p
-                          className={`text-[11px] font-medium leading-tight mt-0.5 truncate ${item.accentText}`}
-                        >
-                          {item.lensType}
-                        </p>
-                      </a>
-                    ))}
-                  </div>
+            {/* Right Column: Live Above-the-Fold Consultation Form */}
+            <div className="lg:col-span-5 min-w-0">
+              <div className="relative hero-doppel-frame">
+                <div
+                  id="booking"
+                  className="relative hero-doppel-core p-4 sm:p-6 scroll-mt-24 overflow-hidden"
+                >
+                  <div
+                    className="absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/80 to-transparent pointer-events-none z-10"
+                    aria-hidden="true"
+                  />
+                  <HeroConsultationForm
+                    embedded
+                    heading="Book Your 1-on-1 Lens Consult"
+                    subheading="Unhurried exam with Dr. Marano or Dr. Raouf · Written Medicare & lens quote upfront"
+                    submitLabel="Book My 1-on-1 MD Consult"
+                    sourceTag="Compare IOLs Hero Form"
+                    idPrefix="compare-hero"
+                  />
                 </div>
               </div>
             </div>
@@ -652,9 +579,7 @@ export default function CompareIolsClient() {
                       <p className="text-sm font-bold text-white leading-tight">
                         Matthew Marano Jr., MD
                       </p>
-                      <p className="text-xs text-[#F5E4C3] mt-0.5">
-                        Livingston, Denville &amp; Newark
-                      </p>
+                      <p className="text-xs text-[#F5E4C3] mt-0.5">Livingston &amp; Denville, NJ</p>
                     </div>
                   </div>
 
@@ -672,9 +597,7 @@ export default function CompareIolsClient() {
                       <p className="text-sm font-bold text-white leading-tight">
                         Sherief Raouf, MD
                       </p>
-                      <p className="text-xs text-[#F5E4C3] mt-0.5">
-                        Livingston, Denville &amp; Newark
-                      </p>
+                      <p className="text-xs text-[#F5E4C3] mt-0.5">Livingston &amp; Denville, NJ</p>
                     </div>
                   </div>
                 </div>

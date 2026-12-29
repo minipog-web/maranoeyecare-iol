@@ -1,11 +1,14 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import CataractReviewStrip from '@/components/CataractReviewStrip';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import Icon from '@/components/ui/AppIcon';
+import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { trackEvent } from '@/lib/gtag';
-import { updateUrlHash } from '@/lib/tracking-params';
+import { openConsultModal } from '@/lib/consult-modal';
+import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
 import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 import CostCoverageEstimator from './CostCoverageEstimator';
 import CostFaqSection from './CostFaqSection';
@@ -14,15 +17,24 @@ import NonCoveredUpgradesSection from './NonCoveredUpgradesSection';
 import PaymentVerificationSection from './PaymentVerificationSection';
 import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 
-const JUMP_LINKS = [
-  { id: 'medicare-breakdown', label: 'Medicare Breakdown' },
-  { id: 'non-covered-fees', label: 'Non-Covered Fees' },
-  { id: 'cost-estimator', label: 'Bill Split Tool' },
-  { id: 'payment-options', label: 'HSA/FSA & Financing' },
-  { id: 'faq', label: 'Billing FAQs' },
-] as const;
+export default function CostMedicareClient({
+  initialReviews,
+}: {
+  initialReviews?: GoogleReviewsSummary;
+} = {}) {
+  const [office, setOffice] = useState<OfficeContext | null>(null);
 
-export default function CostMedicareClient() {
+  useEffect(() => {
+    const syncOffice = () => setOffice(getOfficeContext());
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
+  }, []);
+
   useEffect(() => {
     trackEvent({
       action: 'cost_medicare_page_view',
@@ -37,8 +49,11 @@ export default function CostMedicareClient() {
       category: 'Conversion',
       label,
     });
-    smoothScrollToElement('consultation');
-    updateUrlHash('consultation');
+    openConsultModal({
+      source: label,
+      heading: 'Get Your Written Medicare & Cost Summary',
+      submitLabel: 'Request My Written Cost Summary',
+    });
   };
 
   const handleSectionJump = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
@@ -61,8 +76,8 @@ export default function CostMedicareClient() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Top Breadcrumb & On-Page Navigation */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 mb-8 sm:mb-10 border-b border-white/[0.08]">
+          {/* Top Breadcrumb */}
+          <div className="flex items-center pb-3.5 mb-8 sm:mb-10 border-b border-white/[0.08]">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] text-slate-300"
@@ -79,22 +94,6 @@ export default function CostMedicareClient() {
               </span>
               <span className="text-[#f2d69b] font-medium">Medicare &amp; Cost Breakdown</span>
             </nav>
-
-            <nav
-              aria-label="On this page"
-              className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-slate-200"
-            >
-              {JUMP_LINKS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleSectionJump(e, item.id)}
-                  className="inline-flex items-center min-h-[44px] hover:text-[#f2d69b] transition-colors border-b border-transparent hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-sm whitespace-nowrap"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
           </div>
 
           {/* 2-Column Editorial Masthead + Above-the-Fold Written Cost Summary Form */}
@@ -103,7 +102,8 @@ export default function CostMedicareClient() {
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-6 h-[1px] bg-primary shrink-0" aria-hidden="true" />
                 <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e5c98c]">
-                  Medicare Part B Billing Guide · New Jersey
+                  Medicare Part B Billing Guide ·{' '}
+                  {office?.city ? `${office.city}, NJ` : 'Livingston & Denville, NJ'}
                 </p>
               </div>
 
@@ -120,7 +120,7 @@ export default function CostMedicareClient() {
                 )}
               </p>
 
-              {/* Primary Actions & Review Credit */}
+              {/* Primary Quiet Secondary Action & Review Credit */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-5">
                 <a
                   href="#cost-estimator"
@@ -129,15 +129,6 @@ export default function CostMedicareClient() {
                 >
                   <span>Try Interactive Bill Split Tool</span>
                   <Icon name="ChevronDownIcon" size={15} className="text-primary shrink-0" />
-                </a>
-
-                <a
-                  href="#medicare-breakdown"
-                  onClick={(e) => handleSectionJump(e, 'medicare-breakdown')}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-slate-200 hover:text-[#f2d69b] text-sm font-semibold min-h-[44px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg"
-                >
-                  <span>See Medicare Line Items</span>
-                  <Icon name="ArrowRightIcon" size={14} className="text-primary shrink-0" />
                 </a>
               </div>
 
@@ -152,7 +143,10 @@ export default function CostMedicareClient() {
             {/* Right: Above-the-Fold 3-Field Medicare & Cost Summary Form */}
             <div className="lg:col-span-5 min-w-0">
               <div className="relative hero-doppel-frame">
-                <div className="relative hero-doppel-core p-4 sm:p-6 overflow-hidden">
+                <div
+                  id="booking"
+                  className="relative hero-doppel-core p-4 sm:p-6 scroll-mt-24 overflow-hidden"
+                >
                   <div
                     className="absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/80 to-transparent pointer-events-none z-10"
                     aria-hidden="true"
@@ -234,6 +228,11 @@ export default function CostMedicareClient() {
 
       {/* ── 4. HSA/FSA, Financing & Written Consent ── */}
       <PaymentVerificationSection onRequestSummary={scrollToConsultation} />
+
+      {/* ── Verified Cataract Patient Reviews ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <CataractReviewStrip variant="pricing" initialReviews={initialReviews} />
+      </div>
 
       {/* ── 5. Medicare & Out-of-Pocket Billing FAQs ── */}
       <CostFaqSection />

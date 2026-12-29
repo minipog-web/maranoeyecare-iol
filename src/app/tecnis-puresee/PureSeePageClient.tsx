@@ -7,15 +7,9 @@ import Icon from '@/components/ui/AppIcon';
 import VivityPureSeeCallout from '@/components/VivityPureSeeCallout';
 import LensContextualLinks from '@/components/seo/LensContextualLinks';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
-import SubpageHeroConversionStrip from '@/components/SubpageHeroConversionStrip';
+import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 import { trackEvent } from '@/lib/gtag';
-import { updateUrlHash } from '@/lib/tracking-params';
-import {
-  handleHorizontalTabKeyDown,
-  handleSpotlightMouseMove,
-  renderFootnoteText,
-  smoothScrollToElement,
-} from '@/lib/ui';
+import { handleHorizontalTabKeyDown, handleSpotlightMouseMove, renderFootnoteText } from '@/lib/ui';
 
 interface ComparisonMetric {
   title: string;
@@ -141,25 +135,6 @@ export default function PureSeePageClient() {
     });
   }, []);
 
-  const handleNavClick = (ctaName: string) => {
-    trackEvent({
-      action: 'puresee_page_cta_click',
-      category: 'Engagement',
-      label: ctaName,
-    });
-  };
-
-  const handleAnchorClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    targetId: string,
-    label: string
-  ) => {
-    e.preventDefault();
-    handleNavClick(label);
-    smoothScrollToElement(targetId);
-    updateUrlHash(targetId);
-  };
-
   const handleFaqClick = (index: number, question: string) => {
     const isOpening = activeFaq !== index;
     setActiveFaq(isOpening ? index : null);
@@ -174,9 +149,9 @@ export default function PureSeePageClient() {
 
   return (
     <div className="flex flex-col w-full pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6rem+env(safe-area-inset-top,0px))] lg:pt-24">
-      {/* ── Top Breadcrumb & Back Navigation ── */}
+      {/* ── Top Breadcrumb ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-4 sm:mb-6 w-full">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-white/[0.06]">
+        <div className="flex items-center pb-3.5 border-b border-white/[0.06]">
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground"
@@ -194,27 +169,6 @@ export default function PureSeePageClient() {
             <span className="text-[#7dd3fc] font-medium tracking-wide">
               TECNIS PureSee™ Clinical Guide
             </span>
-          </nav>
-          <nav
-            aria-label="Section jump links"
-            className="flex flex-wrap items-center gap-2 md:gap-2.5 text-xs font-mono font-semibold md:font-medium py-0.5"
-          >
-            {[
-              { id: 'optics', key: 'subnav_optics', label: 'Refractive Optics' },
-              { id: 'simulator', key: 'subnav_simulator', label: '3-Distance Vision' },
-              { id: 'comparison', key: 'subnav_comparison', label: '3-Way Compare' },
-              { id: 'candidates', key: 'subnav_candidates', label: 'Candidacy' },
-              { id: 'faq', key: 'subnav_faq', label: 'FAQs' },
-            ].map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleAnchorClick(e, item.id, item.key)}
-                className="inline-flex items-center min-h-[44px] whitespace-nowrap shrink-0 text-slate-200 md:text-white/75 hover:text-[#7dd3fc] transition-colors px-3.5 py-2 md:px-2.5 md:py-1.5 rounded-full md:rounded-lg bg-white/[0.04] md:bg-transparent border border-white/10 md:border-transparent hover:bg-white/[0.06] touch-manipulation focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:outline-none"
-              >
-                {item.label}
-              </a>
-            ))}
           </nav>
         </div>
       </div>
@@ -317,78 +271,46 @@ export default function PureSeePageClient() {
                 </div>
               </div>
 
-              {/* Action Buttons (Button-in-Button Island Architecture) */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
-                <Link
-                  href="#consultation"
-                  onClick={(e) => {
-                    handleNavClick('hero_book_cta');
-                    window.dispatchEvent(new CustomEvent('select-lens', { detail: 'puresee' }));
-                    try {
-                      sessionStorage.setItem('preselect-lens', 'puresee');
-                    } catch {
-                      // Ignore storage write issues
-                    }
-                    const bookingEl =
-                      document.getElementById('booking') || document.getElementById('consultation');
-                    if (bookingEl) {
-                      e.preventDefault();
-                      smoothScrollToElement(bookingEl.id);
-                      updateUrlHash(bookingEl.id);
-                    } else {
-                      try {
-                        sessionStorage.setItem('pending-scroll-hash', 'booking');
-                      } catch {
-                        // Ignore storage write issues
-                      }
-                    }
-                  }}
-                  className="group relative inline-flex items-center justify-between sm:justify-center rounded-full btn-premium-primary px-7 py-3.5 text-sm font-bold text-black transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <span>Book Your PureSee Consult</span>
-                  <div className="ml-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-0.5">
-                    <Icon name="ArrowRightIcon" size={14} className="text-black" />
-                  </div>
-                </Link>
-                <a
-                  href="#comparison"
-                  onClick={(e) => handleAnchorClick(e, 'comparison', 'hero_compare_jump')}
-                  className="group inline-flex items-center justify-between sm:justify-center rounded-full border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 hover:bg-white/[0.08] hover:border-[#00a3ff]/40 focus-visible:ring-2 focus-visible:ring-[#00a3ff] focus-visible:outline-none"
-                >
-                  <span>Compare with PanOptix &amp; Vivity</span>
-                  <div className="ml-3 flex h-6 w-6 items-center justify-center rounded-full bg-white/10 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-1">
-                    <Icon name="ArrowDownIcon" size={14} />
-                  </div>
-                </a>
-              </div>
-
-              <div className="mt-5">
-                <MedicalReviewBadge compact />
-              </div>
-
-              <SubpageHeroConversionStrip lensName="TECNIS PureSee" />
-            </div>
-
-            {/* Right Column: Double-Bezel Hardware Showcase */}
-            <div className="lg:col-span-5 flex justify-center lg:pt-6">
-              <div className="relative w-full max-w-[390px] sm:max-w-[440px] aspect-square rounded-[40px] bg-white/[0.03] p-2.5 ring-1 ring-white/10 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.85)] overflow-hidden group">
-                <div className="w-full h-full rounded-[calc(40px-10px)] bg-[#07080b] border border-white/[0.08] relative overflow-hidden flex items-center justify-center">
+              {/* Compact Real Lens Visual & Medicare Inclusion Strip */}
+              <div className="w-full max-w-xl mb-5 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 flex items-center gap-3.5">
+                <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-[#00a3ff]/40 bg-[#07080b] shrink-0">
                   <AppImage
                     src="/assets/images/puresee_iol_real.jpg"
                     alt="TECNIS PureSee Refractive Extended Depth of Focus IOL with Frosted 360 Edge Barrier"
                     fill
                     priority={true}
-                    sizes="(max-width: 640px) 90vw, 440px"
-                    className="object-cover relative z-10 scale-100 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    sizes="64px"
+                    className="object-cover"
                   />
+                </div>
+                <p className="text-xs sm:text-[13px] text-slate-200 leading-snug">
+                  <strong className="text-white font-semibold">Medicare Covers Core Surgery</strong>{' '}
+                  · $0 LENSAR ALLY® Laser &amp; Toric Astigmatism Included · Written quote upfront
+                </p>
+              </div>
 
-                  {/* Optical Feature Floating Glass Pills */}
-                  <div className="absolute top-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-[#00a3ff]/40 backdrop-blur-xl text-xs font-mono font-bold text-[#7dd3fc] tracking-widest uppercase shadow-lg">
-                    Pure Refractive Zonal Optics
-                  </div>
-                  <div className="absolute bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/20 backdrop-blur-xl text-xs font-mono font-medium text-white/90 tracking-widest uppercase shadow-lg">
-                    360° Clarity Edge Design
-                  </div>
+              <MedicalReviewBadge compact />
+            </div>
+
+            {/* Right Column: Live Above-the-Fold Consultation Form */}
+            <div className="lg:col-span-5 min-w-0">
+              <div className="relative hero-doppel-frame">
+                <div
+                  id="booking"
+                  className="relative hero-doppel-core p-4 sm:p-6 scroll-mt-24 overflow-hidden"
+                >
+                  <div
+                    className="absolute top-0 inset-x-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6E6C4]/80 to-transparent pointer-events-none z-10"
+                    aria-hidden="true"
+                  />
+                  <HeroConsultationForm
+                    embedded
+                    externalLensKey="puresee"
+                    heading="Book Your TECNIS PureSee™ Consult"
+                    submitLabel="Book My PureSee Consult"
+                    sourceTag="PureSee Hero Form"
+                    idPrefix="puresee-hero"
+                  />
                 </div>
               </div>
             </div>

@@ -2,15 +2,14 @@
 
 import React, { useEffect, useState } from 'react';
 import Icon from '@/components/ui/AppIcon';
-import { extractDialedPhone, trackEvent, trackPhoneClick } from '@/lib/gtag';
+import { trackEvent } from '@/lib/gtag';
 import { getNjOfficeStatus, type NjOfficeStatus } from '@/lib/tracking-params';
-import { smoothScrollToElement } from '@/lib/ui';
 
 interface LocalOfficeHeroActionsProps {
   city: string;
   officeLabel: string;
-  phoneDisplay: string;
-  phoneHref: string;
+  phoneDisplay?: string;
+  phoneHref?: string;
   directionsUrl: string;
   fullAddress: string;
 }
@@ -18,8 +17,6 @@ interface LocalOfficeHeroActionsProps {
 export default function LocalOfficeHeroActions({
   city,
   officeLabel,
-  phoneDisplay,
-  phoneHref,
   directionsUrl,
   fullAddress,
 }: LocalOfficeHeroActionsProps) {
@@ -33,25 +30,6 @@ export default function LocalOfficeHeroActions({
   useEffect(() => {
     setStatus(getNjOfficeStatus());
   }, []);
-
-  const handleBookClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    trackEvent({
-      action: 'local_hero_booking_click',
-      category: 'Conversion',
-      label: officeLabel,
-    });
-    const heroForm = document.getElementById('local-hero-form');
-    if (heroForm) {
-      smoothScrollToElement('local-hero-form');
-      setTimeout(() => {
-        const nameInput = heroForm.querySelector<HTMLInputElement>('input[name="fullName"]');
-        nameInput?.focus({ preventScroll: true });
-      }, 350);
-    } else {
-      smoothScrollToElement('booking');
-    }
-  };
 
   const handleDirectionsClick = () => {
     trackEvent({
@@ -80,32 +58,8 @@ export default function LocalOfficeHeroActions({
         <span className="leading-snug">{status.badgeText}</span>
       </div>
 
-      {/* Primary + Secondary CTAs */}
-      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-        <a
-          href="#local-hero-form"
-          onClick={handleBookClick}
-          className="btn-premium-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-black font-extrabold text-sm sm:text-[15px] min-h-[52px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-        >
-          <span>Book My {city} Consult</span>
-          <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
-        </a>
-
-        <a
-          href={phoneHref}
-          suppressHydrationWarning
-          onClick={(e) =>
-            trackPhoneClick(
-              `Local Hero Call: ${city}`,
-              extractDialedPhone(e.currentTarget, phoneDisplay)
-            )
-          }
-          className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-primary/45 bg-primary/10 hover:bg-primary/20 text-white font-bold text-sm sm:text-[15px] min-h-[52px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-        >
-          <Icon name="PhoneIcon" size={16} className="text-primary shrink-0" />
-          <span suppressHydrationWarning>{phoneDisplay}</span>
-        </a>
-
+      {/* Utility Action: Directions (Header displays local phone; primary CTA is the live Hero Consultation Form) */}
+      <div className="flex flex-wrap items-center gap-3">
         <a
           href={directionsUrl}
           target="_blank"

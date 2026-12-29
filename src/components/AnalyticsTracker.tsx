@@ -23,6 +23,7 @@ function AnalyticsNavigationObserver() {
   useEffect(() => {
     sanitizeBrowserUrl();
     captureTrackingParams();
+    window.dispatchEvent(new CustomEvent('mec-office-change'));
 
     if (pathname) {
       if (lastTrackedPath.current === null) {
@@ -35,6 +36,16 @@ function AnalyticsNavigationObserver() {
       }
     }
   }, [pathname, searchParams]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      sanitizeBrowserUrl();
+      captureTrackingParams();
+      window.dispatchEvent(new CustomEvent('mec-office-change'));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Re-trigger Google Forwarding Number swap when dynamically imported sections mount new tel: links
   useEffect(() => {

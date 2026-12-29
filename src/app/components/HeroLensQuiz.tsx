@@ -4,14 +4,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
-import QuizResultQuickBook from '@/app/components/QuizResultQuickBook';
 import {
   HERO_LENS_RESULTS,
   HERO_QUIZ_QUESTIONS,
+  saveQuizLensSelection,
   type LensResult,
   type QuizOption,
 } from '@/lib/lens-quiz-data';
-import { trackEvent, trackQuizStart, trackQuizComplete } from '@/lib/gtag';
+import { CONVERSION_EVENTS, trackEvent, trackQuizStart, trackQuizComplete } from '@/lib/gtag';
 import { renderFootnoteText } from '@/lib/ui';
 
 interface HeroLensQuizProps {
@@ -100,11 +100,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         setCalculating(false);
         setResult(matched);
         trackQuizComplete(matched.name, matched.key);
-        try {
-          sessionStorage.setItem('preselect-lens', matched.key);
-        } catch {
-          // ignore storage errors
-        }
+        saveQuizLensSelection(matched, nextAnswers);
         requestAnimationFrame(() => {
           resultHeadingRef.current?.focus({ preventScroll: true });
         });
@@ -257,19 +253,41 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
           )}
         </div>
 
-        {/* Inline 2-Field Callback Capture (Eliminates Tab-Switch Drop-Off) */}
-        <QuizResultQuickBook
-          result={result}
-          answers={answers}
-          onOpenFullForm={() => {
-            trackEvent({
-              action: 'quiz_schedule_now_click',
-              category: 'Conversion',
-              label: `Hero Quiz Match (Full Form): ${result.name}`,
-            });
-            onLockInLens(result, answers);
-          }}
-        />
+        {/* Personalized One-Click CTA (Pre-populates matched lens & quiz context) */}
+        <div className="space-y-2 pt-0.5">
+          <button
+            type="button"
+            onClick={() => {
+              saveQuizLensSelection(result, answers);
+              trackEvent({
+                action: CONVERSION_EVENTS.QUIZ_SCHEDULE_NOW_CLICK,
+                category: 'Conversion',
+                label: `Quiz Result CTA: ${result.name}`,
+                customParams: {
+                  recommended_lens_key: result.key,
+                  recommended_lens_name: result.name,
+                },
+              });
+              onLockInLens(result, answers);
+            }}
+            className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[54px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
+          >
+            <span className="text-left">Request a 1-on-1 {result.shortName} Consult</span>
+            <span
+              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <Icon
+                name="ArrowRightIcon"
+                size={17}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </span>
+          </button>
+          <p className="text-center text-xs sm:text-[13px] text-slate-200 font-medium leading-relaxed">
+            Your {result.shortName} match pre-fills automatically — no need to re-type.
+          </p>
+        </div>
 
         <div className="flex items-center justify-between text-xs pt-0.5">
           <span className="text-slate-300/90">1-on-1 surgeon biometry · HIPAA Protected</span>
@@ -424,8 +442,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
 
       {/* Micro-Reassurance Footer */}
       <p className="text-center text-xs sm:text-[13px] text-slate-200 font-medium leading-relaxed pt-4 whitespace-normal">
-        Instant match in under 60 seconds · No email or phone required
-        <span className="hidden sm:inline"> to view</span>
+        Instant match in under 60 seconds · No email or phone required to view
       </p>
     </div>
   );

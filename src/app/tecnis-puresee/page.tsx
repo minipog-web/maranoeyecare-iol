@@ -199,6 +199,7 @@ export default async function TecnisPureSeePage() {
           {/* Dedicated Booking Section with PureSee Pre-Selected */}
           <div id="consultation" className="scroll-mt-24 sm:scroll-mt-28">
             <BookingSection
+              sectionId="bottom-booking"
               preselectedLens="puresee"
               bookingHeadline="Schedule Your TECNIS PureSee™ Consultation"
               bookingUrgencyTitle="Replaced Once in Your Lifetime"

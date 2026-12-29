@@ -17,6 +17,7 @@ export interface QuizQuestion {
 export interface LensResult {
   key: 'vivity' | 'panoptix' | 'puresee' | 'monofocal';
   name: string;
+  shortName: string;
   formLabel: string;
   tagline: string;
   highlights: string[];
@@ -26,10 +27,103 @@ export interface LensResult {
   href: string;
 }
 
+export const PRESELECT_LENS_KEY = 'preselect-lens';
+export const PRESELECT_QUIZ_ANSWERS_KEY = 'preselect-quiz-answers';
+export const PRESELECT_QUIZ_NOTE_KEY = 'preselect-quiz-note';
+
+export interface SelectLensEventDetail {
+  lensKey: string;
+  answers?: string[];
+  quizNote?: string;
+}
+
+export function formatQuizSummaryNote(lens: LensResult, answers: string[]): string {
+  return `Lens Quiz Match: ${lens.name}${answers.length ? ` (${answers.join(' → ')})` : ''}`;
+}
+
+export function saveQuizLensSelection(
+  lens: LensResult,
+  answers: string[]
+): { lensKey: LensResult['key']; answers: string[]; quizNote: string } {
+  const quizNote = formatQuizSummaryNote(lens, answers);
+  if (typeof window !== 'undefined') {
+    try {
+      sessionStorage.setItem(PRESELECT_LENS_KEY, lens.key);
+      sessionStorage.setItem(PRESELECT_QUIZ_ANSWERS_KEY, JSON.stringify(answers));
+      sessionStorage.setItem(PRESELECT_QUIZ_NOTE_KEY, quizNote);
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(
+      new CustomEvent<SelectLensEventDetail>('select-lens', {
+        detail: { lensKey: lens.key, answers, quizNote },
+      })
+    );
+  }
+  return { lensKey: lens.key, answers, quizNote };
+}
+
+export function readStoredQuizSelection(): {
+  lensKey: string | null;
+  answers: string[];
+  quizNote: string;
+} {
+  if (typeof window === 'undefined') {
+    return { lensKey: null, answers: [], quizNote: '' };
+  }
+  try {
+    const lensKey = sessionStorage.getItem(PRESELECT_LENS_KEY);
+    const rawAnswers = sessionStorage.getItem(PRESELECT_QUIZ_ANSWERS_KEY);
+    const quizNote = sessionStorage.getItem(PRESELECT_QUIZ_NOTE_KEY) || '';
+    let answers: string[] = [];
+    if (rawAnswers) {
+      const parsed: unknown = JSON.parse(rawAnswers);
+      if (Array.isArray(parsed)) {
+        answers = parsed.filter((item): item is string => typeof item === 'string');
+      }
+    }
+    return { lensKey, answers, quizNote };
+  } catch {
+    return { lensKey: null, answers: [], quizNote: '' };
+  }
+}
+
+export function clearStoredQuizSelection(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.removeItem(PRESELECT_LENS_KEY);
+    sessionStorage.removeItem(PRESELECT_QUIZ_ANSWERS_KEY);
+    sessionStorage.removeItem(PRESELECT_QUIZ_NOTE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function parseSelectLensEventDetail(detail: unknown): {
+  lensKey: string | null;
+  answers?: string[];
+  quizNote?: string;
+} {
+  if (typeof detail === 'string') {
+    return { lensKey: detail };
+  }
+  if (detail && typeof detail === 'object') {
+    const candidate = detail as SelectLensEventDetail;
+    const lensKey = typeof candidate.lensKey === 'string' ? candidate.lensKey : null;
+    const answers = Array.isArray(candidate.answers)
+      ? candidate.answers.filter((item): item is string => typeof item === 'string')
+      : undefined;
+    const quizNote = typeof candidate.quizNote === 'string' ? candidate.quizNote : undefined;
+    return { lensKey, answers, quizNote };
+  }
+  return { lensKey: null };
+}
+
 export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
   vivity: {
     key: 'vivity',
     name: 'Clareon® Vivity®',
+    shortName: 'Vivity®',
     formLabel: 'Clareon Vivity (EDOF)',
     tagline: 'Ring-Free Extended-Depth Lens · Optimal night clarity [2]',
     highlights: [
@@ -45,6 +139,7 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
   panoptix: {
     key: 'panoptix',
     name: 'Clareon® PanOptix® Pro',
+    shortName: 'PanOptix® Pro',
     formLabel: 'PanOptix Pro (Trifocal)',
     tagline: 'Full-Range Trifocal · Maximum freedom from readers [1]',
     highlights: [
@@ -60,6 +155,7 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
   puresee: {
     key: 'puresee',
     name: 'TECNIS PureSee™',
+    shortName: 'PureSee™',
     formLabel: 'TECNIS PureSee (Refractive EDOF)',
     tagline: 'Ring-Free Refractive Lens · Uncompromised low-light contrast [3]',
     highlights: [
@@ -75,6 +171,7 @@ export const HERO_LENS_RESULTS: Record<LensResult['key'], LensResult> = {
   monofocal: {
     key: 'monofocal',
     name: 'Standard Monofocal',
+    shortName: 'Monofocal',
     formLabel: 'Standard Monofocal',
     tagline: 'Medicare-Covered · Dependable single-distance clarity [4, 8]',
     highlights: [

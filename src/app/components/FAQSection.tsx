@@ -3,9 +3,15 @@
 import { useState, useMemo, useEffect, useCallback, memo } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
-import { trackEvent, trackPhoneClick } from '@/lib/gtag';
-import { getOfficeContext, OfficeContext, updateUrlHash } from '@/lib/tracking-params';
-import { getBottomBookingTargetId, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
+import {
+  applyStoredGoogleForwardingNumbers,
+  extractDialedPhone,
+  trackEvent,
+  trackPhoneClick,
+} from '@/lib/gtag';
+import { openConsultModal } from '@/lib/consult-modal';
+import { getOfficeContext, OfficeContext } from '@/lib/tracking-params';
+import { renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
 export type FAQCategory =
   | 'All Questions'
@@ -316,7 +322,10 @@ export default function FAQSection() {
   const [office, setOffice] = useState<OfficeContext | null>(null);
 
   useEffect(() => {
-    const syncOffice = () => setOffice(getOfficeContext());
+    const syncOffice = () => {
+      setOffice(getOfficeContext());
+      applyStoredGoogleForwardingNumbers();
+    };
     syncOffice();
     window.addEventListener('mec-office-change', syncOffice);
     window.addEventListener('mec-forwarded-number', syncOffice);
@@ -414,14 +423,12 @@ export default function FAQSection() {
                 href="#bottom-booking"
                 onClick={(e) => {
                   e.preventDefault();
-                  const targetId = getBottomBookingTargetId();
-                  smoothScrollToElement(targetId);
-                  updateUrlHash(targetId);
                   trackEvent({
                     action: 'faq_booking_click',
                     category: 'Engagement',
                     label: 'Schedule Personal Consultation',
                   });
+                  openConsultModal({ source: 'FAQ Sidebar CTA' });
                 }}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-primary text-[#000000] rounded-xl text-sm font-bold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] hover:scale-[1.01] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25),0_2px_4px_rgba(0,0,0,0.15)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
@@ -548,9 +555,10 @@ export default function FAQSection() {
               <div>
                 <p className="text-base font-bold text-foreground">Still weighing lens options?</p>
                 <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                  Meet 1-on-1 with Dr. Marano or Dr. Raouf in Livingston, Denville, or
-                  Newark—same-day callback during office hours (Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM ET,
-                  excluding major holidays).
+                  Meet 1-on-1 with Dr. Marano or Dr. Raouf{' '}
+                  {office?.city ? `in ${office.city}—` : 'in Livingston or Denville—'}same-day
+                  callback during office hours (Mon–Thu 9 AM–5 PM, Fri 8 AM–4 PM ET, excluding major
+                  holidays).
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
@@ -558,14 +566,12 @@ export default function FAQSection() {
                   href="#bottom-booking"
                   onClick={(e) => {
                     e.preventDefault();
-                    const targetId = getBottomBookingTargetId();
-                    smoothScrollToElement(targetId);
-                    updateUrlHash(targetId);
                     trackEvent({
                       action: 'faq_final_cta_click',
                       category: 'Conversion',
                       label: 'Reserve My Evaluation',
                     });
+                    openConsultModal({ source: 'FAQ Final CTA' });
                   }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
@@ -573,13 +579,14 @@ export default function FAQSection() {
                   <Icon name="ArrowRightIcon" size={14} className="text-black shrink-0" />
                 </a>
                 <a
+                  key={office?.phoneHref || 'tel:9733220100'}
                   href={office?.phoneHref || 'tel:9733220100'}
                   suppressHydrationWarning
                   onClick={(e) => {
-                    const dialed =
-                      e.currentTarget.getAttribute('href')?.replace('tel:', '').trim() ||
-                      office?.phoneDisplay ||
-                      '(973) 322-0100';
+                    const dialed = extractDialedPhone(
+                      e.currentTarget,
+                      office?.phoneDisplay || '(973) 322-0100'
+                    );
                     trackPhoneClick('FAQ Call CTA', dialed);
                   }}
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/40 bg-primary/15 text-primary text-xs sm:text-sm font-bold text-center leading-snug hover:bg-primary/25 transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap min-h-[46px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"

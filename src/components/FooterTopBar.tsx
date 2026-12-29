@@ -5,7 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
-import { extractDialedPhone, trackPhoneClick } from '@/lib/gtag';
+import {
+  applyStoredGoogleForwardingNumbers,
+  extractDialedPhone,
+  trackPhoneClick,
+} from '@/lib/gtag';
+import { openConsultModal } from '@/lib/consult-modal';
 import {
   getDefaultOfficeContextForCity,
   getOfficeCityFromPathname,
@@ -13,12 +18,7 @@ import {
   updateUrlHash,
   type OfficeContext,
 } from '@/lib/tracking-params';
-import {
-  getBottomBookingTargetId,
-  getPreferredScrollBehavior,
-  resolveScrollTarget,
-  smoothScrollToElement,
-} from '@/lib/ui';
+import { getPreferredScrollBehavior, resolveScrollTarget, smoothScrollToElement } from '@/lib/ui';
 
 const FOOTER_LINKS = [
   { label: 'Compare Lenses', href: '/compare-premium-iols' },
@@ -44,6 +44,7 @@ export default function FooterTopBar() {
   useEffect(() => {
     const syncFooterOffice = () => {
       setOffice(getOfficeContext());
+      applyStoredGoogleForwardingNumbers();
     };
     syncFooterOffice();
     window.addEventListener('mec-office-change', syncFooterOffice);
@@ -123,19 +124,8 @@ export default function FooterTopBar() {
           <Link
             href="/#bottom-booking"
             onClick={(e) => {
-              const targetId = getBottomBookingTargetId();
-              const targetEl = resolveScrollTarget(targetId);
-              if (targetEl) {
-                e.preventDefault();
-                smoothScrollToElement(targetId);
-                updateUrlHash(targetId);
-              } else {
-                try {
-                  sessionStorage.setItem('pending-scroll-hash', 'bottom-booking');
-                } catch {
-                  // ignore
-                }
-              }
+              e.preventDefault();
+              openConsultModal({ source: 'Footer CTA' });
             }}
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-black font-semibold text-xs sm:text-[13px] tracking-wider uppercase transition-colors md:shadow-[0_0_12px_rgba(197,160,89,0.15)] md:hover:shadow-[0_0_20px_rgba(197,160,89,0.3)] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >

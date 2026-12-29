@@ -21,6 +21,11 @@ import {
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
 import { getPreferredScrollBehavior, smoothScrollToElement } from '@/lib/ui';
+import {
+  clearStoredQuizSelection,
+  parseSelectLensEventDetail,
+  readStoredQuizSelection,
+} from '@/lib/lens-quiz-data';
 
 const OFFICES = [
   {
@@ -43,12 +48,6 @@ const OFFICES = [
   },
 ];
 
-const CONTACT_METHODS = [
-  { value: 'phone', label: 'Call' },
-  { value: 'text', label: 'Text' },
-  { value: 'email', label: 'Email' },
-];
-
 const LENS_KEY_TO_LABEL: Record<string, string> = {
   vivity: 'Clareon Vivity (EDOF)',
   panoptix: 'PanOptix Pro (Trifocal)',
@@ -58,19 +57,18 @@ const LENS_KEY_TO_LABEL: Record<string, string> = {
 
 interface FormState {
   fullName: string;
-  email: string;
   phone: string;
-  preferredContact: string;
   location: string;
   lens: string;
-  message: string;
 }
 
 interface HeroConsultationFormProps {
   embedded?: boolean;
+  inModal?: boolean;
   externalLensKey?: string | null;
   externalQuizNote?: string;
   matchedAnswers?: string[];
+  onClearLens?: () => void;
   defaultCity?: OfficeCity;
   heading?: string;
   subheading?: string;
@@ -92,9 +90,11 @@ function splitFullName(fullName: string): { firstName: string; lastName: string 
 
 export default function HeroConsultationForm({
   embedded = false,
+  inModal = false,
   externalLensKey = null,
   externalQuizNote = '',
   matchedAnswers = [],
+  onClearLens,
   defaultCity,
   heading,
   subheading,
@@ -105,14 +105,11 @@ export default function HeroConsultationForm({
   const defaultOfficeIdx = defaultCity === 'Denville' ? 1 : defaultCity === 'Newark' ? 2 : 0;
   const [form, setForm] = useState<FormState>({
     fullName: '',
-    email: '',
     phone: '',
-    preferredContact: 'phone',
     location: OFFICES[defaultOfficeIdx].value,
     lens: '',
-    message: '',
   });
-  const [isPaidSession, setIsPaidSession] = useState(false);
+  const [activeOfficeCity, setActiveOfficeCity] = useState<OfficeCity | null>(defaultCity ?? null);
   const [formStarted, setFormStarted] = useState(false);
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
@@ -124,59 +121,72 @@ export default function HeroConsultationForm({
     display: OFFICES[defaultOfficeIdx].phoneDisplay,
     href: OFFICES[defaultOfficeIdx].phoneHref,
   });
-  const [showNotes, setShowNotes] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [quizResult, setQuizResult] = useState<string | null>(null);
+  const [quizNote, setQuizNote] = useState<string>(externalQuizNote);
+  const [quizAnswers, setQuizAnswers] = useState<string[]>(matchedAnswers);
 
   useEffect(() => {
-    const syncForwardedPhone = () => {
-      const ctx = getOfficeContext();
-      setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+    const syncOffice = () => {
+      const officeCtx = getOfficeContext();
+      setOfficeStatus(getNjOfficeStatus());
+      setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
+      setActiveOfficeCity(defaultCity ?? officeCtx.city);
+      applyStoredGoogleForwardingNumbers();
+
+      if (defaultCity) {
+        const idx = defaultCity === 'Denville' ? 1 : defaultCity === 'Newark' ? 2 : 0;
+        setForm((prev) => ({ ...prev, location: OFFICES[idx].value }));
+      } else if (officeCtx.city === 'Denville') {
+        setForm((prev) => ({ ...prev, location: OFFICES[1].value }));
+      } else if (officeCtx.city === 'Newark') {
+        setForm((prev) => ({ ...prev, location: OFFICES[2].value }));
+      } else if (officeCtx.city === 'Livingston') {
+        setForm((prev) => ({ ...prev, location: OFFICES[0].value }));
+      }
     };
-    window.addEventListener('mec-forwarded-number', syncForwardedPhone);
-    return () => window.removeEventListener('mec-forwarded-number', syncForwardedPhone);
-  }, []);
 
-  useEffect(() => {
-    const officeCtx = getOfficeContext();
-    setIsPaidSession(Boolean(officeCtx.isPaid));
-    setOfficeStatus(getNjOfficeStatus());
-    setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
-    applyStoredGoogleForwardingNumbers();
-
-    if (defaultCity) {
-      const idx = defaultCity === 'Denville' ? 1 : defaultCity === 'Newark' ? 2 : 0;
-      setForm((prev) => ({ ...prev, location: OFFICES[idx].value }));
-    } else if (officeCtx.city === 'Denville') {
-      setForm((prev) => ({ ...prev, location: OFFICES[1].value }));
-    } else if (officeCtx.city === 'Newark' && !officeCtx.isPaid) {
-      setForm((prev) => ({ ...prev, location: OFFICES[2].value }));
-    } else if (officeCtx.city === 'Livingston') {
-      setForm((prev) => ({ ...prev, location: OFFICES[0].value }));
-    }
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
 
     const handleSelectLens = (e: Event) => {
-      const lensKey = (e as CustomEvent).detail as string;
-      const label = LENS_KEY_TO_LABEL[lensKey];
-      if (label) {
+      const parsed = parseSelectLensEventDetail((e as CustomEvent).detail);
+      const lensKey = parsed.lensKey;
+      const label = lensKey ? LENS_KEY_TO_LABEL[lensKey] : undefined;
+      if (lensKey && label) {
         setForm((prev) => ({ ...prev, lens: label }));
         setQuizResult(lensKey);
+        if (parsed.quizNote !== undefined) {
+          setQuizNote(parsed.quizNote);
+        } else {
+          const stored = readStoredQuizSelection();
+          setQuizNote(stored.lensKey === lensKey ? stored.quizNote : '');
+        }
+        if (parsed.answers !== undefined) {
+          setQuizAnswers(parsed.answers);
+        } else {
+          const stored = readStoredQuizSelection();
+          setQuizAnswers(stored.lensKey === lensKey ? stored.answers : []);
+        }
       }
     };
 
     let preselectedFromStorage = false;
-    try {
-      const stored = sessionStorage.getItem('preselect-lens');
-      if (stored && LENS_KEY_TO_LABEL[stored]) {
-        setForm((prev) => ({ ...prev, lens: LENS_KEY_TO_LABEL[stored] }));
-        setQuizResult(stored);
+    if (!externalLensKey) {
+      const stored = readStoredQuizSelection();
+      if (stored.lensKey && LENS_KEY_TO_LABEL[stored.lensKey]) {
+        setForm((prev) => ({ ...prev, lens: LENS_KEY_TO_LABEL[stored.lensKey as string] }));
+        setQuizResult(stored.lensKey);
+        setQuizNote(stored.quizNote);
+        setQuizAnswers(stored.answers);
         preselectedFromStorage = true;
       }
-    } catch {
-      // ignore storage errors
+    } else {
+      preselectedFromStorage = true;
     }
 
     // If arriving from a Google Ads keyword (utm_term, persisted across routes), preselect the matching lens
@@ -202,15 +212,32 @@ export default function HeroConsultationForm({
     }
 
     window.addEventListener('select-lens', handleSelectLens);
-    return () => window.removeEventListener('select-lens', handleSelectLens);
-  }, [defaultCity]);
+    return () => {
+      window.removeEventListener('select-lens', handleSelectLens);
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
+  }, [defaultCity, externalLensKey]);
 
   useEffect(() => {
     if (externalLensKey && LENS_KEY_TO_LABEL[externalLensKey]) {
       setForm((prev) => ({ ...prev, lens: LENS_KEY_TO_LABEL[externalLensKey] }));
       setQuizResult(externalLensKey);
+      if (externalQuizNote || matchedAnswers.length > 0) {
+        setQuizNote(externalQuizNote);
+        setQuizAnswers(matchedAnswers);
+      } else {
+        const stored = readStoredQuizSelection();
+        if (stored.lensKey === externalLensKey) {
+          setQuizNote(stored.quizNote);
+          setQuizAnswers(stored.answers);
+        } else {
+          setQuizNote('');
+          setQuizAnswers([]);
+        }
+      }
     }
-  }, [externalLensKey]);
+  }, [externalLensKey, externalQuizNote, matchedAnswers]);
 
   const formatPhone = (val: string): string => {
     if (val.startsWith('+')) return val.replace(/[^\d+\s()-]/g, '').slice(0, 25);
@@ -231,7 +258,7 @@ export default function HeroConsultationForm({
     });
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     fireFormStartOnce(name);
     const nextVal = name === 'phone' ? formatPhone(value) : value;
@@ -244,19 +271,18 @@ export default function HeroConsultationForm({
     if (loading) return;
 
     const { firstName, lastName } = splitFullName(form.fullName);
-    const isEmailPreferred = form.preferredContact === 'email';
     const validationErrors = validateConsultationBooking(
       {
         firstName,
         lastName,
         phone: form.phone,
-        preferredContact: form.preferredContact,
+        preferredContact: 'phone',
         location: form.location,
         lens: form.lens,
-        message: form.message,
-        email: form.email,
+        message: '',
+        email: '',
       },
-      { requireEmail: isEmailPreferred, requireLastName: false }
+      { requireEmail: false, requireLastName: false }
     );
 
     const mappedErrors: Record<string, string> = { ...validationErrors };
@@ -268,9 +294,7 @@ export default function HeroConsultationForm({
 
     if (Object.keys(mappedErrors).length > 0) {
       setErrors(mappedErrors);
-      const firstErrorField = ['fullName', 'phone', 'email', 'location'].find(
-        (key) => mappedErrors[key]
-      );
+      const firstErrorField = ['fullName', 'phone', 'location'].find((key) => mappedErrors[key]);
       if (firstErrorField) {
         const targetId =
           firstErrorField === 'location'
@@ -292,12 +316,10 @@ export default function HeroConsultationForm({
       fullName: form.fullName.trim().replace(/\s+/g, ' '),
       firstName,
       lastName,
-      email: form.email.trim(),
       phone: form.phone.trim(),
-      message: form.message.trim(),
     };
     const tracking = getTrackingParams();
-    const combinedMessage = [externalQuizNote, trimmed.message].filter(Boolean).join(' | ');
+    const combinedMessage = quizNote.trim();
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
@@ -308,9 +330,9 @@ export default function HeroConsultationForm({
       formData.append('name', trimmed.fullName);
       formData.append('firstName', trimmed.firstName);
       formData.append('lastName', trimmed.lastName);
-      formData.append('email', trimmed.email);
+      formData.append('email', '');
       formData.append('phone', trimmed.phone);
-      formData.append('preferredContact', form.preferredContact || 'phone');
+      formData.append('preferredContact', 'phone');
       formData.append('location', form.location);
       formData.append('lens', form.lens || 'Not specified');
       if (quizResult) formData.append('quizResult', quizResult);
@@ -329,9 +351,9 @@ export default function HeroConsultationForm({
       const jsonPayload = {
         firstName: trimmed.firstName,
         lastName: trimmed.lastName,
-        email: trimmed.email,
+        email: '',
         phone: trimmed.phone,
-        preferredContact: form.preferredContact || 'phone',
+        preferredContact: 'phone',
         location: form.location,
         lens: form.lens || 'Not specified',
         quizResult: quizResult || undefined,
@@ -379,23 +401,24 @@ export default function HeroConsultationForm({
       const anyOk = netlifyOk || apiDelivered;
 
       if (anyOk) {
-        setSubmitted(true);
-        requestAnimationFrame(() => {
-          const bookingCard = document.getElementById('booking');
-          const header =
-            document.querySelector<HTMLElement>('[data-header-bar]') ||
-            document.querySelector<HTMLElement>('header');
-          const headerHeight = header ? header.getBoundingClientRect().height : 80;
-          if (bookingCard && bookingCard.getBoundingClientRect().top < headerHeight + 8) {
-            smoothScrollToElement('booking');
-          }
-        });
         trackConsultationBooking(form.location, form.lens || 'No lens selected', quizResult, {
-          ...(trimmed.email ? { email: trimmed.email } : {}),
           phone: trimmed.phone,
           firstName: trimmed.firstName,
           lastName: trimmed.lastName,
         });
+        setSubmitted(true);
+        if (!inModal) {
+          requestAnimationFrame(() => {
+            const bookingCard = document.getElementById('booking');
+            const header =
+              document.querySelector<HTMLElement>('[data-header-bar]') ||
+              document.querySelector<HTMLElement>('header');
+            const headerHeight = header ? header.getBoundingClientRect().height : 80;
+            if (bookingCard && bookingCard.getBoundingClientRect().top < headerHeight + 8) {
+              smoothScrollToElement('booking');
+            }
+          });
+        }
       } else {
         setErrorMessage(
           `Unable to submit right now. Please try again or call ${officePhone.display} directly.`
@@ -411,10 +434,8 @@ export default function HeroConsultationForm({
     }
   };
 
-  const visibleOffices =
-    isPaidSession && defaultCity !== 'Newark'
-      ? OFFICES.filter((o) => o.label !== 'Newark')
-      : OFFICES;
+  const showNewark = defaultCity === 'Newark' || activeOfficeCity === 'Newark';
+  const visibleOffices = showNewark ? OFFICES : OFFICES.filter((o) => o.label !== 'Newark');
 
   // 16px (text-base) on mobile prevents iOS Safari forced viewport auto-zoom on input focus
   const inputClass = `w-full px-3.5 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-[15px] focus:outline-none min-h-[46px] sm:min-h-[44px] touch-manipulation`;
@@ -490,15 +511,22 @@ export default function HeroConsultationForm({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setForm((prev) => ({ ...prev, lens: '' }))}
+                  onClick={() => {
+                    setForm((prev) => ({ ...prev, lens: '' }));
+                    setQuizResult(null);
+                    setQuizNote('');
+                    setQuizAnswers([]);
+                    clearStoredQuizSelection();
+                    onClearLens?.();
+                  }}
                   className="text-slate-200 hover:text-white text-xs font-semibold underline min-h-[44px] px-2.5 rounded-lg hover:bg-white/10 transition-colors shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   Clear
                 </button>
               </div>
-              {matchedAnswers.length > 0 && (
+              {quizAnswers.length > 0 && (
                 <p className="text-xs text-slate-200 leading-snug">
-                  Priorities: {matchedAnswers.join(' · ')}
+                  Priorities: {quizAnswers.join(' · ')}
                 </p>
               )}
             </div>
@@ -522,6 +550,9 @@ export default function HeroConsultationForm({
             noValidate
           >
             <input type="hidden" name="form-name" value="consultation" />
+            <input type="hidden" name="lens" value={form.lens || 'Not specified'} />
+            <input type="hidden" name="quizResult" value={quizResult || ''} />
+            <input type="hidden" name="message" value={quizNote} />
             <p className="hidden" aria-hidden="true">
               <label>
                 Don&apos;t fill this out if you&apos;re human:{' '}
@@ -562,128 +593,38 @@ export default function HeroConsultationForm({
               )}
             </div>
 
-            {/* Phone + Contact Preference */}
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-              <div className="sm:col-span-7">
-                <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
-                  Phone Number *
-                </label>
-                <input
-                  id={`${idPrefix}-phone`}
-                  name="phone"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  enterKeyHint="done"
-                  value={form.phone}
-                  onFocus={() => fireFormStartOnce('phone')}
-                  onChange={handleChange}
-                  placeholder="(973) 555-0123"
-                  maxLength={25}
-                  required
-                  aria-invalid={errors.phone ? 'true' : 'false'}
-                  aria-describedby={errors.phone ? `${idPrefix}-phone-error` : undefined}
-                  className={`${inputClass} ${errors.phone ? 'border-red-500/60' : ''}`}
-                />
-                {errors.phone && (
-                  <p
-                    id={`${idPrefix}-phone-error`}
-                    role="alert"
-                    className="text-red-300 text-[13px] font-medium mt-1"
-                  >
-                    {errors.phone}
-                  </p>
-                )}
-              </div>
-              <div className="sm:col-span-5">
-                <span id={`${idPrefix}-contact-label`} className={labelClass}>
-                  Contact Via
-                </span>
-                <div
-                  role="radiogroup"
-                  aria-labelledby={`${idPrefix}-contact-label`}
-                  className="grid grid-cols-3 gap-1.5"
+            {/* Field 2: Phone Number */}
+            <div>
+              <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
+                Phone Number *
+              </label>
+              <input
+                id={`${idPrefix}-phone`}
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                enterKeyHint="done"
+                value={form.phone}
+                onFocus={() => fireFormStartOnce('phone')}
+                onChange={handleChange}
+                placeholder="(973) 555-0123"
+                maxLength={25}
+                required
+                aria-invalid={errors.phone ? 'true' : 'false'}
+                aria-describedby={errors.phone ? `${idPrefix}-phone-error` : undefined}
+                className={`${inputClass} ${errors.phone ? 'border-red-500/60' : ''}`}
+              />
+              {errors.phone && (
+                <p
+                  id={`${idPrefix}-phone-error`}
+                  role="alert"
+                  className="text-red-300 text-[13px] font-medium mt-1"
                 >
-                  {CONTACT_METHODS.map((m, idx) => {
-                    const checked = form.preferredContact === m.value;
-                    return (
-                      <button
-                        id={`${idPrefix}-contact-${m.value}`}
-                        key={m.value}
-                        type="button"
-                        role="radio"
-                        aria-checked={checked}
-                        tabIndex={checked ? 0 : -1}
-                        onKeyDown={(e) => {
-                          if (
-                            e.key === 'ArrowRight' ||
-                            e.key === 'ArrowDown' ||
-                            e.key === 'ArrowLeft' ||
-                            e.key === 'ArrowUp'
-                          ) {
-                            e.preventDefault();
-                            const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-                            const nextIdx =
-                              (idx + step + CONTACT_METHODS.length) % CONTACT_METHODS.length;
-                            const nextMethod = CONTACT_METHODS[nextIdx];
-                            setForm((prev) => ({ ...prev, preferredContact: nextMethod.value }));
-                            requestAnimationFrame(() =>
-                              document
-                                .getElementById(`${idPrefix}-contact-${nextMethod.value}`)
-                                ?.focus()
-                            );
-                          }
-                        }}
-                        onClick={() => setForm((prev) => ({ ...prev, preferredContact: m.value }))}
-                        className={`min-h-[44px] rounded-xl border text-xs sm:text-[13px] font-bold transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                          checked
-                            ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
-                            : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'
-                        }`}
-                      >
-                        {m.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                  {errors.phone}
+                </p>
+              )}
             </div>
-
-            {/* Conditional Email Input when user selects Email contact method */}
-            {form.preferredContact === 'email' && (
-              <div>
-                <label htmlFor={`${idPrefix}-email`} className={labelClass}>
-                  Email Address *
-                </label>
-                <input
-                  id={`${idPrefix}-email`}
-                  name="email"
-                  type="email"
-                  inputMode="email"
-                  autoCapitalize="none"
-                  autoComplete="email"
-                  enterKeyHint="done"
-                  value={form.email}
-                  onFocus={() => fireFormStartOnce('email')}
-                  onChange={handleChange}
-                  placeholder="jane.smith@example.com"
-                  maxLength={100}
-                  required
-                  aria-invalid={errors.email ? 'true' : 'false'}
-                  aria-describedby={errors.email ? `${idPrefix}-email-error` : undefined}
-                  className={`${inputClass} ${errors.email ? 'border-red-500/60' : ''}`}
-                />
-                {errors.email && (
-                  <p
-                    id={`${idPrefix}-email-error`}
-                    role="alert"
-                    className="text-red-300 text-[13px] font-medium mt-1"
-                  >
-                    {errors.email}
-                  </p>
-                )}
-              </div>
-            )}
 
             {/* Preferred Office Location */}
             <div>
@@ -765,35 +706,6 @@ export default function HeroConsultationForm({
               )}
             </div>
 
-            {/* Optional Notes Toggle */}
-            <div>
-              <button
-                type="button"
-                onClick={() => setShowNotes((prev) => !prev)}
-                aria-expanded={showNotes}
-                aria-controls={`${idPrefix}-message`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-accent transition-colors min-h-[44px] py-2 px-1 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              >
-                <Icon name={showNotes ? 'ChevronUpIcon' : 'PlusCircleIcon'} size={14} />
-                <span>
-                  {showNotes ? 'Hide optional notes' : 'Add questions or notes (optional)'}
-                </span>
-              </button>
-              {showNotes && (
-                <textarea
-                  id={`${idPrefix}-message`}
-                  name="message"
-                  aria-label="Optional questions or notes"
-                  rows={2}
-                  maxLength={1000}
-                  value={form.message}
-                  onChange={handleChange}
-                  placeholder="Questions about lenses, astigmatism, or Medicare coverage..."
-                  className={`${inputClass} mt-1.5 resize-none`}
-                />
-              )}
-            </div>
-
             {/* Live Office Callback Status Indicator */}
             {officeStatus.badgeText && (
               <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-[13px] font-semibold text-slate-200 text-center">
@@ -843,28 +755,6 @@ export default function HeroConsultationForm({
             <p className="text-center text-xs text-slate-200 font-medium leading-relaxed pt-1 whitespace-normal">
               Written Medicare check · Zero pressure · HIPAA Protected
             </p>
-            <div className="text-center pt-0.5">
-              <a
-                key={officePhone.href}
-                href={officePhone.href}
-                suppressHydrationWarning
-                onClick={(e) =>
-                  trackPhoneClick(
-                    'Hero Form Direct Call',
-                    extractDialedPhone(e.currentTarget, officePhone.display)
-                  )
-                }
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs sm:text-[13px] font-semibold text-primary hover:text-accent hover:underline transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              >
-                <Icon name="PhoneIcon" size={13} className="shrink-0" />
-                <span>
-                  Prefer to speak now? Call{' '}
-                  <span suppressHydrationWarning className="tabular-nums">
-                    {officePhone.display}
-                  </span>
-                </span>
-              </a>
-            </div>
           </form>
         </>
       )}

@@ -351,7 +351,7 @@ export default function TrustSection() {
                       'Subspecialist in Corneal Cross-Linking (CXL), LASIK, PRK & Ocular Surface Disease',
                       'Author of 12+ peer-reviewed scientific publications in leading ophthalmology journals',
                       'Active Member, American Academy of Ophthalmology (AAO) & ASCRS',
-                      'Serving patients across Livingston, Denville, and Newark offices',
+                      'Serving patients across Livingston & Denville, NJ',
                     ]?.map((item) => (
                       <li
                         key={item}

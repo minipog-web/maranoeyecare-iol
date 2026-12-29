@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import CataractReviewStrip from '@/components/CataractReviewStrip';
 import Icon from '@/components/ui/AppIcon';
+import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import styles from './BookingSection.module.css';
 import {
   applyStoredGoogleForwardingNumbers,
@@ -19,6 +21,7 @@ import {
   type OfficeCity,
 } from '@/lib/tracking-params';
 import { validateConsultationBooking } from '@/lib/validation';
+import { parseSelectLensEventDetail, readStoredQuizSelection } from '@/lib/lens-quiz-data';
 import {
   getPreferredScrollBehavior,
   handleHorizontalTabKeyDown,
@@ -117,6 +120,7 @@ interface BookingSectionProps {
   sectionId?: string;
   defaultOffice?: OfficeCity;
   lockUrlLocationParam?: boolean;
+  initialReviews?: GoogleReviewsSummary;
 }
 
 const OFFICE_CITY_TO_INDEX: Record<OfficeCity, number> = {
@@ -133,6 +137,7 @@ export default function BookingSection({
   sectionId = 'booking',
   defaultOffice,
   lockUrlLocationParam = false,
+  initialReviews,
 }: BookingSectionProps) {
   const initialOfficeIdx = defaultOffice ? OFFICE_CITY_TO_INDEX[defaultOffice] : 0;
   const [form, setForm] = useState<FormState>(() => {
@@ -148,7 +153,9 @@ export default function BookingSection({
     };
   });
   const [showOptionalDetails, setShowOptionalDetails] = useState(false);
-  const [isPaidSession, setIsPaidSession] = useState(false);
+  const [activeOfficeCity, setActiveOfficeCity] = useState<OfficeCity | null>(
+    defaultOffice ?? null
+  );
   const [formStarted, setFormStarted] = useState(false);
   const [fullName, setFullName] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -156,6 +163,8 @@ export default function BookingSection({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [quizResult, setQuizResult] = useState<string | null>(preselectedLens || null);
+  const [quizAnswers, setQuizAnswers] = useState<string[]>([]);
+  const [quizSummaryNote, setQuizSummaryNote] = useState<string>('');
   const [activeOfficeTab, setActiveOfficeTab] = useState(initialOfficeIdx);
   const [officeStatus, setOfficeStatus] = useState<NjOfficeStatus>({
     isOpen: true,
@@ -169,69 +178,85 @@ export default function BookingSection({
   });
 
   React.useEffect(() => {
-    // Auto-select office from ?loc= or persisted TrackingParams unless locked to a dedicated office page
-    if (typeof window !== 'undefined') {
-      const officeCtx = getOfficeContext();
-      setIsPaidSession(Boolean(officeCtx.isPaid));
+    const syncOffice = () => {
       setOfficeStatus(getNjOfficeStatus());
+      const officeCtx = getOfficeContext();
       if (defaultOffice && lockUrlLocationParam) {
         const idx = OFFICE_CITY_TO_INDEX[defaultOffice];
         setForm((prev) => ({ ...prev, location: locations[idx] }));
         setActiveOfficeTab(idx);
-        setOfficePhone({
-          display: offices[idx].phone,
-          href: `tel:${offices[idx].phone.replace(/[^\d]/g, '')}`,
-        });
+        setActiveOfficeCity(defaultOffice);
+        setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
+        applyStoredGoogleForwardingNumbers();
         return;
       }
+      setActiveOfficeCity(officeCtx.city);
       setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
       if (officeCtx.city === 'Denville') {
         setForm((prev) => ({ ...prev, location: locations[1] }));
         setActiveOfficeTab(1);
-      } else if (officeCtx.city === 'Newark' && !officeCtx.isPaid) {
+      } else if (officeCtx.city === 'Newark') {
         setForm((prev) => ({ ...prev, location: locations[2] }));
         setActiveOfficeTab(2);
       } else if (officeCtx.city === 'Livingston') {
         setForm((prev) => ({ ...prev, location: locations[0] }));
         setActiveOfficeTab(0);
       }
-    }
+      applyStoredGoogleForwardingNumbers();
+    };
+
+    syncOffice();
+    window.addEventListener('mec-office-change', syncOffice);
+    window.addEventListener('mec-forwarded-number', syncOffice);
+    return () => {
+      window.removeEventListener('mec-office-change', syncOffice);
+      window.removeEventListener('mec-forwarded-number', syncOffice);
+    };
   }, [defaultOffice, lockUrlLocationParam]);
 
   React.useEffect(() => {
     const handleSelectLens = (e: Event) => {
-      const customEvent = e as CustomEvent;
-      const lensKey = customEvent.detail;
-      const optionValue = LENS_KEY_TO_LABEL[lensKey] ?? '';
+      const parsed = parseSelectLensEventDetail((e as CustomEvent).detail);
+      const lensKey = parsed.lensKey;
+      const optionValue = lensKey ? (LENS_KEY_TO_LABEL[lensKey] ?? '') : '';
 
-      if (optionValue) {
+      if (lensKey && optionValue) {
         setForm((prev) => ({ ...prev, lens: optionValue }));
         setQuizResult(lensKey);
+        if (parsed.answers !== undefined) {
+          setQuizAnswers(parsed.answers);
+        } else {
+          const stored = readStoredQuizSelection();
+          setQuizAnswers(stored.lensKey === lensKey ? stored.answers : []);
+        }
+        if (parsed.quizNote !== undefined) {
+          setQuizSummaryNote(parsed.quizNote);
+        } else {
+          const stored = readStoredQuizSelection();
+          setQuizSummaryNote(stored.lensKey === lensKey ? stored.quizNote : '');
+        }
       }
     };
 
     // Fallback: read from sessionStorage in case event fired before mount
-    try {
-      const stored = sessionStorage.getItem('preselect-lens');
-      if (stored) {
-        handleSelectLens(new CustomEvent('select-lens', { detail: stored }));
+    const stored = readStoredQuizSelection();
+    if (stored.lensKey && LENS_KEY_TO_LABEL[stored.lensKey]) {
+      if (!preselectedLens || stored.lensKey === preselectedLens) {
+        setForm((prev) => ({ ...prev, lens: LENS_KEY_TO_LABEL[stored.lensKey as string] }));
+        setQuizResult(stored.lensKey);
+        setQuizAnswers(stored.answers);
+        setQuizSummaryNote(stored.quizNote);
       }
-    } catch {
-      // Ignore restricted sessionStorage access
     }
 
     window.addEventListener('select-lens', handleSelectLens);
     return () => window.removeEventListener('select-lens', handleSelectLens);
-  }, []);
+  }, [preselectedLens]);
 
-  React.useEffect(() => {
-    const syncForwardedPhone = () => {
-      const officeCtx = getOfficeContext();
-      setOfficePhone({ display: officeCtx.phoneDisplay, href: officeCtx.phoneHref });
-    };
-    window.addEventListener('mec-forwarded-number', syncForwardedPhone);
-    return () => window.removeEventListener('mec-forwarded-number', syncForwardedPhone);
-  }, []);
+  const showNewark = defaultOffice === 'Newark' || activeOfficeCity === 'Newark';
+  const visibleOfficeTabs = offices
+    .map((loc, idx) => ({ ...loc, idx }))
+    .filter((loc) => showNewark || loc.city !== 'Newark');
 
   React.useEffect(() => {
     // Re-apply stored Google Forwarding Numbers when switching office locations
@@ -324,6 +349,14 @@ export default function BookingSection({
     const { name, value } = e.target;
     fireFormStartOnce(name);
     const finalValue = name === 'phone' ? formatPhoneInput(value) : value;
+    if (name === 'lens') {
+      const matchedEntry = Object.entries(LENS_KEY_TO_LABEL).find(([, label]) => label === value);
+      if (!matchedEntry || matchedEntry[0] !== quizResult) {
+        setQuizSummaryNote('');
+        setQuizAnswers([]);
+        setQuizResult(matchedEntry ? matchedEntry[0] : null);
+      }
+    }
     setForm((prev) => ({ ...prev, [name]: finalValue }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
@@ -369,6 +402,12 @@ export default function BookingSection({
     };
 
     const tracking = getTrackingParams();
+    const noteBody = trimmedForm.message;
+    const finalMessage = quizSummaryNote
+      ? noteBody && !noteBody.includes(quizSummaryNote)
+        ? `${quizSummaryNote}\n\nPatient Notes: ${noteBody}`
+        : noteBody || quizSummaryNote
+      : noteBody;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
@@ -385,7 +424,7 @@ export default function BookingSection({
       formData.append('location', trimmedForm.location);
       formData.append('lens', trimmedForm.lens || 'Not specified');
       if (quizResult) formData.append('quizResult', String(quizResult));
-      if (trimmedForm.message) formData.append('message', trimmedForm.message);
+      if (finalMessage) formData.append('message', finalMessage);
       if (tracking.gclid) formData.append('gclid', tracking.gclid);
       if (tracking.wbraid) formData.append('wbraid', tracking.wbraid);
       if (tracking.gbraid) formData.append('gbraid', tracking.gbraid);
@@ -406,7 +445,7 @@ export default function BookingSection({
         location: trimmedForm.location,
         lens: trimmedForm.lens || 'Not specified',
         quizResult: quizResult ? String(quizResult) : undefined,
-        message: trimmedForm.message || undefined,
+        message: finalMessage || undefined,
         gclid: tracking.gclid,
         wbraid: tracking.wbraid,
         gbraid: tracking.gbraid,
@@ -451,6 +490,17 @@ export default function BookingSection({
       const anyOk = netlifyOk || apiDelivered;
 
       if (anyOk) {
+        trackConsultationBooking(
+          trimmedForm.location,
+          trimmedForm.lens || 'No lens selected',
+          quizResult,
+          {
+            email: trimmedForm.email,
+            phone: trimmedForm.phone,
+            firstName: trimmedForm.firstName,
+            lastName: trimmedForm.lastName,
+          }
+        );
         setSubmitted(true);
         requestAnimationFrame(() => {
           const sectionEl = document.getElementById(sectionId);
@@ -461,12 +511,6 @@ export default function BookingSection({
           if (sectionEl && sectionEl.getBoundingClientRect().top < headerHeight + 8) {
             smoothScrollToElement(sectionId);
           }
-        });
-        trackConsultationBooking(form.location, form.lens || 'No lens selected', quizResult, {
-          email: trimmedForm.email,
-          phone: trimmedForm.phone,
-          firstName: trimmedForm.firstName,
-          lastName: trimmedForm.lastName,
         });
       } else {
         setErrorMessage(
@@ -578,8 +622,11 @@ export default function BookingSection({
           {/* Left: CTA copy (Third on Mobile so Form is Immediate, Below Header on Desktop) */}
           <div className="order-3 lg:col-start-1 lg:row-start-2">
             <p className="text-base sm:text-lg text-white font-medium leading-relaxed mb-6">
-              Call Livingston, Denville, or Newark directly, or request a callback in 30 seconds and
-              let our surgical coordinator verify your Medicare or insurance benefits in advance.
+              {showNewark
+                ? 'Call Livingston, Denville, or Newark directly,'
+                : 'Call Livingston or Denville directly,'}{' '}
+              or request a callback in 30 seconds and let our surgical coordinator verify your
+              Medicare or insurance benefits in advance.
             </p>
 
             {/* What happens next */}
@@ -666,14 +713,14 @@ export default function BookingSection({
               <div
                 role="tablist"
                 aria-label="Office locations"
-                className="grid grid-cols-3 gap-1 sm:gap-2 p-1.5 bg-black/60 border border-primary/25 rounded-2xl mb-3.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)]"
+                className={`grid ${visibleOfficeTabs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-1 sm:gap-2 p-1.5 bg-black/60 border border-primary/25 rounded-2xl mb-3.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)]`}
               >
-                {offices.map((loc, idx) => {
-                  const isActive = activeOfficeTab === idx;
+                {visibleOfficeTabs.map((loc, vIdx) => {
+                  const isActive = activeOfficeTab === loc.idx;
                   return (
                     <button
                       key={loc.city}
-                      id={`office-tab-${idx}`}
+                      id={`office-tab-${loc.idx}`}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
@@ -682,32 +729,42 @@ export default function BookingSection({
                       onKeyDown={(e) =>
                         handleHorizontalTabKeyDown(
                           e,
-                          idx,
-                          offices.length,
-                          (nextIdx) => {
+                          vIdx,
+                          visibleOfficeTabs.length,
+                          (nextVIdx) => {
+                            const nextTab = visibleOfficeTabs[nextVIdx];
+                            const nextIdx = nextTab.idx;
                             setActiveOfficeTab(nextIdx);
                             setForm((prev) => ({ ...prev, location: locations[nextIdx] }));
-                            setOfficePhone({
-                              display: offices[nextIdx].phone,
-                              href: `tel:${offices[nextIdx].phone.replace(/[^\d]/g, '')}`,
-                            });
                             if (!lockUrlLocationParam) {
-                              setUrlLocationParam(offices[nextIdx].city);
+                              setUrlLocationParam(nextTab.city);
+                              const ctx = getOfficeContext();
+                              setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+                            } else {
+                              setOfficePhone({
+                                display: nextTab.phone,
+                                href: `tel:${nextTab.phone.replace(/[^\d]/g, '')}`,
+                              });
                             }
+                            applyStoredGoogleForwardingNumbers();
                           },
-                          (i) => `office-tab-${i}`
+                          (i) => `office-tab-${visibleOfficeTabs[i]?.idx ?? i}`
                         )
                       }
                       onClick={() => {
-                        setActiveOfficeTab(idx);
-                        setForm((prev) => ({ ...prev, location: locations[idx] }));
-                        setOfficePhone({
-                          display: loc.phone,
-                          href: `tel:${loc.phone.replace(/[^\d]/g, '')}`,
-                        });
+                        setActiveOfficeTab(loc.idx);
+                        setForm((prev) => ({ ...prev, location: locations[loc.idx] }));
                         if (!lockUrlLocationParam) {
                           setUrlLocationParam(loc.city);
+                          const ctx = getOfficeContext();
+                          setOfficePhone({ display: ctx.phoneDisplay, href: ctx.phoneHref });
+                        } else {
+                          setOfficePhone({
+                            display: loc.phone,
+                            href: `tel:${loc.phone.replace(/[^\d]/g, '')}`,
+                          });
                         }
+                        applyStoredGoogleForwardingNumbers();
                       }}
                       className={`relative flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1.5 sm:px-3 text-xs sm:text-sm md:text-base text-center !rounded-xl transition-[transform,border-color,background-color,color] duration-200 min-h-[44px] sm:min-h-[48px] touch-manipulation select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                         isActive
@@ -753,20 +810,38 @@ export default function BookingSection({
                     </p>
                   </div>
                   <a
-                    key={offices[activeOfficeTab].city}
-                    href={`tel:${offices[activeOfficeTab].phone.replace(/[^\d]/g, '')}`}
+                    key={
+                      lockUrlLocationParam
+                        ? offices[activeOfficeTab].city
+                        : `${offices[activeOfficeTab].city}-${officePhone.href}`
+                    }
+                    href={
+                      lockUrlLocationParam
+                        ? `tel:${offices[activeOfficeTab].phone.replace(/[^\d]/g, '')}`
+                        : officePhone.href
+                    }
                     suppressHydrationWarning
                     onClick={(e) =>
                       trackPhoneClick(
                         `Booking Office Card: ${offices[activeOfficeTab].city}`,
-                        extractDialedPhone(e.currentTarget, offices[activeOfficeTab].phone)
+                        extractDialedPhone(
+                          e.currentTarget,
+                          lockUrlLocationParam
+                            ? offices[activeOfficeTab].phone
+                            : officePhone.display
+                        )
                       )
                     }
                     className="btn-premium-primary inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-black font-extrabold text-xs sm:text-sm transition-[transform,opacity,color,background-color,border-color,box-shadow] shrink-0 active:scale-95 touch-manipulation min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                   >
                     <Icon name="PhoneIcon" size={13} className="text-black shrink-0" />
                     <span>
-                      Call <span suppressHydrationWarning>{offices[activeOfficeTab].phone}</span>
+                      Call{' '}
+                      <span suppressHydrationWarning>
+                        {lockUrlLocationParam
+                          ? offices[activeOfficeTab].phone
+                          : officePhone.display}
+                      </span>
                     </span>
                   </a>
                 </div>
@@ -931,6 +1006,11 @@ export default function BookingSection({
                           <h4 className="text-base sm:text-lg font-bold text-foreground break-words">
                             {form.lens}
                           </h4>
+                          {quizAnswers.length > 0 && (
+                            <p className="text-xs font-medium text-[#F5E4C3] mt-1">
+                              Matched priorities: {quizAnswers.join(' · ')}
+                            </p>
+                          )}
                           <p className="text-xs text-muted-foreground mt-0.5">
                             Your surgeon will evaluate your 3D corneal scan specifically for this
                             lens option.
@@ -969,6 +1049,23 @@ export default function BookingSection({
                   noValidate
                 >
                   <input type="hidden" name="form-name" value="consultation" />
+                  <input type="hidden" name="quizResult" value={quizResult || ''} />
+                  {!showOptionalDetails && (
+                    <>
+                      <input type="hidden" name="lens" value={form.lens || 'Not specified'} />
+                      {quizSummaryNote && (
+                        <input
+                          type="hidden"
+                          name="message"
+                          value={
+                            form.message.trim()
+                              ? `${quizSummaryNote}\n\nPatient Notes: ${form.message.trim()}`
+                              : quizSummaryNote
+                          }
+                        />
+                      )}
+                    </>
+                  )}
                   <p className="hidden" aria-hidden="true">
                     <label>
                       Don&apos;t fill this out if you&apos;re human:{' '}
@@ -1226,10 +1323,7 @@ export default function BookingSection({
                       { label: 'Livingston', sub: 'Essex County', value: locations[0], idx: 0 },
                       { label: 'Denville', sub: 'Morris County', value: locations[1], idx: 1 },
                       { label: 'Newark', sub: 'Essex County', value: locations[2], idx: 2 },
-                    ].filter(
-                      (loc) =>
-                        !(isPaidSession && defaultOffice !== 'Newark' && loc.label === 'Newark')
-                    );
+                    ].filter((loc) => showNewark || loc.label !== 'Newark');
                     return (
                       <div>
                         <div className="flex items-center justify-between mb-2">
@@ -1287,13 +1381,18 @@ export default function BookingSection({
                                     setActiveOfficeTab(nextIdx);
                                     if (!lockUrlLocationParam) {
                                       setUrlLocationParam(nextVal);
-                                    }
-                                    if (nextOffice) {
+                                      const ctx = getOfficeContext();
+                                      setOfficePhone({
+                                        display: ctx.phoneDisplay,
+                                        href: ctx.phoneHref,
+                                      });
+                                    } else if (nextOffice) {
                                       setOfficePhone({
                                         display: nextOffice.phone,
                                         href: `tel:${nextOffice.phone.replace(/[^\d]/g, '')}`,
                                       });
                                     }
+                                    applyStoredGoogleForwardingNumbers();
                                     if (errors.location) {
                                       setErrors((prev) => ({ ...prev, location: '' }));
                                     }
@@ -1307,13 +1406,18 @@ export default function BookingSection({
                                   setActiveOfficeTab(loc.idx);
                                   if (!lockUrlLocationParam) {
                                     setUrlLocationParam(loc.label);
-                                  }
-                                  if (matchedOffice) {
+                                    const ctx = getOfficeContext();
+                                    setOfficePhone({
+                                      display: ctx.phoneDisplay,
+                                      href: ctx.phoneHref,
+                                    });
+                                  } else if (matchedOffice) {
                                     setOfficePhone({
                                       display: matchedOffice.phone,
                                       href: `tel:${matchedOffice.phone.replace(/[^\d]/g, '')}`,
                                     });
                                   }
+                                  applyStoredGoogleForwardingNumbers();
                                   if (errors.location) {
                                     setErrors((prev) => ({ ...prev, location: '' }));
                                   }
@@ -1450,6 +1554,12 @@ export default function BookingSection({
             )}
           </div>
         </div>
+
+        <CataractReviewStrip
+          variant="booking"
+          initialReviews={initialReviews}
+          className="mt-10 pt-8 border-t border-white/[0.08]"
+        />
       </div>
     </section>
   );
