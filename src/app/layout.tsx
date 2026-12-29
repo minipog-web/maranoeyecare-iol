@@ -509,8 +509,6 @@ window.gtag('config', '${GOOGLE_ADS_PRIMARY_ID}', {
 });
 window.gtag('config', '${GA_MEASUREMENT_ID}', {
   send_page_view: false,
-  anonymize_ip: true,
-  cookie_prefix: 'mec_iol',
   cookie_domain: isProdHost ? 'premium-iol.maranoeye.com' : 'auto',
   cookie_flags: isHttps ? 'SameSite=None;Secure' : 'SameSite=Lax'
 });

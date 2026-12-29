@@ -6,10 +6,7 @@ import { buildCleanUrl, getTrackingParams } from '@/lib/tracking-params';
 // Locked to the dedicated Premium IOL GA4 stream (isolated from LASIK & Dry Eye properties)
 export const GA_MEASUREMENT_ID = 'G-CTYWND91QV' as const;
 
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PB9D9RHS';
-
 export const GOOGLE_ADS_PRIMARY_ID = 'AW-17962563730';
-export const GOOGLE_ADS_SECONDARY_ID = 'AW-18197167741';
 
 // ─── Named conversion event names (used as GTM trigger event names) ──────────
 export const CONVERSION_EVENTS = {
