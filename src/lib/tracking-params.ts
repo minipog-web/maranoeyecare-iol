@@ -12,6 +12,8 @@ export interface TrackingParams {
   utm_campaign?: string;
   utm_term?: string;
   utm_content?: string;
+  loc_phys?: string;
+  loc_int?: string;
   referrer?: string;
   landing_page?: string;
   loc?: OfficeCity;
@@ -57,13 +59,173 @@ export interface HeroMessageMatch {
 
 const STORAGE_KEY = 'mec_tracking_params';
 const DTR_SESSION_KEY = 'mec_dtr_session';
-const SINGLETON_TRACKING_PARAM_RE = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword)$/i;
+const SINGLETON_TRACKING_PARAM_RE = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword|loc_phys|loc_int)$/i;
+
+// Official Google Ads Geo Target Criteria IDs (geotargets-2026-10-06.csv)
+// Central/West/North Morris County + Sussex/Warren towns & ZIPs closest to 16 Pocono Rd, Denville
+const DENVILLE_GEO_IDS = new Set<string>([
+  // County-level fallbacks
+  '9058690', // Morris County
+  '9058695', // Sussex County
+  '9058697', // Warren County
+  // Cities, Townships & Neighborhoods
+  '1022095', // Denville
+  '1022280', // Morristown
+  '1022279', // Morris Plains
+  '9052477', // Morris Township
+  '1022329', // Parsippany-Troy Hills
+  '9197263', // Parsippany
+  '1022367', // Randolph
+  '1022383', // Rockaway
+  '9052761', // Rockaway Township
+  '1022286', // Mountain Lakes
+  '1022041', // Boonton
+  '9051620', // Boonton Township
+  '1022096', // Dover
+  '1022268', // Mine Hill Township
+  '1022474', // Wharton
+  '1022067', // Cedar Knolls
+  '1022475', // Whippany
+  '9052099', // Hanover
+  '1022275', // Montville
+  '1022443', // Towaco
+  '1022205', // Lake Hiawatha
+  '1022220', // Lincoln Park
+  '1022340', // Pequannock Township
+  '1022355', // Pompton Plains
+  '1022379', // Riverdale
+  '1022057', // Butler
+  '9052244', // Kinnelon
+  '9052783', // Roxbury Township
+  '1022432', // Succasunna
+  '1022216', // Ledgewood
+  '1022210', // Landing
+  '1022201', // Kenvil
+  '1022281', // Mount Arlington
+  '9052486', // Mount Olive
+  '1022054', // Budd Lake
+  '1022125', // Flanders
+  '1022293', // Netcong
+  '1022424', // Stanhope
+  '1022255', // Mendham
+  '9218203', // Mendham Township
+  '1022071', // Chester
+  '9051722', // Chester Township
+  '1022231', // Long Valley
+  '9052200', // Jefferson
+  '1022206', // Lake Hopatcong
+  '1022311', // Oak Ridge
+  '1022299', // New Vernon
+  '1022153', // Green Village
+  // Morris/Denville-area Postal Codes
+  '9003467', // 07005 Boonton
+  '9003492', // 07034 Lake Hiawatha
+  '9003493', // 07035 Lincoln Park
+  '9003501', // 07045 Montville
+  '9003502', // 07046 Mountain Lakes
+  '9003506', // 07054 Parsippany
+  '9003532', // 07082 Towaco
+  '9003570', // 07405 Kinnelon/Butler
+  '9003589', // 07440 Pequannock
+  '9003591', // 07444 Pompton Plains
+  '9003596', // 07457 Riverdale
+  '9003700', // 07801 Dover
+  '9003701', // 07803 Mine Hill
+  '9003709', // 07828 Budd Lake
+  '9003712', // 07834 Denville
+  '9003713', // 07836 Flanders
+  '9003715', // 07840 Hackettstown
+  '9003720', // 07847 Kenvil
+  '9003722', // 07849 Lake Hopatcong
+  '9003723', // 07850 Landing
+  '9003725', // 07852 Ledgewood
+  '9003726', // 07853 Long Valley
+  '9003727', // 07856 Mount Arlington
+  '9003728', // 07857 Netcong
+  '9003732', // 07866 Rockaway
+  '9003733', // 07869 Randolph
+  '9003736', // 07876 Succasunna
+  '9003740', // 07885 Wharton
+  '9003747', // 07927 Cedar Knolls
+  '9003749', // 07930 Chester
+  '9003759', // 07945 Mendham
+  '9003761', // 07950 Morris Plains
+  '9003762', // 07960 Morristown
+  '9003764', // 07976 New Vernon
+  '9003768', // 07980 Stirling
+  '9003769', // 07981 Whippany
+]);
+
+// Towns & counties closest to 200 S. Orange Ave, Livingston
+const LIVINGSTON_GEO_IDS = new Set<string>([
+  '9058684', // Essex County
+  '9058696', // Union County
+  '1022228', // Livingston
+  '1022406', // Short Hills
+  '1022263', // Millburn
+  '1022433', // Summit
+  '1022470', // West Orange
+  '1022244', // Maplewood
+  '1022387', // Roseland
+  '1022116', // Essex Fells
+  '1022059', // Caldwell
+  '9053105', // West Caldwell
+  '9190719', // North Caldwell
+  '1022451', // Verona
+  '1022066', // Cedar Grove
+  '1022273', // Montclair
+  '9060562', // Upper Montclair
+  '1022120', // Fairfield
+  '9218894', // Fairfield
+  '1022423', // Springfield
+  '9190125', // Springfield
+  '1022298', // New Providence
+  '1022030', // Berkeley Heights
+  '1022037', // Bloomfield
+  '1022147', // Glen Ridge
+  '1022310', // Nutley
+  // Southeast Morris border towns ~3-6 miles from Livingston (closer than Denville)
+  '1022128', // Florham Park
+  '1022100', // East Hanover
+  '1022069', // Chatham
+  '9051718', // Chatham Township
+  '1022235', // Madison
+  '1022344', // Pine Brook
+  '9003509', // 07058 Pine Brook
+  '9003748', // 07928 Chatham
+  '9003751', // 07932 Florham Park
+  '9003755', // 07936 East Hanover
+  '9003758', // 07940 Madison
+]);
+
+export function resolveOfficeCityFromGeoId(rawGeoId?: string | null): OfficeCity | null {
+  if (!rawGeoId) return null;
+  const cleaned = rawGeoId.trim();
+  if (!cleaned || !/^\d+$/.test(cleaned)) return null;
+  if (DENVILLE_GEO_IDS.has(cleaned)) return 'Denville';
+  if (LIVINGSTON_GEO_IDS.has(cleaned)) return 'Livingston';
+  return null;
+}
 
 function normalizeOfficeLoc(rawLoc: string | null): OfficeCity | undefined {
   if (!rawLoc) return undefined;
   const val = rawLoc.toLowerCase();
-  if (/denville|morris|rockaway|mountain|randolph/.test(val)) return 'Denville';
-  if (/livingston|short|millburn|summit|essex/.test(val)) return 'Livingston';
+  if (
+    /denville|morris|rockaway|mountain lakes|randolph|parsippany|boonton|dover|whippany|cedar knolls|montville|roxbury|succasunna|wharton|mendham|chester|kinnelon|hanover/.test(
+      val
+    )
+  ) {
+    // Keep East Hanover explicitly routed to Livingston (3-4 mi away)
+    if (/east hanover/.test(val)) return 'Livingston';
+    return 'Denville';
+  }
+  if (
+    /livingston|short hills|short|millburn|summit|west orange|maplewood|south orange|roseland|caldwell|verona|montclair|essex|florham park|chatham|madison|pine brook/.test(
+      val
+    )
+  ) {
+    return 'Livingston';
+  }
   if (/newark/.test(val)) return 'Newark';
   return undefined;
 }
@@ -204,7 +366,15 @@ export function captureTrackingParams(): TrackingParams {
     const utmCampaign = urlParams.get('utm_campaign');
     const utmTerm = urlParams.get('utm_term') || urlParams.get('keyword');
     const utmContent = urlParams.get('utm_content');
-    const loc = normalizeOfficeLoc(urlParams.get('loc'));
+    const locPhys = urlParams.get('loc_phys') || urlParams.get('loc_physical_ms');
+    const locInt = urlParams.get('loc_int') || urlParams.get('loc_interest_ms');
+    const explicitLoc = normalizeOfficeLoc(urlParams.get('loc'));
+    const inferredGeoLoc =
+      resolveOfficeCityFromGeoId(locInt) ??
+      resolveOfficeCityFromGeoId(locPhys) ??
+      inferCityFromTerm((utmTerm || '').toLowerCase()) ??
+      undefined;
+    const loc = explicitLoc ?? inferredGeoLoc;
 
     if (gclid) currentParams.gclid = gclid;
     if (gbraid) currentParams.gbraid = gbraid;
@@ -214,6 +384,8 @@ export function captureTrackingParams(): TrackingParams {
     if (utmCampaign) currentParams.utm_campaign = utmCampaign;
     if (utmTerm) currentParams.utm_term = utmTerm;
     if (utmContent) currentParams.utm_content = utmContent;
+    if (locPhys) currentParams.loc_phys = locPhys.trim();
+    if (locInt) currentParams.loc_int = locInt.trim();
     if (loc) currentParams.loc = loc;
 
     const isCurrentPaid = Boolean(
@@ -297,7 +469,13 @@ export function getSessionTrackingParams(): TrackingParams {
       ? cleanUrl.searchParams
       : new URLSearchParams(window.location.search);
     const hasFreshDtrParam = Boolean(
-      urlParams.get('utm_term') || urlParams.get('keyword') || urlParams.get('loc')
+      urlParams.get('utm_term') ||
+      urlParams.get('keyword') ||
+      urlParams.get('loc') ||
+      urlParams.get('loc_phys') ||
+      urlParams.get('loc_int') ||
+      urlParams.get('loc_physical_ms') ||
+      urlParams.get('loc_interest_ms')
     );
 
     if (hasFreshDtrParam) {
@@ -378,7 +556,13 @@ export function getOfficeContext(): OfficeContext {
 
   const params = captureTrackingParams();
   const routeCity = getOfficeCityFromPathname(window.location.pathname);
-  const city = routeCity ?? params.loc ?? null;
+  const city =
+    routeCity ??
+    params.loc ??
+    resolveOfficeCityFromGeoId(params.loc_int) ??
+    resolveOfficeCityFromGeoId(params.loc_phys) ??
+    inferCityFromTerm((params.utm_term || '').toLowerCase()) ??
+    null;
   const isPaid = Boolean(params.is_paid);
 
   const getForwardedOrOriginal = (original: string): { display: string; href: string } => {
@@ -583,10 +767,19 @@ export function getNjOfficeStatus(now: Date = new Date()): NjOfficeStatus {
 }
 
 function inferCityFromTerm(term: string): OfficeCity | null {
-  if (/\b(livingston|millburn|short hills|summit|west orange|essex)\b/.test(term)) {
+  if (!term) return null;
+  if (
+    /\b(livingston|millburn|short hills|summit|west orange|maplewood|south orange|roseland|caldwell|verona|montclair|essex|east hanover|florham park|chatham|madison|pine brook)\b/.test(
+      term
+    )
+  ) {
     return 'Livingston';
   }
-  if (/\b(denville|morris|morristown|randolph|rockaway|parsippany)\b/.test(term)) {
+  if (
+    /\b(denville|morris|morristown|morris plains|randolph|rockaway|parsippany|mountain lakes|boonton|dover|whippany|cedar knolls|montville|roxbury|succasunna|wharton|mendham|chester|kinnelon|hanover)\b/.test(
+      term
+    )
+  ) {
     return 'Denville';
   }
   if (/\bnewark\b/.test(term)) {
