@@ -438,9 +438,9 @@ export default function HeroConsultationForm({
   const visibleOffices = showNewark ? OFFICES : OFFICES.filter((o) => o.label !== 'Newark');
 
   // 16px (text-base) on mobile prevents iOS Safari forced viewport auto-zoom on input focus
-  const inputClass = `w-full px-3.5 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-[15px] focus:outline-none min-h-[46px] sm:min-h-[44px] touch-manipulation`;
+  const inputClass = `w-full px-3.5 py-2.5 ${styles.premiumInput} rounded-xl text-base sm:text-[15px] focus:outline-none min-h-[48px] sm:min-h-[44px] touch-manipulation scroll-mt-24`;
   const labelClass =
-    'block text-xs sm:text-[13px] font-bold text-white mb-1.5 uppercase tracking-[0.06em] sm:tracking-[0.08em]';
+    'block text-[13px] font-bold text-white mb-1.5 uppercase tracking-[0.06em] sm:tracking-[0.08em]';
 
   const content = (
     <>
@@ -486,11 +486,17 @@ export default function HeroConsultationForm({
         </div>
       ) : (
         <>
-          <div className="mb-3.5">
+          <div className={embedded ? 'mb-2.5 sm:mb-3.5' : 'mb-3.5'}>
             <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight">
               {heading || 'Book Your 1-on-1 MD Consultation'}
             </h2>
-            <p className="text-[13px] sm:text-sm text-slate-200 mt-0.5">
+            <p
+              className={
+                embedded
+                  ? 'hidden sm:block text-sm text-slate-200 mt-0.5'
+                  : 'text-[13px] sm:text-sm text-slate-200 mt-0.5'
+              }
+            >
               {subheading ||
                 'Unhurried exam with Dr. Marano or Dr. Raouf · Written cost summary upfront'}
             </p>
@@ -679,17 +685,20 @@ export default function HeroConsultationForm({
                         applyStoredGoogleForwardingNumbers();
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}
-                      className={`min-h-[44px] px-1.5 sm:px-2 py-2 rounded-xl border text-xs sm:text-[13px] font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      className={`min-h-[48px] sm:min-h-[44px] px-2.5 py-2 rounded-xl border text-[13.5px] sm:text-[13px] font-bold flex items-center justify-center gap-2 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                         selected
                           ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
-                          : 'bg-slate-900/80 border-white/15 text-slate-200 hover:border-primary/50'
+                          : 'bg-slate-900/80 border-white/25 text-slate-100 hover:border-primary/50'
                       }`}
                     >
-                      <Icon
-                        name="MapPinIcon"
-                        size={13}
-                        className={`hidden sm:block shrink-0 ${selected ? 'text-primary' : 'text-primary/70'}`}
-                      />
+                      <span
+                        aria-hidden="true"
+                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                          selected ? 'border-primary bg-primary/20' : 'border-slate-400/70'
+                        }`}
+                      >
+                        {selected && <span className="w-2 h-2 rounded-full bg-primary" />}
+                      </span>
                       <span>{office.label}</span>
                     </button>
                   );
@@ -752,9 +761,31 @@ export default function HeroConsultationForm({
               )}
             </button>
 
-            <p className="text-center text-xs text-slate-200 font-medium leading-relaxed pt-1 whitespace-normal">
+            <p className="text-center text-[13px] text-slate-100 font-medium leading-relaxed pt-1 whitespace-normal">
               Written Medicare check · Zero pressure · HIPAA Protected
             </p>
+
+            {/* Phone-First Direct Call Option inside Hero Form for 65+ Mobile Visitors */}
+            <div className="pt-1.5 border-t border-white/[0.08] flex justify-center">
+              <a
+                key={`form-footer-${officePhone.href}`}
+                href={officePhone.href}
+                suppressHydrationWarning
+                onClick={(e) =>
+                  trackPhoneClick(
+                    'Hero Form Direct Call',
+                    extractDialedPhone(e.currentTarget, officePhone.display)
+                  )
+                }
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-xl text-[13.5px] font-bold text-[#F6E6C4] hover:text-primary active:bg-white/[0.05] transition-colors touch-manipulation tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
+                <span>Prefer to call?</span>
+                <span className="text-white underline underline-offset-2" suppressHydrationWarning>
+                  {officePhone.display}
+                </span>
+              </a>
+            </div>
           </form>
         </>
       )}

@@ -193,7 +193,7 @@ export default function Header() {
               priority
               className={
                 office.isPaid
-                  ? 'w-[92px] xs:w-[106px] sm:w-[150px] lg:w-[175px] xl:w-[195px] h-auto shrink-0'
+                  ? 'w-[126px] xs:w-[140px] sm:w-[150px] lg:w-[175px] xl:w-[195px] h-auto shrink-0'
                   : 'w-[104px] xs:w-[130px] sm:w-[150px] lg:w-[144px] xl:w-[195px] 2xl:w-[220px] h-auto shrink-0'
               }
             />
@@ -201,21 +201,24 @@ export default function Header() {
         </div>
 
         {office.isPaid ? (
-          /* Paid Search Stripped Header: Strictly Logo + Local Phone + 1 Primary CTA */
-          <div className="flex items-center gap-1.5 sm:gap-3 xl:gap-4 shrink-0">
+          /* Paid Search Stripped Header: Mobile = Logo + Prominent Phone Only (Hero Form is right below); Desktop = Logo + Phone + 1 CTA */
+          <div className="flex items-center gap-2 sm:gap-3 xl:gap-4 shrink-0">
             <a
               key={office.phoneHref}
               href={office.phoneHref}
               suppressHydrationWarning
               onClick={(e) => handlePhoneClick('paid-header', e)}
               aria-label={`Call Marano Eye Care ${office.city ? `${office.city} Office ` : ''}at ${office.phoneDisplay}`}
-              className="group inline-flex items-center gap-1 sm:gap-2 min-h-[44px] px-2 py-1 sm:px-2.5 rounded-full border border-primary/45 bg-primary/10 sm:border-transparent sm:bg-transparent text-[11px] xs:text-xs sm:text-sm xl:text-base font-bold text-primary sm:text-foreground hover:text-primary transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              className="group inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] px-3.5 py-1.5 sm:px-2.5 rounded-full border border-primary/75 bg-primary/15 sm:border-transparent sm:bg-transparent text-[13px] xs:text-[14px] sm:text-sm xl:text-base font-extrabold text-primary sm:text-foreground hover:text-primary shadow-[0_4px_16px_rgba(197,160,89,0.2)] sm:shadow-none transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               <span className="sm:w-8 sm:h-8 sm:rounded-full sm:bg-primary/15 flex items-center justify-center shrink-0 sm:border sm:border-primary/30 sm:group-hover:bg-primary/25 sm:group-hover:border-primary/50 transition-colors">
-                <Icon name="PhoneIcon" size={14} className="text-primary sm:w-[15px] sm:h-[15px]" />
+                <Icon name="PhoneIcon" size={15} className="text-primary sm:w-[15px] sm:h-[15px]" />
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-primary sm:hidden">
+                Call
               </span>
               <span
-                className="font-bold text-white tracking-tight sm:tracking-wide"
+                className="font-extrabold sm:font-bold text-white tracking-tight sm:tracking-wide"
                 suppressHydrationWarning
               >
                 {office.phoneDisplay}
@@ -227,9 +230,8 @@ export default function Header() {
             <button
               type="button"
               onClick={(e) => handleBookingClick(e, 'paid-desktop')}
-              className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap px-2.5 text-[11px] xs:text-xs sm:text-sm sm:px-4 xl:px-5 py-2 font-extrabold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
+              className="btn-premium-primary hidden sm:inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-sm px-4 xl:px-5 py-2 font-extrabold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
             >
-              <span className="sm:hidden">Book Consult</span>
               <span className="hidden sm:inline xl:hidden">Book MD Consult</span>
               <span className="hidden xl:inline">Book My 1-on-1 MD Consult</span>
             </button>

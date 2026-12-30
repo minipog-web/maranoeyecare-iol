@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import dynamic from 'next/dynamic';
 import Icon from '@/components/ui/AppIcon';
+import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 import HeroLensQuiz from '@/app/components/HeroLensQuiz';
 import {
   formatQuizSummaryNote,
@@ -18,22 +18,7 @@ import {
 } from '@/lib/tracking-params';
 import { handleSpotlightMouseMove, smoothScrollToElement } from '@/lib/ui';
 
-const HeroConsultationForm = dynamic(() => import('@/app/components/HeroConsultationForm'), {
-  loading: () => (
-    <div
-      role="status"
-      aria-live="polite"
-      className="min-h-[360px] flex flex-col items-center justify-center text-center py-10"
-    >
-      <div className="w-8 h-8 rounded-full border-2 border-primary/25 border-t-primary animate-spin mb-3" />
-      <p className="text-xs font-semibold text-slate-300">Loading Consultation Form...</p>
-    </div>
-  ),
-});
-
-const preloadHeroConsultationForm = () => {
-  void import('@/app/components/HeroConsultationForm');
-};
+const preloadHeroConsultationForm = () => {};
 
 type HeroView = 'booking' | 'quiz';
 
@@ -228,7 +213,7 @@ export default function HeroInteractiveCard() {
   };
 
   return (
-    <div id="hero-quiz" className="relative scroll-mt-20">
+    <div id="hero-quiz" className="relative scroll-mt-24 sm:scroll-mt-28">
       {/* Whisper-Soft Radial Key-Light (GPU-safe across desktop & mobile, zero filter:blur) */}
       <div
         className="absolute -inset-6 pointer-events-none"
@@ -244,7 +229,7 @@ export default function HeroInteractiveCard() {
         <div
           id="booking"
           onMouseMove={handleSpotlightMouseMove}
-          className="relative hero-doppel-core pointer-sheen-card p-3.5 sm:p-6 scroll-mt-20 sm:scroll-mt-24 overflow-hidden"
+          className="relative hero-doppel-core pointer-sheen-card p-3.5 sm:p-6 scroll-mt-24 sm:scroll-mt-28 overflow-hidden"
         >
           <span id="lens-quiz" className="sr-only top-0 left-0" aria-hidden="true" />
 

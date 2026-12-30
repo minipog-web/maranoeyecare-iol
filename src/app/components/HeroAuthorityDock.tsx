@@ -36,8 +36,8 @@ export default function HeroAuthorityDock() {
         </p>
       </div>
 
-      {/* Executive Surgeon Portrait Atelier */}
-      <div className="mt-4 pt-4 border-t border-white/[0.08] flex items-center gap-3 min-w-0">
+      {/* Executive Surgeon Portrait Atelier (Desktop — mobile surfaces portraits above the fold in HeroSection) */}
+      <div className="hidden lg:flex mt-4 pt-4 border-t border-white/[0.08] items-center gap-3 min-w-0">
         <div className="flex -space-x-2.5 shrink-0">
           {HERO_SURGEONS.map((s) => (
             <div

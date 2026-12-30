@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import AppImage from '@/components/ui/AppImage';
 import GoogleReviewPill from '@/app/components/GoogleReviewPill';
 import HeroAuthorityDock from '@/app/components/HeroAuthorityDock';
 import HeroInteractiveCard from '@/app/components/HeroInteractiveCard';
+import { HERO_SURGEONS } from '@/lib/hero-data';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import {
   getHeroMessageMatch,
@@ -87,16 +89,16 @@ export default function HeroSection({
               </div>
             )}
 
-            <h1 className="font-display text-[clamp(1.9rem,1.25rem+3.2vw,4.15rem)] font-medium leading-[1.12] sm:leading-[1.06] tracking-display-tight text-white mb-3 sm:mb-5 max-w-2xl">
+            <h1 className="font-display text-[clamp(1.8rem,1.2rem+3.1vw,4.15rem)] font-medium leading-[1.1] sm:leading-[1.06] tracking-display-tight text-white mb-2.5 sm:mb-5 max-w-2xl">
               <span className="block text-white">
                 {heroTitleLine1 || heroMatch.heroTitleLine1 || 'One Cataract Surgery.'}
               </span>
-              <span className="block hero-display-gold font-semibold mt-1.5 pb-0.5 sm:pb-1">
+              <span className="block hero-display-gold font-semibold mt-1 sm:mt-1.5 pb-0.5 sm:pb-1">
                 {heroTitleLine2 || heroMatch.heroTitleLine2 || 'A Lifetime of Clear Vision.'}
               </span>
             </h1>
 
-            <p className="text-[15px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.52] sm:leading-[1.68] mb-3.5 sm:mb-5 font-normal">
+            <p className="text-[15px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.48] sm:leading-[1.68] mb-3 sm:mb-5 font-normal">
               {heroDesc ? (
                 heroDesc.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
               ) : heroMatch.contextCallout ? (
@@ -112,8 +114,38 @@ export default function HeroSection({
               )}
             </p>
 
+            {/* Mobile-Only Above-the-Fold Human Surgeon Trust + Live Google Reviews Strip */}
+            <div className="flex lg:hidden items-center gap-3 w-full mb-3 py-2 px-3 rounded-2xl bg-white/[0.04] border border-primary/25">
+              <div className="flex -space-x-2 shrink-0">
+                {HERO_SURGEONS.map((s) => (
+                  <div
+                    key={s.alt}
+                    className="relative w-10 h-10 rounded-full overflow-hidden border border-primary/80 ring-2 ring-[#080a12] bg-slate-900"
+                  >
+                    <AppImage
+                      src={s.src}
+                      alt={s.alt}
+                      fill
+                      sizes="40px"
+                      priority
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="min-w-0 flex-1 flex flex-col items-start gap-1">
+                <p className="text-[13px] font-bold text-white leading-tight truncate max-w-full">
+                  Dr. Marano &amp; Dr. Raouf, MD
+                </p>
+                <GoogleReviewPill
+                  initialSummary={initialReviews}
+                  className="!min-h-[26px] !px-2.5 !py-0.5 !shadow-none"
+                />
+              </div>
+            </div>
+
             {/* Compact Scannable Value Chips (Matches Top-Converting Ad Copy) */}
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs sm:text-[13px] font-semibold text-slate-200 mb-2 sm:mb-4 lg:mb-5">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[13px] font-semibold text-slate-100 mb-1 sm:mb-4 lg:mb-5">
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
@@ -135,7 +167,7 @@ export default function HeroSection({
           {/* Block 2: Live Above-the-Fold Consultation Form Card */}
           <div className="min-w-0 w-full max-w-2xl mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 xl:col-span-5 lg:col-start-7 xl:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center print:hidden">
             <HeroInteractiveCard />
-            <div className="mt-3.5 flex justify-center">
+            <div className="hidden lg:flex mt-3.5 justify-center">
               <GoogleReviewPill initialSummary={initialReviews} />
             </div>
           </div>

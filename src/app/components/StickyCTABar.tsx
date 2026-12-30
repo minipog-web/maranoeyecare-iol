@@ -211,19 +211,18 @@ export default function StickyCTABar({
 
         <div className="bg-[#0d0e12] border-t border-primary/40 px-3 py-2.5 shadow-[0_-10px_34px_rgba(0,0,0,0.85)]">
           <div className="flex items-center gap-2">
-            {/* Explicit Mobile Call CTA */}
+            {/* Explicit Mobile Call CTA with Visible Local 973 Number (CallRail-swappable) */}
             <a
               key={`mobile-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
               tabIndex={visible ? 0 : -1}
               onClick={handlePhoneClick}
-              className="btn-premium-secondary flex-1 flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2.5 min-h-[48px] rounded-full text-[13.5px] xs:text-[15px] text-center leading-tight touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-secondary flex-[1.08] flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2 min-h-[48px] rounded-full text-[13px] xs:text-[14px] font-extrabold text-center leading-tight touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label={`Call Marano Eye Care ${office.phoneDisplay}`}
             >
-              <Icon name="PhoneIcon" size={16} className="text-primary shrink-0" />
-              <span>Call Now</span>
-              <span className="sr-only" suppressHydrationWarning>
+              <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
+              <span className="text-white" suppressHydrationWarning>
                 {office.phoneDisplay}
               </span>
             </a>
@@ -233,9 +232,9 @@ export default function StickyCTABar({
               href={fallbackHref}
               tabIndex={visible ? 0 : -1}
               onClick={handleBookClick}
-              className="btn-premium-primary flex-[1.35] flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2.5 rounded-full text-[13.5px] xs:text-[15px] text-center leading-tight touch-manipulation min-h-[48px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-primary flex-[1.22] flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2 rounded-full text-[13px] xs:text-[14px] font-extrabold text-center leading-tight touch-manipulation min-h-[48px] group whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <span>Book MD Consult</span>
+              <span>Book Consult</span>
               <Icon
                 name="ArrowRightIcon"
                 size={14}
