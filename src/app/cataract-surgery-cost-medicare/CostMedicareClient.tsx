@@ -73,7 +73,7 @@ export default function CostMedicareClient({
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Breadcrumb */}
-          <div className="flex items-center pb-3.5 mb-8 sm:mb-10 border-b border-white/[0.08]">
+          <div className="flex items-center pb-2.5 mb-4 sm:pb-3.5 sm:mb-10 border-b border-white/[0.08]">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] text-slate-300"
@@ -93,9 +93,9 @@ export default function CostMedicareClient({
           </div>
 
           {/* 2-Column Editorial Masthead + Above-the-Fold Written Cost Summary Form */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10 sm:mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-start mb-10 sm:mb-12">
             <div className="lg:col-span-7 min-w-0">
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-3 sm:mb-4">
                 <span className="w-6 h-[1px] bg-primary shrink-0" aria-hidden="true" />
                 <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e5c98c]">
                   Medicare Part B Billing Guide ·{' '}
@@ -103,27 +103,36 @@ export default function CostMedicareClient({
                 </p>
               </div>
 
-              <h1 className="font-display text-[clamp(2.05rem,1.25rem+3vw,3.5rem)] font-medium leading-[1.09] tracking-display-tight text-white mb-4">
+              <h1 className="font-display text-[clamp(1.85rem,1.25rem+3vw,3.5rem)] font-medium leading-[1.09] tracking-display-tight text-white mb-3 sm:mb-4">
                 Medicare Coverage &amp;{' '}
                 <span className="hero-display-gold font-semibold">
                   Cataract Surgery Cost Breakdown
                 </span>
               </h1>
 
-              <p className="text-[15px] sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-6">
+              <p className="text-[15px] sm:text-lg text-slate-100 leading-[1.52] sm:leading-relaxed max-w-2xl mb-4 sm:mb-6">
                 {renderFootnoteText(
                   'Does Medicare cover cataract surgery? Yes—Medicare Part B covers 80% of approved core cataract surgery charges (surgeon, facility, anesthesia, and baseline monofocal lens) after your annual deductible; Medigap typically covers the remaining 20% [8]. Optional upgrades are $1,600 per eye (robotic laser + standard monofocal; ~$67/mo) or $4,100 per eye (premium IOL + robotic laser & Toric; ~$171/mo, 24-mo 0% APR), HSA/FSA eligible, with an itemized written quote upfront.'
                 )}
               </p>
 
-              {/* Primary Quiet Secondary Action & Review Credit */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-5">
+              {/* Primary Mobile Quote CTA + Quiet Secondary Tool Action */}
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 mb-4 sm:mb-5">
+                <a
+                  href="#booking"
+                  onClick={(e) => handleSectionJump(e, 'booking')}
+                  className="lg:hidden btn-premium-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-extrabold min-h-[48px] flex-1 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  <span>Get Written Quote</span>
+                  <Icon name="ChevronDownIcon" size={15} className="text-black shrink-0" />
+                </a>
                 <a
                   href="#cost-estimator"
                   onClick={(e) => handleSectionJump(e, 'cost-estimator')}
-                  className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold min-h-[48px] w-full sm:w-auto touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-full text-sm font-bold min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
-                  <span>Try Interactive Bill Split Tool</span>
+                  <span className="sm:hidden">Bill Split Tool</span>
+                  <span className="hidden sm:inline">Try Interactive Bill Split Tool</span>
                   <Icon name="ChevronDownIcon" size={15} className="text-primary shrink-0" />
                 </a>
               </div>

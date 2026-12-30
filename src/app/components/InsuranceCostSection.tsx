@@ -1,6 +1,7 @@
 import React from 'react';
 import CataractReviewStrip from '@/components/CataractReviewStrip';
 import Icon from '@/components/ui/AppIcon';
+import MobileAccordion from '@/components/ui/MobileAccordion';
 import InsuranceOfficeCallLink from '@/app/components/InsuranceOfficeCallLink';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { renderFootnoteText } from '@/lib/ui';
@@ -238,176 +239,184 @@ export default function InsuranceCostSection({
         </div>
 
         {/* Lifetime Value Ledger: One-Time IOL vs 20 Years of Glasses */}
-        <div className="luxury-rim-card border border-primary/25 rounded-3xl p-4 sm:p-10 mb-14 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e5c98c]">
-              The Economics of Visual Freedom
-            </p>
-            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 leading-tight">
-              One-Time Lens Upgrade vs. 20 Years of Glasses
-            </h3>
-            <p className="text-sm sm:text-[15px] text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              An advanced IOL isn&apos;t an added medical expense. It permanently ends a 20-year
-              cycle of progressive frames, prescription sunglasses, and 18,000+ yearly reaches for
-              readers.
-            </p>
-          </div>
+        <MobileAccordion
+          label="Compare 20-Year Glasses Cost ($7k–$11k+) vs. One-Time IOL Upgrade"
+          badge="Tap to view lifetime cost breakdown"
+          className="mb-10 sm:mb-14"
+        >
+          <div className="luxury-rim-card border border-primary/25 rounded-3xl p-4 sm:p-10 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+            <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e5c98c]">
+                The Economics of Visual Freedom
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mt-3 mb-2 leading-tight">
+                One-Time Lens Upgrade vs. 20 Years of Glasses
+              </h3>
+              <p className="text-sm sm:text-[15px] text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                An advanced IOL isn&apos;t an added medical expense. It permanently ends a 20-year
+                cycle of progressive frames, prescription sunglasses, and 18,000+ yearly reaches for
+                readers.
+              </p>
+            </div>
 
-          <div className="grid md:grid-cols-2 gap-5 sm:gap-8 items-stretch">
-            {/* Standard Route Cost Accumulation */}
-            <div className="rounded-2xl p-4 sm:p-7 bg-white/[0.02] border border-red-500/20 flex flex-col justify-between min-w-0">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-red-400">
-                    The Recurring Glasses Route
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">Next 15–20 Years</span>
+            <div className="grid md:grid-cols-2 gap-5 sm:gap-8 items-stretch">
+              {/* Standard Route Cost Accumulation */}
+              <div className="rounded-2xl p-4 sm:p-7 bg-white/[0.02] border border-red-500/20 flex flex-col justify-between min-w-0">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span className="text-xs font-bold uppercase tracking-wider text-red-400">
+                      The Recurring Glasses Route
+                    </span>
+                    <span className="text-xs font-mono text-muted-foreground">
+                      Next 15–20 Years
+                    </span>
+                  </div>
+                  <h4 className="text-lg font-bold text-foreground mb-4">
+                    Standard Monofocal Lens + Lifetime Glasses
+                  </h4>
+
+                  <div className="space-y-3 text-sm sm:text-[15px] mb-6">
+                    <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
+                      <span className="text-muted-foreground">
+                        8–10 Pairs of Progressive Lenses &amp; Frames
+                      </span>
+                      <span className="font-mono text-foreground font-semibold shrink-0 text-right">
+                        ~$4,800 – $6,500
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
+                      <span className="text-muted-foreground">
+                        Reading Glasses &amp; Backup Pairs
+                      </span>
+                      <span className="font-mono text-foreground font-semibold shrink-0 text-right">
+                        ~$100 – $200
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
+                      <span className="text-muted-foreground">
+                        Prescription Sunglasses &amp; Polarized Coatings
+                      </span>
+                      <span className="font-mono text-foreground font-semibold shrink-0 text-right">
+                        ~$1,500 – $2,200
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
+                      <span className="text-muted-foreground">
+                        Biannual Refraction Exams &amp; Lens Changes
+                      </span>
+                      <span className="font-mono text-foreground font-semibold shrink-0 text-right">
+                        ~$1,000 – $1,500
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
+                      <span className="text-muted-foreground">
+                        Daily Reader Friction (~50×/day reaching for glasses)
+                      </span>
+                      <span className="font-mono text-red-300 font-semibold shrink-0 text-right">
+                        18,000+ / year
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold text-foreground mb-4">
-                  Standard Monofocal Lens + Lifetime Glasses
-                </h4>
 
-                <div className="space-y-3 text-sm sm:text-[15px] mb-6">
-                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
-                    <span className="text-muted-foreground">
-                      8–10 Pairs of Progressive Lenses &amp; Frames
-                    </span>
-                    <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                      ~$4,800 – $6,500
-                    </span>
+                <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div className="min-w-0">
+                    <div className="text-xs uppercase tracking-wider text-red-400 font-bold">
+                      Estimated 20-Year Cost
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      Recurring cycle of frames &amp; lenses
+                    </div>
                   </div>
-                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
-                    <span className="text-muted-foreground">
-                      Reading Glasses &amp; Backup Pairs
-                    </span>
-                    <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                      ~$100 – $200
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
-                    <span className="text-muted-foreground">
-                      Prescription Sunglasses &amp; Polarized Coatings
-                    </span>
-                    <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                      ~$1,500 – $2,200
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
-                    <span className="text-muted-foreground">
-                      Biannual Refraction Exams &amp; Lens Changes
-                    </span>
-                    <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                      ~$1,000 – $1,500
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
-                    <span className="text-muted-foreground">
-                      Daily Reader Friction (~50×/day reaching for glasses)
-                    </span>
-                    <span className="font-mono text-red-300 font-semibold shrink-0 text-right">
-                      18,000+ / year
-                    </span>
+                  <div className="text-xl sm:text-2xl font-bold font-mono text-red-300 text-left sm:text-right shrink-0">
+                    $7,400 – $10,400+
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-                <div className="min-w-0">
-                  <div className="text-xs uppercase tracking-wider text-red-400 font-bold">
-                    Estimated 20-Year Cost
+              {/* Advanced IOL Route */}
+              <div className="rounded-2xl p-4 sm:p-7 bg-primary/[0.04] border-2 border-primary/40 flex flex-col justify-between shadow-[0_0_25px_rgba(197,160,89,0.12)] min-w-0">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                      The Permanent Solution
+                    </span>
+                    <span className="text-xs font-mono text-primary/80">
+                      Permanent Lifetime Optic
+                    </span>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-0.5">
-                    Recurring cycle of frames &amp; lenses
+                  <h4 className="text-lg font-bold text-foreground mb-4">
+                    Advanced Lifestyle IOL Upgrade
+                  </h4>
+
+                  <div className="space-y-3.5 text-sm sm:text-[15px] mb-6">
+                    <div className="flex items-start gap-2.5">
+                      <Icon
+                        name="CheckCircleIcon"
+                        size={16}
+                        className="text-primary mt-0.5 shrink-0"
+                      />
+                      <span className="text-foreground/90">
+                        <strong>One single procedure:</strong>{' '}
+                        {renderFootnoteText(
+                          'High-purity acrylic optic never degrades, clouds, or shifts prescription for life [4, 6].'
+                        )}
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Icon
+                        name="CheckCircleIcon"
+                        size={16}
+                        className="text-primary mt-0.5 shrink-0"
+                      />
+                      <span className="text-foreground/90">
+                        <strong>All-distance clarity:</strong> Drive, navigate dashboards, use
+                        computers, and read menus without hunting for glasses.
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Icon
+                        name="CheckCircleIcon"
+                        size={16}
+                        className="text-primary mt-0.5 shrink-0"
+                      />
+                      <span className="text-foreground/90">
+                        <strong>Toric astigmatism correction:</strong> Integrated into the lens
+                        design with zero add-on charges.
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Icon
+                        name="CheckCircleIcon"
+                        size={16}
+                        className="text-primary mt-0.5 shrink-0"
+                      />
+                      <span className="text-foreground/90">
+                        <strong>0% APR financing:</strong> Spread your investment over 24 months
+                        from ~$170/mo per eye for premium IOLs (robotic laser included) or ~$66/mo
+                        per eye for laser with standard monofocal with zero interest.
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <div className="text-xl sm:text-2xl font-bold font-mono text-red-300 text-left sm:text-right shrink-0">
-                  $7,400 – $10,400+
+
+                <div className="p-4 rounded-xl bg-primary/15 border border-primary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div className="min-w-0">
+                    <div className="text-xs uppercase tracking-wider text-primary font-bold">
+                      Ongoing Rx Eyewear Cost
+                    </div>
+                    <div className="text-xs text-primary/80 mt-0.5">
+                      One-time lifetime optical upgrade
+                    </div>
+                  </div>
+                  <div className="text-xl sm:text-2xl font-bold font-mono text-primary text-left sm:text-right shrink-0">
+                    $0 Recurring Rx
+                  </div>
                 </div>
               </div>
             </div>
-
-            {/* Advanced IOL Route */}
-            <div className="rounded-2xl p-4 sm:p-7 bg-primary/[0.04] border-2 border-primary/40 flex flex-col justify-between shadow-[0_0_25px_rgba(197,160,89,0.12)] min-w-0">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
-                    The Permanent Solution
-                  </span>
-                  <span className="text-xs font-mono text-primary/80">
-                    Permanent Lifetime Optic
-                  </span>
-                </div>
-                <h4 className="text-lg font-bold text-foreground mb-4">
-                  Advanced Lifestyle IOL Upgrade
-                </h4>
-
-                <div className="space-y-3.5 text-sm sm:text-[15px] mb-6">
-                  <div className="flex items-start gap-2.5">
-                    <Icon
-                      name="CheckCircleIcon"
-                      size={16}
-                      className="text-primary mt-0.5 shrink-0"
-                    />
-                    <span className="text-foreground/90">
-                      <strong>One single procedure:</strong>{' '}
-                      {renderFootnoteText(
-                        'High-purity acrylic optic never degrades, clouds, or shifts prescription for life [4, 6].'
-                      )}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Icon
-                      name="CheckCircleIcon"
-                      size={16}
-                      className="text-primary mt-0.5 shrink-0"
-                    />
-                    <span className="text-foreground/90">
-                      <strong>All-distance clarity:</strong> Drive, navigate dashboards, use
-                      computers, and read menus without hunting for glasses.
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Icon
-                      name="CheckCircleIcon"
-                      size={16}
-                      className="text-primary mt-0.5 shrink-0"
-                    />
-                    <span className="text-foreground/90">
-                      <strong>Toric astigmatism correction:</strong> Integrated into the lens design
-                      with zero add-on charges.
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Icon
-                      name="CheckCircleIcon"
-                      size={16}
-                      className="text-primary mt-0.5 shrink-0"
-                    />
-                    <span className="text-foreground/90">
-                      <strong>0% APR financing:</strong> Spread your investment over 24 months from
-                      ~$170/mo per eye for premium IOLs (robotic laser included) or ~$66/mo per eye
-                      for laser with standard monofocal with zero interest.
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-primary/15 border border-primary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-                <div className="min-w-0">
-                  <div className="text-xs uppercase tracking-wider text-primary font-bold">
-                    Ongoing Rx Eyewear Cost
-                  </div>
-                  <div className="text-xs text-primary/80 mt-0.5">
-                    One-time lifetime optical upgrade
-                  </div>
-                </div>
-                <div className="text-xl sm:text-2xl font-bold font-mono text-primary text-left sm:text-right shrink-0">
-                  $0 Recurring Rx
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
+        </MobileAccordion>
 
         {/* Verified Cataract Patient Reviews Near Pricing & Guarantee */}
         <CataractReviewStrip variant="pricing" initialReviews={initialReviews} className="mb-12" />

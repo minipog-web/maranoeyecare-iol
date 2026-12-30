@@ -178,7 +178,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
 
         <main id="main-content" className="overflow-x-clip">
           {/* 1. Asymmetric Luxury Clinical Atelier Hero */}
-          <section className="relative overflow-hidden pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-14 sm:pb-20 border-b border-white/[0.08] hero-atelier-backdrop">
+          <section className="relative overflow-hidden pt-[calc(4.6rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-12 sm:pb-20 border-b border-white/[0.08] hero-atelier-backdrop">
             <div
               className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/45 to-transparent"
               aria-hidden="true"
@@ -194,7 +194,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
               {/* Top Breadcrumb + Location Pill Row */}
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-7">
                 <nav aria-label="Breadcrumb" className="text-xs text-slate-300">
                   <ol className="flex flex-wrap items-center gap-1.5">
                     <li>
@@ -212,7 +212,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                   </ol>
                 </nav>
 
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#111623] border border-primary/40 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FFF3D6] shadow-[inset_0_1px_0_rgba(255,240,200,0.18)]">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#111623] border border-primary/40 px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#FFF3D6] shadow-[inset_0_1px_0_rgba(255,240,200,0.18)]">
                   <span
                     className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
                     aria-hidden="true"
@@ -221,52 +221,52 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 xl:gap-12 items-center">
                 {/* Left: Editorial Display Headline, Proof Strip & Primary Actions */}
-                <div className="lg:col-span-7 space-y-5 min-w-0">
-                  <h1 className="font-display text-[clamp(2rem,1.35rem+3vw,3.75rem)] font-medium leading-[1.08] tracking-display-tight text-white">
+                <div className="lg:col-span-7 space-y-3 sm:space-y-5 min-w-0">
+                  <h1 className="font-display text-[clamp(1.8rem,1.25rem+3vw,3.75rem)] font-medium leading-[1.08] tracking-display-tight text-white">
                     <span className="block text-white">{office.heroTitleLine1}</span>
                     <span className="block hero-display-gold font-semibold mt-1 pb-0.5">
                       {office.heroTitleLine2}
                     </span>
                   </h1>
 
-                  <p className="text-[15.5px] sm:text-lg text-slate-100 leading-[1.65] max-w-2xl">
+                  <p className="text-[15px] sm:text-lg text-slate-100 leading-[1.5] sm:leading-[1.65] max-w-2xl">
                     {office.heroSummary}
                   </p>
 
                   {/* 3-Column Proof Metric Strip (Crisp 2-Line Cards, Balanced on Mobile & Desktop) */}
-                  <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl pt-1">
-                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-3 sm:py-3.5 border border-emerald-400/30">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl pt-0.5">
+                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-2 sm:py-3.5 border border-emerald-400/30">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-[15px] sm:text-2xl font-semibold text-emerald-300 leading-tight">
+                      <p className="font-display text-[14.5px] sm:text-2xl font-semibold text-emerald-300 leading-tight">
                         Medicare
                       </p>
-                      <p className="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug mt-0.5">
+                      <p className="text-[12px] sm:text-xs font-medium text-slate-100 leading-snug mt-0.5">
                         Core Care Covered
                       </p>
                     </div>
-                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-3 sm:py-3.5 border border-primary/25">
+                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-2 sm:py-3.5 border border-primary/25">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-[15px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
+                      <p className="font-display text-[14.5px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
                         {reviews.ratingFormatted}★
                       </p>
-                      <p className="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug mt-0.5">
+                      <p className="text-[12px] sm:text-xs font-medium text-slate-100 leading-snug mt-0.5">
                         {reviews.displayCount} Reviews
                       </p>
                     </div>
-                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-3 sm:py-3.5 border border-primary/25">
+                    <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-2 sm:py-3.5 border border-primary/25">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-[15px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight">
+                      <p className="font-display text-[14.5px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight">
                         Upfront
                       </p>
-                      <p className="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug mt-0.5">
+                      <p className="text-[12px] sm:text-xs font-medium text-slate-100 leading-snug mt-0.5">
                         Written Quote
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-1">
+                  <div className="hidden sm:block pt-1">
                     <LocalOfficeHeroActions
                       city={office.city}
                       officeLabel={office.officeLabel}
@@ -277,7 +277,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     />
                   </div>
 
-                  <div className="pt-1">
+                  <div className="hidden sm:block pt-1">
                     <MedicalReviewBadge compact />
                   </div>
                 </div>

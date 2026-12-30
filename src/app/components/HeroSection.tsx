@@ -98,18 +98,24 @@ export default function HeroSection({
               </span>
             </h1>
 
-            <p className="text-[15px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.48] sm:leading-[1.68] mb-3 sm:mb-5 font-normal">
+            <p className="text-[15px] sm:text-lg xl:text-[1.125rem] text-slate-100 max-w-xl leading-[1.45] sm:leading-[1.68] mb-2.5 sm:mb-5 font-normal">
               {heroDesc ? (
                 heroDesc.replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
               ) : heroMatch.contextCallout ? (
                 heroMatch.contextCallout
               ) : (
                 <>
-                  Unhurried 1-on-1 exams with board-certified cataract &amp; eye surgeons{' '}
-                  <span className="text-white font-medium">Dr. Matthew Marano Jr.</span> &amp;{' '}
-                  <span className="text-white font-medium">Dr. Sherief Raouf</span>. Compare laser
-                  cataract surgery &amp; Vivity®, PanOptix® Pro &amp; PureSee™ lenses in{' '}
-                  {office.heroLocationText}.
+                  <span className="sm:hidden">
+                    Unhurried 1-on-1 laser cataract &amp; premium lens exams with board-certified NJ
+                    surgeons—written Medicare quote upfront.
+                  </span>
+                  <span className="hidden sm:inline">
+                    Unhurried 1-on-1 exams with board-certified cataract &amp; eye surgeons{' '}
+                    <span className="text-white font-medium">Dr. Matthew Marano Jr.</span> &amp;{' '}
+                    <span className="text-white font-medium">Dr. Sherief Raouf</span>. Compare laser
+                    cataract surgery &amp; Vivity®, PanOptix® Pro &amp; PureSee™ lenses in{' '}
+                    {office.heroLocationText}.
+                  </span>
                 </>
               )}
             </p>

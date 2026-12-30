@@ -134,7 +134,7 @@ export default function CompareIolsClient() {
   return (
     <div>
       {/* ── 1. COMPACT ABOVE-THE-FOLD HERO ── */}
-      <section className="atelier-page-hero relative overflow-hidden pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 border-b border-white/[0.06]">
+      <section className="atelier-page-hero relative overflow-hidden pt-[calc(4.6rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 border-b border-white/[0.06]">
         <div
           aria-hidden="true"
           className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
@@ -142,7 +142,7 @@ export default function CompareIolsClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           {/* Integrated Breadcrumb */}
-          <div className="flex items-center pb-3 mb-6 sm:mb-8 border-b border-white/[0.06]">
+          <div className="flex items-center pb-2.5 mb-3.5 sm:pb-3 sm:mb-8 border-b border-white/[0.06]">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground"
@@ -161,9 +161,9 @@ export default function CompareIolsClient() {
             </nav>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="grid lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-7 flex flex-col items-start min-w-0">
-              <div className="atelier-kicker mb-4">
+              <div className="atelier-kicker mb-3 sm:mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                 <span>
                   Side-by-Side Clinical Guide ·{' '}
@@ -171,28 +171,36 @@ export default function CompareIolsClient() {
                 </span>
               </div>
 
-              <h1 className="font-display text-[clamp(2rem,1.25rem+3vw,3.35rem)] font-medium text-foreground leading-[1.12] tracking-display-tight mb-4">
+              <h1 className="font-display text-[clamp(1.85rem,1.25rem+3vw,3.35rem)] font-medium text-foreground leading-[1.1] tracking-display-tight mb-3 sm:mb-4">
                 Compare Premium Cataract Lenses:{' '}
                 <span className="hero-display-gold font-semibold block mt-1 pb-0.5">
                   Vivity vs. PanOptix Pro vs. PureSee
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-[17px] text-slate-200 leading-[1.65] mb-6 max-w-2xl">
+              <p className="text-[15px] sm:text-base lg:text-[17px] text-slate-100 leading-[1.55] sm:leading-[1.65] mb-4 sm:mb-6 max-w-2xl">
                 Compare EDOF (Vivity &amp; PureSee), Trifocal (PanOptix Pro), and Medicare-covered
                 monofocal cataract lens options side by side. Honest MD guidance (we recommend
                 standard lenses for ~20% of eyes when safer) ·{' '}
                 <strong className="text-emerald-300 font-semibold">$0 Toric upgrade</strong>.
               </p>
 
-              {/* Single quiet secondary anchor */}
-              <div className="mb-5">
+              {/* Mobile Primary Jump to Form + Table Anchor */}
+              <div className="flex flex-wrap items-center gap-2.5 mb-3 sm:mb-5 w-full sm:w-auto">
+                <a
+                  href="#booking"
+                  onClick={(e) => handleAnchorClick(e, 'booking', 'hero_mobile_book_cta')}
+                  className="lg:hidden btn-premium-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold min-h-[48px] flex-1 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span>Book 1-on-1 Consult</span>
+                  <Icon name="ArrowDownIcon" size={14} className="text-black shrink-0" />
+                </a>
                 <a
                   href="#comparison-table"
                   onClick={(e) => handleAnchorClick(e, 'comparison-table', 'hero_table_cta')}
-                  className="btn-premium-secondary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="btn-premium-secondary inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-5 py-3 text-sm font-semibold text-white min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Jump to 4-Lens Comparison Table</span>
+                  <span>4-Lens Table</span>
                   <Icon name="ArrowDownIcon" size={14} className="text-primary shrink-0" />
                 </a>
               </div>

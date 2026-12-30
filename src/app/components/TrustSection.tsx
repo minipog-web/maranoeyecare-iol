@@ -1,5 +1,6 @@
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
+import MobileAccordion from '@/components/ui/MobileAccordion';
 import styles from './TrustSection.module.css';
 
 const maranoAwards = [
@@ -152,74 +153,89 @@ export default function TrustSection() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-x-8 sm:gap-y-6">
-                {maranoAwards.map((award) => (
-                  <div
-                    key={award.value}
-                    className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-colors duration-300 hover:border-primary/40 min-w-0"
-                  >
-                    <div className="specular-top-light" />
-                    <div className="relative z-10 min-w-0 break-words">
-                      <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center mb-2.5 group-hover:bg-primary/20 transition-colors">
-                        <Icon name={award.icon as 'StarIcon'} size={16} className="text-primary" />
-                      </div>
-                      <p
-                        className={`font-display font-semibold text-primary mb-1.5 ${
-                          award.value.length > 10 ? 'text-sm sm:text-base' : 'text-lg sm:text-xl'
-                        }`}
+              <MobileAccordion
+                label="View Dr. Marano's Awards & Hospital Leadership"
+                badge="15× NJ Monthly Top Doc · Chief of Ophthalmology"
+              >
+                <div className="space-y-6 sm:space-y-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-x-8 sm:gap-y-6">
+                    {maranoAwards.map((award) => (
+                      <div
+                        key={award.value}
+                        className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-colors duration-300 hover:border-primary/40 min-w-0"
                       >
-                        {award.value}
-                      </p>
-                      {award.value === 'Chief of Ophthalmology' ? (
-                        <div className="space-y-1">
-                          <p className="text-xs sm:text-sm font-bold text-foreground">
-                            {award.label}
+                        <div className="specular-top-light" />
+                        <div className="relative z-10 min-w-0 break-words">
+                          <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center mb-2.5 group-hover:bg-primary/20 transition-colors">
+                            <Icon
+                              name={award.icon as 'StarIcon'}
+                              size={16}
+                              className="text-primary"
+                            />
+                          </div>
+                          <p
+                            className={`font-display font-semibold text-primary mb-1.5 ${
+                              award.value.length > 10
+                                ? 'text-sm sm:text-base'
+                                : 'text-lg sm:text-xl'
+                            }`}
+                          >
+                            {award.value}
                           </p>
-                          <p className="text-xs sm:text-sm font-bold text-foreground">
-                            {award.sublabel}
-                          </p>
+                          {award.value === 'Chief of Ophthalmology' ? (
+                            <div className="space-y-1">
+                              <p className="text-xs sm:text-sm font-bold text-foreground">
+                                {award.label}
+                              </p>
+                              <p className="text-xs sm:text-sm font-bold text-foreground">
+                                {award.sublabel}
+                              </p>
+                            </div>
+                          ) : (
+                            <>
+                              <p className="text-sm font-bold text-foreground mb-0.5">
+                                {award.label}
+                              </p>
+                              <p className="text-sm text-muted-foreground font-medium leading-relaxed">
+                                {award.sublabel}
+                              </p>
+                            </>
+                          )}
                         </div>
-                      ) : (
-                        <>
-                          <p className="text-sm font-bold text-foreground mb-0.5">{award.label}</p>
-                          <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                            {award.sublabel}
-                          </p>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="group relative overflow-hidden luxury-rim-card border border-border/80 rounded-3xl p-5 sm:p-6">
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center">
-                      <Icon name="AcademicCapIcon" size={16} className="text-primary" />
-                    </div>
-                    <p className="text-sm font-bold text-foreground">
-                      Leadership &amp; Memberships
-                    </p>
-                  </div>
-                  <ul className="space-y-2.5">
-                    {[
-                      'Chief Medical Editor at Ophthalmology 360',
-                      'Active Member, American Academy of Ophthalmology (AAO) & ASCRS',
-                      'Specialist in complex cataract cases and customized astigmatism correction',
-                      'Expert in advanced microsurgical techniques for irregular corneal anatomy',
-                    ]?.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0 shadow-[0_0_6px_rgba(197,160,89,0.6)]" />
-                        {item}
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+
+                  <div className="group relative overflow-hidden luxury-rim-card border border-border/80 rounded-3xl p-5 sm:p-6">
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center">
+                          <Icon name="AcademicCapIcon" size={16} className="text-primary" />
+                        </div>
+                        <p className="text-sm font-bold text-foreground">
+                          Leadership &amp; Memberships
+                        </p>
+                      </div>
+                      <ul className="space-y-2.5">
+                        {[
+                          'Chief Medical Editor at Ophthalmology 360',
+                          'Active Member, American Academy of Ophthalmology (AAO) & ASCRS',
+                          'Specialist in complex cataract cases and customized astigmatism correction',
+                          'Expert in advanced microsurgical techniques for irregular corneal anatomy',
+                        ]?.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0 shadow-[0_0_6px_rgba(197,160,89,0.6)]" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </MobileAccordion>
             </div>
           </div>
         </div>
@@ -308,62 +324,69 @@ export default function TrustSection() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-x-8 sm:gap-y-6">
-                {raoufCredentials.map((cred) => (
-                  <div
-                    key={cred.label}
-                    className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-colors duration-300 hover:border-primary/40 min-w-0"
-                  >
-                    <div className="specular-top-light" />
-                    <div className="relative z-10 min-w-0 break-words">
-                      <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center mb-2.5 group-hover:bg-primary/20 transition-colors">
-                        <Icon
-                          name={cred.icon as 'AcademicCapIcon'}
-                          size={16}
-                          className="text-primary"
-                        />
-                      </div>
-                      <p className="font-display font-semibold text-primary text-sm sm:text-base mb-1.5">
-                        {cred.value}
-                      </p>
-                      <p className="text-sm font-bold text-foreground mb-0.5">{cred.label}</p>
-                      <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                        {cred.sublabel}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="group relative overflow-hidden luxury-rim-card border border-border/80 rounded-3xl p-5 sm:p-6">
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center">
-                      <Icon name="SparklesIcon" size={16} className="text-primary" />
-                    </div>
-                    <p className="text-sm font-bold text-foreground">
-                      Clinical Focus &amp; Research
-                    </p>
-                  </div>
-                  <ul className="space-y-2.5">
-                    {[
-                      'Laser-Assisted Cataract Surgery with Clareon PanOptix Pro, Vivity & PureSee IOLs',
-                      'Subspecialist in Corneal Cross-Linking (CXL), LASIK, PRK & Ocular Surface Disease',
-                      'Author of 12+ peer-reviewed scientific publications in leading ophthalmology journals',
-                      'Active Member, American Academy of Ophthalmology (AAO) & ASCRS',
-                      'Serving patients across Livingston & Denville, NJ',
-                    ]?.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
+              <MobileAccordion
+                label="View Dr. Raouf's Fellowship Training & Research"
+                badge="Harvard Medical School · 12+ Peer-Reviewed Papers"
+              >
+                <div className="space-y-6 sm:space-y-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-x-8 sm:gap-y-6">
+                    {raoufCredentials.map((cred) => (
+                      <div
+                        key={cred.label}
+                        className="group relative overflow-hidden luxury-glass-card border border-white/[0.08] rounded-3xl p-4 sm:p-5 transition-colors duration-300 hover:border-primary/40 min-w-0"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0 shadow-[0_0_6px_rgba(197,160,89,0.6)]" />
-                        {item}
-                      </li>
+                        <div className="specular-top-light" />
+                        <div className="relative z-10 min-w-0 break-words">
+                          <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center mb-2.5 group-hover:bg-primary/20 transition-colors">
+                            <Icon
+                              name={cred.icon as 'AcademicCapIcon'}
+                              size={16}
+                              className="text-primary"
+                            />
+                          </div>
+                          <p className="font-display font-semibold text-primary text-sm sm:text-base mb-1.5">
+                            {cred.value}
+                          </p>
+                          <p className="text-sm font-bold text-foreground mb-0.5">{cred.label}</p>
+                          <p className="text-sm text-muted-foreground font-medium leading-relaxed">
+                            {cred.sublabel}
+                          </p>
+                        </div>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+
+                  <div className="group relative overflow-hidden luxury-rim-card border border-border/80 rounded-3xl p-5 sm:p-6">
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-8 h-8 rounded-2xl bg-primary/10 flex items-center justify-center">
+                          <Icon name="SparklesIcon" size={16} className="text-primary" />
+                        </div>
+                        <p className="text-sm font-bold text-foreground">
+                          Clinical Focus &amp; Research
+                        </p>
+                      </div>
+                      <ul className="space-y-2.5">
+                        {[
+                          'Laser-Assisted Cataract Surgery with Clareon PanOptix Pro, Vivity & PureSee IOLs',
+                          'Subspecialist in Corneal Cross-Linking (CXL), LASIK, PRK & Ocular Surface Disease',
+                          'Author of 12+ peer-reviewed scientific publications in leading ophthalmology journals',
+                          'Active Member, American Academy of Ophthalmology (AAO) & ASCRS',
+                          'Serving patients across Livingston & Denville, NJ',
+                        ]?.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0 shadow-[0_0_6px_rgba(197,160,89,0.6)]" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </MobileAccordion>
             </div>
           </div>
         </div>

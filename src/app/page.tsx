@@ -1,22 +1,29 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/app/components/HeroSection';
 import TrustSection from '@/app/components/TrustSection';
 import CertificationLogos from '@/app/components/CertificationLogos';
-import TestimonialsSection from '@/app/components/TestimonialsSection';
-import CandidacySection from '@/app/components/CandidacySection';
 import InsuranceCostSection from '@/app/components/InsuranceCostSection';
-import CataractEducationTeaserSection from '@/app/components/CataractEducationTeaserSection';
-import InteractiveMediaHubSection from '@/app/components/InteractiveMediaHubSection';
-import LensarAllySection from '@/app/components/LensarAllySection';
-import RecoveryTimelineSection from '@/app/components/RecoveryTimelineSection';
-import FAQSection from '@/app/components/FAQSection';
-import BookingSection from '@/app/components/BookingSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import { HOME_FAQ_SCHEMA } from '@/lib/faq-schema';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
+
+// Code-split below-the-fold interactive client sections (SSR stays enabled for full SEO HTML)
+const TestimonialsSection = dynamic(() => import('@/app/components/TestimonialsSection'));
+const CandidacySection = dynamic(() => import('@/app/components/CandidacySection'));
+const CataractEducationTeaserSection = dynamic(
+  () => import('@/app/components/CataractEducationTeaserSection')
+);
+const InteractiveMediaHubSection = dynamic(
+  () => import('@/app/components/InteractiveMediaHubSection')
+);
+const LensarAllySection = dynamic(() => import('@/app/components/LensarAllySection'));
+const RecoveryTimelineSection = dynamic(() => import('@/app/components/RecoveryTimelineSection'));
+const FAQSection = dynamic(() => import('@/app/components/FAQSection'));
+const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
 export const revalidate = 86400;
 

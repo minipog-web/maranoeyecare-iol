@@ -92,6 +92,20 @@ body {
   color: #e2e8f0 !important; /* Clean, accessible 7:1+ contrast ratio off-white */
 }
 
+/* 65+ Mobile Readability Floor & High-Contrast Input Placeholders */
+@media (max-width: 639px) {
+  main .text-xs {
+    font-size: 0.8125rem; /* 13px floor for cataract legibility on mobile */
+    line-height: 1.4;
+  }
+
+  main input::placeholder,
+  main textarea::placeholder {
+    color: rgba(226, 232, 240, 0.8);
+    opacity: 1;
+  }
+}
+
 html {
   overflow-x: clip;
   scroll-padding-top: 84px;

@@ -150,7 +150,7 @@ export default function PanOptixPageClient() {
     <div className="flex flex-col w-full">
       {/* ── HERO SECTION: Clinical Authority & Doppelrand Physical Showcase ── */}
       <section
-        className="atelier-page-hero relative overflow-hidden pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-14 sm:pb-20 lg:pb-24 border-b border-white/[0.06]"
+        className="atelier-page-hero relative overflow-hidden pt-[calc(4.6rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-12 sm:pb-20 lg:pb-24 border-b border-white/[0.06]"
         style={{ '--hero-aura-rgb': '139, 92, 246' } as React.CSSProperties}
       >
         <div
@@ -160,7 +160,7 @@ export default function PanOptixPageClient() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           {/* Integrated Breadcrumb */}
-          <div className="flex items-center pb-3.5 mb-6 sm:mb-8 border-b border-white/[0.06]">
+          <div className="flex items-center pb-2.5 mb-3.5 sm:pb-3.5 sm:mb-8 border-b border-white/[0.06]">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground"
@@ -181,18 +181,18 @@ export default function PanOptixPageClient() {
             </nav>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 items-start">
+          <div className="grid lg:grid-cols-12 gap-5 sm:gap-12 lg:gap-12 items-start">
             {/* Left Column: Clinical Positioning Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left min-w-0">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/14 border border-[#c4b5fd]/40 text-[#ddd6fe] text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] mb-4 shadow-[inset_0_1px_0_rgba(221,214,254,0.18)] max-w-full">
+              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/14 border border-[#c4b5fd]/40 text-[#ddd6fe] text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] mb-3 sm:mb-4 shadow-[inset_0_1px_0_rgba(221,214,254,0.18)] max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#c4b5fd] shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">
                   FDA-Approved Trifocal Optical Innovation
                 </span>
               </div>
 
-              <h1 className="font-display text-[clamp(2.05rem,1.25rem+3vw,3.55rem)] font-medium text-foreground leading-[1.1] mb-4 tracking-display-tight">
+              <h1 className="font-display text-[clamp(1.85rem,1.25rem+3vw,3.55rem)] font-medium text-foreground leading-[1.08] mb-3 sm:mb-4 tracking-display-tight">
                 Clareon<sup className="text-[0.38em] align-super font-normal opacity-80">®</sup>{' '}
                 PanOptix<sup className="text-[0.38em] align-super font-normal opacity-80">®</sup>{' '}
                 Pro:{' '}
@@ -201,15 +201,30 @@ export default function PanOptixPageClient() {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-100 leading-[1.65] mb-6 max-w-2xl font-normal">
+              <p className="text-[15px] sm:text-lg text-slate-100 leading-[1.52] sm:leading-[1.65] mb-4 sm:mb-6 max-w-2xl font-normal">
                 {renderFootnoteText(
                   'Built for patients ready to leave reading glasses behind [1]. Alcon’s next-generation ENLIGHTEN® NXT trifocal delivers 94% light utilization, cutting scatter in half [5] while putting reading (16 in), screens (24 in), and distant horizons sharply in focus [1]. Custom PanOptix Toric astigmatism correction is included at $0 extra.'
                 )}
               </p>
 
+              {/* Mobile Above-the-Fold Primary CTA */}
+              <div className="flex lg:hidden w-full mb-4">
+                <a
+                  href="#booking"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="btn-premium-primary w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold min-h-[48px] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span>Book PanOptix® Pro Consult</span>
+                  <Icon name="ArrowDownIcon" size={14} className="text-black shrink-0" />
+                </a>
+              </div>
+
               {/* 4 Clinical Benefit Badges (Laser-Engraved Metric Matrix) */}
-              <div className="hero-metric-matrix w-full max-w-xl mb-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[1px] rounded-[calc(1.125rem-1px)] overflow-hidden bg-white/[0.08]">
+              <div className="hero-metric-matrix w-full max-w-xl mb-4 sm:mb-6">
+                <div className="grid grid-cols-2 gap-[1px] rounded-[calc(1.125rem-1px)] overflow-hidden bg-white/[0.08]">
                   <div className="hero-metric-cell p-3.5 flex items-start gap-3">
                     <div className="w-8 h-8 rounded-xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/25 flex items-center justify-center shrink-0 mt-0.5 text-[#c4b5fd]">
                       <Icon name="BoltIcon" size={16} />
