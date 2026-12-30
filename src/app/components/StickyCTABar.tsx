@@ -276,7 +276,7 @@ export default function StickyCTABar({
         aria-label="Schedule cataract consultation"
         aria-hidden={!visible}
       >
-        <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0c0f18]/88 md:backdrop-blur-xl border border-primary/35 shadow-[inset_0_1px_0_rgba(255,244,218,0.16),0_16px_48px_rgba(0,0,0,0.72),0_0_28px_rgba(197,160,89,0.14)]">
+        <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0e1017]/[0.97] border border-primary/35 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_25px_rgba(197,160,89,0.14)]">
           <div className="flex items-center gap-3 min-w-0">
             <span
               className={`w-2.5 h-2.5 rounded-full shrink-0 ${
