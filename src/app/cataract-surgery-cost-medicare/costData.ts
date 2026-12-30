@@ -157,9 +157,9 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
       'Laser cataract pre-softening prior to ultrasonic removal',
       'Laser arcuate incisions to refine corneal astigmatism (when indicated)',
     ],
-    financingHeadline: 'From ~$66 / mo per eye',
+    financingHeadline: '$1,600 per eye (or ~$67 / mo)',
     financingDetail:
-      '~$1,584 total equivalent over 24 months at 0% APR via CareCredit® (laser with monofocal; exact written quote confirmed at consult)',
+      '$1,600 per eye all-inclusive for Robotic Laser with standard monofocal lens (~$67/mo over 24 months at 0% APR via CareCredit®; exact written quote confirmed at consult)',
     taxNote: '100% HSA & FSA eligible (typical 20%–35% pre-tax savings)',
     medicareNote:
       'Core cataract surgery, facility & anesthesia remain billed to Medicare/insurance.',
@@ -180,9 +180,9 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
       'Specialized refractive biometry & high-resolution corneal calculations',
       'Expanded functional range: distance, intermediate (dash/screens), and reading [1, 2, 3]',
     ],
-    financingHeadline: 'From ~$170 / mo per eye',
+    financingHeadline: '$4,100 per eye (or ~$171 / mo)',
     financingDetail:
-      '~$4,080 total equivalent (~$5.60/day per eye) over 24 months at 0% APR via CareCredit® (robotic laser & Toric included; exact written quote confirmed at consult)',
+      '$4,100 per eye all-inclusive for Clareon® PanOptix® Pro, Clareon® Vivity®, or TECNIS PureSee™ with robotic laser & Toric included (~$171/mo over 24 months at 0% APR via CareCredit®; exact written quote confirmed at consult)',
     taxNote: '100% HSA & FSA eligible (typical 20%–35% pre-tax savings)',
     medicareNote:
       'Medicare covers core medical surgery & facility; premium optic & laser are bundled out-of-pocket.',
@@ -210,7 +210,7 @@ export const PAYMENT_OPTIONS: PaymentOption[] = [
     title: '24-Month 0% APR CareCredit®',
     tag: 'Soft Credit Check',
     description:
-      'Spread qualifying non-covered fees over 24 months at 0% APR—from ~$66/mo per eye (Robotic Laser with standard monofocal) or ~$170/mo per eye (~$5.60/day per eye for all-inclusive Premium Multifocal/EDOF packages, laser included). 2-minute check with no score impact and zero prepayment penalties.',
+      'Spread qualifying non-covered fees over 24 months at 0% APR—$1,600 per eye (~$67/mo) for Robotic Laser with standard monofocal, or $4,100 per eye (~$171/mo) for all-inclusive Premium Multifocal/EDOF packages (laser & Toric included). 2-minute check with no score impact and zero prepayment penalties.',
   },
   {
     icon: 'DocumentCheckIcon',

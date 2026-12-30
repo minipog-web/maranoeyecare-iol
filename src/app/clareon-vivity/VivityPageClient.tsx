@@ -106,7 +106,7 @@ const faqs = [
   {
     question: 'What does Medicare cover, and what is out of pocket?',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia [8]. Your elective premium lens package covers the Clareon Vivity optic and ALWAYS includes both LENSAR ALLY® 3D robotic laser precision [7] and custom Toric astigmatism correction at $0 extra fee. 100% HSA/FSA eligibility, 24-month 0% APR financing (~$170/mo per eye), and a written benefit breakdown are provided upfront.',
+      'Medicare Part B and commercial plans cover your core cataract procedure, surgical center, and anesthesia [8]. Your elective Clareon Vivity package is $4,100 per eye and ALWAYS includes both LENSAR ALLY® 3D robotic laser precision [7] and custom Toric astigmatism correction at $0 extra fee. 100% HSA/FSA eligibility, 24-month 0% APR financing (~$171/mo per eye), and a written benefit breakdown are provided upfront.',
   },
   {
     question: 'How fast is recovery after Clareon Vivity laser surgery?',
@@ -288,7 +288,7 @@ export default function VivityPageClient() {
                 </div>
                 <p className="text-xs sm:text-[13px] text-slate-200 leading-snug">
                   <strong className="text-white font-semibold">Medicare Covers Core Surgery</strong>{' '}
-                  · $0 LENSAR ALLY® Laser &amp; Toric Astigmatism Included · Written quote upfront
+                  · $4,100/eye all-inclusive (LENSAR ALLY® Laser &amp; Toric included, ~$171/mo 0% APR) · Written quote upfront
                 </p>
               </div>
 

@@ -111,7 +111,7 @@ const faqs = [
   {
     question: 'What does Medicare cover, and what is out of pocket?',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia [8]. Your elective Clareon PanOptix Pro package ALWAYS includes both the LENSAR ALLY® 3D robotic laser [7] and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (from ~$170/mo per eye), and a written benefit breakdown upfront.',
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia [8]. Your elective Clareon PanOptix Pro package is $4,100 per eye and ALWAYS includes both the LENSAR ALLY® 3D robotic laser [7] and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$171/mo per eye), and a written benefit breakdown upfront.',
   },
   {
     question: 'How fast is recovery after PanOptix Pro laser surgery?',
@@ -286,7 +286,7 @@ export default function PanOptixPageClient() {
                 </div>
                 <p className="text-xs sm:text-[13px] text-slate-200 leading-snug">
                   <strong className="text-white font-semibold">Medicare Covers Core Surgery</strong>{' '}
-                  · $0 LENSAR ALLY® Laser &amp; Toric Astigmatism Included · Written quote upfront
+                  · $4,100/eye all-inclusive (LENSAR ALLY® Laser &amp; Toric included, ~$171/mo 0% APR) · Written quote upfront
                 </p>
               </div>
 

@@ -158,7 +158,7 @@ const panoptixSchemas = [
         name: 'What does Medicare cover, and what is out of pocket?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia. Your elective PanOptix Pro package includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (from ~$170/mo per eye), and a written benefit breakdown before surgery.',
+          text: 'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia. Your elective PanOptix Pro package is $4,100 per eye and includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$171/mo per eye), and a written benefit breakdown before surgery.',
         },
       },
       {
