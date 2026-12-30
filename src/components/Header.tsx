@@ -31,6 +31,7 @@ const LENS_SECTION_ROUTES = [
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -54,18 +55,13 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    let ticking = false;
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const nextScrolled = window.scrollY > 20;
-          setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
-          ticking = false;
-        });
-        ticking = true;
-      }
+      const nextScrolled = window.scrollY > 20;
+      if (nextScrolled === scrolledRef.current) return;
+      scrolledRef.current = nextScrolled;
+      setScrolled(nextScrolled);
     };
-    setScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -168,7 +164,7 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 safe-area-pt luxury-nav-blur transition-[border-color,box-shadow] duration-300 ${
         scrolled
-          ? 'border-b border-white/[0.1] shadow-[0_10px_32px_rgba(0,0,0,0.55)]'
+          ? 'border-b border-primary/20 shadow-[0_12px_36px_rgba(0,0,0,0.6)]'
           : 'border-b border-white/[0.06]'
       }`}
     >
@@ -243,7 +239,7 @@ export default function Header() {
             {/* Desktop Nav: 4 flat, plain-language links for 60+ readability */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-2 py-1.5 rounded-full border border-white/[0.07] bg-white/[0.04] shrink-0"
+              className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-2 py-1.5 rounded-full border border-white/[0.09] bg-[#0d1019]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shrink-0"
             >
               {navLinks.map((link) => {
                 const isActive =
@@ -256,10 +252,10 @@ export default function Header() {
                     href={link.href}
                     aria-current={link.href === pathname ? 'page' : undefined}
                     onClick={(e) => handleNavClick(e, link.href, link.label)}
-                    className={`relative min-h-[44px] inline-flex items-center px-3 xl:px-4 py-1.5 text-[13px] xl:text-sm font-bold uppercase tracking-wide transition-colors duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                    className={`relative min-h-[44px] inline-flex items-center px-3 xl:px-4 py-1.5 text-[13px] xl:text-sm font-bold uppercase tracking-[0.08em] transition-colors duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
                       isActive
-                        ? 'text-primary bg-white/[0.08]'
-                        : 'text-white hover:text-primary hover:bg-white/[0.08]'
+                        ? 'text-[#FFF3D6] bg-primary/15 border border-primary/35'
+                        : 'border border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
                     }`}
                   >
                     {link.label}

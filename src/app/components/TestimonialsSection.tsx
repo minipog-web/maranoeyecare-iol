@@ -165,7 +165,8 @@ export default function TestimonialsSection({
   const [isInView, setIsInView] = useState(false);
   const [lensFilter, setLensFilter] = useState<LensFilter>('All');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(true);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
@@ -210,7 +211,7 @@ export default function TestimonialsSection({
   }, [visibleTestimonials.length]);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    setIsPaused(true);
+    if (autoPlay) setHoverPaused(true);
     touchStartXRef.current = e.touches[0]?.clientX ?? null;
   };
 
@@ -231,7 +232,13 @@ export default function TestimonialsSection({
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isInView || isPaused || prefersReducedMotion || visibleTestimonials.length <= 1) {
+    if (
+      !isInView ||
+      !autoPlay ||
+      hoverPaused ||
+      prefersReducedMotion ||
+      visibleTestimonials.length <= 1
+    ) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       return;
     }
@@ -241,7 +248,7 @@ export default function TestimonialsSection({
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [isInView, isPaused, visibleTestimonials.length]);
+  }, [isInView, autoPlay, hoverPaused, visibleTestimonials.length]);
 
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -254,12 +261,22 @@ export default function TestimonialsSection({
       ref={sectionRef}
       id="testimonials"
       className="py-16 sm:py-24 border-t border-white/[0.04] relative overflow-hidden bg-section-testimonials scroll-mt-24 sm:scroll-mt-28 content-auto"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
+      onMouseEnter={() => {
+        if (!autoPlay) return;
+        setHoverPaused(true);
+      }}
+      onMouseLeave={() => {
+        if (!autoPlay) return;
+        setHoverPaused(false);
+      }}
+      onFocusCapture={() => {
+        if (!autoPlay) return;
+        setHoverPaused(true);
+      }}
       onBlurCapture={(e) => {
+        if (!autoPlay) return;
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setIsPaused(false);
+          setHoverPaused(false);
         }
       }}
     >
@@ -545,17 +562,20 @@ export default function TestimonialsSection({
               ))}
               <button
                 type="button"
-                onClick={() => setIsPaused((p) => !p)}
-                aria-label={isPaused ? 'Auto-advance patient stories' : 'Pause patient stories'}
-                aria-pressed={!isPaused}
+                onClick={() => {
+                  setAutoPlay((p) => !p);
+                  setHoverPaused(false);
+                }}
+                aria-label={autoPlay ? 'Pause patient stories' : 'Auto-advance patient stories'}
+                aria-pressed={autoPlay}
                 className="ml-2 inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-full border border-white/15 bg-white/[0.04] hover:border-primary/50 text-xs font-semibold text-slate-200 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <Icon
-                  name={isPaused ? 'PlayIcon' : 'PauseIcon'}
+                  name={autoPlay ? 'PauseIcon' : 'PlayIcon'}
                   size={13}
                   className="text-primary"
                 />
-                <span>{isPaused ? 'Play' : 'Pause'}</span>
+                <span>{autoPlay ? 'Pause' : 'Play'}</span>
               </button>
             </div>
           </div>

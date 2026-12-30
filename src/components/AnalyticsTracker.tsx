@@ -108,7 +108,7 @@ function AnalyticsNavigationObserver() {
     // Disconnect after dynamic sections have hydrated so ongoing UI interactions have zero observer overhead
     const disconnectTimer = setTimeout(() => {
       observer.disconnect();
-    }, 15000);
+    }, 5000);
 
     return () => {
       observer.disconnect();
@@ -124,6 +124,12 @@ function AnalyticsNavigationObserver() {
 
     let ticking = false;
     let lastCheck = 0;
+    let cachedMaxScroll: number | null = null;
+
+    const handleResize = () => {
+      cachedMaxScroll = null;
+    };
+
     const handleScroll = () => {
       const now = Date.now();
       if (now - lastCheck < 300) return;
@@ -131,7 +137,10 @@ function AnalyticsNavigationObserver() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           lastCheck = Date.now();
-          const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+          if (cachedMaxScroll === null) {
+            cachedMaxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          }
+          const scrollHeight = cachedMaxScroll;
           if (scrollHeight > 0) {
             const scrollPercent = Math.min(100, Math.round((window.scrollY / scrollHeight) * 100));
 
@@ -144,6 +153,7 @@ function AnalyticsNavigationObserver() {
 
             if (reachedMilestones.size === milestones.length) {
               window.removeEventListener('scroll', handleScroll);
+              window.removeEventListener('resize', handleResize);
             }
           }
           ticking = false;
@@ -152,8 +162,12 @@ function AnalyticsNavigationObserver() {
       }
     };
 
+    window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [pathname]);
 
   // Track outbound link clicks, phone calls, and email clicks automatically

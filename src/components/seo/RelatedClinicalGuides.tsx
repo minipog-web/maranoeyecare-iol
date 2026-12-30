@@ -77,8 +77,12 @@ export default function RelatedClinicalGuides({
   return (
     <section
       aria-label="Related Cataract and Intraocular Lens Clinical Guides"
-      className="py-16 sm:py-20 lg:py-24 border-t border-white/[0.06] bg-[#06080d]"
+      className="relative py-16 sm:py-20 lg:py-24 border-t border-white/[0.06] bg-[#06080f] overflow-x-clip"
     >
+      <div
+        className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
@@ -115,8 +119,9 @@ export default function RelatedClinicalGuides({
             <Link
               key={guide.slug}
               href={guide.href}
-              className={`group rounded-2xl p-5 bg-gradient-to-b from-white/[0.045] to-white/[0.015] border transition-[transform,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[168px] touch-manipulation shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${guide.accentClass}`}
+              className={`group luxury-glass-card rounded-[1.5rem] p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[168px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${guide.accentClass}`}
             >
+              <div className="specular-top-light" aria-hidden="true" />
               <div>
                 <span className="inline-block text-xs font-bold uppercase tracking-[0.12em] mb-2 opacity-95">
                   {guide.badge}
@@ -142,8 +147,9 @@ export default function RelatedClinicalGuides({
           {excludeLensCards && (
             <Link
               href="/cataract-surgery-cost-medicare"
-              className="group rounded-2xl p-5 bg-gradient-to-b from-white/[0.045] to-white/[0.015] border border-primary/35 hover:border-primary/70 text-primary transition-[transform,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[168px] touch-manipulation shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="group luxury-glass-card rounded-[1.5rem] p-6 border-primary/35 hover:border-primary/70 text-primary transition-[transform,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between min-h-[168px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
+              <div className="specular-top-light" aria-hidden="true" />
               <div>
                 <span className="inline-block text-xs font-bold uppercase tracking-[0.12em] mb-2 opacity-95">
                   Transparent Pricing
@@ -168,7 +174,7 @@ export default function RelatedClinicalGuides({
           )}
         </div>
 
-        <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div className="mt-7 rounded-2xl bg-white/[0.025] border border-white/[0.08] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm">
           <span className="text-slate-200 font-medium">
             Dedicated local cataract surgery offices:
           </span>

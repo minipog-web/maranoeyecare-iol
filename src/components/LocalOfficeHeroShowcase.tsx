@@ -54,7 +54,10 @@ export default function LocalOfficeHeroShowcase({ office, reviews }: LocalOffice
     <div className="luxury-rim-card rounded-[1.75rem] overflow-hidden border border-primary/30 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.88),0_0_50px_-20px_rgba(197,160,89,0.2)]">
       <div className="specular-top-light" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/15 blur-3xl"
+        className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full"
+        style={{
+          background: 'radial-gradient(circle, rgba(197, 160, 89, 0.16) 0%, transparent 70%)',
+        }}
         aria-hidden="true"
       />
 

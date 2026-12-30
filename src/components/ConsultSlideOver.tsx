@@ -12,6 +12,8 @@ export default function ConsultSlideOver() {
   const pathname = usePathname();
   const routeCity = getOfficeCityFromPathname(pathname);
   const [isOpen, setIsOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [openCount, setOpenCount] = useState(0);
   const [modalOptions, setModalOptions] = useState<OpenConsultModalOptions>({});
   const triggerElRef = useRef<HTMLElement | null>(null);
@@ -48,6 +50,33 @@ export default function ConsultSlideOver() {
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
+
+  // Mount/unmount lifecycle so closed backdrop/drawer never stay in the compositor layer
+  useEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+    let unmountTimer: number | null = null;
+
+    if (isOpen) {
+      setIsMounted(true);
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          setIsVisible(true);
+        });
+      });
+    } else {
+      setIsVisible(false);
+      unmountTimer = window.setTimeout(() => {
+        setIsMounted(false);
+      }, 320);
+    }
+
+    return () => {
+      if (raf1) cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+      if (unmountTimer !== null) window.clearTimeout(unmountTimer);
+    };
+  }, [isOpen]);
 
   // Body scroll lock, Escape handling, and focus management
   useEffect(() => {
@@ -92,17 +121,19 @@ export default function ConsultSlideOver() {
     };
   }, [isOpen, closeModal]);
 
+  if (!isMounted) return null;
+
   return (
     <div
-      className={`fixed inset-0 z-[60] ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
-      aria-hidden={!isOpen}
+      className={`fixed inset-0 z-[60] ${isVisible ? 'pointer-events-auto' : 'pointer-events-none'}`}
+      aria-hidden={!isVisible}
     >
       {/* Backdrop */}
       <div
         onClick={closeModal}
         aria-hidden="true"
-        className={`fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none ${
-          isOpen ? 'opacity-100' : 'opacity-0'
+        className={`fixed inset-0 bg-black/80 md:backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none ${
+          isVisible ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
@@ -111,8 +142,8 @@ export default function ConsultSlideOver() {
         role="dialog"
         aria-modal="true"
         aria-label={modalOptions.heading || 'Book Your 1-on-1 MD Consultation'}
-        className={`fixed inset-y-0 right-0 flex flex-col w-full max-w-md bg-[#0b0e17] border-l border-primary/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-y-auto overscroll-contain transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none safe-area-pt safe-area-pb ${
-          isOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+        className={`fixed inset-y-0 right-0 flex flex-col w-full max-w-md bg-gradient-to-b from-[#0f1320] via-[#0b0e17] to-[#080a11] border-l border-primary/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-y-auto overscroll-contain transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none safe-area-pt safe-area-pb ${
+          isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
         }`}
       >
         {/* Top Specular Catchlight */}
@@ -122,7 +153,7 @@ export default function ConsultSlideOver() {
         />
 
         {/* Drawer Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-3.5 bg-[#0b0e17]/95 backdrop-blur-md border-b border-white/[0.08]">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-3.5 bg-[#0f1320]/90 md:backdrop-blur-md border-b border-white/[0.08]">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#F6E6C4]">
             <span
               className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"

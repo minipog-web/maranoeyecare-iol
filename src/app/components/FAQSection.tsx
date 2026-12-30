@@ -404,37 +404,39 @@ export default function FAQSection() {
             </div>
 
             {/* Surgeon Direct Care Advisory Card (Desktop Sidebar — shown below FAQs on Mobile) */}
-            <div className="hidden lg:block relative p-5 xl:p-6 rounded-2xl bg-gradient-to-b from-[#141722]/90 to-[#0e1017]/90 border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.5)] mb-6 overflow-hidden">
-              <div className="absolute top-0 inset-x-6 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
-                  <Icon name="SparklesIcon" size={16} />
+            <div className="hidden lg:block atelier-vitrine mb-6">
+              <div className="atelier-vitrine-core p-5 xl:p-6 overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                    <Icon name="SparklesIcon" size={16} />
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                    Surgeon Direct Biometric Review
+                  </p>
                 </div>
-                <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Surgeon Direct Biometric Review
+                <p className="text-[13px] xl:text-[13.5px] text-slate-200/90 leading-relaxed mb-5">
+                  <span className="block">Every eye and daily routine is different.</span>
+                  <span className="block">Have Dr. Marano or Dr. Raouf review your 3D</span>
+                  <span className="block">corneal scan directly, with zero sales pressure.</span>
                 </p>
+                <a
+                  href="#bottom-booking"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    trackEvent({
+                      action: 'faq_booking_click',
+                      category: 'Engagement',
+                      label: 'Schedule Personal Consultation',
+                    });
+                    openConsultModal({ source: 'FAQ Sidebar CTA' });
+                  }}
+                  className="btn-premium-primary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-primary text-[#000000] rounded-full text-sm font-extrabold transition-[transform,opacity,color,background-color,border-color,box-shadow] active:scale-[0.98] touch-manipulation min-h-[48px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                >
+                  Reserve 1-on-1 Evaluation
+                  <Icon name="ArrowRightIcon" size={16} />
+                </a>
               </div>
-              <p className="text-[13px] xl:text-[13.5px] text-slate-200/90 leading-relaxed mb-5">
-                <span className="block">Every eye and daily routine is different.</span>
-                <span className="block">Have Dr. Marano or Dr. Raouf review your 3D</span>
-                <span className="block">corneal scan directly, with zero sales pressure.</span>
-              </p>
-              <a
-                href="#bottom-booking"
-                onClick={(e) => {
-                  e.preventDefault();
-                  trackEvent({
-                    action: 'faq_booking_click',
-                    category: 'Engagement',
-                    label: 'Schedule Personal Consultation',
-                  });
-                  openConsultModal({ source: 'FAQ Sidebar CTA' });
-                }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-primary text-[#000000] rounded-xl text-sm font-bold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] hover:scale-[1.01] active:scale-[0.98] touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25),0_2px_4px_rgba(0,0,0,0.15)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-              >
-                Reserve 1-on-1 Evaluation
-                <Icon name="ArrowRightIcon" size={16} />
-              </a>
             </div>
 
             {/* Trust Badges */}
@@ -573,7 +575,7 @@ export default function FAQSection() {
                     });
                     openConsultModal({ source: 'FAQ Final CTA' });
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-[#000000] text-xs sm:text-sm font-extrabold hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap text-center min-h-[46px] shadow-[0_4px_16px_rgba(197,160,89,0.3)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="btn-premium-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-[#000000] text-xs sm:text-sm font-extrabold transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap text-center min-h-[46px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <span>Reserve My Evaluation</span>
                   <Icon name="ArrowRightIcon" size={14} className="text-black shrink-0" />

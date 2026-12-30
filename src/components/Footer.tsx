@@ -22,7 +22,10 @@ export default function Footer() {
 
         {/* Verified 3-Office NJ NAP Strip */}
         <div className="my-5 py-5 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-200">
-          <div>
+          <div className="rounded-2xl bg-gradient-to-b from-white/[0.035] to-white/[0.01] border border-white/[0.08] hover:border-primary/35 p-4 sm:p-5 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-1">
+              Essex County
+            </p>
             <p className="font-bold text-white">Livingston Office</p>
             <p className="text-slate-300 mt-0.5">200 South Orange Ave, Suite 209</p>
             <p className="text-slate-300">Livingston, NJ 07039</p>
@@ -33,7 +36,10 @@ export default function Footer() {
               (973) 322-0100
             </a>
           </div>
-          <div>
+          <div className="rounded-2xl bg-gradient-to-b from-white/[0.035] to-white/[0.01] border border-white/[0.08] hover:border-primary/35 p-4 sm:p-5 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-1">
+              Morris County
+            </p>
             <p className="font-bold text-white">Denville Office</p>
             <p className="text-slate-300 mt-0.5">16 Pocono Rd, Suite 301</p>
             <p className="text-slate-300">Denville, NJ 07834</p>
@@ -44,7 +50,10 @@ export default function Footer() {
               (973) 625-7970
             </a>
           </div>
-          <div>
+          <div className="rounded-2xl bg-gradient-to-b from-white/[0.035] to-white/[0.01] border border-white/[0.08] hover:border-primary/35 p-4 sm:p-5 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-1">
+              Essex County
+            </p>
             <p className="font-bold text-white">Newark Office</p>
             <p className="text-slate-300 mt-0.5">306 Martin L. King Blvd</p>
             <p className="text-slate-300">Newark, NJ 07102</p>
@@ -55,7 +64,10 @@ export default function Footer() {
               (973) 877-5534
             </a>
           </div>
-          <div>
+          <div className="rounded-2xl bg-gradient-to-b from-white/[0.035] to-white/[0.01] border border-white/[0.08] hover:border-primary/35 p-4 sm:p-5 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-1">
+              Cedar Knolls, NJ
+            </p>
             <p className="font-bold text-white">Surgical Suite</p>
             <p className="text-slate-300 mt-0.5">Ridgedale Surgery Center</p>
             <p className="text-slate-300">Cedar Knolls, NJ</p>

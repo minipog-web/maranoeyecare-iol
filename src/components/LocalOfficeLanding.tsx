@@ -313,9 +313,10 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
           <section
             id="location"
             aria-labelledby="location-heading"
-            className="py-14 sm:py-20 bg-[#06080f] border-b border-white/[0.06] scroll-mt-24 sm:scroll-mt-28"
+            className="py-14 sm:py-20 bg-section-education relative overflow-x-clip scroll-mt-24 sm:scroll-mt-28"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
+            <div className="absolute inset-0 texture-fresnel-rings opacity-35 pointer-events-none" />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-7 space-y-6">
                   <div className="max-w-2xl">
@@ -338,12 +339,14 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
             </div>
           </section>
 
+          <hr className="section-divider" aria-hidden="true" />
+
           {/* 3. What Happens Here vs. Surgery Day (3-Step Visual Strip) */}
           <section
             aria-labelledby="care-journey-heading"
-            className="py-14 sm:py-20 bg-[#080c15] border-b border-white/[0.06]"
+            className="py-14 sm:py-20 bg-section-recovery relative overflow-x-clip"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
               <div className="mb-7 sm:mb-9 max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
                   Clear Expectations
@@ -357,79 +360,91 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="rounded-3xl bg-white/[0.03] border border-white/10 p-6 flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
-                      Step 1 · {office.city} Office
-                    </span>
-                    <span className="w-8 h-8 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center text-xs font-extrabold text-primary">
-                      1
-                    </span>
+                <div className="atelier-vitrine">
+                  <div className="atelier-vitrine-core h-full p-6 flex flex-col gap-3 overflow-hidden">
+                    <div className="specular-top-light" aria-hidden="true" />
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                        Step 1 · {office.city} Office
+                      </span>
+                      <span className="w-8 h-8 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center text-xs font-extrabold text-primary">
+                        1
+                      </span>
+                    </div>
+                    <h3 className="font-display text-xl font-semibold text-white">
+                      1-on-1 Exam &amp; 3D Scan
+                    </h3>
+                    <p className="text-sm text-slate-300 leading-relaxed">
+                      Matthew Marano Jr., MD or Sherief Raouf, MD personally evaluates your cornea,
+                      cataract, and lifestyle right here at {office.streetAddress}—never delegated.
+                    </p>
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-white">
-                    1-on-1 Exam &amp; 3D Scan
-                  </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    Matthew Marano Jr., MD or Sherief Raouf, MD personally evaluates your cornea,
-                    cataract, and lifestyle right here at {office.streetAddress}—never delegated.
-                  </p>
                 </div>
 
-                <div className="rounded-3xl bg-gradient-to-b from-primary/[0.08] to-white/[0.02] border border-primary/35 p-6 flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
-                      Step 2 · {SURGICAL_CENTER.cityState}
-                    </span>
-                    <span className="w-8 h-8 rounded-full bg-primary text-black flex items-center justify-center text-xs font-extrabold">
-                      2
-                    </span>
+                <div className="atelier-vitrine-featured">
+                  <div className="atelier-vitrine-core h-full p-6 flex flex-col gap-3 overflow-hidden">
+                    <div className="specular-top-light" aria-hidden="true" />
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                        Step 2 · {SURGICAL_CENTER.cityState}
+                      </span>
+                      <span className="w-8 h-8 rounded-full bg-primary text-black flex items-center justify-center text-xs font-extrabold">
+                        2
+                      </span>
+                    </div>
+                    <h3 className="font-display text-xl font-semibold text-white">
+                      10-Min Laser Procedure
+                    </h3>
+                    <p className="text-sm text-slate-200 leading-relaxed">
+                      Performed at accredited{' '}
+                      <strong className="text-white">{SURGICAL_CENTER.name}</strong> in Cedar Knolls
+                      with numbing drops only—no needles and no stitches.
+                    </p>
+                    <a
+                      href={SURGICAL_CENTER.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    >
+                      <Icon name="MapPinIcon" size={14} className="shrink-0" />
+                      <span>Directions to {SURGICAL_CENTER.name} &rarr;</span>
+                    </a>
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-white">
-                    10-Min Laser Procedure
-                  </h3>
-                  <p className="text-sm text-slate-200 leading-relaxed">
-                    Performed at accredited{' '}
-                    <strong className="text-white">{SURGICAL_CENTER.name}</strong> in Cedar Knolls
-                    with numbing drops only—no needles and no stitches.
-                  </p>
-                  <a
-                    href={SURGICAL_CENTER.directionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                  >
-                    <Icon name="MapPinIcon" size={14} className="shrink-0" />
-                    <span>Directions to {SURGICAL_CENTER.name} &rarr;</span>
-                  </a>
                 </div>
 
-                <div className="rounded-3xl bg-white/[0.03] border border-white/10 p-6 flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
-                      Step 3 · {office.city} Office
-                    </span>
-                    <span className="w-8 h-8 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center text-xs font-extrabold text-primary">
-                      3
-                    </span>
+                <div className="atelier-vitrine">
+                  <div className="atelier-vitrine-core h-full p-6 flex flex-col gap-3 overflow-hidden">
+                    <div className="specular-top-light" aria-hidden="true" />
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                        Step 3 · {office.city} Office
+                      </span>
+                      <span className="w-8 h-8 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center text-xs font-extrabold text-primary">
+                        3
+                      </span>
+                    </div>
+                    <h3 className="font-display text-xl font-semibold text-white">
+                      Post-Op Follow-Ups
+                    </h3>
+                    <p className="text-sm text-slate-300 leading-relaxed">
+                      Your healing checks return right back to our convenient {office.city} office,
+                      with a full 90 days of post-operative surgeon care included.
+                    </p>
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-white">
-                    Post-Op Follow-Ups
-                  </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    Your healing checks return right back to our convenient {office.city} office,
-                    with a full 90 days of post-operative surgeon care included.
-                  </p>
                 </div>
               </div>
             </div>
           </section>
 
+          <hr className="section-divider" aria-hidden="true" />
+
           {/* 4. Local Surgeons & Verified Patient Proof */}
           <section
             aria-labelledby="surgeons-proof-heading"
-            className="py-14 sm:py-20 bg-[#06080f] border-b border-white/[0.06]"
+            className="py-14 sm:py-20 bg-section-trust relative overflow-x-clip"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
+            <div className="absolute inset-0 texture-atelier-pinstripe opacity-60 pointer-events-none" />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 <div className="max-w-2xl">
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
@@ -452,8 +467,9 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
 
               {/* Surgeons Strip */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="rounded-3xl bg-white/[0.03] border border-white/10 p-5 sm:p-6 flex items-start gap-4">
-                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-primary/35 shrink-0">
+                <div className="luxury-glass-card rounded-3xl p-5 sm:p-6 flex items-start gap-4 overflow-hidden">
+                  <div className="specular-top-light" aria-hidden="true" />
+                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-primary/40 shadow-[0_8px_24px_rgba(0,0,0,0.5)] shrink-0">
                     <AppImage
                       src="/assets/images/Marano-1777328574709.jpg"
                       alt="Matthew Marano Jr., MD"
@@ -469,15 +485,16 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     <p className="text-xs font-semibold text-primary mt-0.5">
                       Founder &amp; Chief of Ophthalmology
                     </p>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mt-2">
                       15× consecutive NJ Monthly Top Doctor and Castle Connolly Top Doctor with
                       40,000+ NJ eye surgeries performed.
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-3xl bg-white/[0.03] border border-white/10 p-5 sm:p-6 flex items-start gap-4">
-                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-primary/35 shrink-0">
+                <div className="luxury-glass-card rounded-3xl p-5 sm:p-6 flex items-start gap-4 overflow-hidden">
+                  <div className="specular-top-light" aria-hidden="true" />
+                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-primary/40 shadow-[0_8px_24px_rgba(0,0,0,0.5)] shrink-0">
                     <AppImage
                       src="/assets/images/Raouf.jpg"
                       alt="Sherief Raouf, MD"
@@ -493,7 +510,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     <p className="text-xs font-semibold text-primary mt-0.5">
                       Board-Certified Ophthalmologist &amp; Cornea Subspecialist
                     </p>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2">
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mt-2">
                       UIC Eye &amp; Ear cornea and refractive fellowship trained; Alpha Omega Alpha
                       Honor Medical Society.
                     </p>
@@ -506,8 +523,9 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                 {office.testimonials.map((t) => (
                   <blockquote
                     key={t.name}
-                    className="rounded-3xl bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/10 p-6 flex flex-col justify-between gap-4"
+                    className="luxury-glass-card rounded-3xl p-6 flex flex-col justify-between gap-4 overflow-hidden"
                   >
+                    <div className="specular-top-light" aria-hidden="true" />
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
@@ -552,12 +570,15 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
             </div>
           </section>
 
+          <hr className="section-divider" aria-hidden="true" />
+
           {/* 5. Compact 3-Lens Overview + Comparison & Cost Links */}
           <section
             aria-labelledby="lenses-heading"
-            className="py-14 sm:py-20 bg-[#080c15] border-b border-white/[0.06]"
+            className="py-14 sm:py-20 bg-section-physics relative overflow-x-clip"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="absolute inset-0 texture-ray-grid opacity-30 pointer-events-none" />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
@@ -593,42 +614,51 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                   <Link
                     key={lens.href}
                     href={lens.href}
-                    className={`group rounded-3xl bg-white/[0.03] border p-6 flex flex-col justify-between gap-4 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${lens.accent}`}
+                    className="group atelier-vitrine block focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-[1.75rem]"
                   >
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-[0.14em] opacity-95">
-                        {lens.badge}
+                    <div
+                      className={`atelier-vitrine-core h-full p-6 flex flex-col justify-between gap-4 overflow-hidden transition-colors touch-manipulation ${lens.accent}`}
+                    >
+                      <div className="specular-top-light" aria-hidden="true" />
+                      <div>
+                        <span className="text-xs font-bold uppercase tracking-[0.14em] opacity-95">
+                          {lens.badge}
+                        </span>
+                        <h3 className="font-display text-xl font-semibold text-white mt-1.5 mb-2 group-hover:text-primary transition-colors">
+                          {lens.title}
+                        </h3>
+                        <p className="text-sm text-slate-200 leading-relaxed">{lens.summary}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-primary transition-colors">
+                        <span>{lens.cta}</span>
+                        <Icon
+                          name="ArrowRightIcon"
+                          size={13}
+                          className="transition-transform group-hover:translate-x-1"
+                        />
                       </span>
-                      <h3 className="font-display text-xl font-semibold text-white mt-1.5 mb-2 group-hover:text-primary transition-colors">
-                        {lens.title}
-                      </h3>
-                      <p className="text-sm text-slate-300 leading-relaxed">{lens.summary}</p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-primary transition-colors">
-                      <span>{lens.cta}</span>
-                      <Icon
-                        name="ArrowRightIcon"
-                        size={13}
-                        className="transition-transform group-hover:translate-x-1"
-                      />
-                    </span>
                   </Link>
                 ))}
               </div>
             </div>
           </section>
 
+          <hr className="section-divider" aria-hidden="true" />
+
           {/* 6. Focused Local FAQ */}
           <section
             id="faq"
             aria-labelledby="local-faq-heading"
-            className="py-14 sm:py-20 bg-[#06080f] border-b border-white/[0.06] scroll-mt-24 sm:scroll-mt-28"
+            className="py-14 sm:py-20 bg-section-faq relative overflow-x-clip scroll-mt-24 sm:scroll-mt-28"
           >
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
-              <div className="mb-7 text-center">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
-                  Common Questions
-                </p>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 texture-architectural-columns opacity-40 pointer-events-none"
+            />
+            <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
+              <div className="mb-8 text-center">
+                <div className="atelier-kicker mb-3">Common Questions</div>
                 <h2
                   id="local-faq-heading"
                   className="font-display text-2xl sm:text-4xl font-medium text-white leading-tight"
@@ -637,22 +667,20 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                 </h2>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {office.faqs.map((faq, idx) => (
                   <details
                     key={faq.question}
                     open={idx === 0}
-                    className="group rounded-2xl bg-white/[0.03] border border-white/10 open:border-primary/40 overflow-hidden"
+                    className="group luxury-glass-card rounded-2xl border border-white/10 open:border-primary/45 overflow-hidden"
                   >
-                    <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-white min-h-[56px] hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
+                    <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-sm sm:text-base font-semibold text-white min-h-[56px] hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
                       <span>{faq.question}</span>
-                      <Icon
-                        name="ChevronDownIcon"
-                        size={18}
-                        className="text-primary shrink-0 transition-transform group-open:rotate-180"
-                      />
+                      <span className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center shrink-0 transition-transform duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-black group-open:border-primary">
+                        <Icon name="ChevronDownIcon" size={14} />
+                      </span>
                     </summary>
-                    <div className="px-5 pb-5 text-sm text-slate-300 leading-relaxed border-t border-white/[0.06] pt-3">
+                    <div className="px-5 sm:px-6 pb-5 text-sm text-slate-200 leading-relaxed border-t border-white/[0.06] pt-3.5">
                       {faq.answer}
                     </div>
                   </details>

@@ -69,6 +69,14 @@ export default function StickyCTABar({
 
     let observer: IntersectionObserver | null = null;
     let mutationObserver: MutationObserver | null = null;
+    let mutationTimeout: ReturnType<typeof setTimeout> | null = null;
+    let lastVisible = false;
+
+    const updateVisibility = (nextVisible: boolean) => {
+      if (nextVisible === lastVisible) return;
+      lastVisible = nextVisible;
+      setVisible(nextVisible);
+    };
 
     const observeTargets = () => {
       if (!observer) return;
@@ -86,9 +94,17 @@ export default function StickyCTABar({
         }
       });
 
-      if (document.getElementById('bottom-booking') || document.getElementById('booking')) {
+      if (
+        document.getElementById('bottom-booking') ||
+        document.getElementById('booking') ||
+        document.getElementById('consultation')
+      ) {
         mutationObserver?.disconnect();
         mutationObserver = null;
+        if (mutationTimeout) {
+          clearTimeout(mutationTimeout);
+          mutationTimeout = null;
+        }
       }
     };
 
@@ -103,8 +119,7 @@ export default function StickyCTABar({
             }
           });
           isAtBookingOrFooter = intersectingElements.size > 0;
-          const nextVisible = window.scrollY > 400 && !isAtBookingOrFooter;
-          setVisible((prev) => (prev === nextVisible ? prev : nextVisible));
+          updateVisibility(window.scrollY > 400 && !isAtBookingOrFooter);
         },
         { rootMargin: '100px 0px 100px 0px' }
       );
@@ -114,26 +129,25 @@ export default function StickyCTABar({
       if (
         !document.getElementById('bottom-booking') &&
         !document.getElementById('booking') &&
+        !document.getElementById('consultation') &&
         typeof MutationObserver !== 'undefined'
       ) {
         mutationObserver = new MutationObserver(() => {
           observeTargets();
         });
         mutationObserver.observe(document.body, { childList: true, subtree: true });
+        mutationTimeout = setTimeout(() => {
+          mutationObserver?.disconnect();
+          mutationObserver = null;
+        }, 5000);
       }
     }
 
-    let ticking = false;
     const handleScroll = () => {
       if (isAtBookingOrFooter) return;
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const nextVisible = window.scrollY > 400 && !isAtBookingOrFooter;
-          setVisible((prev) => (prev === nextVisible ? prev : nextVisible));
-          ticking = false;
-        });
-        ticking = true;
-      }
+      const nextVisible = window.scrollY > 400 && !isAtBookingOrFooter;
+      if (nextVisible === lastVisible) return;
+      updateVisibility(nextVisible);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -145,6 +159,7 @@ export default function StickyCTABar({
       window.removeEventListener('mec-forwarded-number', syncStickyOffice);
       if (observer) observer.disconnect();
       if (mutationObserver) mutationObserver.disconnect();
+      if (mutationTimeout) clearTimeout(mutationTimeout);
     };
   }, [dismissed, pathname]);
 
@@ -261,7 +276,7 @@ export default function StickyCTABar({
         aria-label="Schedule cataract consultation"
         aria-hidden={!visible}
       >
-        <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0e1017]/[0.97] border border-primary/35 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_25px_rgba(197,160,89,0.14)]">
+        <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0c0f18]/88 md:backdrop-blur-xl border border-primary/35 shadow-[inset_0_1px_0_rgba(255,244,218,0.16),0_16px_48px_rgba(0,0,0,0.72),0_0_28px_rgba(197,160,89,0.14)]">
           <div className="flex items-center gap-3 min-w-0">
             <span
               className={`w-2.5 h-2.5 rounded-full shrink-0 ${

@@ -121,7 +121,8 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
         </div>
 
         {/* 2-Column Interactive Split Frame */}
-        <div className="luxury-rim-card rounded-3xl p-5 sm:p-7 lg:p-9 border border-primary/30">
+        <div className="luxury-rim-card rounded-3xl p-5 sm:p-7 lg:p-9 border border-primary/30 overflow-hidden">
+          <div className="specular-top-light" aria-hidden="true" />
           <div className="grid lg:grid-cols-12 gap-7 lg:gap-9 items-start">
             {/* Left Column: Controls */}
             <div className="lg:col-span-5 space-y-6">
@@ -317,7 +318,11 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                 {outOfPocket.headline}.
               </p>
               {/* Bucket A: Billed to Medicare / Medical Insurance */}
-              <div className="rounded-2xl bg-[#080d14] border border-emerald-500/35 p-5 sm:p-6">
+              <div className="relative rounded-2xl bg-[#080d14] border border-emerald-500/35 p-5 sm:p-6 overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-emerald-500/80 via-emerald-400/45 to-transparent pointer-events-none"
+                />
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-white/[0.08]">
                   <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.12em] text-emerald-300">
                     <Icon name="ShieldCheckIcon" size={16} className="text-emerald-400 shrink-0" />
@@ -354,12 +359,20 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
 
               {/* Bucket B: Exclusively Out-of-Pocket Non-Covered Fees */}
               <div
-                className={`rounded-2xl p-5 sm:p-6 border ${
+                className={`relative rounded-2xl p-5 sm:p-6 border overflow-hidden ${
                   hasNonCoveredFee
                     ? 'bg-gradient-to-b from-primary/[0.09] to-[#080a12] border-primary/50'
                     : 'bg-[#080a12] border-white/[0.12]'
                 }`}
               >
+                <div
+                  aria-hidden="true"
+                  className={`absolute top-0 inset-x-0 h-[2px] pointer-events-none ${
+                    hasNonCoveredFee
+                      ? 'bg-gradient-to-r from-primary/90 via-accent/55 to-transparent'
+                      : 'bg-gradient-to-r from-white/25 via-white/10 to-transparent'
+                  }`}
+                />
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-white/[0.08]">
                   <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.12em] text-[#e5c98c]">
                     <Icon name="BanknotesIcon" size={16} className="text-primary shrink-0" />

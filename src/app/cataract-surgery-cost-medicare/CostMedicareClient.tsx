@@ -65,13 +65,9 @@ export default function CostMedicareClient({
   return (
     <>
       {/* ── Editorial Financial Reference Masthead ── */}
-      <section className="relative overflow-hidden bg-background pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20">
+      <section className="atelier-page-hero relative overflow-hidden border-b border-white/[0.06] pt-[calc(5.5rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20">
         <div
           className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-primary/[0.04] via-transparent to-emerald-500/[0.02] pointer-events-none"
           aria-hidden="true"
         />
 
@@ -166,52 +162,66 @@ export default function CostMedicareClient({
 
           {/* At-a-Glance 2-Column Coverage Rule Strip */}
           <div className="grid md:grid-cols-2 gap-5 sm:gap-6 items-stretch">
-            <div className="rounded-2xl bg-[#080f12] border border-emerald-500/35 p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <Icon name="ShieldCheckIcon" size={20} className="text-emerald-400 shrink-0" />
-                  <p className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-emerald-300">
-                    Covered by Medicare Part B &amp; Insurance
+            <div className="atelier-vitrine">
+              <div className="atelier-vitrine-core h-full p-5 sm:p-6 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-emerald-500/75 via-emerald-400/40 to-transparent pointer-events-none"
+                />
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <Icon name="ShieldCheckIcon" size={20} className="text-emerald-400 shrink-0" />
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
+                      Covered by Medicare Part B &amp; Insurance
+                    </p>
+                  </div>
+                  <p className="text-sm text-slate-100 leading-relaxed">
+                    {renderFootnoteText(
+                      'Core cataract removal (CPT 66984), Ridgedale Surgery Center facility fee, anesthesia, standard surgical equipment, baseline single-focus monofocal lens, and 90-day post-op visits—after your annual deductible and applicable coinsurance [8].'
+                    )}
                   </p>
                 </div>
-                <p className="text-sm text-slate-100 leading-relaxed">
-                  {renderFootnoteText(
-                    'Core cataract removal (CPT 66984), Ridgedale Surgery Center facility fee, anesthesia, standard surgical equipment, baseline single-focus monofocal lens, and 90-day post-op visits—after your annual deductible and applicable coinsurance [8].'
-                  )}
-                </p>
+                <a
+                  href="#medicare-breakdown"
+                  onClick={(e) => handleSectionJump(e, 'medicare-breakdown')}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200 min-h-[44px] w-fit transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  <span>View itemized Medicare line items</span>
+                  <Icon name="ArrowRightIcon" size={13} />
+                </a>
               </div>
-              <a
-                href="#medicare-breakdown"
-                onClick={(e) => handleSectionJump(e, 'medicare-breakdown')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200 min-h-[44px] w-fit transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              >
-                <span>View itemized Medicare line items</span>
-                <Icon name="ArrowRightIcon" size={13} />
-              </a>
             </div>
 
-            <div className="rounded-2xl bg-[#120f09] border border-primary/45 p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <Icon name="BanknotesIcon" size={20} className="text-primary shrink-0" />
-                  <p className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#e5c98c]">
-                    Exclusively Out-of-Pocket (Non-Covered)
+            <div className="atelier-vitrine-featured">
+              <div className="atelier-vitrine-core h-full p-5 sm:p-6 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-primary/85 via-accent/60 to-transparent pointer-events-none"
+                />
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <Icon name="BanknotesIcon" size={20} className="text-primary shrink-0" />
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#e5c98c]">
+                      Exclusively Out-of-Pocket (Non-Covered)
+                    </p>
+                  </div>
+                  <p className="text-sm text-slate-100 leading-relaxed">
+                    {renderFootnoteText(
+                      'Elective refractive upgrades: Robotic Laser-Assisted surgery (for monofocal patients) or all-inclusive Premium Multifocal / EDOF lens packages (LENSAR ALLY® robotic laser always included) [1, 2, 3, 7]. Never billed to Medicare or commercial insurance; 100% HSA/FSA eligible with 24-month 0% APR options.'
+                    )}
                   </p>
                 </div>
-                <p className="text-sm text-slate-100 leading-relaxed">
-                  {renderFootnoteText(
-                    'Elective refractive upgrades: Robotic Laser-Assisted surgery (for monofocal patients) or all-inclusive Premium Multifocal / EDOF lens packages (LENSAR ALLY® robotic laser always included) [1, 2, 3, 7]. Never billed to Medicare or commercial insurance; 100% HSA/FSA eligible with 24-month 0% APR options.'
-                  )}
-                </p>
+                <a
+                  href="#non-covered-fees"
+                  onClick={(e) => handleSectionJump(e, 'non-covered-fees')}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#f2d69b] hover:text-white min-h-[44px] w-fit transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  <span>Review non-covered upgrade fees</span>
+                  <Icon name="ArrowRightIcon" size={13} />
+                </a>
               </div>
-              <a
-                href="#non-covered-fees"
-                onClick={(e) => handleSectionJump(e, 'non-covered-fees')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#f2d69b] hover:text-white min-h-[44px] w-fit transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              >
-                <span>Review non-covered upgrade fees</span>
-                <Icon name="ArrowRightIcon" size={13} />
-              </a>
             </div>
           </div>
         </div>
@@ -230,7 +240,8 @@ export default function CostMedicareClient({
       <PaymentVerificationSection onRequestSummary={scrollToConsultation} />
 
       {/* ── Verified Cataract Patient Reviews ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <hr className="section-divider" aria-hidden="true" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <CataractReviewStrip variant="pricing" initialReviews={initialReviews} />
       </div>
 

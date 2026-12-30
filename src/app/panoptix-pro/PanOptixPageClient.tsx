@@ -147,54 +147,56 @@ export default function PanOptixPageClient() {
   };
 
   return (
-    <div className="flex flex-col w-full pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6rem+env(safe-area-inset-top,0px))] lg:pt-24">
-      {/* ── Top Breadcrumb ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-4 sm:mb-6 w-full">
-        <div className="flex items-center pb-3.5 border-b border-white/[0.06]">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground"
-          >
-            <Link
-              href="/"
-              className="hover:text-primary transition-colors inline-flex items-center gap-1.5 min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-full px-3.5 py-2 bg-white/[0.04] border border-white/10 touch-manipulation"
-            >
-              <Icon name="ArrowLeftIcon" size={13} className="shrink-0" />
-              <span>All Premium Lens Options</span>
-            </Link>
-            <span className="text-white/20" aria-hidden="true">
-              /
-            </span>
-            <span className="text-[#ddd6fe] font-medium tracking-wide">
-              Clareon® PanOptix® Pro Clinical Guide
-            </span>
-          </nav>
-        </div>
-      </div>
-
+    <div className="flex flex-col w-full">
       {/* ── HERO SECTION: Clinical Authority & Doppelrand Physical Showcase ── */}
-      <section className="relative overflow-hidden pt-6 pb-14 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 bg-[#08090e]">
-        {/* Signature PanOptix Amber & Violet Ray Pattern */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-gradient-to-tr from-[#8b5cf6]/[0.08] via-primary/[0.08] to-transparent rounded-full blur-[160px] pointer-events-none" />
-        <div className="absolute inset-0 grid-lines-bg opacity-15 pointer-events-none" />
+      <section
+        className="atelier-page-hero relative overflow-hidden pt-[calc(5.25rem+env(safe-area-inset-top,0px))] sm:pt-28 lg:pt-32 pb-14 sm:pb-20 lg:pb-24 border-b border-white/[0.06]"
+        style={{ '--hero-aura-rgb': '139, 92, 246' } as React.CSSProperties}
+      >
+        <div
+          className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/35 to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          {/* Integrated Breadcrumb */}
+          <div className="flex items-center pb-3.5 mb-6 sm:mb-8 border-b border-white/[0.06]">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground"
+            >
+              <Link
+                href="/"
+                className="hover:text-primary transition-colors inline-flex items-center gap-1.5 min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-full px-3.5 py-2 bg-white/[0.04] border border-white/10 touch-manipulation"
+              >
+                <Icon name="ArrowLeftIcon" size={13} className="shrink-0" />
+                <span>All Premium Lens Options</span>
+              </Link>
+              <span className="text-white/20" aria-hidden="true">
+                /
+              </span>
+              <span className="text-[#ddd6fe] font-medium tracking-wide">
+                Clareon® PanOptix® Pro Clinical Guide
+              </span>
+            </nav>
+          </div>
+
           <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 items-start">
             {/* Left Column: Clinical Positioning Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left min-w-0">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/15 border border-[#c4b5fd]/40 text-[#ddd6fe] text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] mb-4 shadow-[0_0_20px_rgba(139,92,246,0.2)] max-w-full">
+              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#8b5cf6]/14 border border-[#c4b5fd]/40 text-[#ddd6fe] text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] mb-4 shadow-[inset_0_1px_0_rgba(221,214,254,0.18)] max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#c4b5fd] shrink-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">
                   FDA-Approved Trifocal Optical Innovation
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-normal sm:font-medium text-foreground leading-[1.12] mb-4 tracking-tight">
+              <h1 className="font-display text-[clamp(2.05rem,1.25rem+3vw,3.55rem)] font-medium text-foreground leading-[1.1] mb-4 tracking-display-tight">
                 Clareon<sup className="text-[0.38em] align-super font-normal opacity-80">®</sup>{' '}
                 PanOptix<sup className="text-[0.38em] align-super font-normal opacity-80">®</sup>{' '}
                 Pro:{' '}
-                <span className="font-semibold text-gradient-primary block mt-1">
+                <span className="font-semibold hero-display-gold block mt-1 pb-0.5">
                   Full-Range Trifocal Clarity
                 </span>
               </h1>
@@ -205,66 +207,60 @@ export default function PanOptixPageClient() {
                 )}
               </p>
 
-              {/* 4 Clinical Benefit Badges (Doppelrand Architecture) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-6 max-w-xl">
-                <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
-                  <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#c4b5fd]">
+              {/* 4 Clinical Benefit Badges (Laser-Engraved Metric Matrix) */}
+              <div className="hero-metric-matrix w-full max-w-xl mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[1px] rounded-[calc(1.125rem-1px)] overflow-hidden bg-white/[0.08]">
+                  <div className="hero-metric-cell p-3.5 flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/25 flex items-center justify-center shrink-0 mt-0.5 text-[#c4b5fd]">
                       <Icon name="BoltIcon" size={16} />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">
                         94% Light Utilization
                       </p>
-                      <p className="text-xs text-muted-foreground leading-tight mt-0.5">
+                      <p className="text-xs text-slate-200 leading-tight mt-0.5">
                         {renderFootnoteText('50% less scatter vs. original [5]')}
                       </p>
                     </div>
                   </div>
-                </div>
 
-                <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
-                  <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                  <div className="hero-metric-cell p-3.5 flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 mt-0.5 text-primary">
                       <Icon name="BookOpenIcon" size={16} />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">
                         Natural Reading Peak
                       </p>
-                      <p className="text-xs text-muted-foreground leading-tight mt-0.5">
+                      <p className="text-xs text-slate-200 leading-tight mt-0.5">
                         {renderFootnoteText('Crisp 16 in books, phones & menus [1]')}
                       </p>
                     </div>
                   </div>
-                </div>
 
-                <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
-                  <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
+                  <div className="hero-metric-cell p-3.5 flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
                       <Icon name="TrophyIcon" size={16} />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">
                         99% Patient Satisfaction
                       </p>
-                      <p className="text-xs text-muted-foreground leading-tight mt-0.5">
+                      <p className="text-xs text-slate-200 leading-tight mt-0.5">
                         {renderFootnoteText('US FDA PMA patient survey [5]')}
                       </p>
                     </div>
                   </div>
-                </div>
 
-                <div className="p-1 rounded-2xl bg-white/[0.02] border border-white/[0.08] shadow-sm">
-                  <div className="p-3 rounded-[calc(1rem-2px)] bg-black/40 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                  <div className="hero-metric-cell p-3.5 flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 mt-0.5 text-primary">
                       <Icon name="SparklesIcon" size={16} />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">
                         Toric Astigmatism Included
                       </p>
-                      <p className="text-xs text-muted-foreground leading-tight mt-0.5">
+                      <p className="text-xs text-slate-200 leading-tight mt-0.5">
                         $0 extra fee on premium IOLs
                       </p>
                     </div>
@@ -273,8 +269,9 @@ export default function PanOptixPageClient() {
               </div>
 
               {/* Compact Real Lens Visual & Medicare Inclusion Strip */}
-              <div className="w-full max-w-xl mb-5 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 flex items-center gap-3.5">
-                <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-[#8b5cf6]/40 bg-[#07080b] shrink-0">
+              <div className="luxury-glass-card w-full max-w-xl mb-5 rounded-2xl p-3.5 flex items-center gap-3.5 overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-[#8b5cf6]/40 bg-[#07080b] shrink-0">
                   <AppImage
                     src="/assets/images/panoptix_iol_real.jpg"
                     alt="Clareon PanOptix Pro Trifocal IOL with real ENLIGHTEN NXT optical rings and STABLEFORCE haptics"
@@ -323,14 +320,21 @@ export default function PanOptixPageClient() {
       {/* ── SECTION 1: THE OPTICAL PHYSICS OF ENLIGHTEN® NXT TECHNOLOGY ── */}
       <section
         id="enlighten"
-        className="py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#06070a] scroll-mt-24 sm:scroll-mt-28"
+        className="py-20 sm:py-28 lg:py-32 relative overflow-x-clip bg-section-physics scroll-mt-24 sm:scroll-mt-28"
       >
-        <div className="absolute inset-0 dot-grid-bg opacity-25 pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[550px] bg-gradient-to-tr from-[#8b5cf6]/[0.05] to-primary/[0.06] rounded-full blur-[170px] pointer-events-none" />
+        <div className="absolute inset-0 texture-ray-grid opacity-30 pointer-events-none" />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[550px] rounded-full pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(139, 92, 246, 0.06) 0%, rgba(197, 160, 89, 0.05) 45%, transparent 70%)',
+          }}
+          aria-hidden="true"
+        />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="atelier-kicker mb-4 border-[#c4b5fd]/35 text-[#ddd6fe]">
               Optical Physics &amp; Bio-Engineering
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -348,10 +352,11 @@ export default function PanOptixPageClient() {
             {/* Pillar 1 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-[#8b5cf6]/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
+              className="pointer-sheen-card atelier-vitrine group"
             >
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center mb-6 text-[#c4b5fd]">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div className="w-12 h-12 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/25 flex items-center justify-center mb-6 text-[#c4b5fd]">
                   <Icon name="ComputerDesktopIcon" size={22} />
                 </div>
                 <div>
@@ -364,7 +369,7 @@ export default function PanOptixPageClient() {
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-[#c4b5fd] uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-bold text-[#c4b5fd] uppercase tracking-[0.14em] flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8b5cf6]" />
                   Natural Ergonomic Comfort
                 </div>
@@ -374,10 +379,11 @@ export default function PanOptixPageClient() {
             {/* Pillar 2 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-primary/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
+              className="pointer-sheen-card atelier-vitrine group"
             >
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 text-primary">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center mb-6 text-primary">
                   <Icon name="BookOpenIcon" size={22} />
                 </div>
                 <div>
@@ -390,7 +396,7 @@ export default function PanOptixPageClient() {
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-bold text-primary uppercase tracking-[0.14em] flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                   High Spectacle Independence
                 </div>
@@ -400,10 +406,11 @@ export default function PanOptixPageClient() {
             {/* Pillar 3 */}
             <div
               onMouseMove={handleSpotlightMouseMove}
-              className="pointer-sheen-card p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-lg group hover:border-emerald-500/40 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500"
+              className="pointer-sheen-card atelier-vitrine group"
             >
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 text-emerald-400">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center mb-6 text-emerald-400">
                   <Icon name="SparklesIcon" size={22} />
                 </div>
                 <div>
@@ -416,7 +423,7 @@ export default function PanOptixPageClient() {
                     )}
                   </p>
                 </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
+                <div className="mt-8 pt-4 border-t border-white/[0.06] text-xs font-bold text-emerald-400 uppercase tracking-[0.14em] flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   Permanent Clarity Guarantee
                 </div>
@@ -426,14 +433,16 @@ export default function PanOptixPageClient() {
         </div>
       </section>
 
+      <hr className="section-divider" aria-hidden="true" />
+
       {/* ── SECTION 2: 3-DISTANCE VISION SIMULATOR (Doppelrand Lab Viewport) ── */}
       <section
         id="simulator"
-        className="py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#090b10] scroll-mt-24 sm:scroll-mt-28"
+        className="py-20 sm:py-28 lg:py-32 relative overflow-x-clip bg-section-simulator scroll-mt-24 sm:scroll-mt-28"
       >
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="atelier-kicker mb-4 border-[#c4b5fd]/35 text-[#ddd6fe]">
               Real-World Vision Simulator
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -446,8 +455,9 @@ export default function PanOptixPageClient() {
           </div>
 
           {/* Interactive Distance Tabs Container (Doppelrand Lab Apparatus) */}
-          <div className="max-w-4xl mx-auto p-2 rounded-[2.5rem] bg-white/[0.02] border border-white/[0.08] shadow-2xl">
-            <div className="rounded-[calc(2.5rem-8px)] bg-[#07090d] p-6 sm:p-10 border border-white/[0.04]">
+          <div className="max-w-4xl mx-auto atelier-vitrine-featured">
+            <div className="atelier-vitrine-core p-6 sm:p-10 overflow-hidden">
+              <div className="specular-top-light" aria-hidden="true" />
               {/* Tab Navigation */}
               <div
                 role="tablist"
@@ -618,7 +628,7 @@ export default function PanOptixPageClient() {
                       sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
-                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-primary border border-white/10">
+                    <div className="absolute bottom-3 left-3 bg-[#05070c]/90 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-primary border border-white/10">
                       Reading: 20/20 (16 in / 40 cm)
                     </div>
                   </div>
@@ -671,7 +681,7 @@ export default function PanOptixPageClient() {
                       sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
-                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#c4b5fd] border border-white/10">
+                    <div className="absolute bottom-3 left-3 bg-[#05070c]/90 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#c4b5fd] border border-white/10">
                       Screens: 20/20 (24 in / 60 cm)
                     </div>
                   </div>
@@ -724,7 +734,7 @@ export default function PanOptixPageClient() {
                       sizes="(max-width: 768px) 92vw, 560px"
                       className="object-cover"
                     />
-                    <div className="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-emerald-400 border border-white/10">
+                    <div className="absolute bottom-3 left-3 bg-[#05070c]/90 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-emerald-400 border border-white/10">
                       Distance: 20/20 Clarity
                     </div>
                   </div>
@@ -735,16 +745,18 @@ export default function PanOptixPageClient() {
         </div>
       </section>
 
+      <hr className="section-divider" aria-hidden="true" />
+
       {/* ── SECTION 3: 3-WAY HEAD-TO-HEAD COMPARISON (PANOPTIX vs VIVITY vs PURESEE) ── */}
       <section
         id="comparison"
-        className="py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#0c0e14] scroll-mt-24 sm:scroll-mt-28"
+        className="py-20 sm:py-28 lg:py-32 relative overflow-x-clip bg-section-education scroll-mt-24 sm:scroll-mt-28"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(139,92,246,0.08)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute inset-0 texture-fresnel-rings opacity-35 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="atelier-kicker mb-4 border-[#c4b5fd]/35 text-[#ddd6fe]">
               Head-to-Head Comparison
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -759,11 +771,12 @@ export default function PanOptixPageClient() {
           {/* 3 Summary Cards (Doppelrand Architecture with PanOptix Spotlight) */}
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-14 pt-4">
             {/* PanOptix Card (Featured Spotlight) */}
-            <div className="p-1.5 rounded-[2rem] bg-gradient-to-b from-[#8b5cf6]/30 via-[#8b5cf6]/10 to-transparent border border-[#8b5cf6]/40 shadow-[0_0_50px_rgba(139,92,246,0.2)] relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#c4b5fd] text-[#090714] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+            <div className="atelier-vitrine-featured relative">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#c4b5fd] text-[#090714] text-xs font-bold uppercase tracking-[0.14em] whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Full Trifocal Range
               </div>
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#090a12] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
                 <div>
                   <h3 className="text-xl font-bold text-[#c4b5fd] mt-2 mb-1">PanOptix® Pro</h3>
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
@@ -798,11 +811,12 @@ export default function PanOptixPageClient() {
             </div>
 
             {/* Vivity Card */}
-            <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-primary/30 shadow-lg relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-primary text-[#060709] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+            <div className="atelier-vitrine relative">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-primary text-[#060709] text-xs font-bold uppercase tracking-[0.14em] whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Non-Diffractive EDOF
               </div>
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
                 <div>
                   <h3 className="text-xl font-bold text-primary mt-2 mb-1">Clareon® Vivity®</h3>
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
@@ -835,11 +849,12 @@ export default function PanOptixPageClient() {
             </div>
 
             {/* PureSee Card */}
-            <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-[#00a3ff]/30 shadow-lg relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#38bdf8] text-[#04080e] text-xs font-mono font-bold uppercase tracking-widest whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+            <div className="atelier-vitrine relative">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1 rounded-full bg-[#38bdf8] text-[#04080e] text-xs font-bold uppercase tracking-[0.14em] whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Latest EDOF
               </div>
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#0c0e16] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
                 <div>
                   <h3 className="text-xl font-bold text-[#7dd3fc] mt-2 mb-1">TECNIS PureSee™</h3>
                   <p className="text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
@@ -916,59 +931,62 @@ export default function PanOptixPageClient() {
           </div>
 
           {/* Desktop Full Side-by-Side Specifications Matrix Table (Luxury Glass Container) */}
-          <div className="hidden md:block w-full overflow-x-auto rounded-[2rem] border border-white/10 bg-[#07090d] backdrop-blur-xl shadow-2xl p-1">
-            <table className="w-full text-left border-collapse min-w-[720px]">
-              <caption className="sr-only">
-                Clinical comparison of PanOptix Pro, Clareon Vivity, and TECNIS PureSee intraocular
-                lenses
-              </caption>
-              <thead>
-                <tr className="border-b border-white/10 bg-white/[0.03]">
-                  <th
-                    scope="col"
-                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground w-1/4"
-                  >
-                    Comparison Parameter
-                  </th>
-                  <th
-                    scope="col"
-                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#ddd6fe] w-1/4 bg-[#8b5cf6]/[0.1] border-x border-[#c4b5fd]/35"
-                  >
-                    PanOptix® Pro
-                  </th>
-                  <th
-                    scope="col"
-                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-primary w-1/4"
-                  >
-                    Clareon® Vivity®
-                  </th>
-                  <th
-                    scope="col"
-                    className="p-5 text-xs font-mono font-bold uppercase tracking-wider text-[#7dd3fc] w-1/4"
-                  >
-                    TECNIS PureSee™
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.06] text-sm">
-                {comparisonMetrics.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                    <th scope="row" className="p-5 font-semibold text-white/95">
-                      {renderFootnoteText(row.title)}
+          <div className="hidden md:block atelier-table-shell">
+            <div className="atelier-table-core">
+              <div className="specular-top-light" aria-hidden="true" />
+              <table className="w-full text-left border-collapse min-w-[720px]">
+                <caption className="sr-only">
+                  Clinical comparison of PanOptix Pro, Clareon Vivity, and TECNIS PureSee
+                  intraocular lenses
+                </caption>
+                <thead>
+                  <tr className="border-b border-white/10 bg-white/[0.03]">
+                    <th
+                      scope="col"
+                      className="p-5 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground w-1/4"
+                    >
+                      Comparison Parameter
                     </th>
-                    <td className="p-5 text-[#c4b5fd] font-medium bg-[#8b5cf6]/[0.03] border-x border-[#8b5cf6]/20 font-mono text-xs sm:text-[13px]">
-                      {renderFootnoteText(row.panoptix)}
-                    </td>
-                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
-                      {renderFootnoteText(row.vivity)}
-                    </td>
-                    <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
-                      {renderFootnoteText(row.puresee)}
-                    </td>
+                    <th
+                      scope="col"
+                      className="p-5 text-xs font-bold uppercase tracking-[0.12em] text-[#ddd6fe] w-1/4 bg-[#8b5cf6]/[0.1] border-x border-[#c4b5fd]/35"
+                    >
+                      PanOptix® Pro
+                    </th>
+                    <th
+                      scope="col"
+                      className="p-5 text-xs font-bold uppercase tracking-[0.12em] text-primary w-1/4"
+                    >
+                      Clareon® Vivity®
+                    </th>
+                    <th
+                      scope="col"
+                      className="p-5 text-xs font-bold uppercase tracking-[0.12em] text-[#7dd3fc] w-1/4"
+                    >
+                      TECNIS PureSee™
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-sm">
+                  {comparisonMetrics.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
+                      <th scope="row" className="p-5 font-semibold text-white/95">
+                        {renderFootnoteText(row.title)}
+                      </th>
+                      <td className="p-5 text-[#c4b5fd] font-medium bg-[#8b5cf6]/[0.03] border-x border-[#8b5cf6]/20 text-xs sm:text-[13px]">
+                        {renderFootnoteText(row.panoptix)}
+                      </td>
+                      <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
+                        {renderFootnoteText(row.vivity)}
+                      </td>
+                      <td className="p-5 text-slate-100 font-normal text-sm sm:text-[13px]">
+                        {renderFootnoteText(row.puresee)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <VivityPureSeeCallout />
@@ -976,14 +994,17 @@ export default function PanOptixPageClient() {
         </div>
       </section>
 
+      <hr className="section-divider" aria-hidden="true" />
+
       {/* ── SECTION 4: CANDIDATE PROFILES & LIFESTYLE SUITABILITY (Double-Bezel Dual Cards) ── */}
       <section
         id="candidates"
-        className="py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#08090d] scroll-mt-24 sm:scroll-mt-28"
+        className="py-20 sm:py-28 lg:py-32 relative overflow-x-clip bg-section-candidacy scroll-mt-24 sm:scroll-mt-28"
       >
+        <div className="absolute inset-0 texture-integrity-mesh opacity-35 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="atelier-kicker mb-4 border-[#c4b5fd]/35 text-[#ddd6fe]">
               Patient Matching
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -997,8 +1018,13 @@ export default function PanOptixPageClient() {
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
             {/* Left: When PanOptix is Ideal */}
-            <div className="p-1.5 rounded-[2rem] bg-[#8b5cf6]/[0.04] border border-[#8b5cf6]/30 shadow-xl">
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#090b14] p-7 sm:p-9 flex flex-col justify-between">
+            <div className="atelier-vitrine">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#a78bfa]/75 via-[#8b5cf6]/40 to-transparent pointer-events-none"
+                />
                 <div>
                   <div className="flex items-center gap-3.5 mb-8">
                     <div className="w-11 h-11 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 flex items-center justify-center shrink-0 text-[#c4b5fd]">
@@ -1057,8 +1083,13 @@ export default function PanOptixPageClient() {
             </div>
 
             {/* Right: When Another Lens is Better */}
-            <div className="p-1.5 rounded-[2rem] bg-white/[0.02] border border-white/[0.08] shadow-xl">
-              <div className="h-full rounded-[calc(2rem-6px)] bg-[#0a0c10] p-7 sm:p-9 flex flex-col justify-between">
+            <div className="atelier-vitrine">
+              <div className="atelier-vitrine-core h-full p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
+                <div className="specular-top-light" aria-hidden="true" />
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-primary/70 via-primary/35 to-transparent pointer-events-none"
+                />
                 <div>
                   <div className="flex items-center gap-3.5 mb-8">
                     <div className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary">
@@ -1113,12 +1144,15 @@ export default function PanOptixPageClient() {
         </div>
       </section>
 
+      <hr className="section-divider" aria-hidden="true" />
+
       {/* ── SECTION 5: ASTIGMATISM & TORIC CORRECTION WITH LENSAR ALLY ── */}
-      <section className="py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#0a0c12]">
+      <section className="py-20 sm:py-28 lg:py-32 relative overflow-x-clip bg-section-lensar">
+        <div className="absolute inset-0 texture-laser-reticle opacity-35 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+              <div className="atelier-kicker mb-4 border-[#c4b5fd]/35 text-[#ddd6fe]">
                 Precision Astigmatism Alignment
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-6 tracking-tight">
@@ -1148,9 +1182,10 @@ export default function PanOptixPageClient() {
             </div>
 
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="p-1.5 rounded-[1.75rem] bg-white/[0.02] border border-white/10 shadow-lg">
-                <div className="p-5 rounded-[calc(1.75rem-6px)] bg-[#07090d] flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#c4b5fd]/30 flex items-center justify-center shrink-0 text-[#ddd6fe] font-mono font-bold text-sm">
+              <div className="atelier-vitrine">
+                <div className="atelier-vitrine-core p-5 flex items-start gap-4 overflow-hidden">
+                  <div className="specular-top-light" aria-hidden="true" />
+                  <div className="w-11 h-11 rounded-xl bg-[#8b5cf6]/15 border border-[#c4b5fd]/30 flex items-center justify-center shrink-0 text-[#ddd6fe] font-bold text-sm">
                     3D
                   </div>
                   <div>
@@ -1165,9 +1200,10 @@ export default function PanOptixPageClient() {
                 </div>
               </div>
 
-              <div className="p-1.5 rounded-[1.75rem] bg-white/[0.02] border border-white/10 shadow-lg">
-                <div className="p-5 rounded-[calc(1.75rem-6px)] bg-[#07090d] flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary">
+              <div className="atelier-vitrine">
+                <div className="atelier-vitrine-core p-5 flex items-start gap-4 overflow-hidden">
+                  <div className="specular-top-light" aria-hidden="true" />
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 text-primary">
                     <Icon name="SparklesIcon" size={20} />
                   </div>
                   <div>
@@ -1186,15 +1222,21 @@ export default function PanOptixPageClient() {
         </div>
       </section>
 
+      <hr className="section-divider" aria-hidden="true" />
+
       {/* ── SECTION 6: FREQUENTLY ASKED QUESTIONS (Double-Bezel Accordions) ── */}
       <section
         id="faq"
-        className="py-20 sm:py-28 lg:py-32 relative overflow-hidden bg-[#07080c] scroll-mt-24 sm:scroll-mt-28"
+        className="py-20 sm:py-28 lg:py-32 relative overflow-x-clip bg-section-faq scroll-mt-24 sm:scroll-mt-28"
       >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 texture-architectural-columns opacity-40 pointer-events-none"
+        />
         <span id="faqs" className="sr-only top-0 left-0" aria-hidden="true" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#c4b5fd] text-xs font-mono font-semibold uppercase tracking-[0.25em] mb-4">
+            <div className="atelier-kicker mb-4 border-[#c4b5fd]/35 text-[#ddd6fe]">
               Clinical Questions Answered
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal sm:font-medium text-foreground leading-tight mb-5 tracking-tight">
@@ -1212,9 +1254,16 @@ export default function PanOptixPageClient() {
               return (
                 <div
                   key={index}
-                  className="p-1 rounded-[1.75rem] bg-white/[0.02] border border-white/[0.08] transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 shadow-md"
+                  className={isOpen ? 'atelier-vitrine-featured' : 'atelier-vitrine'}
                 >
-                  <div className="rounded-[calc(1.75rem-4px)] bg-[#090b10] overflow-hidden">
+                  <div className="atelier-vitrine-core overflow-hidden">
+                    <div className="specular-top-light" aria-hidden="true" />
+                    {isOpen && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full bg-gradient-to-b from-[#ddd6fe] via-[#8b5cf6] to-[#c4b5fd]"
+                      />
+                    )}
                     <button
                       type="button"
                       id={`panoptix-faq-button-${index}`}
@@ -1242,7 +1291,7 @@ export default function PanOptixPageClient() {
                       role="region"
                       aria-labelledby={`panoptix-faq-button-${index}`}
                       aria-hidden={!isOpen}
-                      className={`grid transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen
                           ? 'grid-rows-[1fr] opacity-100 visible'
                           : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'

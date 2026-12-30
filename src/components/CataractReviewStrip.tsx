@@ -142,8 +142,9 @@ export default function CataractReviewStrip({
         {quotes.map((item) => (
           <figure
             key={item.author}
-            className="rounded-2xl bg-[#0e111a]/95 border border-white/[0.09] hover:border-primary/35 p-4 sm:p-5 flex flex-col justify-between transition-colors"
+            className="luxury-glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between md:hover:-translate-y-0.5 transition-[transform,border-color] duration-300 overflow-hidden"
           >
+            <div className="specular-top-light" aria-hidden="true" />
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div

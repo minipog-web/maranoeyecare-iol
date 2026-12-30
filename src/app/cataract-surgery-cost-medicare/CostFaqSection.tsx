@@ -134,7 +134,7 @@ export default function CostFaqSection() {
                       role="region"
                       aria-labelledby={`cost-faq-button-${index}`}
                       aria-hidden={!isOpen}
-                      className={`grid transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300 ease-out ${
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen
                           ? 'grid-rows-[1fr] opacity-100 visible'
                           : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'

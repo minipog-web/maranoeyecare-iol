@@ -494,7 +494,6 @@ h3 .font-display strong {
   body {
     line-height: 1.65;
     letter-spacing: 0.012em;
-    text-rendering: optimizeLegibility;
   }
 
   .font-light {
@@ -1136,9 +1135,15 @@ textarea:focus {
 }
 
 .luxury-nav-blur {
-  background: rgba(7, 9, 15, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(7, 9, 15, 0.98);
+}
+
+@media (min-width: 768px) {
+  .luxury-nav-blur {
+    background: rgba(7, 9, 15, 0.84);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
 }
 
 /* ── Accessibility: WCAG AAA High-Contrast Overrides on Dark Backgrounds ── */
@@ -1439,9 +1444,127 @@ textarea:focus {
   }
 }
 
+/* ── Site-Wide Luxury Surgical Atelier Tokens (Obsidian & Champagne) ── */
+.atelier-page-hero {
+  background-color: #070910;
+  background-image: linear-gradient(180deg, #070910 0%, #0a0d16 55%, #080a12 100%);
+}
+
+@media (min-width: 1024px) {
+  .atelier-page-hero {
+    background-image:
+      radial-gradient(
+        ellipse 48% 58% at 74% 44%,
+        rgba(var(--hero-aura-rgb, 212, 175, 105), 0.1) 0%,
+        rgba(var(--hero-aura-rgb, 197, 160, 89), 0.035) 46%,
+        transparent 74%
+      ),
+      radial-gradient(ellipse 42% 44% at 18% 22%, rgba(197, 160, 89, 0.045) 0%, transparent 70%),
+      linear-gradient(180deg, #06080f 0%, #0a0d17 52%, #080a12 100%);
+  }
+}
+
+.atelier-vitrine {
+  position: relative;
+  padding: 5px;
+  border-radius: 1.75rem;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 246, 222, 0.14) 0%,
+    rgba(197, 160, 89, 0.14) 32%,
+    rgba(255, 255, 255, 0.04) 70%,
+    rgba(197, 160, 89, 0.08) 100%
+  );
+  box-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.78);
+  transition:
+    transform 350ms var(--ease-spring),
+    border-color 350ms var(--ease-spring),
+    box-shadow 350ms var(--ease-spring);
+}
+
+.atelier-vitrine-featured {
+  position: relative;
+  padding: 5px;
+  border-radius: 1.75rem;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 246, 222, 0.24) 0%,
+    rgba(197, 160, 89, 0.38) 36%,
+    rgba(255, 255, 255, 0.07) 72%,
+    rgba(197, 160, 89, 0.22) 100%
+  );
+  box-shadow:
+    0 26px 64px -16px rgba(0, 0, 0, 0.85),
+    0 0 42px -16px rgba(197, 160, 89, 0.18);
+  transition:
+    transform 350ms var(--ease-spring),
+    border-color 350ms var(--ease-spring),
+    box-shadow 350ms var(--ease-spring);
+}
+
+.atelier-vitrine-core {
+  position: relative;
+  border-radius: calc(1.75rem - 5px);
+  background: linear-gradient(180deg, #111521 0%, #0a0d16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 218, 0.12);
+  transition: border-color 350ms var(--ease-spring);
+}
+
+.atelier-vitrine-featured > .atelier-vitrine-core {
+  border-color: rgba(197, 160, 89, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 218, 0.2);
+}
+
+@media (hover: hover) {
+  .atelier-vitrine:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 26px 60px -16px rgba(0, 0, 0, 0.85),
+      0 0 36px -14px rgba(197, 160, 89, 0.14);
+  }
+  .atelier-vitrine:hover > .atelier-vitrine-core {
+    border-color: rgba(197, 160, 89, 0.34);
+  }
+}
+
+.atelier-table-shell {
+  position: relative;
+  padding: 5px;
+  border-radius: 1.75rem;
+  background: linear-gradient(180deg, rgba(255, 244, 218, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.82);
+}
+
+.atelier-table-core {
+  position: relative;
+  border-radius: calc(1.75rem - 5px);
+  background: #070910;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow-x: auto;
+}
+
+.atelier-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #111623;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #f6e6c4;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.16);
+}
+
 /* Short-Viewport Landscape Phone Adaptation */
 @media (orientation: landscape) and (max-height: 500px) {
-  .hero-atelier-backdrop {
+  .hero-atelier-backdrop,
+  .atelier-page-hero {
     padding-top: 4.25rem;
     padding-bottom: 2rem;
   }
@@ -1451,8 +1574,12 @@ textarea:focus {
 @media print {
   body,
   .hero-atelier-backdrop,
+  .atelier-page-hero,
   .hero-doppel-frame,
   .hero-doppel-core,
+  .atelier-vitrine,
+  .atelier-vitrine-featured,
+  .atelier-vitrine-core,
   .hero-metric-matrix,
   .hero-metric-cell {
     background: #ffffff !important;
@@ -1461,7 +1588,8 @@ textarea:focus {
     text-shadow: none !important;
   }
 
-  .hero-atelier-backdrop {
+  .hero-atelier-backdrop,
+  .atelier-page-hero {
     padding-top: 1rem !important;
     padding-bottom: 1rem !important;
   }
@@ -1476,12 +1604,16 @@ textarea:focus {
 
   .hero-atelier-backdrop [class*='text-white'],
   .hero-atelier-backdrop [class*='text-slate-'],
-  .hero-atelier-backdrop [class*='text-[#'] {
+  .hero-atelier-backdrop [class*='text-[#'],
+  .atelier-page-hero [class*='text-white'],
+  .atelier-page-hero [class*='text-slate-'],
+  .atelier-page-hero [class*='text-[#'] {
     color: #111827 !important;
   }
 
   .hero-metric-matrix,
-  .hero-metric-cell {
+  .hero-metric-cell,
+  .atelier-vitrine-core {
     border: 1px solid #d1d5db !important;
   }
 

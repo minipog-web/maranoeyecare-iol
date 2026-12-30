@@ -60,16 +60,18 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       {/* Left: Interactive Embedded Google Map */}
       <div className="lg:col-span-7 flex flex-col gap-4">
-        <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-3xl overflow-hidden border border-primary/35 bg-[#0c1018] shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
-          <iframe
-            title={`Google Map showing Marano Eye Care ${office.city} Office at ${office.fullAddress}`}
-            src={office.embedMapUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="w-full h-full border-0 brightness-[0.94] contrast-[1.04] saturate-[0.92]"
-            allowFullScreen
-          />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#080b13]/45 to-transparent" />
+        <div className="atelier-vitrine-featured">
+          <div className="atelier-vitrine-core relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#0c1018]">
+            <iframe
+              title={`Google Map showing Marano Eye Care ${office.city} Office at ${office.fullAddress}`}
+              src={office.embedMapUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-full border-0 brightness-[0.94] contrast-[1.04] saturate-[0.92]"
+              allowFullScreen
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#080b13]/45 to-transparent" />
+          </div>
         </div>
 
         {/* Access Highlights Row */}
@@ -77,8 +79,9 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
           {office.accessHighlights.map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl bg-white/[0.03] border border-white/[0.09] p-4 flex items-start gap-3"
+              className="luxury-glass-card rounded-2xl p-4 flex items-start gap-3 overflow-hidden"
             >
+              <div className="specular-top-light" aria-hidden="true" />
               <div className="w-8 h-8 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 text-primary">
                 <Icon name={item.icon} size={16} />
               </div>
@@ -94,7 +97,8 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
       </div>
 
       {/* Right: NAP, Actions, Hours & Nearby Towns */}
-      <div className="lg:col-span-5 rounded-3xl bg-gradient-to-b from-[#121622] to-[#0b0e17] border border-primary/30 p-5 sm:p-7 flex flex-col justify-between gap-5 shadow-[0_18px_48px_rgba(0,0,0,0.55)]">
+      <div className="lg:col-span-5 luxury-glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 overflow-hidden border-primary/30">
+        <div className="specular-top-light" aria-hidden="true" />
         <div className="space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -144,7 +148,7 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleDirectionsClick}
-              className="btn-premium-primary inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-black font-extrabold text-sm min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-primary inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-black font-extrabold text-sm min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="MapPinIcon" size={16} className="text-black shrink-0" />
               <span>Get Directions</span>
@@ -154,7 +158,7 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
               type="button"
               onClick={handleCopyAddress}
               aria-live="polite"
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/20 bg-white/[0.04] hover:bg-white/[0.09] hover:border-primary/50 text-white font-bold text-sm min-h-[48px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-white font-bold text-sm min-h-[48px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon
                 name={copied ? 'CheckCircleIcon' : 'ClipboardDocumentCheckIcon'}

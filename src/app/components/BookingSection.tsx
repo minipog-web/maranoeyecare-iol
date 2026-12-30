@@ -794,6 +794,7 @@ export default function BookingSection({
                 aria-labelledby={`office-tab-${activeOfficeTab}`}
                 className="p-4 rounded-2xl bg-white/[0.03] border border-primary/30 space-y-3 shadow-[0_8px_30px_rgba(0,0,0,0.4)] relative overflow-hidden"
               >
+                <div className="specular-top-light" aria-hidden="true" />
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
@@ -885,8 +886,9 @@ export default function BookingSection({
 
           {/* Right: 2-Step Form (Second on Mobile right below H2, Right Spanning Desktop) */}
           <div
-            className={`order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28 glass-card border border-border rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 ${styles.formCard}`}
+            className={`order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28 relative overflow-hidden glass-card border border-border rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 ${styles.formCard}`}
           >
+            <div className="specular-top-light" aria-hidden="true" />
             {submitted ? (
               <div
                 role="status"
@@ -1502,7 +1504,7 @@ export default function BookingSection({
                     type="submit"
                     disabled={loading}
                     aria-busy={loading}
-                    className="w-full flex items-center justify-center gap-2.5 px-6 py-4 bg-primary text-[#000000] rounded-2xl text-base font-extrabold hover:bg-accent transition-[transform,background-color] duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed min-h-[56px] touch-manipulation shadow-[0_6px_20px_rgba(0,0,0,0.45)] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                    className="btn-premium-primary w-full flex items-center justify-center gap-2.5 px-6 py-4 bg-primary text-[#000000] rounded-full text-base font-extrabold transition-[transform,background-color] duration-200 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed min-h-[56px] touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                   >
                     {loading ? (
                       <span className="flex items-center gap-2.5 text-sm font-bold">

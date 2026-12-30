@@ -135,6 +135,7 @@ export default function InsuranceCostSection({
                     : 'border border-white/[0.10] hover:border-primary/40'
                 }`}
               >
+                <div className="specular-top-light" aria-hidden="true" />
                 {/* Featured label */}
                 {isFeatured && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#e6c782] text-[#07080b] font-bold text-xs uppercase tracking-[0.06em] border border-[#f8e6bd]/60 z-20 max-w-[calc(100%-1.5rem)] text-center whitespace-nowrap">
@@ -412,43 +413,46 @@ export default function InsuranceCostSection({
         <CataractReviewStrip variant="pricing" initialReviews={initialReviews} className="mb-12" />
 
         {/* Written Guarantee & Insurance Verification Card */}
-        <div className="rounded-3xl bg-[#0c0e15]/96 border border-white/[0.08] p-5 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
-          <div className="flex items-start gap-3.5 sm:gap-5 flex-1 min-w-0 w-full">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.04] border border-white/[0.1] flex items-center justify-center shrink-0 text-primary mt-0.5 sm:mt-1">
-              <Icon name="DocumentCheckIcon" size={24} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  The Marano Eye Care Guarantee
-                </span>
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/[0.04] text-white/80 border border-white/[0.08] font-medium whitespace-nowrap">
-                  Zero Surprise Billing
-                </span>
+        <div className="atelier-vitrine">
+          <div className="atelier-vitrine-core p-5 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 overflow-hidden">
+            <div className="specular-top-light" aria-hidden="true" />
+            <div className="flex items-start gap-3.5 sm:gap-5 flex-1 min-w-0 w-full">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 text-primary mt-0.5 sm:mt-1">
+                <Icon name="DocumentCheckIcon" size={24} />
               </div>
-              <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2">
-                Written Benefit Breakdown Before Every Procedure
-              </h4>
-              <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
-                Before you pick a surgery date, our coordinators verify your exact Medicare or
-                commercial benefits and hand you a written cost breakdown. Zero surprise medical
-                bills, ever.
-              </p>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                    The Marano Eye Care Guarantee
+                  </span>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/[0.04] text-white/80 border border-white/[0.08] font-medium whitespace-nowrap">
+                    Zero Surprise Billing
+                  </span>
+                </div>
+                <h4 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground font-display mb-2">
+                  Written Benefit Breakdown Before Every Procedure
+                </h4>
+                <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
+                  Before you pick a surgery date, our coordinators verify your exact Medicare or
+                  commercial benefits and hand you a written cost breakdown. Zero surprise medical
+                  bills, ever.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
-            <a
-              href="#bottom-booking"
-              data-track-action="insurance_section_cta_click"
-              data-track-category="Conversion"
-              data-track-label="Reserve Consultation & Benefit Check"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-[#000000] font-bold text-sm sm:text-base hover:bg-accent transition-[transform,opacity,color,background-color,border-color,box-shadow] hover:scale-[1.02] shrink-0 active:scale-95 touch-manipulation min-h-[48px] shadow-[0_4px_16px_rgba(197,160,89,0.25)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-            >
-              <span>Reserve Consultation &amp; Benefit Check</span>
-              <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
-            </a>
-            <InsuranceOfficeCallLink />
+            <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+              <a
+                href="#bottom-booking"
+                data-track-action="insurance_section_cta_click"
+                data-track-category="Conversion"
+                data-track-label="Reserve Consultation & Benefit Check"
+                className="btn-premium-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-[#000000] font-extrabold text-sm sm:text-base transition-[transform,opacity,color,background-color,border-color,box-shadow] shrink-0 active:scale-95 touch-manipulation min-h-[48px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              >
+                <span>Reserve Consultation &amp; Benefit Check</span>
+                <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
+              </a>
+              <InsuranceOfficeCallLink />
+            </div>
           </div>
         </div>
       </div>

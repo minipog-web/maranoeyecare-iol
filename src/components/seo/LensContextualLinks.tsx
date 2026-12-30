@@ -48,9 +48,10 @@ export default function LensContextualLinks({ lensName }: LensContextualLinksPro
   return (
     <div
       aria-label={`${lensName} planning resources`}
-      className="mt-8 rounded-2xl bg-white/[0.025] border border-white/[0.09] p-4 sm:p-5"
+      className="mt-8 luxury-glass-card rounded-3xl p-5 sm:p-6 overflow-hidden"
     >
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-200 mb-3">
+      <div className="specular-top-light" aria-hidden="true" />
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary mb-3.5">
         Plan Your {lensName} Consultation
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -58,9 +59,11 @@ export default function LensContextualLinks({ lensName }: LensContextualLinksPro
           <Link
             key={item.href}
             href={item.href}
-            className={`group flex items-start gap-3 rounded-xl bg-[#0a0d14] border px-3.5 py-3 min-h-[56px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${item.accent}`}
+            className={`group flex items-start gap-3 rounded-xl bg-[#0a0d14] border px-3.5 py-3 min-h-[56px] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${item.accent}`}
           >
-            <Icon name={item.icon} size={16} className="shrink-0 mt-0.5" />
+            <span className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+              <Icon name={item.icon} size={15} className="shrink-0" />
+            </span>
             <div className="min-w-0">
               <span className="block text-sm font-bold text-white group-hover:text-primary transition-colors leading-snug">
                 {item.label}

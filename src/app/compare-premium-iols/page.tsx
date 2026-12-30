@@ -1,17 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import BookingSection from '@/app/components/BookingSection';
+import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import CompareIolsClient from './CompareIolsClient';
 import { COMPARE_FAQS } from './compareData';
 
 export const revalidate = 86400;
-
-const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
-const StickyCTABar = dynamic(() => import('@/app/components/StickyCTABar'));
 
 export const metadata: Metadata = {
   title: 'Compare Premium Cataract Lenses: Vivity vs PanOptix Pro vs PureSee | NJ',

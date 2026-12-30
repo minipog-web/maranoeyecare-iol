@@ -8,6 +8,7 @@ let mediaListenersInitialized = false;
 let cachedReducedMotion = false;
 let cachedNoHover = false;
 let rectEpoch = 0;
+let lastScrollTs = 0;
 let rectInvalidationBound = false;
 
 function ensureRectInvalidation() {
@@ -15,6 +16,7 @@ function ensureRectInvalidation() {
   rectInvalidationBound = true;
   const bump = () => {
     rectEpoch++;
+    lastScrollTs = performance.now();
   };
   window.addEventListener('scroll', bump, { passive: true });
   window.addEventListener('resize', bump, { passive: true });
@@ -54,6 +56,9 @@ export function handleSpotlightMouseMove(e: React.MouseEvent<HTMLElement>) {
   }
 
   ensureRectInvalidation();
+  if (performance.now() - lastScrollTs < 150) {
+    return;
+  }
   const target = e.currentTarget;
   const clientX = e.clientX;
   const clientY = e.clientY;

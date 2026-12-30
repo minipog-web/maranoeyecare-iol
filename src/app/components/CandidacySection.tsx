@@ -32,133 +32,152 @@ export default function CandidacySection() {
         </div>
 
         {/* Two Columns */}
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
           {/* Column 1: Ideal Candidate */}
-          <div className="glass-card border border-emerald-500/20 bg-emerald-500/[0.01] rounded-3xl p-4 sm:p-6 lg:p-8 flex flex-col">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0">
-                <Icon name="CheckCircleIcon" size={20} className="text-emerald-500" />
+          <div className="atelier-vitrine">
+            <div className="atelier-vitrine-core h-full p-5 sm:p-7 lg:p-8 flex flex-col overflow-hidden">
+              <div className="specular-top-light" aria-hidden="true" />
+              <div
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-emerald-500/75 via-emerald-400/40 to-transparent pointer-events-none"
+              />
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
+                  <Icon name="CheckCircleIcon" size={20} className="text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground">Ideal Candidates</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Patients who typically experience the best outcomes
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">Ideal Candidates</h3>
-                <p className="text-sm text-muted-foreground">
-                  Patients who typically experience the best outcomes
-                </p>
-              </div>
-            </div>
 
-            <ul className="space-y-4 flex-1">
-              {[
-                {
-                  title: 'Want Less Dependence on Glasses',
-                  desc: 'Want to read, drive, and use screens without daily glasses.',
-                },
-                {
-                  title: 'Stable Eye Health',
-                  desc: 'Healthy cornea, retina, and optic nerve free of advanced disease.',
-                },
-                {
-                  title: 'Cataract Vision Changes',
-                  desc: 'Cloudy vision, headlight glare, muted colors, or near-focus trouble.',
-                },
-                {
-                  title: 'Realistic Visual Expectations',
-                  desc: 'Expect functional freedom after a brief adjustment period; fine print in low light may still need low-power readers.',
-                },
-              ]?.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
-                  <div>
-                    <h4 className="text-[15px] sm:text-[15.5px] font-bold text-white">
-                      {item.title}
-                    </h4>
-                    <p className="text-sm sm:text-[15px] text-muted-foreground mt-0.5 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+              <ul className="space-y-4 flex-1">
+                {[
+                  {
+                    title: 'Want Less Dependence on Glasses',
+                    desc: 'Want to read, drive, and use screens without daily glasses.',
+                  },
+                  {
+                    title: 'Stable Eye Health',
+                    desc: 'Healthy cornea, retina, and optic nerve free of advanced disease.',
+                  },
+                  {
+                    title: 'Cataract Vision Changes',
+                    desc: 'Cloudy vision, headlight glare, muted colors, or near-focus trouble.',
+                  },
+                  {
+                    title: 'Realistic Visual Expectations',
+                    desc: 'Expect functional freedom after a brief adjustment period; fine print in low light may still need low-power readers.',
+                  },
+                ]?.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
+                    <div>
+                      <h4 className="text-[15px] sm:text-[15.5px] font-bold text-white">
+                        {item.title}
+                      </h4>
+                      <p className="text-sm sm:text-[15px] text-muted-foreground mt-0.5 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Column 2: Considerations / Exclusions */}
-          <div className="glass-card border border-amber-500/20 bg-amber-500/[0.01] rounded-3xl p-4 sm:p-6 lg:p-8 flex flex-col">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0">
-                <Icon name="ExclamationTriangleIcon" size={20} className="text-amber-500" />
+          <div className="atelier-vitrine">
+            <div className="atelier-vitrine-core h-full p-5 sm:p-7 lg:p-8 flex flex-col overflow-hidden">
+              <div className="specular-top-light" aria-hidden="true" />
+              <div
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-amber-500/75 via-amber-400/40 to-transparent pointer-events-none"
+              />
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center shrink-0">
+                  <Icon name="ExclamationTriangleIcon" size={20} className="text-amber-400" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground">
+                    Important Considerations
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Conditions that may require alternative lens choices
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">Important Considerations</h3>
-                <p className="text-sm text-muted-foreground">
-                  Conditions that may require alternative lens choices
-                </p>
-              </div>
-            </div>
 
-            <ul className="space-y-4 flex-1">
-              {[
-                {
-                  title: 'Severe Dry Eye Disease',
-                  desc: 'Disrupts the tear film and causes glare, especially with diffractive multifocals [1].',
-                },
-                {
-                  title: 'Macular Degeneration / Retinal Scars',
-                  desc: 'Limits contrast sensitivity; a standard monofocal [4] or TECNIS PureSee (no FDA contrast loss warning) [3] is safer.',
-                },
-                {
-                  title: 'Advanced or Uncontrolled Glaucoma',
-                  desc: 'Optic nerve damage reduces contrast, making diffractive lenses unsuitable [4].',
-                },
-                {
-                  title: 'Advanced Diabetic Retinopathy',
-                  desc: 'Standard monofocal lenses give retinal specialists a clearer view for future care [4].',
-                },
-                {
-                  title: 'Dense Brown / Hyper-Mature Cataracts',
-                  desc: 'Severe clouding may benefit from femtosecond laser softening first to protect the cornea [7].',
-                },
-              ]?.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
-                  <div>
-                    <h4 className="text-[15px] sm:text-[15.5px] font-bold text-white">
-                      {item.title}
-                    </h4>
-                    <p className="text-sm sm:text-[15px] text-muted-foreground mt-0.5 leading-relaxed">
-                      {renderFootnoteText(item.desc)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+              <ul className="space-y-4 flex-1">
+                {[
+                  {
+                    title: 'Severe Dry Eye Disease',
+                    desc: 'Disrupts the tear film and causes glare, especially with diffractive multifocals [1].',
+                  },
+                  {
+                    title: 'Macular Degeneration / Retinal Scars',
+                    desc: 'Limits contrast sensitivity; a standard monofocal [4] or TECNIS PureSee (no FDA contrast loss warning) [3] is safer.',
+                  },
+                  {
+                    title: 'Advanced or Uncontrolled Glaucoma',
+                    desc: 'Optic nerve damage reduces contrast, making diffractive lenses unsuitable [4].',
+                  },
+                  {
+                    title: 'Advanced Diabetic Retinopathy',
+                    desc: 'Standard monofocal lenses give retinal specialists a clearer view for future care [4].',
+                  },
+                  {
+                    title: 'Dense Brown / Hyper-Mature Cataracts',
+                    desc: 'Severe clouding may benefit from femtosecond laser softening first to protect the cornea [7].',
+                  },
+                ]?.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
+                    <div>
+                      <h4 className="text-[15px] sm:text-[15.5px] font-bold text-white">
+                        {item.title}
+                      </h4>
+                      <p className="text-sm sm:text-[15px] text-muted-foreground mt-0.5 leading-relaxed">
+                        {renderFootnoteText(item.desc)}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
         {/* Bottom Banner */}
-        <div className="mt-10 sm:mt-12 max-w-4xl mx-auto glass-card border border-border rounded-2xl p-5 text-center flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-left">
-            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 text-primary">
-              <Icon name="InformationCircleIcon" size={18} />
+        <div className="mt-10 sm:mt-12 max-w-4xl mx-auto atelier-vitrine">
+          <div className="atelier-vitrine-core p-5 sm:p-6 text-center flex flex-col sm:flex-row items-center justify-between gap-4 overflow-hidden">
+            <div className="specular-top-light" aria-hidden="true" />
+            <div className="flex items-center gap-3 text-left">
+              <div className="w-9 h-9 rounded-full bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 text-primary">
+                <Icon name="InformationCircleIcon" size={18} />
+              </div>
+              <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
+                <strong className="text-foreground">Zero-Sales-Pressure Pledge:</strong> Only 3D
+                corneal and retinal mapping can confirm whether a multi-distance lens suits your
+                anatomy. If a Medicare-covered monofocal is safer for your eyes, we will never
+                recommend an upgrade.
+              </p>
             </div>
-            <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
-              <strong className="text-foreground">Zero-Sales-Pressure Pledge:</strong> Only 3D
-              corneal and retinal mapping can confirm whether a multi-distance lens suits your
-              anatomy. If a Medicare-covered monofocal is safer for your eyes, we will never
-              recommend an upgrade.
-            </p>
+            <a
+              href="#bottom-booking"
+              data-track-action="candidacy_click"
+              data-track-category="Engagement"
+              data-track-label="Candidacy Section CTA"
+              className="btn-premium-primary group shrink-0 inline-flex items-center justify-center pl-6 pr-3 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-bold touch-manipulation min-h-[46px] shadow-[0_4px_12px_rgba(197,160,89,0.2)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            >
+              <span>Check My Candidacy</span>
+              <div className="ml-3 w-7 h-7 rounded-full bg-black/10 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 shrink-0">
+                <Icon name="ArrowRightIcon" size={14} className="text-current" />
+              </div>
+            </a>
           </div>
-          <a
-            href="#bottom-booking"
-            data-track-action="candidacy_click"
-            data-track-category="Engagement"
-            data-track-label="Candidacy Section CTA"
-            className="btn-premium-primary group shrink-0 inline-flex items-center justify-center pl-6 pr-3 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-bold touch-manipulation min-h-[46px] shadow-[0_4px_12px_rgba(197,160,89,0.2)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-          >
-            <span>Check My Candidacy</span>
-            <div className="ml-3 w-7 h-7 rounded-full bg-black/10 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 shrink-0">
-              <Icon name="ArrowRightIcon" size={14} className="text-current" />
-            </div>
-          </a>
         </div>
       </div>
     </section>

@@ -19,11 +19,11 @@ export default function LensProfileCard({
   onSelectLensForConsult,
 }: LensProfileCardProps) {
   return (
-    <article
-      id={`lens-${profile.lensKey}`}
-      className={`scroll-mt-24 p-1.5 rounded-[2rem] bg-white/[0.03] border shadow-[0_22px_60px_rgba(0,0,0,0.55)] transition-colors duration-300 ${profile.accentBorder}`}
-    >
-      <div className="rounded-[calc(2rem-6px)] bg-[#0b0e15] p-5 sm:p-7 lg:p-8 border border-white/[0.06]">
+    <article id={`lens-${profile.lensKey}`} className="scroll-mt-24 atelier-vitrine">
+      <div
+        className={`atelier-vitrine-core p-5 sm:p-7 lg:p-8 overflow-hidden ${profile.accentBorder}`}
+      >
+        <div className="specular-top-light" aria-hidden="true" />
         {/* Top Band: Studio Image & Identity + Technology Foundation & Unique Properties */}
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Identity Column */}
@@ -37,7 +37,7 @@ export default function LensProfileCard({
                 className="object-cover"
               />
               <span
-                className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full border backdrop-blur-md text-xs font-mono font-bold uppercase tracking-wider bg-[#07090d]/85 ${profile.accentBadge}`}
+                className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full border text-xs font-mono font-bold uppercase tracking-wider bg-[#07090d]/92 ${profile.accentBadge}`}
               >
                 {profile.opticalBadge}
               </span>
@@ -66,7 +66,7 @@ export default function LensProfileCard({
             <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 mt-auto">
               <Link
                 href={profile.href}
-                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-primary/45 text-sm font-bold text-white min-h-[44px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="btn-premium-secondary inline-flex items-center justify-between w-full px-5 py-2.5 rounded-full text-sm font-bold text-white min-h-[48px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span>{profile.ctaLabel}</span>
                 <Icon name="ArrowRightIcon" size={14} className={profile.accentText} />
@@ -74,10 +74,16 @@ export default function LensProfileCard({
               <button
                 type="button"
                 onClick={() => onSelectLensForConsult(profile.lensKey)}
-                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl btn-premium-primary text-sm font-bold text-black min-h-[44px] transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="btn-premium-primary group inline-flex items-center justify-between w-full pl-5 pr-2 py-2 rounded-full text-sm font-extrabold text-black min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span>Evaluate This Lens</span>
-                <Icon name="ArrowRightIcon" size={14} className="text-black" />
+                <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
+                  <Icon
+                    name="ArrowRightIcon"
+                    size={14}
+                    className="text-black transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
               </button>
             </div>
           </div>
