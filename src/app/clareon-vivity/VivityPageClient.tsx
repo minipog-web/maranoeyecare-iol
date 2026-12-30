@@ -288,7 +288,8 @@ export default function VivityPageClient() {
                 </div>
                 <p className="text-xs sm:text-[13px] text-slate-200 leading-snug">
                   <strong className="text-white font-semibold">Medicare Covers Core Surgery</strong>{' '}
-                  · $4,100/eye all-inclusive (LENSAR ALLY® Laser &amp; Toric included, ~$171/mo 0% APR) · Written quote upfront
+                  · $4,100/eye all-inclusive (LENSAR ALLY® Laser &amp; Toric included, ~$171/mo 0%
+                  APR) · Written quote upfront
                 </p>
               </div>
 
