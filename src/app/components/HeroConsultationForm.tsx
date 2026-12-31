@@ -75,6 +75,7 @@ interface HeroConsultationFormProps {
   submitLabel?: string;
   sourceTag?: string;
   idPrefix?: string;
+  hideStatusBadge?: boolean;
 }
 
 function splitFullName(fullName: string): { firstName: string; lastName: string } {
@@ -101,6 +102,7 @@ export default function HeroConsultationForm({
   submitLabel,
   sourceTag = 'Hero Consultation Form',
   idPrefix = 'hero',
+  hideStatusBadge = false,
 }: HeroConsultationFormProps) {
   const defaultOfficeIdx = defaultCity === 'Denville' ? 1 : defaultCity === 'Newark' ? 2 : 0;
   const [form, setForm] = useState<FormState>({
@@ -716,7 +718,7 @@ export default function HeroConsultationForm({
             </div>
 
             {/* Live Office Callback Status Indicator */}
-            {officeStatus.badgeText && (
+            {!hideStatusBadge && officeStatus.badgeText && (
               <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-[13px] font-semibold text-slate-200 text-center">
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${

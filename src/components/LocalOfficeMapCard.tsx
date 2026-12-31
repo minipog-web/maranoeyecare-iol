@@ -100,7 +100,7 @@ export default function LocalOfficeMapCard({ office }: LocalOfficeMapCardProps) 
       <div className="lg:col-span-5 luxury-glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 overflow-hidden border-primary/30">
         <div className="specular-top-light" aria-hidden="true" />
         <div className="space-y-4">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-2.5">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
                 Marano Eye Care · {office.county}

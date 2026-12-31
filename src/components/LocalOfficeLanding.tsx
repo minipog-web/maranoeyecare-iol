@@ -193,8 +193,8 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
             />
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-              {/* Top Breadcrumb + Location Pill Row */}
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-7">
+              {/* Top Breadcrumb Row */}
+              <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-5">
                 <nav aria-label="Breadcrumb" className="text-xs text-slate-300">
                   <ol className="flex flex-wrap items-center gap-1.5">
                     <li>
@@ -211,19 +211,19 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     <li className="text-primary font-semibold">{office.city}, NJ</li>
                   </ol>
                 </nav>
-
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#111623] border border-primary/40 px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#FFF3D6] shadow-[inset_0_1px_0_rgba(255,240,200,0.18)]">
-                  <span
-                    className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>{office.eyebrow}</span>
-                </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 xl:gap-12 items-center">
                 {/* Left: Editorial Display Headline, Proof Strip & Primary Actions */}
                 <div className="lg:col-span-7 space-y-3 sm:space-y-5 min-w-0">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#111623] border border-primary/40 px-3 py-1 sm:px-3.5 sm:py-1.5 text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#FFF3D6] shadow-[inset_0_1px_0_rgba(255,240,200,0.18)] max-w-full">
+                    <span
+                      className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0 break-words">{office.eyebrow}</span>
+                  </div>
+
                   <h1 className="font-display text-[clamp(1.8rem,1.25rem+3vw,3.75rem)] font-medium leading-[1.08] tracking-display-tight text-white">
                     <span className="block text-white">{office.heroTitleLine1}</span>
                     <span className="block hero-display-gold font-semibold mt-1 pb-0.5">
@@ -295,6 +295,7 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                       />
                       <HeroConsultationForm
                         embedded
+                        hideStatusBadge
                         defaultCity={office.city}
                         heading={`Book Your ${office.city} 1-on-1 MD Consult`}
                         subheading="Unhurried exam with Dr. Marano or Dr. Raouf · Written cost summary upfront"
@@ -309,32 +310,47 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
             </div>
           </section>
 
-          {/* 2. Embedded Google Map, Local Showcase & Convenient Location Card */}
+          {/* 2. Local Showcase (Surgeons, Laser & IOLs) + Full-Width Embedded Google Map & NAP Card */}
           <section
             id="location"
             aria-labelledby="location-heading"
             className="py-14 sm:py-20 bg-section-education relative overflow-x-clip scroll-mt-24 sm:scroll-mt-28"
           >
             <div className="absolute inset-0 texture-fresnel-rings opacity-35 pointer-events-none" />
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="max-w-2xl">
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
-                      Directions, Hours &amp; Parking
-                    </p>
-                    <h2
-                      id="location-heading"
-                      className="font-display text-2xl sm:text-4xl font-medium text-white leading-tight"
-                    >
-                      {office.convenientLocationHeadline}
-                    </h2>
-                  </div>
-                  <LocalOfficeMapCard office={office} />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-14 sm:space-y-16">
+              {/* Balanced 2-Column Intro + Interactive Surgeons / Laser / Lenses Showcase */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-5 space-y-3 max-w-xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                    {office.city} Care Overview
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-4xl font-medium text-white leading-tight">
+                    Two Top Surgeons. Bladeless 3D Laser. Three Premium Lenses.
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Preview the doctors, robotic technology, and FDA-approved lens implants
+                    available through our {office.city} office before your 1-on-1 evaluation.
+                  </p>
                 </div>
-                <div className="lg:col-span-5">
+                <div className="lg:col-span-7 min-w-0">
                   <LocalOfficeHeroShowcase office={office} reviews={reviews} />
                 </div>
+              </div>
+
+              {/* Full-Width 12-Column Map, Access Highlights, Hours & NAP Card */}
+              <div id="location-map" className="space-y-6 scroll-mt-24 sm:scroll-mt-28">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary mb-2">
+                    Directions, Hours &amp; Parking
+                  </p>
+                  <h2
+                    id="location-heading"
+                    className="font-display text-2xl sm:text-4xl font-medium text-white leading-tight"
+                  >
+                    {office.convenientLocationHeadline}
+                  </h2>
+                </div>
+                <LocalOfficeMapCard office={office} />
               </div>
             </div>
           </section>

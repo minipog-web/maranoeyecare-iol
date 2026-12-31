@@ -48,7 +48,8 @@ const TABS: Array<{ id: ShowcaseTab; label: string }> = [
 export default function LocalOfficeHeroShowcase({ office, reviews }: LocalOfficeHeroShowcaseProps) {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('surgeons');
   const neighborQuote = office.testimonials[0];
-  const shortQuote = neighborQuote?.quote.split(/(?<=[.!?])\s+/)[0] ?? '';
+  const shortQuote =
+    neighborQuote?.quote.split(/(?<!\b(?:Dr|Mr|Mrs|Ms|Jr|Sr|St)\.)(?<=[.!?])\s+/)[0] ?? '';
 
   return (
     <div className="luxury-rim-card rounded-[1.75rem] overflow-hidden border border-primary/30 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.88),0_0_50px_-20px_rgba(197,160,89,0.2)]">
@@ -219,7 +220,7 @@ export default function LocalOfficeHeroShowcase({ office, reviews }: LocalOffice
               <span>{office.heroHighlightCue}</span>
             </span>
             <a
-              href="#location"
+              href="#location-map"
               className="inline-flex items-center gap-1 font-bold text-primary hover:underline whitespace-nowrap shrink-0 rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>View Map &amp; Hours ↓</span>
