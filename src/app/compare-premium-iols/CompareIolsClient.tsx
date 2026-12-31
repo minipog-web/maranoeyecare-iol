@@ -475,7 +475,7 @@ export default function CompareIolsClient() {
                   {
                     href: '/cataract-surgery-cost-medicare',
                     label: 'Cost & Medicare Coverage Breakdown',
-                    sub: 'Written estimate · 0% APR (~$170/mo per eye) · $0 Laser & Toric',
+                    sub: 'Written estimate · 0% APR (~$171/mo per eye) · $0 Laser & Toric',
                   },
                 ].map((link) => (
                   <Link

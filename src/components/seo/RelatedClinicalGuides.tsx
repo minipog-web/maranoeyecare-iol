@@ -159,7 +159,7 @@ export default function RelatedClinicalGuides({
                 </h3>
                 <p className="text-sm text-slate-200 leading-relaxed">
                   Written breakdown of Medicare Part B coverage, $0 included LENSAR ALLY® laser
-                  &amp; Toric upgrades, and 0% APR financing (~$170/mo per eye).
+                  &amp; Toric upgrades, and 0% APR financing (~$171/mo per eye).
                 </p>
               </div>
               <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-primary transition-colors">

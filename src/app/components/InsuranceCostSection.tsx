@@ -61,11 +61,11 @@ const costPillars: CostPillar[] = [
     badgeType: 'financing',
     title: '0% APR & Pre-Tax Savings',
     subtitle: 'CareCredit · HSA · FSA',
-    priceHeadline: 'From ~$170 / mo per eye',
+    priceHeadline: 'From ~$171 / mo per eye',
     priceSub:
-      '~$5.60/day per eye over 24 mo at 0% APR (or ~$66/mo per eye for laser with standard monofocal)',
+      '~$5.62/day per eye over 24 mo at 0% APR (or ~$66/mo per eye for laser with standard monofocal)',
     highlights: [
-      '24-month 0% APR CareCredit® plans (~$5.60/day per eye for premium IOLs with laser)',
+      '24-month 0% APR CareCredit® plans (~$5.62/day per eye for premium IOLs with laser)',
       'Laser precision option for standard monofocal from ~$66/mo per eye (laser included with all premium IOLs)',
       '100% HSA & FSA eligible: save 20%–35% using pre-tax dollars',
       'Zero prepayment penalties or hidden administrative fees',
@@ -393,7 +393,7 @@ export default function InsuranceCostSection({
                       />
                       <span className="text-foreground/90">
                         <strong>0% APR financing:</strong> Spread your investment over 24 months
-                        from ~$170/mo per eye for premium IOLs (robotic laser included) or ~$66/mo
+                        from ~$171/mo per eye for premium IOLs (robotic laser included) or ~$66/mo
                         per eye for laser with standard monofocal with zero interest.
                       </span>
                     </div>

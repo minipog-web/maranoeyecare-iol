@@ -17,7 +17,7 @@ const CONTEXTUAL_LINKS = [
   {
     href: '/cataract-surgery-cost-medicare',
     label: 'Cost & Medicare Guide',
-    detail: 'Coverage, HSA/FSA & 0% APR (~$170/mo per eye)',
+    detail: 'Coverage, HSA/FSA & 0% APR (~$171/mo per eye)',
     icon: 'CreditCardIcon',
     accent: 'text-emerald-300 border-emerald-400/30 hover:border-emerald-400/65',
   },

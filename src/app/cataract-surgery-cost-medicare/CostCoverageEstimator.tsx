@@ -52,8 +52,8 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
     if (addPremiumLens) {
       return {
         label: 'Premium Multifocal / EDOF Package (Robotic Laser Included)',
-        headline: 'From ~$170 / month',
-        sub: '~$5.60/day over 24 months at 0% APR via CareCredit®. At Marano Eye Care, premium multifocal procedures are exclusively performed with the LENSAR ALLY® 3D Robotic Laser—the laser is fully included in the package price ($0 extra laser fee).',
+        headline: 'From ~$171 / month',
+        sub: '~$5.62/day over 24 months at 0% APR via CareCredit®. At Marano Eye Care, premium multifocal procedures are exclusively performed with the LENSAR ALLY® 3D Robotic Laser—the laser is fully included in the package price ($0 extra laser fee).',
         items: [
           'LENSAR ALLY® 3D Robotic Laser capsulotomy & lens pre-softening included ($0 extra) [7]',
           'Clareon® PanOptix® Pro, Clareon® Vivity®, or TECNIS PureSee™ optic [1, 2, 3]',

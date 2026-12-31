@@ -23,8 +23,8 @@ const preloadHeroConsultationForm = () => {};
 type HeroView = 'booking' | 'quiz';
 
 export default function HeroInteractiveCard() {
-  const [activeTab, setActiveTab] = useState<HeroView>('quiz');
-  const [hasOpenedBooking, setHasOpenedBooking] = useState(false);
+  const [activeTab, setActiveTab] = useState<HeroView>('booking');
+  const [hasOpenedBooking, setHasOpenedBooking] = useState(true);
   const [office, setOffice] = useState<OfficeContext>({
     city: null,
     phoneDisplay: '(973) 322-0100',
@@ -58,9 +58,9 @@ export default function HeroInteractiveCard() {
     e.preventDefault();
     const nextTab: HeroView =
       e.key === 'Home'
-        ? 'quiz'
+        ? 'booking'
         : e.key === 'End'
-          ? 'booking'
+          ? 'quiz'
           : activeTab === 'quiz'
             ? 'booking'
             : 'quiz';
@@ -256,32 +256,9 @@ export default function HeroInteractiveCard() {
           {/* Dual-Tab Precision Instrument Switcher */}
           <div
             role="tablist"
-            aria-label="Choose between 60-second lens quiz or direct consultation request"
+            aria-label="Choose between direct consultation request or 60-second lens quiz"
             className="relative z-10 grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#070910] border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)] mb-3 sm:mb-4"
           >
-            <button
-              type="button"
-              role="tab"
-              id="tab-hero-quiz"
-              aria-selected={activeTab === 'quiz'}
-              aria-controls="panel-hero-quiz"
-              tabIndex={activeTab === 'quiz' ? 0 : -1}
-              onKeyDown={handleTabKeyDown}
-              onClick={() => switchTab('quiz', 'tab_click')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13px] sm:text-sm font-bold text-center leading-none whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                activeTab === 'quiz'
-                  ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
-              }`}
-            >
-              <Icon
-                name="SparklesIcon"
-                size={15}
-                className={`shrink-0 ${activeTab === 'quiz' ? 'text-primary' : 'text-slate-400'}`}
-              />
-              <span>60s Lens Quiz</span>
-            </button>
-
             <button
               type="button"
               role="tab"
@@ -312,6 +289,29 @@ export default function HeroInteractiveCard() {
                   aria-hidden="true"
                 />
               )}
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-hero-quiz"
+              aria-selected={activeTab === 'quiz'}
+              aria-controls="panel-hero-quiz"
+              tabIndex={activeTab === 'quiz' ? 0 : -1}
+              onKeyDown={handleTabKeyDown}
+              onClick={() => switchTab('quiz', 'tab_click')}
+              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13px] sm:text-sm font-bold text-center leading-none whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                activeTab === 'quiz'
+                  ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
+                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
+              }`}
+            >
+              <Icon
+                name="SparklesIcon"
+                size={15}
+                className={`shrink-0 ${activeTab === 'quiz' ? 'text-primary' : 'text-slate-400'}`}
+              />
+              <span>60s Lens Quiz</span>
             </button>
           </div>
 

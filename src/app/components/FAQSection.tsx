@@ -66,7 +66,7 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'ShieldCheckIcon',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7], with 0% APR (~$170/mo per eye) and HSA/FSA options.',
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7], with 0% APR (~$171/mo per eye) and HSA/FSA options.',
     takeaway:
       'Medicare covers your medical surgery [8]; you invest only in permanent multi-distance visual freedom.',
   },
@@ -125,8 +125,8 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'CreditCardIcon',
     answer:
-      'Yes. Premium lens upgrades are 100% eligible for pre-tax HSA and FSA dollars (saving 20%–35% immediately), and can be paired with 24-month 0% APR CareCredit® financing starting around ~$170/mo per eye.',
-    takeaway: '100% HSA/FSA eligible plus 24-month 0% APR financing (~$5.60/day).',
+      'Yes. Premium lens upgrades are 100% eligible for pre-tax HSA and FSA dollars (saving 20%–35% immediately), and can be paired with 24-month 0% APR CareCredit® financing starting around ~$171/mo per eye.',
+    takeaway: '100% HSA/FSA eligible plus 24-month 0% APR financing (~$5.62/day).',
   },
   {
     id: 'dry-eyes',
