@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     canonical: '/panoptix-pro',
   },
   openGraph: {
-    title: 'Clareon PanOptix Pro Trifocal IOL NJ | Marano Eye Care',
+    title: 'Alcon PanOptix Pro Trifocal IOL NJ | Marano Eye Care',
     description:
       'Explore the Clareon® PanOptix® Pro trifocal lens with Matthew Marano Jr., MD & Sherief Raouf, MD. 94% light utilization for reading (16 in / 40 cm), screens (24 in / 60 cm) & distance.',
     url: 'https://premium-iol.maranoeye.com/panoptix-pro',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Clareon PanOptix Pro Trifocal IOL NJ | Marano Eye Care',
+    title: 'Alcon PanOptix Pro Trifocal IOL NJ | Marano Eye Care',
     description:
       'ENLIGHTEN® NXT 94% light utilization for glasses-free reading, screens & driving. $0 Toric upgrade at Marano Eye Care NJ.',
     images: ['/assets/images/panoptix_iol_real.jpg'],
@@ -109,6 +109,14 @@ const panoptixSchemas = [
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization, 50% less scatter than original PanOptix) tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is the difference between Alcon PanOptix and PanOptix Pro?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'PanOptix Pro is the next-generation upgrade on Alcon’s Clareon® platform. Using ENLIGHTEN® NXT optics, it delivers 94% light utilization and 50% less light scatter than the original PanOptix trifocal while maintaining the same reading (16 in / 40 cm), screen (24 in / 60 cm), and distance focal points.',
         },
       },
       {

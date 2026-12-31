@@ -84,6 +84,11 @@ const faqs = [
       'Older trifocals placed screen focus at an awkward 32-inch (80 cm) reach. PanOptix Pro uses ENLIGHTEN® NXT optics (94% light utilization, 50% less scatter than original PanOptix) [5] tuned for natural arm’s-length screen distance (24 in / 60 cm), natural reading distance (16 in / 40 cm), and crisp 20/20 distance [1].',
   },
   {
+    question: 'What is the difference between Alcon PanOptix and PanOptix Pro?',
+    answer:
+      'PanOptix Pro is the next-generation upgrade on Alcon’s Clareon® platform. Using ENLIGHTEN® NXT optics, it delivers 94% light utilization and 50% less light scatter than the original PanOptix trifocal [5] while maintaining the same reading (16 in / 40 cm), screen (24 in / 60 cm), and distance focal points [1].',
+  },
+  {
     question: 'Will I be able to read books, menus, and phones without glasses?',
     answer:
       'Yes. PanOptix Pro delivers the highest reading independence among FDA-approved IOLs. Over 91% of patients in global meta-analyses achieved complete freedom from glasses across books, menus, labels, and phones (registry data primarily reflects the original PanOptix platform while Pro studies mature) [1].',

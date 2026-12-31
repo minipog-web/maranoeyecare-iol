@@ -85,6 +85,11 @@ const faqs = [
       'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the only FDA-approved EDOF lens in our lineup with no FDA contrast sensitivity loss warning [3].',
   },
   {
+    question: 'How does TECNIS PureSee compare to Clareon Vivity?',
+    answer:
+      'Both are non-diffractive EDOF lenses priced at $4,100 per eye at Marano Eye Care with $0 extra Toric astigmatism upgrade. PureSee uses purely refractive optics with Abbe 55 material (~100% light transmission and no FDA contrast loss warning) [3], while Vivity uses Alcon’s X-WAVE™ plateau on the 0.0-glistening Clareon® platform [2]. Your surgeon recommends the best match based on your night-driving needs, pupil size, and corneal optics.',
+  },
+  {
     question: 'How does night driving feel with TECNIS PureSee?',
     answer:
       'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens, giving you crisp confidence against oncoming headlights and rainy highways [3].',

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     canonical: '/tecnis-puresee',
   },
   openGraph: {
-    title: 'TECNIS PureSee Refractive EDOF IOL NJ | Marano Eye Care',
+    title: 'TECNIS PureSee EDOF Lens NJ: Outcomes & Cost | Marano Eye',
     description:
       'Explore TECNIS PureSee™, the purely refractive EDOF lens with zero diffractive rings and zero FDA contrast warning, with Dr. Marano & Dr. Raouf in NJ.',
     url: 'https://premium-iol.maranoeye.com/tecnis-puresee',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TECNIS PureSee Refractive EDOF IOL NJ | Marano Eye Care',
+    title: 'TECNIS PureSee EDOF Lens NJ: Outcomes & Cost | Marano Eye',
     description:
       'Purely refractive EDOF optics with Abbe 55 clarity, zero diffractive rings & $0 Toric upgrade at Marano Eye Care NJ.',
     images: ['/assets/images/puresee_iol_real.jpg'],
@@ -109,6 +109,14 @@ const pureseeSchemas = [
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the only FDA-approved EDOF lens in our lineup with no FDA contrast sensitivity loss warning.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How does TECNIS PureSee compare to Clareon Vivity?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Both are non-diffractive EDOF lenses priced at $4,100 per eye at Marano Eye Care with $0 extra Toric astigmatism upgrade. PureSee uses purely refractive optics with Abbe 55 material (~100% light transmission and no FDA contrast loss warning), while Vivity uses Alcon’s X-WAVE™ plateau on the 0.0-glistening Clareon® platform. Your surgeon recommends the best match based on your night-driving needs, pupil size, and corneal optics.',
         },
       },
       {
