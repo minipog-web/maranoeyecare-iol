@@ -12,9 +12,9 @@ import { COMPARE_FAQS } from './compareData';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'Compare Premium Cataract Lenses: Vivity vs PanOptix Pro vs PureSee | NJ',
+  title: 'Vivity vs PanOptix Pro vs PureSee (NJ) | Marano Eye Care',
   description:
-    'Side-by-side comparison of Clareon® Vivity®, PanOptix® Pro & TECNIS PureSee™ plus Medicare-covered monofocal baseline. Honest MD guidance & $0 Toric upgrade in NJ.',
+    'Compare Clareon® Vivity®, PanOptix® Pro & TECNIS PureSee™ side by side—night vision, reading clarity, Medicare baseline & $4,100/eye NJ pricing.',
   keywords: [
     'compare premium cataract lenses nj',
     'vivity vs panoptix pro vs puresee',

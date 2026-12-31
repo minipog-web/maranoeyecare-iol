@@ -11,9 +11,9 @@ import PanOptixPageClient from './PanOptixPageClient';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'Clareon PanOptix Pro Trifocal IOL NJ | Marano Eye Care',
+  title: 'Alcon PanOptix Pro Trifocal IOL NJ | Marano Eye Care',
   description:
-    'Clinical guide to Alcon Clareon® PanOptix® Pro Trifocal IOL in NJ. ENLIGHTEN® NXT 94% light utilization, glasses-free reading & $0 Toric astigmatism upgrade.',
+    'Alcon Clareon® PanOptix® Pro trifocal lens in NJ ($4,100/eye): glasses-free reading, halos & night vision guide, vs. Vivity, and $0 Toric upgrade.',
   keywords: [
     'clareon panoptix pro nj',
     'panoptix pro trifocal iol',

@@ -11,9 +11,9 @@ import PureSeePageClient from './PureSeePageClient';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'TECNIS PureSee Refractive EDOF IOL NJ | Marano Eye Care',
+  title: 'TECNIS PureSee EDOF Lens NJ: Outcomes & Cost | Marano Eye',
   description:
-    'Clinical guide to J&J TECNIS PureSee™ purely refractive EDOF IOL in NJ. Zero diffractive rings, zero FDA contrast warning, night clarity & $0 Toric upgrade.',
+    'TECNIS PureSee™ EDOF lens in NJ ($4,100/eye): night driving clarity without diffractive rings, vs. Vivity & PanOptix Pro, plus $0 Toric upgrade.',
   keywords: [
     'tecnis puresee nj',
     'puresee iol cataract surgery nj',

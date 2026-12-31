@@ -12,9 +12,9 @@ import { COST_FAQS } from './costData';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'Medicare Cataract Surgery Cost Breakdown & Out-of-Pocket Fees NJ | Marano Eye Care',
+  title: 'Cataract Surgery Cost & Medicare NJ (2026) | Marano Eye',
   description:
-    'Itemized Medicare Part B cataract surgery cost breakdown in NJ, plus non-covered out-of-pocket fees for Robotic Laser-Assisted Cataract Surgery and Premium Multifocal lenses.',
+    'See what Medicare Part B covers vs. out-of-pocket fees in NJ: Robotic Laser + Monofocal ($1,600/eye), Premium IOLs ($4,100/eye) & 0% financing.',
   keywords: [
     'medicare cataract surgery cost breakdown nj',
     'cataract surgery medicare part b coverage',

@@ -11,9 +11,9 @@ import VivityPageClient from './VivityPageClient';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'Clareon Vivity IOL NJ: Night Vision & Outcomes | Marano Eye Care',
+  title: 'Clareon Vivity Lens NJ: Night Vision & Cost | Marano Eye',
   description:
-    'Clinical guide to Alcon Clareon® Vivity® EDOF IOL in Livingston, Denville & Newark, NJ. Exceptional night driving clarity, computer vision & $0 Toric upgrade.',
+    'Alcon Clareon® Vivity® EDOF lens in NJ ($4,100/eye): clear night driving, halos vs. PanOptix, computer vision, and $0 Toric astigmatism upgrade.',
   keywords: [
     'clareon vivity nj',
     'vivity lens cataract surgery nj',
