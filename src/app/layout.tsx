@@ -456,6 +456,18 @@ gtag('consent', 'default', {
         <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        {/* Warm connections for the afterInteractive Google Ads / CallRail tags so their
+            remarketing + conversion beacons don't pay TCP/TLS setup after hydration. */}
+        <link rel="preconnect" href="https://www.googleadservices.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://pagead2.googlesyndication.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://www.googleadservices.com" />
+        <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         {/* Single-path tracking: direct gtag.js below owns GA4, Google Ads, Enhanced Conversions, and GFN swaps.
