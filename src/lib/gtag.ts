@@ -2,6 +2,7 @@
 // Optimized for Google Analytics 4 standard events, Consent Mode v2, and Next.js App Router
 
 import { buildCleanUrl, getTrackingParams } from '@/lib/tracking-params';
+import { readStoredQuizSelection } from '@/lib/lens-quiz-data';
 
 // Locked to the dedicated Premium IOL GA4 stream (isolated from LASIK & Dry Eye properties)
 export const GA_MEASUREMENT_ID = 'G-CTYWND91QV' as const;
@@ -410,6 +411,63 @@ export const triggerGoogleForwardingSwap = (force = false) => {
   }
 };
 
+const PREMIUM_IOL_PATHS = [
+  '/panoptix-pro',
+  '/clareon-vivity',
+  '/tecnis-puresee',
+  '/compare-premium-iols',
+] as const;
+
+const PREMIUM_LENS_PATTERN = /(panoptix|vivity|puresee|trifocal|edof|multifocal|toric|premium)/i;
+const STANDARD_LENS_PATTERN = /(monofocal|standard)/i;
+
+export type ConsultationValueTier =
+  'premium_iol_intent' | 'premium_iol_page' | 'standard_consult' | 'general_consult';
+
+export const resolveConsultationConversionValue = ({
+  pathname,
+  lens,
+  quizResult,
+  storedLensKey,
+}: {
+  pathname?: string;
+  lens?: string;
+  quizResult?: string | null;
+  storedLensKey?: string | null;
+}): { value: number; tier: ConsultationValueTier } => {
+  const lensText = (lens || '').trim();
+  const quizText = (quizResult || '').trim();
+  const storedKey = (storedLensKey || '').trim().toLowerCase();
+
+  // Explicit standard/monofocal selection or quiz result overrides page-level premium pricing
+  const explicitStandard =
+    (STANDARD_LENS_PATTERN.test(lensText) && !PREMIUM_LENS_PATTERN.test(lensText)) ||
+    (STANDARD_LENS_PATTERN.test(quizText) && !PREMIUM_LENS_PATTERN.test(quizText)) ||
+    (storedKey === 'monofocal' && !PREMIUM_LENS_PATTERN.test(lensText));
+
+  if (explicitStandard) {
+    return { value: 200, tier: 'standard_consult' };
+  }
+
+  const explicitPremium =
+    PREMIUM_LENS_PATTERN.test(lensText) ||
+    PREMIUM_LENS_PATTERN.test(quizText) ||
+    storedKey === 'panoptix' ||
+    storedKey === 'vivity' ||
+    storedKey === 'puresee';
+
+  if (explicitPremium) {
+    return { value: 500, tier: 'premium_iol_intent' };
+  }
+
+  const normalizedPath = (pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+  if (PREMIUM_IOL_PATHS.includes(normalizedPath as (typeof PREMIUM_IOL_PATHS)[number])) {
+    return { value: 500, tier: 'premium_iol_page' };
+  }
+
+  return { value: 200, tier: 'general_consult' };
+};
+
 export const trackConsultationBooking = (
   location: string,
   lens?: string,
@@ -422,6 +480,14 @@ export const trackConsultationBooking = (
     window.__lastMecTransactionId = transactionId;
   }
 
+  const storedQuiz = readStoredQuizSelection();
+  const { value: conversionValue, tier: valueTier } = resolveConsultationConversionValue({
+    pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
+    lens,
+    quizResult: quizResult || storedQuiz.quizNote || null,
+    storedLensKey: storedQuiz.lensKey,
+  });
+
   if (userData) {
     try {
       setEnhancedConversionsUserData(userData);
@@ -431,17 +497,23 @@ export const trackConsultationBooking = (
   }
 
   // Fire Google Ads conversion first so secondary GA4 tracking cannot delay or block it
-  trackAdsConversion(GOOGLE_ADS_CONVERSIONS.BOOK_APPOINTMENT, 500.0, 'USD', transactionId);
+  trackAdsConversion(
+    GOOGLE_ADS_CONVERSIONS.BOOK_APPOINTMENT,
+    conversionValue,
+    'USD',
+    transactionId
+  );
 
   try {
     trackEvent({
       action: CONVERSION_EVENTS.BOOKING_COMPLETE,
       category: 'Conversion',
       label: `${location}${lens ? ` - ${lens}` : ''}`,
-      value: 500,
+      value: conversionValue,
       customParams: {
         location,
         selected_lens: lens,
+        value_tier: valueTier,
         transaction_id: transactionId,
         ...(quizResult ? { quiz_recommendation: quizResult } : {}),
         ...(userData?.email || userData?.phone ? { has_contact_data: true } : {}),
