@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     ],
     locale: 'en_US',
     type: 'article',
+    modifiedTime: '2027-01-01T00:00:00Z',
   },
   twitter: {
     card: 'summary_large_image',
@@ -52,6 +53,11 @@ export const metadata: Metadata = {
     description:
       'Itemized Medicare Part B coverage vs. exclusively out-of-pocket fees for Robotic Laser-Assisted surgery and Premium Multifocal lenses in NJ.',
     images: ['/assets/images/vivity_hero.jpg'],
+  },
+  other: {
+    'article:modified_time': '2027-01-01T00:00:00Z',
+    'llm-summary':
+      'Marano Eye Care NJ cataract surgery cost & Medicare guide: Medicare Part B covers 80% of core cataract surgery (CPT 66984), Ridgedale Surgery Center facility fee, anesthesia, and baseline monofocal IOL after deductible. Optional out-of-pocket upgrades: $1,600/eye (~$67/mo at 24-mo 0% APR) for LENSAR ALLY® Robotic Laser with standard monofocal, or $4,100/eye (~$171/mo at 24-mo 0% APR) for all-inclusive Clareon Vivity, PanOptix Pro, or TECNIS PureSee with robotic laser & Toric included at $0 extra. 100% HSA/FSA eligible with written quote upfront.',
   },
 };
 
@@ -65,12 +71,21 @@ const costMedicareSchemas = [
     description:
       'Itemized Medicare Part B cataract surgery cost breakdown (surgeon, facility, anesthesia, standard equipment, baseline monofocal lens) and non-covered exclusively out-of-pocket fees for Robotic Laser-Assisted Cataract Surgery and Premium Multifocal lenses at Marano Eye Care in New Jersey.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
+    publisher: { '@id': 'https://premium-iol.maranoeye.com/#medical-business' },
     lastReviewed: '2027-01-01',
     dateModified: '2027-01-01',
+    author: [
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
+    ],
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
     ],
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '#faq h2', '#faq h3'],
+    },
     medicalAudience: {
       '@type': 'MedicalAudience',
       audienceType: 'Cataract Patients, Medicare Beneficiaries',

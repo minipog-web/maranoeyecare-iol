@@ -865,7 +865,7 @@ export function getHeroMessageMatch(
         heroTitleLine1: 'Medicare Covers Core Surgery.',
         heroTitleLine2: 'Written Cost Summary Upfront.',
         contextCallout:
-          'Medicare Part B covers standard cataract surgery; optional premium IOL upgrades include written upfront pricing and 24-mo 0% APR financing from $171/mo.',
+          'Medicare Part B covers standard cataract surgery; optional premium IOL upgrades include written upfront pricing and 24-mo 0% APR financing from ~$171/mo.',
       };
     }
 

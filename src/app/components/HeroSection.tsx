@@ -35,12 +35,12 @@ export default function HeroSection({
     phoneDisplay: '(973) 322-0100',
     phoneHref: 'tel:9733220100',
     conciergeLabel: 'Front Desk',
-    heroLocationText: 'Livingston & Denville, NJ',
+    heroLocationText: 'Livingston, Denville & Newark, NJ',
     isPaid: false,
   });
 
   const [heroMatch, setHeroMatch] = useState<HeroMessageMatch>({
-    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON & DENVILLE, NJ',
+    badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, DENVILLE & NEWARK, NJ',
     intentTag: 'default',
   });
 

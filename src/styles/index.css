@@ -163,7 +163,9 @@ div[id^='footnote-'][data-footnote-active='true'] {
   outline-offset: 4px;
   background-color: rgba(197, 160, 89, 0.08);
   border-radius: 12px;
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    outline-color 0.3s ease;
 }
 
 /* Zero-layout-shift inline clinical citation labels ([1]–[8]) */

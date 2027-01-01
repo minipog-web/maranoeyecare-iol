@@ -66,19 +66,13 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import {
-  AcademicCapIcon as AcademicCapSolid,
-  CheckBadgeIcon as CheckBadgeSolid,
   CheckCircleIcon as CheckCircleSolid,
   ExclamationTriangleIcon as ExclamationTriangleSolid,
   InformationCircleIcon as InformationCircleSolid,
   MoonIcon as MoonSolid,
   PhoneIcon as PhoneSolid,
-  PlayIcon as PlaySolid,
-  ShieldCheckIcon as ShieldCheckSolid,
-  SparklesIcon as SparklesSolid,
   StarIcon as StarSolid,
   SunIcon as SunSolid,
-  UserIcon as UserSolid,
 } from '@heroicons/react/24/solid';
 
 type IconComponentType = React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -149,19 +143,13 @@ const OUTLINE_ICONS: Record<string, IconComponentType> = {
 };
 
 const SOLID_ICONS: Record<string, IconComponentType> = {
-  AcademicCapIcon: AcademicCapSolid,
-  CheckBadgeIcon: CheckBadgeSolid,
   CheckCircleIcon: CheckCircleSolid,
   ExclamationTriangleIcon: ExclamationTriangleSolid,
   InformationCircleIcon: InformationCircleSolid,
   MoonIcon: MoonSolid,
   PhoneIcon: PhoneSolid,
-  PlayIcon: PlaySolid,
-  ShieldCheckIcon: ShieldCheckSolid,
-  SparklesIcon: SparklesSolid,
   StarIcon: StarSolid,
   SunIcon: SunSolid,
-  UserIcon: UserSolid,
 };
 
 type IconVariant = 'outline' | 'solid';

@@ -38,6 +38,10 @@ export async function generateMetadata(): Promise<Metadata> {
       description: DENVILLE_OFFICE.metaDescription,
       images: ['/assets/images/vivity_hero.jpg'],
     },
+    other: {
+      'article:modified_time': '2027-01-01T00:00:00Z',
+      'llm-summary': `Marano Eye Care Denville, NJ (${DENVILLE_OFFICE.fullAddress}; ${DENVILLE_OFFICE.phoneDisplay}): 1-on-1 laser cataract surgery evaluations and follow-ups with Matthew Marano Jr., MD & Sherief Raouf, MD (${reviews.ratingFormatted}★, ${reviews.displayCount} Google reviews). Serves Denville, Morristown, Rockaway, Parsippany, Randolph, Mountain Lakes, Boonton & Whippany. Surgery at Ridgedale Surgery Center (Cedar Knolls, NJ); $4,100/eye all-inclusive premium IOLs (Vivity, PanOptix Pro, PureSee) with LENSAR ALLY® laser & $0 Toric included.`,
+    },
   };
 }
 

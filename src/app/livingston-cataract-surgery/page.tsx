@@ -38,6 +38,10 @@ export async function generateMetadata(): Promise<Metadata> {
       description: LIVINGSTON_OFFICE.metaDescription,
       images: ['/assets/images/vivity_hero.jpg'],
     },
+    other: {
+      'article:modified_time': '2027-01-01T00:00:00Z',
+      'llm-summary': `Marano Eye Care Livingston, NJ (${LIVINGSTON_OFFICE.fullAddress}; ${LIVINGSTON_OFFICE.phoneDisplay}): 1-on-1 laser cataract surgery evaluations and follow-ups with Matthew Marano Jr., MD & Sherief Raouf, MD (${reviews.ratingFormatted}★, ${reviews.displayCount} Google reviews). Serves Livingston, Short Hills, Millburn, West Orange, Summit, Florham Park & Roseland. Surgery at Ridgedale Surgery Center (Cedar Knolls, NJ); $4,100/eye all-inclusive premium IOLs (Vivity, PanOptix Pro, PureSee) with LENSAR ALLY® laser & $0 Toric included.`,
+    },
   };
 }
 

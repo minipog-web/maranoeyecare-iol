@@ -43,6 +43,7 @@ export const metadata: Metadata = {
     ],
     locale: 'en_US',
     type: 'article',
+    modifiedTime: '2027-01-01T00:00:00Z',
   },
   twitter: {
     card: 'summary_large_image',
@@ -50,6 +51,11 @@ export const metadata: Metadata = {
     description:
       'Interactive 5-stage cataract progression guide and permanent acrylic IOL science from Marano Eye Care NJ.',
     images: ['/assets/images/vivity_hero.jpg'],
+  },
+  other: {
+    'article:modified_time': '2027-01-01T00:00:00Z',
+    'llm-summary':
+      'Clinical guide from Marano Eye Care NJ (Matthew Marano Jr., MD & Sherief Raouf, MD) on how cataracts progress across 5 stages, why stronger glasses stop working, and why biocompatible acrylic IOL replacement is permanent and never forms a cataract again. If secondary capsule haze (PCO) occurs, a painless 60-second office YAG laser clears it permanently.',
   },
 };
 
@@ -63,12 +69,21 @@ const cataractSchemas = [
     description:
       'Detailed clinical overview of cataract pathophysiology, crystallin protein breakdown, nuclear sclerosis stages, and permanent intraocular lens replacement.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
+    publisher: { '@id': 'https://premium-iol.maranoeye.com/#medical-business' },
     lastReviewed: '2027-01-01',
     dateModified: '2027-01-01',
+    author: [
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
+    ],
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
     ],
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '#faq h2', '#faq h3'],
+    },
     medicalAudience: {
       '@type': 'MedicalAudience',
       audienceType: 'Cataract Patients, Presbyopia Patients, Caregivers, Aging Adults',

@@ -203,7 +203,7 @@ export default function StickyCTABar({
     <>
       {/* Mobile Sticky Bottom Bar: Explicit Call Now + Book Consult */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-40 md:hidden transition-[transform,opacity] duration-300 ease-out will-change-transform ${
+        className={`fixed bottom-0 left-0 right-0 z-40 md:hidden print:hidden transition-[transform,opacity] duration-300 ease-out ${
           mobileVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto visible'
             : 'translate-y-full opacity-0 pointer-events-none invisible'
@@ -271,7 +271,7 @@ export default function StickyCTABar({
 
       {/* Desktop & Tablet Floating Conversion Bar */}
       <div
-        className={`hidden md:block fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-[68rem] transition-[transform,opacity] duration-300 ease-out will-change-transform ${
+        className={`hidden md:block print:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-[68rem] transition-[transform,opacity] duration-300 ease-out ${
           desktopVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto visible'
             : 'translate-y-8 opacity-0 pointer-events-none invisible'

@@ -20,7 +20,7 @@
 ## Laser Cataract Technology, Staging & Recovery Protocol
 - **Femtosecond Laser Platform:** LENSAR ALLY® Adaptive Cataract Treatment System (FDA 510(k) K220259) with 3D corneal biometry and iris-registered cyclotorsion alignment.
 - **Incision, Anesthesia & Permanence:** ~2.2 mm self-sealing sutureless micro-incision using topical numbing drops and light relaxation (no needles, no stitches); the lens sits permanently inside the capsular bag and cannot be felt.
-- **Bilateral Staging & Recovery:** Performed one eye at a time, spaced 1–2 weeks apart (~10 min/eye). Most patients notice brightness and return to screens/driving within 24–48 hours, use drops for ~3–4 weeks, and avoid rubbing, swimming, or heavy lifting for 1–2 weeks. Posterior capsule opacification (PCO), if it ever occurs, clears permanently in ~2 minutes via painless office YAG laser.
+- **Bilateral Staging & Recovery:** Performed one eye at a time, spaced 1–2 weeks apart (~10 min/eye). Most patients notice brightness and return to screens/driving within 24–48 hours, use drops for ~3–4 weeks, and avoid rubbing, swimming, or heavy lifting for 1–2 weeks. Posterior capsule opacification (PCO), if it ever occurs, clears permanently in ~60 seconds via painless office YAG laser.
 - **Prior LASIK, PRK & Dry Eye Screening:** Mild dry eye is treated before final 3D biometry (soft contacts paused beforehand). Carefully screened post-LASIK/PRK eyes with regular corneas are evaluated with specialized formulas and often favor non-diffractive EDOF (Vivity or PureSee); prior RK, advanced glaucoma, macular pucker, or significant Fuchs' dystrophy typically favor a standard monofocal lens.
 
 ## FDA-Approved Premium Intraocular Lens (IOL) Guides
@@ -34,7 +34,7 @@
 ## Astigmatism, Medicare & Transparent Pricing Policy
 - **$4,100/Eye All-Inclusive Premium Package:** Includes Clareon® Vivity®, PanOptix® Pro, or TECNIS PureSee™, PLUS the **LENSAR ALLY® 3D robotic laser ($0 extra)** and **custom Toric astigmatism correction ($0 extra)** — over 60% (~72%) of cataract eyes have ≥0.50 D of astigmatism (Ferrer-Blasco et al. 2009 PMID 19101427).
 - **Medicare & Commercial Insurance:** Core cataract surgery (CPT 66984), anesthesia, Ridgedale Surgery Center facility fees, and a conventional single-focus monofocal IOL are covered by Medicare Part B and major medical insurance plans (subject to deductible/coinsurance; CMS Medicare.gov).
-- **Financing & Pre-Tax Savings:** Written benefit verification provided before scheduling; 100% HSA/FSA eligible plus 24-month 0% APR financing (~$171/mo per eye for premium IOL packages; ~$66/mo for optional laser-only on standard monofocal).
+- **Financing & Pre-Tax Savings:** Written benefit verification provided before scheduling; 100% HSA/FSA eligible plus 24-month 0% APR financing (~$171/mo per eye for premium IOL packages; ~$67/mo for optional laser-only on standard monofocal).
 
 ## Extended Clinical Reference
 - [Full Clinical & Optical Physics Documentation](https://premium-iol.maranoeye.com/llms-full.txt)

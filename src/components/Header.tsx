@@ -26,14 +26,39 @@ const LENS_SECTION_ROUTES = [
   '/clareon-vivity',
   '/panoptix-pro',
   '/tecnis-puresee',
-  '/cataract-education',
+];
+
+const lensGuideLinks = [
+  {
+    label: 'Compare All 4 Lenses',
+    sublabel: 'Side-by-side matrix & monofocal',
+    href: '/compare-premium-iols',
+  },
+  {
+    label: 'Clareon® Vivity® IOL',
+    sublabel: 'Ring-Free EDOF · Night Clarity',
+    href: '/clareon-vivity',
+  },
+  {
+    label: 'Clareon® PanOptix® Pro',
+    sublabel: 'Full-Range Trifocal',
+    href: '/panoptix-pro',
+  },
+  {
+    label: 'TECNIS PureSee™ IOL',
+    sublabel: 'Pure Refractive EDOF',
+    href: '/tecnis-puresee',
+  },
 ];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const scrolledRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [dropdownDismissed, setDropdownDismissed] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const lensMenuTriggerRef = useRef<HTMLAnchorElement>(null);
   const pathname = usePathname();
   const routeCity = getOfficeCityFromPathname(pathname);
   const [office, setOffice] = useState<OfficeContext>(() =>
@@ -68,6 +93,8 @@ export default function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setDropdownOpen(false);
+    setDropdownDismissed(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -95,7 +122,8 @@ export default function Header() {
   }, [menuOpen]);
 
   const navLinks = [
-    { label: 'Lens Options', href: '/#vision' },
+    { label: 'Lens Options', href: '/#vision', hasDropdown: true },
+    { label: 'Cataract Education', href: '/cataract-education' },
     { label: 'Medicare & Cost', href: '/cataract-surgery-cost-medicare' },
     { label: 'Our Doctors', href: '/#trust' },
     { label: 'FAQ', href: '/#faq' },
@@ -103,6 +131,7 @@ export default function Header() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, label: string) => {
     if (e.detail > 0) e.currentTarget.blur();
+    setDropdownOpen(false);
     trackEvent({
       action: 'header_nav_click',
       category: 'Engagement',
@@ -120,6 +149,7 @@ export default function Header() {
       if (targetElement) {
         e.preventDefault();
         setMenuOpen(false);
+        setDropdownOpen(false);
         if (hash === 'lens-quiz' || hash === 'hero-quiz') {
           window.dispatchEvent(new CustomEvent('hero-switch-tab', { detail: 'quiz' }));
         }
@@ -160,9 +190,144 @@ export default function Header() {
     openConsultModal({ source: `Header CTA (${source})` });
   };
 
+  const desktopNav = (
+    <nav
+      aria-label="Primary Navigation"
+      className="hidden lg:flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 py-1.5 rounded-full border border-white/[0.09] bg-[#0d1019]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shrink-0"
+    >
+      {navLinks.map((link) => {
+        const isActive =
+          link.href === pathname || (link.hasDropdown && LENS_SECTION_ROUTES.includes(pathname));
+
+        if (link.hasDropdown) {
+          return (
+            <div
+              key={link.href}
+              className="relative group"
+              onMouseEnter={() => {
+                setDropdownDismissed(false);
+                setDropdownOpen(true);
+              }}
+              onMouseLeave={() => {
+                setDropdownDismissed(false);
+                setDropdownOpen(false);
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setDropdownDismissed(false);
+                  setDropdownOpen(false);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  setDropdownDismissed(true);
+                  setDropdownOpen(false);
+                  lensMenuTriggerRef.current?.focus();
+                }
+              }}
+            >
+              <div
+                className={`inline-flex items-center rounded-full border transition-colors duration-200 ${
+                  isActive
+                    ? 'text-[#FFF3D6] bg-primary/15 border-primary/35'
+                    : 'border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
+                }`}
+              >
+                <Link
+                  ref={lensMenuTriggerRef}
+                  href={link.href}
+                  aria-current={link.href === pathname ? 'page' : undefined}
+                  onClick={(e) => handleNavClick(e, link.href, link.label)}
+                  className="relative min-h-[44px] inline-flex items-center pl-2.5 xl:pl-3 2xl:pl-4 pr-1 py-1.5 text-[12px] xl:text-[13px] font-bold uppercase tracking-[0.04em] xl:tracking-[0.06em] rounded-l-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                >
+                  <span>{link.label}</span>
+                </Link>
+                <button
+                  type="button"
+                  aria-label="Toggle Lens Options menu"
+                  aria-haspopup="menu"
+                  aria-controls="lens-options-menu"
+                  aria-expanded={dropdownOpen && !dropdownDismissed}
+                  onClick={() => {
+                    if (dropdownOpen && !dropdownDismissed) {
+                      setDropdownDismissed(true);
+                      setDropdownOpen(false);
+                    } else {
+                      setDropdownDismissed(false);
+                      setDropdownOpen(true);
+                    }
+                  }}
+                  className="relative min-h-[44px] inline-flex items-center justify-center pl-0.5 pr-2 xl:pr-2.5 py-1.5 rounded-r-full text-primary/90 hover:text-primary transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                >
+                  <Icon
+                    name="ChevronDownIcon"
+                    size={13}
+                    className={`transition-transform duration-200 ${
+                      dropdownOpen && !dropdownDismissed ? 'rotate-180' : 'group-hover:rotate-180'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div
+                id="lens-options-menu"
+                role="menu"
+                className={`transition-[opacity,transform,visibility] duration-200 absolute left-0 top-full pt-2 w-72 z-50 ${
+                  dropdownDismissed
+                    ? 'invisible opacity-0 pointer-events-none translate-y-1'
+                    : dropdownOpen
+                      ? 'visible opacity-100 translate-y-0'
+                      : 'invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0'
+                }`}
+              >
+                <div className="rounded-2xl border border-white/10 bg-[#0b0d13]/[0.98] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
+                  {lensGuideLinks.map((sublink) => (
+                    <Link
+                      key={sublink.href}
+                      href={sublink.href}
+                      role="menuitem"
+                      aria-current={pathname === sublink.href ? 'page' : undefined}
+                      onClick={(e) => handleNavClick(e, sublink.href, sublink.label)}
+                      className={`block px-3 py-2.5 rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                        pathname === sublink.href
+                          ? 'bg-primary/15 text-primary'
+                          : 'text-white hover:bg-white/[0.06] hover:text-primary'
+                      }`}
+                    >
+                      <span className="block text-sm font-bold tracking-wide">{sublink.label}</span>
+                      <span className="block text-xs text-slate-200 mt-0.5">
+                        {sublink.sublabel}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={link.href === pathname ? 'page' : undefined}
+            onClick={(e) => handleNavClick(e, link.href, link.label)}
+            className={`relative min-h-[44px] inline-flex items-center px-2.5 xl:px-3 2xl:px-4 py-1.5 text-[12px] xl:text-[13px] font-bold uppercase tracking-[0.04em] xl:tracking-[0.06em] transition-colors duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+              isActive
+                ? 'text-[#FFF3D6] bg-primary/15 border border-primary/35'
+                : 'border border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
+            }`}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 safe-area-pt luxury-nav-blur transition-[border-color,box-shadow] duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 safe-area-pt luxury-nav-blur print:hidden transition-[border-color,box-shadow] duration-300 ${
         scrolled
           ? 'border-b border-primary/20 shadow-[0_12px_36px_rgba(0,0,0,0.6)]'
           : 'border-b border-white/[0.06]'
@@ -193,42 +358,17 @@ export default function Header() {
               priority
               className={
                 office.isPaid
-                  ? 'w-[126px] xs:w-[140px] sm:w-[150px] lg:w-[175px] xl:w-[195px] h-auto shrink-0'
-                  : 'w-[104px] xs:w-[130px] sm:w-[150px] lg:w-[144px] xl:w-[195px] 2xl:w-[220px] h-auto shrink-0'
+                  ? 'w-[126px] xs:w-[140px] sm:w-[150px] lg:w-[140px] xl:w-[175px] 2xl:w-[195px] h-auto shrink-0'
+                  : 'w-[104px] xs:w-[130px] sm:w-[150px] lg:w-[140px] xl:w-[175px] 2xl:w-[210px] h-auto shrink-0'
               }
             />
           </Link>
         </div>
 
         {office.isPaid ? (
-          /* Paid Search Header: Mobile (< lg) stays Logo + Prominent Phone Only; Desktop (lg+) adds 4 flat nav links */
+          /* Paid Search Header: Mobile (< lg) stays Logo + Prominent Phone Only; Desktop (lg+) adds nav with Lens Options dropdown */
           <>
-            <nav
-              aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-2 py-1.5 rounded-full border border-white/[0.09] bg-[#0d1019]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shrink-0"
-            >
-              {navLinks.map((link) => {
-                const isActive =
-                  link.href === pathname ||
-                  (link.href === '/#vision' && LENS_SECTION_ROUTES.includes(pathname));
-
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    aria-current={link.href === pathname ? 'page' : undefined}
-                    onClick={(e) => handleNavClick(e, link.href, link.label)}
-                    className={`relative min-h-[44px] inline-flex items-center px-3 xl:px-4 py-1.5 text-[13px] xl:text-sm font-bold uppercase tracking-[0.08em] transition-colors duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
-                      isActive
-                        ? 'text-[#FFF3D6] bg-primary/15 border border-primary/35'
-                        : 'border border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
+            {desktopNav}
 
             <div className="flex items-center gap-2 sm:gap-3 xl:gap-4 shrink-0">
               <a
@@ -271,33 +411,8 @@ export default function Header() {
           </>
         ) : (
           <>
-            {/* Desktop Nav: 4 flat, plain-language links for 60+ readability */}
-            <nav
-              aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-2 py-1.5 rounded-full border border-white/[0.09] bg-[#0d1019]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shrink-0"
-            >
-              {navLinks.map((link) => {
-                const isActive =
-                  link.href === pathname ||
-                  (link.href === '/#vision' && LENS_SECTION_ROUTES.includes(pathname));
-
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    aria-current={link.href === pathname ? 'page' : undefined}
-                    onClick={(e) => handleNavClick(e, link.href, link.label)}
-                    className={`relative min-h-[44px] inline-flex items-center px-3 xl:px-4 py-1.5 text-[13px] xl:text-sm font-bold uppercase tracking-[0.08em] transition-colors duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
-                      isActive
-                        ? 'text-[#FFF3D6] bg-primary/15 border border-primary/35'
-                        : 'border border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
+            {/* Desktop Nav with Lens Options dropdown & Cataract Education */}
+            {desktopNav}
 
             {/* CTA: Always visible Google Forwarding phone + Book Evaluation pill */}
             <div className="hidden sm:flex items-center gap-2.5 lg:gap-3 xl:gap-4 shrink-0">
@@ -378,7 +493,7 @@ export default function Header() {
               {navLinks.map((link) => {
                 const isActive =
                   link.href === pathname ||
-                  (link.href === '/#vision' && LENS_SECTION_ROUTES.includes(pathname));
+                  (link.hasDropdown && LENS_SECTION_ROUTES.includes(pathname));
                 return (
                   <Link
                     key={link.href}
@@ -398,6 +513,38 @@ export default function Header() {
                   </Link>
                 );
               })}
+
+              {/* Direct Lens Guides in Mobile Menu */}
+              <div className="mt-2.5 pt-3 border-t border-white/10">
+                <p className="px-2 mb-2 text-xs font-bold uppercase tracking-[0.12em] text-primary">
+                  Lens Guides
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {lensGuideLinks.map((lens) => (
+                    <Link
+                      key={lens.href}
+                      href={lens.href}
+                      className={`min-h-[48px] flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                        pathname === lens.href
+                          ? 'border-primary/60 bg-primary/15 text-primary'
+                          : 'border-white/[0.12] bg-white/[0.04] text-white hover:border-primary/40 hover:text-primary'
+                      }`}
+                      onClick={(e) => {
+                        handleNavClick(e, lens.href, lens.label);
+                        setMenuOpen(false);
+                      }}
+                    >
+                      <span>
+                        <span className="block font-bold">{lens.label}</span>
+                        <span className="block text-xs text-slate-200 font-normal mt-0.5">
+                          {lens.sublabel}
+                        </span>
+                      </span>
+                      <Icon name="ArrowRightIcon" size={14} className="text-primary shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="flex flex-col gap-2.5 pt-0.5 safe-area-pb">

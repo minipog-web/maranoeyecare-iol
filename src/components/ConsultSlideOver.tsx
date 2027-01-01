@@ -135,7 +135,7 @@ export default function ConsultSlideOver() {
 
   return (
     <div
-      className={`fixed inset-0 z-[60] ${isVisible ? 'pointer-events-auto' : 'pointer-events-none'}`}
+      className={`fixed inset-0 z-[60] print:hidden ${isVisible ? 'pointer-events-auto' : 'pointer-events-none'}`}
       aria-hidden={!isVisible}
     >
       {/* Backdrop */}

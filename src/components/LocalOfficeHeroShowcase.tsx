@@ -182,24 +182,24 @@ export default function LocalOfficeHeroShowcase({ office, reviews }: LocalOffice
           )}
 
           {activeTab === 'lenses' && (
-            <div className="grid grid-cols-3 gap-2.5 h-[248px] sm:h-[268px]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:h-[268px]">
               {SHOWCASE_LENSES.map((lens) => (
                 <Link
                   key={lens.href}
                   href={lens.href}
-                  className="group relative rounded-2xl overflow-hidden border border-white/12 hover:border-primary/60 bg-[#090d16] flex flex-col transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="group relative rounded-2xl overflow-hidden border border-white/12 hover:border-primary/60 bg-[#090d16] flex flex-row sm:flex-col items-stretch transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
-                  <div className="relative flex-1 min-h-0">
+                  <div className="relative w-24 shrink-0 min-h-[76px] sm:w-auto sm:flex-1 sm:min-h-0">
                     <AppImage
                       src={lens.src}
                       alt={lens.alt}
                       fill
-                      sizes="(max-width: 1024px) 30vw, 155px"
+                      sizes="(max-width: 639px) 96px, (max-width: 1024px) 30vw, 155px"
                       className="object-cover"
                     />
                   </div>
-                  <div className="p-2.5 bg-[#080b13] border-t border-white/[0.08]">
-                    <p className="font-display text-xs sm:text-sm font-semibold text-white group-hover:text-primary transition-colors leading-tight">
+                  <div className="flex-1 sm:flex-none flex flex-col justify-center p-3 sm:p-2.5 bg-[#080b13] border-l sm:border-l-0 sm:border-t border-white/[0.08]">
+                    <p className="font-display text-sm sm:text-sm font-semibold text-white group-hover:text-primary transition-colors leading-tight">
                       {lens.name}
                     </p>
                     <p className="text-xs text-[#F5E4C3] mt-0.5 leading-snug">{lens.tag}</p>

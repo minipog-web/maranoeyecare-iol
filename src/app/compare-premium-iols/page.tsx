@@ -44,6 +44,7 @@ export const metadata: Metadata = {
     ],
     locale: 'en_US',
     type: 'article',
+    modifiedTime: '2027-01-01T00:00:00Z',
   },
   twitter: {
     card: 'summary_large_image',
@@ -51,6 +52,11 @@ export const metadata: Metadata = {
     description:
       'Side-by-side clinical matrix, 60-second lens quiz & honest MD guidance in Livingston, Denville & Newark, NJ.',
     images: ['/assets/images/vivity_iol_real.jpg'],
+  },
+  other: {
+    'article:modified_time': '2027-01-01T00:00:00Z',
+    'llm-summary':
+      'Side-by-side clinical comparison of FDA-approved premium IOLs at Marano Eye Care NJ (Livingston, Denville & Newark): Clareon Vivity (non-diffractive EDOF, <2% severe halos), Clareon PanOptix Pro (trifocal, 94% light utilization, 91.6% glasses freedom), TECNIS PureSee (refractive EDOF, no FDA contrast loss warning), and standard Medicare-covered monofocal baseline. All premium packages are $4,100/eye with LENSAR ALLY® 3D laser and custom Toric astigmatism correction included at $0 extra.',
   },
 };
 
@@ -64,12 +70,21 @@ const compareSchemas = [
     description:
       'Side-by-side clinical comparison of Clareon Vivity, Clareon PanOptix Pro, TECNIS PureSee, and standard Medicare-covered monofocal intraocular lenses at Marano Eye Care in New Jersey.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
+    publisher: { '@id': 'https://premium-iol.maranoeye.com/#medical-business' },
     lastReviewed: '2027-01-01',
     dateModified: '2027-01-01',
+    author: [
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
+    ],
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
     ],
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '#faq h2', '#faq h3'],
+    },
     medicalAudience: {
       '@type': 'MedicalAudience',
       audienceType: 'Cataract Patients, Active Drivers, Presbyopia Patients',

@@ -8,6 +8,7 @@ import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import LocalOfficeHeroActions from '@/components/LocalOfficeHeroActions';
 import LocalOfficeHeroShowcase from '@/components/LocalOfficeHeroShowcase';
 import LocalOfficeMapCard from '@/components/LocalOfficeMapCard';
+import LocalOfficeExploreHooks from '@/components/LocalOfficeExploreHooks';
 import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import AppImage from '@/components/ui/AppImage';
@@ -28,6 +29,9 @@ const LENS_CARDS = [
     badge: 'Non-Diffractive EDOF',
     title: 'Clareon® Vivity®',
     href: '/clareon-vivity',
+    src: '/assets/images/vivity_iol_real.jpg',
+    alt: 'Clareon Vivity non-diffractive extended depth of focus intraocular lens',
+    specTag: 'Monofocal-Like Night Clarity',
     summary:
       'Ring-free X-WAVE™ optics for distance, dashboards, and laptops with minimal glare risk for night driving.',
     accent: 'border-primary/35 hover:border-primary/70 text-primary',
@@ -37,8 +41,11 @@ const LENS_CARDS = [
     badge: 'Full-Range Trifocal',
     title: 'Clareon® PanOptix® Pro',
     href: '/panoptix-pro',
+    src: '/assets/images/panoptix_iol_real.jpg',
+    alt: 'Clareon PanOptix Pro trifocal intraocular lens',
+    specTag: '94% Light Utilization',
     summary:
-      '94% light utilization (ENLIGHTEN® NXT) engineered for the broadest glasses-free reading, screen, and distance range.',
+      'ENLIGHTEN® NXT optics engineered for the broadest glasses-free reading, screen, and distance range.',
     accent: 'border-purple-400/35 hover:border-purple-400/70 text-purple-300',
     cta: 'Explore PanOptix® Pro',
   },
@@ -46,8 +53,11 @@ const LENS_CARDS = [
     badge: 'Pure Refractive EDOF',
     title: 'TECNIS PureSee™',
     href: '/tecnis-puresee',
+    src: '/assets/images/puresee_iol_real.jpg',
+    alt: 'TECNIS PureSee pure refractive EDOF intraocular lens',
+    specTag: 'No FDA Contrast Loss Warning',
     summary:
-      'Purely refractive extended depth of focus with uncompromised contrast sensitivity and no FDA contrast loss warning.',
+      'Purely refractive extended depth of focus with uncompromised contrast sensitivity for dark highways and screens.',
     accent: 'border-sky-400/35 hover:border-sky-400/70 text-sky-300',
     cta: 'Explore PureSee™',
   },
@@ -138,12 +148,16 @@ function buildLocalSchemas(office: LocalOfficeData, reviews: GoogleReviewsSummar
       url: pageUrl,
       name: office.metaTitle,
       description: office.metaDescription,
+      isPartOf: { '@id': `${baseUrl}/#website` },
+      publisher: { '@id': `${baseUrl}/#medical-business` },
       dateModified: '2027-01-01',
       lastReviewed: '2027-01-01',
-      reviewedBy: [
-        { '@type': 'Physician', name: 'Matthew Marano Jr., MD' },
-        { '@type': 'Physician', name: 'Sherief Raouf, MD' },
-      ],
+      author: [{ '@id': `${baseUrl}/#dr-marano` }, { '@id': `${baseUrl}/#dr-raouf` }],
+      reviewedBy: [{ '@id': `${baseUrl}/#dr-marano` }, { '@id': `${baseUrl}/#dr-raouf` }],
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '#faq h2', '#faq summary'],
+      },
       about: { '@id': `${pageUrl}#clinic` },
     },
     {
@@ -405,6 +419,13 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                       Matthew Marano Jr., MD or Sherief Raouf, MD personally evaluates your cornea,
                       cataract, and lifestyle right here at {office.streetAddress}—never delegated.
                     </p>
+                    <Link
+                      href="/#lens-quiz"
+                      className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    >
+                      <Icon name="SparklesIcon" size={14} className="shrink-0" />
+                      <span>Take the 60-Second Lens Quiz &rarr;</span>
+                    </Link>
                   </div>
                 </div>
 
@@ -427,15 +448,24 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                       <strong className="text-white">{SURGICAL_CENTER.name}</strong> in Cedar Knolls
                       with numbing drops only—no needles and no stitches.
                     </p>
-                    <a
-                      href={SURGICAL_CENTER.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                    >
-                      <Icon name="MapPinIcon" size={14} className="shrink-0" />
-                      <span>Directions to {SURGICAL_CENTER.name} &rarr;</span>
-                    </a>
+                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <a
+                        href={SURGICAL_CENTER.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                      >
+                        <Icon name="MapPinIcon" size={14} className="shrink-0" />
+                        <span>Directions &rarr;</span>
+                      </a>
+                      <Link
+                        href="/#lensar-ally"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:text-primary transition-colors min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                      >
+                        <Icon name="CpuChipIcon" size={14} className="text-primary shrink-0" />
+                        <span>Explore 3D Laser &rarr;</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
 
@@ -457,6 +487,13 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                       Your healing checks return right back to our convenient {office.city} office,
                       with a full 90 days of post-operative surgeon care included.
                     </p>
+                    <Link
+                      href="/#recovery"
+                      className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    >
+                      <Icon name="ClockIcon" size={14} className="shrink-0" />
+                      <span>View Day-by-Day Recovery &rarr;</span>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -516,6 +553,13 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                       15× consecutive NJ Monthly Top Doctor and Castle Connolly Top Doctor with
                       40,000+ NJ eye surgeries performed.
                     </p>
+                    <Link
+                      href="/#trust"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 mt-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    >
+                      <span>Full Bio &amp; Hospital Affiliations</span>
+                      <Icon name="ArrowRightIcon" size={13} />
+                    </Link>
                   </div>
                 </div>
 
@@ -541,6 +585,13 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                       UIC Eye &amp; Ear cornea and refractive fellowship trained; Alpha Omega Alpha
                       Honor Medical Society.
                     </p>
+                    <Link
+                      href="/#trust"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline min-h-[44px] py-1 mt-1 touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    >
+                      <span>Fellowship &amp; Credentials</span>
+                      <Icon name="ArrowRightIcon" size={13} />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -644,32 +695,57 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     className="group atelier-vitrine block focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-[1.75rem]"
                   >
                     <div
-                      className={`atelier-vitrine-core h-full p-6 flex flex-col justify-between gap-4 overflow-hidden transition-colors touch-manipulation ${lens.accent}`}
+                      className={`atelier-vitrine-core h-full flex flex-col justify-between overflow-hidden transition-colors touch-manipulation ${lens.accent}`}
                     >
                       <div className="specular-top-light" aria-hidden="true" />
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-[0.14em] opacity-95">
-                          {lens.badge}
-                        </span>
-                        <h3 className="font-display text-xl font-semibold text-white mt-1.5 mb-2 group-hover:text-primary transition-colors">
-                          {lens.title}
-                        </h3>
-                        <p className="text-sm text-slate-200 leading-relaxed">{lens.summary}</p>
+                        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#080b13]">
+                          <AppImage
+                            src={lens.src}
+                            alt={lens.alt}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#080b13] to-transparent"
+                          />
+                          <span className="absolute bottom-2.5 left-4 inline-flex items-center rounded-full bg-black/75 border border-white/15 px-2.5 py-0.5 text-xs font-semibold text-slate-100 backdrop-blur-sm">
+                            {lens.specTag}
+                          </span>
+                        </div>
+                        <div className="p-5 sm:p-6">
+                          <span className="text-xs font-bold uppercase tracking-[0.14em] opacity-95">
+                            {lens.badge}
+                          </span>
+                          <h3 className="font-display text-xl font-semibold text-white mt-1.5 mb-2 group-hover:text-primary transition-colors">
+                            {lens.title}
+                          </h3>
+                          <p className="text-sm text-slate-200 leading-relaxed">{lens.summary}</p>
+                        </div>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-primary transition-colors">
-                        <span>{lens.cta}</span>
-                        <Icon
-                          name="ArrowRightIcon"
-                          size={13}
-                          className="transition-transform group-hover:translate-x-1"
-                        />
-                      </span>
+                      <div className="px-5 sm:px-6 pb-5 sm:pb-6">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-primary transition-colors">
+                          <span>{lens.cta}</span>
+                          <Icon
+                            name="ArrowRightIcon"
+                            size={13}
+                            className="transition-transform group-hover:translate-x-1"
+                          />
+                        </span>
+                      </div>
                     </div>
                   </Link>
                 ))}
               </div>
             </div>
           </section>
+
+          <hr className="section-divider" aria-hidden="true" />
+
+          {/* 5b. Interactive Tools, 3D Models & Cost Planner Hooks */}
+          <LocalOfficeExploreHooks office={office} reviews={reviews} />
 
           <hr className="section-divider" aria-hidden="true" />
 
