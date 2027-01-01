@@ -243,7 +243,7 @@ export default function InteractiveMediaHubSection() {
                   <p className="text-sm sm:text-[15px] font-medium text-white leading-snug mb-2.5 lg:min-h-[40px]">
                     {renderFootnoteText(lens.tagline)}
                   </p>
-                  <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed mb-4 lg:min-h-[112px]">
+                  <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed mb-4 lg:min-h-[144px]">
                     {renderFootnoteText(lens.summary)}
                   </p>
 

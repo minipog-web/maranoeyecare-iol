@@ -292,7 +292,7 @@ export default function CataractEducation3DViewer({
               <Icon name="EyeIcon" size={13} />
               <span>3D Biometric Ocular Time-Lapse</span>
             </span>
-            <span className="hidden sm:inline text-white/30 text-xs">•</span>
+            <span className="hidden sm:inline text-white/30 text-xs">·</span>
             <span className="text-xs text-muted-foreground hidden sm:inline">
               Sagittal Cutaway · Crystalline Lens
             </span>

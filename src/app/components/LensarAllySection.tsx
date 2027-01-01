@@ -305,8 +305,40 @@ export default function LensarAllySection() {
           </div>
         </div>
 
+        {/* Patient Sensation & Anatomical Candidacy Note */}
+        <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="luxury-glass-card rounded-2xl p-5 sm:p-6 border border-white/[0.08] overflow-hidden">
+            <div className="specular-top-light" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 mb-2">
+              <Icon name="SparklesIcon" size={18} className="text-primary shrink-0" />
+              <h3 className="text-sm sm:text-base font-bold text-white">
+                What the Laser Step Actually Feels Like (~1–2 Min)
+              </h3>
+            </div>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              Completely painless under numbing drops—no heat, burning, or cutting sensation. A
+              gentle liquid/suction dock creates brief mild pressure and temporary dimming or bright
+              light patterns before lens placement finishes in the same suite.
+            </p>
+          </div>
+          <div className="luxury-glass-card rounded-2xl p-5 sm:p-6 border border-white/[0.08] overflow-hidden">
+            <div className="specular-top-light" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 mb-2">
+              <Icon name="ShieldCheckIcon" size={18} className="text-sky-300 shrink-0" />
+              <h3 className="text-sm sm:text-base font-bold text-white">
+                When Conventional Manual Surgery Is Safer
+              </h3>
+            </div>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              Certain eye anatomies—such as very small non-dilating pupils, dense corneal scarring,
+              or deep-set orbits—cannot dock safely to a femtosecond laser. In those cases, Dr.
+              Marano or Dr. Raouf recommends conventional ultrasonic surgery upfront.
+            </p>
+          </div>
+        </div>
+
         {/* Laser Package Conversion Bar */}
-        <div className="mt-10 sm:mt-12 rounded-2xl bg-gradient-to-r from-primary/12 via-[#101420] to-primary/10 border border-primary/35 px-5 py-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 sm:mt-8 rounded-2xl bg-gradient-to-r from-primary/12 via-[#101420] to-primary/10 border border-primary/35 px-5 py-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm sm:text-[15px] text-slate-100 text-center sm:text-left">
             <strong className="text-white">Included at $0 extra</strong> with every Clareon®
             Vivity®, PanOptix® Pro &amp; TECNIS PureSee™ package.

@@ -66,9 +66,9 @@ const allFAQs: FAQItem[] = [
     category: 'Cost & Insurance',
     icon: 'ShieldCheckIcon',
     answer:
-      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, and a single-focus distance lens [8]. Your elective upgrade covers only the multi-distance optic and LENSAR ALLY® laser mapping [7], with 0% APR (~$171/mo per eye) and HSA/FSA options.',
+      'Medicare Part B and commercial plans cover your core cataract surgery, surgical center, anesthesia, a single-focus monofocal lens, and 80% of 1 pair of standard post-cataract eyeglasses (or contacts) after your deductible [8]. Post-op prescription eye drops bill through Medicare Part D / pharmacy plans. Optional upgrades are $1,600/eye (robotic laser + standard monofocal; ~$67/mo) or $4,100/eye (all-inclusive premium IOL with LENSAR ALLY® laser & $0 Toric; ~$171/mo at 0% APR) [7], 100% HSA/FSA eligible.',
     takeaway:
-      'Medicare covers your medical surgery [8]; you invest only in permanent multi-distance visual freedom.',
+      'Medicare covers core surgery & 1 pair of post-op glasses [8]; drops bill under Part D, and premium packages are $4,100/eye (laser & Toric included).',
   },
   {
     id: 'safety-complications',
@@ -76,9 +76,9 @@ const allFAQs: FAQItem[] = [
     category: 'Procedure & Recovery',
     icon: 'CheckBadgeIcon',
     answer:
-      'No. It is the exact same gentle, 10-minute outpatient microsurgery performed under numbing eye drops. Only the optical engineering of the clear acrylic lens placed inside your eye changes.',
+      'No. The surgical step is the same gentle ~10-minute operating suite procedure (~2–3 hours total at Ridgedale Surgery Center) under numbing drops. As with any eye surgery, uncommon baseline risks include temporary inflammation, elevated eye pressure, retinal swelling, or rare infection, plus a small chance of minor residual prescription fine-tuned with glasses or a laser touch-up.',
     takeaway:
-      'Same gentle 10-minute topical-drop procedure, with zero added surgical time or complexity.',
+      'No added risk from upgrading the optic; standard rare cataract surgery risks and residual Rx are reviewed upfront.',
   },
   {
     id: 'surgeon-care',
@@ -106,8 +106,9 @@ const allFAQs: FAQItem[] = [
     category: 'Procedure & Recovery',
     icon: 'ClockIcon',
     answer:
-      'Most patients drive, work on screens, and resume light routines within 24 to 48 hours. Distance sharpens immediately, near focus syncs over 1–2 weeks, and golf, tennis, or workouts typically resume after your one-week surgeon check.',
-    takeaway: 'Driving and screens in 24–48 hours; golf and workouts in 1–2 weeks.',
+      'You need a responsible adult driver on surgery day. Most patients resume light routines and screens within 24 to 48 hours and drive once cleared. Use prescribed eye drops for ~3–4 weeks, wear your protective eye shield while sleeping, and avoid eye rubbing, swimming, hot tubs, eye makeup, and heavy lifting for 1–2 weeks. Eyes are staged 1–2 weeks apart; golf, tennis, or workouts typically resume after your one-week surgeon check.',
+    takeaway:
+      'Bring a driver on surgery day; sleep with your shield, use drops ~3–4 weeks, and avoid swimming/makeup/lifting for 1–2 weeks.',
   },
   {
     id: 'pain-anesthesia',
@@ -154,9 +155,20 @@ const allFAQs: FAQItem[] = [
     category: 'Vision & Lenses',
     icon: 'SparklesIcon',
     answer:
-      'Never. Your clouded natural lens is permanently replaced with medical-grade acrylic that never ages, yellows, or develops a cataract again, holding its optical power for life [4, 6].',
+      'Never. Your clouded natural lens is permanently replaced with medical-grade acrylic that never ages, yellows, or develops a cataract again [4, 6]. If the thin natural membrane behind the lens ever turns hazy months or years later (Posterior Capsule Opacification), a painless 60-second in-office YAG laser clears it permanently [4].',
     takeaway:
-      'Medical-grade acrylic never clouds or wears out, so your clarity is built to last a lifetime [4, 6].',
+      'The acrylic lens never clouds [4, 6]; rare secondary membrane haze (PCO) clears in 60 seconds with a painless YAG laser [4].',
+  },
+  {
+    id: 'prep-medications-staging',
+    question:
+      'How should I prepare for surgery day (Flomax, blood thinners, contacts & both eyes)?',
+    category: 'Procedure & Recovery',
+    icon: 'ClipboardDocumentCheckIcon',
+    answer:
+      'Tell your surgeon early if you take—or have ever taken—prostate/urinary alpha-blockers like Flomax (tamsulosin), which affect pupil dilation (do not stop without asking). Blood thinners are typically continued for topical cataract surgery pending surgeon/PCP confirmation. Pause soft or RGP contact lenses before final 3D biometry, follow fasting (NPO) instructions before twilight sedation, plan ~2–3 hours total at Ridgedale Surgery Center with an adult driver, and expect both eyes to be staged 1–2 weeks apart.',
+    takeaway:
+      'Disclose Flomax/tamsulosin & blood thinners early, pause contacts before biometry, bring a driver, and expect eyes to be staged 1–2 weeks apart.',
   },
   {
     id: 'astigmatism-toric',
@@ -482,6 +494,7 @@ export default function FAQSection() {
                   >
                     <span className="whitespace-nowrap">{tab.label}</span>
                     <span
+                      data-badge="true"
                       className={`text-xs px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap transition-colors ${
                         isSelected ? 'bg-[#000000]/20 text-[#000000]' : 'bg-white/10 text-slate-200'
                       }`}
@@ -591,7 +604,7 @@ export default function FAQSection() {
                     );
                     trackPhoneClick('FAQ Call CTA', dialed);
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-primary/40 bg-primary/15 text-primary text-xs sm:text-sm font-bold text-center leading-snug hover:bg-primary/25 transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap min-h-[46px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-primary/40 bg-primary/15 text-primary text-xs sm:text-sm font-bold text-center leading-snug hover:bg-primary/25 transition-[transform,opacity,color,background-color,border-color,box-shadow] sm:whitespace-nowrap min-h-[46px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <Icon name="PhoneIcon" size={14} className="shrink-0" />
                   <span suppressHydrationWarning>{office?.phoneDisplay || '(973) 322-0100'}</span>

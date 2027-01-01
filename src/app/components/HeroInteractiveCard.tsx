@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import Icon from '@/components/ui/AppIcon';
 import HeroConsultationForm from '@/app/components/HeroConsultationForm';
-import HeroLensQuiz from '@/app/components/HeroLensQuiz';
 import {
   formatQuizSummaryNote,
   parseSelectLensEventDetail,
@@ -18,13 +18,25 @@ import {
 } from '@/lib/tracking-params';
 import { handleSpotlightMouseMove, smoothScrollToElement } from '@/lib/ui';
 
-const preloadHeroConsultationForm = () => {};
+const HeroLensQuiz = dynamic(() => import('@/app/components/HeroLensQuiz'), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-[380px] flex flex-col items-center justify-center text-center py-10">
+      <div className="w-9 h-9 rounded-full border-2 border-primary/25 border-t-primary animate-spin mb-3" />
+      <p className="text-sm font-medium text-slate-200">Loading 60-second Lens Quiz…</p>
+    </div>
+  ),
+});
+
+const preloadHeroLensQuiz = () => {
+  void import('@/app/components/HeroLensQuiz');
+};
 
 type HeroView = 'booking' | 'quiz';
 
 export default function HeroInteractiveCard() {
   const [activeTab, setActiveTab] = useState<HeroView>('booking');
-  const [hasOpenedBooking, setHasOpenedBooking] = useState(true);
+  const [hasOpenedQuiz, setHasOpenedQuiz] = useState(false);
   const [office, setOffice] = useState<OfficeContext>({
     city: null,
     phoneDisplay: '(973) 322-0100',
@@ -40,9 +52,8 @@ export default function HeroInteractiveCard() {
 
   const switchTab = useCallback((tab: HeroView, source: string) => {
     setActiveTab(tab);
-    if (tab === 'booking') {
-      preloadHeroConsultationForm();
-      setHasOpenedBooking(true);
+    if (tab === 'quiz') {
+      setHasOpenedQuiz(true);
     }
     trackEvent({
       action: 'hero_card_tab_switch',
@@ -96,19 +107,17 @@ export default function HeroInteractiveCard() {
         !isResearchQuizIntent);
 
     if (window.location.hash === '#hero-quiz' || window.location.hash === '#lens-quiz') {
+      setHasOpenedQuiz(true);
       setActiveTab('quiz');
     } else if (window.location.hash === '#booking' || isDirectBookingIntent) {
-      preloadHeroConsultationForm();
       setActiveTab('booking');
-      setHasOpenedBooking(true);
     }
 
     const handleHashChange = () => {
       if (window.location.hash === '#booking') {
-        preloadHeroConsultationForm();
         setActiveTab('booking');
-        setHasOpenedBooking(true);
       } else if (window.location.hash === '#hero-quiz' || window.location.hash === '#lens-quiz') {
+        setHasOpenedQuiz(true);
         setActiveTab('quiz');
       }
     };
@@ -133,10 +142,8 @@ export default function HeroInteractiveCard() {
         // Only switch to booking immediately for legacy string dispatches from outside the quiz;
         // structured quiz dispatches run when the match is computed so the user stays on the result screen.
         if (typeof rawDetail === 'string') {
-          preloadHeroConsultationForm();
           setMatchedLens(null);
           setActiveTab('booking');
-          setHasOpenedBooking(true);
         }
       }
     };
@@ -144,28 +151,12 @@ export default function HeroInteractiveCard() {
     const handleOpenTab = (e: Event) => {
       const tab = (e as CustomEvent).detail as HeroView;
       if (tab === 'quiz' || tab === 'booking') {
-        if (tab === 'booking') {
-          preloadHeroConsultationForm();
-          setHasOpenedBooking(true);
+        if (tab === 'quiz') {
+          setHasOpenedQuiz(true);
         }
         setActiveTab(tab);
       }
     };
-
-    let idlePreloadId: number | undefined;
-    const navWithConnection = navigator as Navigator & { connection?: { saveData?: boolean } };
-    const delayTimerId = window.setTimeout(() => {
-      if (navWithConnection.connection?.saveData) return;
-      const w = window as unknown as {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-        cancelIdleCallback?: (id: number) => void;
-      };
-      if (w.requestIdleCallback) {
-        idlePreloadId = w.requestIdleCallback(preloadHeroConsultationForm, { timeout: 2000 });
-      } else {
-        preloadHeroConsultationForm();
-      }
-    }, 5500);
 
     window.addEventListener('mec-office-change', syncOffice);
     window.addEventListener('mec-forwarded-number', syncOffice);
@@ -173,12 +164,6 @@ export default function HeroInteractiveCard() {
     window.addEventListener('select-lens', handleSelectLens);
     window.addEventListener('hero-switch-tab', handleOpenTab);
     return () => {
-      window.clearTimeout(delayTimerId);
-      if (idlePreloadId !== undefined) {
-        (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(
-          idlePreloadId
-        );
-      }
       window.removeEventListener('mec-office-change', syncOffice);
       window.removeEventListener('mec-forwarded-number', syncOffice);
       window.removeEventListener('hashchange', handleHashChange);
@@ -188,13 +173,11 @@ export default function HeroInteractiveCard() {
   }, []);
 
   const handleLockInLens = (lens: LensResult, answers: string[]) => {
-    preloadHeroConsultationForm();
     setMatchedLens(lens);
     setMatchedLensKey(lens.key);
     setMatchedAnswers(answers);
     setQuizSummaryNote(formatQuizSummaryNote(lens, answers));
     setActiveTab('booking');
-    setHasOpenedBooking(true);
     requestAnimationFrame(() => {
       const bookingCard = document.getElementById('booking');
       const header =
@@ -267,9 +250,6 @@ export default function HeroInteractiveCard() {
               aria-controls="panel-hero-booking"
               tabIndex={activeTab === 'booking' ? 0 : -1}
               onKeyDown={handleTabKeyDown}
-              onMouseEnter={preloadHeroConsultationForm}
-              onTouchStart={preloadHeroConsultationForm}
-              onFocus={preloadHeroConsultationForm}
               onClick={() => switchTab('booking', 'tab_click')}
               className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13px] sm:text-sm font-bold text-center leading-none whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'booking'
@@ -299,6 +279,9 @@ export default function HeroInteractiveCard() {
               aria-controls="panel-hero-quiz"
               tabIndex={activeTab === 'quiz' ? 0 : -1}
               onKeyDown={handleTabKeyDown}
+              onMouseEnter={preloadHeroLensQuiz}
+              onTouchStart={preloadHeroLensQuiz}
+              onFocus={preloadHeroLensQuiz}
               onClick={() => switchTab('quiz', 'tab_click')}
               className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13px] sm:text-sm font-bold text-center leading-none whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeTab === 'quiz'
@@ -322,7 +305,7 @@ export default function HeroInteractiveCard() {
             aria-labelledby="tab-hero-quiz"
             className={`relative z-10 ${activeTab === 'quiz' ? 'block' : 'hidden'}`}
           >
-            <HeroLensQuiz onLockInLens={handleLockInLens} />
+            {hasOpenedQuiz && <HeroLensQuiz onLockInLens={handleLockInLens} />}
           </div>
 
           <div
@@ -331,26 +314,22 @@ export default function HeroInteractiveCard() {
             aria-labelledby="tab-hero-booking"
             className={`relative z-10 ${activeTab === 'booking' ? 'block' : 'hidden'}`}
           >
-            {(activeTab === 'booking' || hasOpenedBooking) && (
-              <HeroConsultationForm
-                embedded
-                externalLensKey={matchedLensKey}
-                externalQuizNote={quizSummaryNote}
-                matchedAnswers={matchedAnswers}
-                heading={
-                  matchedLens ? `Request Your 1-on-1 ${matchedLens.shortName} Consult` : undefined
-                }
-                submitLabel={
-                  matchedLens ? `Request My ${matchedLens.shortName} Consult` : undefined
-                }
-                onClearLens={() => {
-                  setMatchedLens(null);
-                  setMatchedLensKey(null);
-                  setMatchedAnswers([]);
-                  setQuizSummaryNote('');
-                }}
-              />
-            )}
+            <HeroConsultationForm
+              embedded
+              externalLensKey={matchedLensKey}
+              externalQuizNote={quizSummaryNote}
+              matchedAnswers={matchedAnswers}
+              heading={
+                matchedLens ? `Request Your 1-on-1 ${matchedLens.shortName} Consult` : undefined
+              }
+              submitLabel={matchedLens ? `Request My ${matchedLens.shortName} Consult` : undefined}
+              onClearLens={() => {
+                setMatchedLens(null);
+                setMatchedLensKey(null);
+                setMatchedAnswers([]);
+                setQuizSummaryNote('');
+              }}
+            />
           </div>
         </div>
       </div>

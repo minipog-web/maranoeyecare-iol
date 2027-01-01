@@ -1,14 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import BookingSection from '@/app/components/BookingSection';
-import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import CompareIolsClient from './CompareIolsClient';
 import { COMPARE_FAQS } from './compareData';
+
+const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
 export const revalidate = 86400;
 
@@ -63,8 +64,8 @@ const compareSchemas = [
     description:
       'Side-by-side clinical comparison of Clareon Vivity, Clareon PanOptix Pro, TECNIS PureSee, and standard Medicare-covered monofocal intraocular lenses at Marano Eye Care in New Jersey.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
-    lastReviewed: '2026-12-23',
-    dateModified: '2026-12-23',
+    lastReviewed: '2027-01-01',
+    dateModified: '2027-01-01',
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
@@ -156,15 +157,8 @@ export default async function ComparePremiumIolsPage() {
       <div className="min-h-[100dvh] bg-background text-foreground" suppressHydrationWarning>
         <Header />
 
-        <HeroSection
-          initialReviews={reviews}
-          heroTitleLine1="Compare Premium IOLs"
-          heroTitleLine2="Vivity vs PanOptix Pro vs PureSee"
-          heroDesc="Side-by-side clinical matrix & 60-second lens quiz · $4,100/eye · $0 Toric upgrade · 1-on-1 surgeon guidance"
-        />
-
         <main id="main-content" className="overflow-x-clip">
-          <CompareIolsClient />
+          <CompareIolsClient initialReviews={reviews} />
 
           <RelatedClinicalGuides currentSlug="compare-premium-iols" />
 

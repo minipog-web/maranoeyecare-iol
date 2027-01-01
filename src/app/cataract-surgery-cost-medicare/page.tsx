@@ -1,19 +1,20 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import BookingSection from '@/app/components/BookingSection';
-import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import CostMedicareClient from './CostMedicareClient';
 import { COST_FAQS } from './costData';
 
+const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
+
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'Cataract Surgery Cost & Medicare NJ (2026) | Marano Eye',
+  title: 'Cataract Surgery Cost & Medicare NJ (2027) | Marano Eye',
   description:
     'See what Medicare Part B covers vs. out-of-pocket fees in NJ: Robotic Laser + Monofocal ($1,600/eye), Premium IOLs ($4,100/eye) & 0% financing.',
   keywords: [
@@ -64,8 +65,8 @@ const costMedicareSchemas = [
     description:
       'Itemized Medicare Part B cataract surgery cost breakdown (surgeon, facility, anesthesia, standard equipment, baseline monofocal lens) and non-covered exclusively out-of-pocket fees for Robotic Laser-Assisted Cataract Surgery and Premium Multifocal lenses at Marano Eye Care in New Jersey.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
-    lastReviewed: '2026-12-23',
-    dateModified: '2026-12-23',
+    lastReviewed: '2027-01-01',
+    dateModified: '2027-01-01',
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
@@ -123,13 +124,6 @@ export default async function CataractSurgeryCostMedicarePage() {
 
       <div className="min-h-[100dvh] bg-background text-foreground" suppressHydrationWarning>
         <Header />
-
-        <HeroSection
-          initialReviews={reviews}
-          heroTitleLine1="Cataract Surgery Cost & Medicare"
-          heroTitleLine2="$1,600 Laser · $4,100 Premium IOL · 0% Financing"
-          heroDesc="Itemized Medicare Part B coverage vs. out-of-pocket premium lens fees · written cost summary upfront"
-        />
 
         <main id="main-content" className="overflow-x-clip">
           <CostMedicareClient initialReviews={reviews} />

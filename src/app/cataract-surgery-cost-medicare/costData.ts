@@ -80,6 +80,13 @@ export const MEDICARE_COVERED_LINE_ITEMS: MedicareLineItem[] = [
     detail:
       'Medically necessary glaucoma procedures performed during cataract surgery [8], plus your global 90-day post-operative follow-up visits in Livingston, Denville, or Newark.',
   },
+  {
+    component: 'Post-Cataract Eyeglasses or Contacts Benefit',
+    billingEntity: 'Medicare-Enrolled Optical Supplier',
+    coverageBadge: 'Medicare Part B Covered',
+    detail:
+      'After cataract surgery that implants an intraocular lens, Medicare Part B covers 80% (after your annual Part B deductible) of one pair of corrective eyeglasses with standard frames—or one set of contact lenses—from a Medicare-enrolled supplier [8].',
+  },
 ];
 
 export type InsurancePlanId = 'medigap' | 'part-b' | 'commercial';
@@ -269,11 +276,11 @@ export const COST_FAQS: CostFaqItem[] = [
     question:
       'Why is Robotic Laser-Assisted Cataract Surgery not covered by Medicare or insurance?',
     answer:
-      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY® Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket [7, 8]. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit® financing starting from ~$66/month per eye.',
+      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY® Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket [7, 8]. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit® financing starting from ~$67/month per eye.',
     schemaAnswer:
-      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit financing starting from ~$66/month per eye.',
+      'Under CMS/Medicare coverage rules, conventional manual ultrasound cataract removal is considered medically sufficient. Because LENSAR ALLY Robotic Laser-Assisted Cataract Surgery (femtosecond laser capsulotomy, lens pre-softening, and laser astigmatism refinement) adds elective precision beyond what Medicare deems medically required, it is a non-covered service and is exclusively out-of-pocket. Eligible patients may pay with 100% HSA/FSA pre-tax dollars or 24-month 0% APR CareCredit financing starting from ~$67/month per eye.',
     takeaway:
-      'Robotic Laser-Assisted Cataract Surgery is classified as an elective upgrade—never billed to insurance and paid exclusively out-of-pocket (from ~$66/mo per eye at 0% APR).',
+      'Robotic Laser-Assisted Cataract Surgery is classified as an elective upgrade—never billed to insurance and paid exclusively out-of-pocket (from ~$67/mo per eye at 0% APR).',
   },
   {
     question:
@@ -309,9 +316,9 @@ export const COST_FAQS: CostFaqItem[] = [
     question:
       'Can I use HSA/FSA funds or 0% APR financing for non-covered Robotic Laser or Premium Multifocal fees?',
     answer:
-      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit® 24-month 0% APR plans—starting from ~$66/month per eye for laser with standard monofocal or ~$171/month per eye (~$5.62/day per eye) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
+      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit® 24-month 0% APR plans—starting from ~$67/month per eye for laser with standard monofocal or ~$171/month per eye (~$5.62/day per eye) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
     schemaAnswer:
-      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit 24-month 0% APR plans—starting from ~$66/month per eye for laser with standard monofocal or ~$171/month per eye (~$5.62/day per eye) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
+      'Yes. Out-of-pocket costs for Robotic Laser-Assisted Cataract Surgery (with standard monofocal), all-inclusive Premium Multifocal or EDOF packages (laser included), and medical deductibles/coinsurance are 100% HSA and FSA eligible, typically saving 20%–35% using pre-tax dollars. You may also finance qualifying upgrade fees with CareCredit 24-month 0% APR plans—starting from ~$67/month per eye for laser with standard monofocal or ~$171/month per eye (~$5.62/day per eye) for all-inclusive Premium Multifocal/EDOF packages (laser included)—using a 2-minute soft credit check with zero impact on your credit score and zero prepayment penalties.',
     takeaway:
       'Both non-covered upgrade fees are 100% HSA/FSA eligible and qualify for 24-month 0% APR CareCredit® financing (soft credit check).',
   },
@@ -323,5 +330,23 @@ export const COST_FAQS: CostFaqItem[] = [
       'Yes. Every patient receives a separate, written, line-by-line cost summary before committing to a surgery date. Our surgical coordinators verify your Medicare Part B deductible, Medigap, Advantage, or commercial plan benefits first, then list any non-covered out-of-pocket Robotic Laser-Assisted or Premium Multifocal fees separately for your signed financial consent—with zero hidden fees and zero surprise billing.',
     takeaway:
       'No surgery is scheduled until you review and sign a separate, itemized written cost breakdown.',
+  },
+  {
+    question: 'Does Medicare cover glasses or prescription eye drops after cataract surgery?',
+    answer:
+      'Yes, under separate parts of Medicare. Following cataract surgery that implants an intraocular lens, Medicare Part B covers 80% (after your annual Part B deductible) of one pair of corrective eyeglasses with standard frames—or one set of contact lenses—from a Medicare-enrolled supplier [8]. Post-operative prescription eye drops (antibiotic, steroid, and NSAID) are billed separately through Medicare Part D or commercial pharmacy plans rather than Part B surgical benefits, while any required pre-op medical clearance (such as PCP labs or an EKG) bills under standard medical coverage.',
+    schemaAnswer:
+      'Yes, under separate parts of Medicare. Following cataract surgery that implants an intraocular lens, Medicare Part B covers 80% (after your annual Part B deductible) of one pair of corrective eyeglasses with standard frames—or one set of contact lenses—from a Medicare-enrolled supplier. Post-operative prescription eye drops (antibiotic, steroid, and NSAID) are billed separately through Medicare Part D or commercial pharmacy plans rather than Part B surgical benefits, while any required pre-op medical clearance (such as PCP labs or an EKG) bills under standard medical coverage.',
+    takeaway:
+      'Part B helps cover one pair of standard post-cataract glasses or contacts; post-op prescription eye drops bill under Part D / pharmacy benefits.',
+  },
+  {
+    question: 'What if I have astigmatism but choose a single-focus monofocal lens?',
+    answer:
+      'A standard Medicare-covered monofocal lens is spherical only, meaning corneal astigmatism remains uncorrected unless you wear prescription glasses afterward [4, 8]. If you have significant astigmatism and prefer a single-focus lens—or have macular or retinal conditions where EDOF/trifocal optics are not advised—an elective standalone Toric Monofocal can sharpen single-focus distance vision for a separate out-of-pocket fee quoted in writing. By contrast, custom Toric astigmatism correction is always included at $0 extra inside every Clareon® PanOptix® Pro, Clareon® Vivity®, and TECNIS PureSee™ package.',
+    schemaAnswer:
+      'A standard Medicare-covered monofocal lens is spherical only, meaning corneal astigmatism remains uncorrected unless you wear prescription glasses afterward. If you have significant astigmatism and prefer a single-focus lens—or have macular or retinal conditions where EDOF/trifocal optics are not advised—an elective standalone Toric Monofocal can sharpen single-focus distance vision for a separate out-of-pocket fee quoted in writing. By contrast, custom Toric astigmatism correction is always included at $0 extra inside every Clareon PanOptix Pro, Clareon Vivity, and TECNIS PureSee package.',
+    takeaway:
+      'Standalone Toric Monofocal is an elective option for high astigmatism with a single-focus goal; custom Toric is included at $0 extra on all premium EDOF/Trifocal packages.',
   },
 ];

@@ -75,8 +75,8 @@ const homeSchemas = [
     isPartOf: {
       '@id': 'https://premium-iol.maranoeye.com/#website',
     },
-    lastReviewed: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastReviewed: '2027-01-01',
+    dateModified: '2027-01-01',
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['h1', '#faq h2', '#faq h3'],

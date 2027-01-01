@@ -11,17 +11,17 @@ const RECOVERY_STEPS = [
     timeframe: '1–2 Weeks Prior',
     icon: 'DocumentTextIcon',
     description:
-      'Your surgeon maps your cornea and retina in 3D, programming your exact optical power into the LENSAR ALLY® laser.',
+      'Pause contact lenses before final 3D corneal and retinal mapping, and review medications like Flomax (tamsulosin) or blood thinners with your surgeon.',
     color: '#7dd3fc',
     rgb: '125, 211, 252',
   },
   {
     phase: '02',
     title: '10-Minute Procedure',
-    timeframe: '~10 Minutes',
+    timeframe: '~10 Min OR (~2–3 Hrs Total)',
     icon: 'ClockIcon',
     description:
-      'Gentle numbing eye drops and light relaxation keep you completely comfortable. Zero needles, zero stitches, and home the same morning.',
+      'Plan ~2–3 hours total at Ridgedale Surgery Center (~10 min in the suite). Follow fasting (NPO) instructions for light twilight sedation, enjoy numbing drops (zero needles or stitches), and bring an adult driver home.',
     color: '#bae6fd',
     rgb: '186, 230, 253',
   },
@@ -31,17 +31,17 @@ const RECOVERY_STEPS = [
     timeframe: '24–48 Hours',
     icon: 'EyeIcon',
     description:
-      'Colors immediately brighten and cataract haze lifts. Most patients drive, use screens, and resume normal routines the very next day.',
+      'Colors brighten quickly and most patients resume light routines the next day. Wear your protective sleeping eye shield and avoid rubbing, swimming, hot tubs, eye makeup, and heavy lifting during early healing.',
     color: '#6ee7b7',
     rgb: '110, 231, 183',
   },
   {
     phase: '04',
     title: 'Crisp Stabilization',
-    timeframe: 'Days 2–7',
+    timeframe: 'Days 2–14',
     icon: 'SparklesIcon',
     description:
-      'Prescribed eye drops calm the eye as distance sharpness locks in and contrast deepens.',
+      'Use prescribed eye drops for ~3–4 weeks as clarity locks in. Eyes are staged 1–2 weeks apart; brief depth-perception adjustment between Eye #1 and Eye #2 is normal.',
     color: '#f8e4b4',
     rgb: '248, 228, 180',
   },
@@ -51,7 +51,7 @@ const RECOVERY_STEPS = [
     timeframe: '4–6 Weeks',
     icon: 'BrainIcon',
     description:
-      'Your brain adapts smoothly across near, screen, and distance focus for lasting visual clarity.',
+      'Your brain adapts smoothly across near, screen, and distance focus for lasting binocular visual clarity.',
     color: '#e2c28a',
     rgb: '226, 194, 138',
   },
@@ -292,10 +292,85 @@ export default function RecoveryTimelineSection() {
             })}
           </div>
 
+          {/* Clinical Safety Panel: Pre-Op Prep & Post-Op Warning Signs */}
+          <div className="mt-8 grid md:grid-cols-2 gap-5 sm:gap-6">
+            <div className="luxury-glass-card rounded-3xl p-5 sm:p-6 border border-white/[0.09] overflow-hidden">
+              <div className="specular-top-light" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 mb-3.5">
+                <span className="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 text-sky-300">
+                  <Icon name="ClipboardDocumentCheckIcon" size={17} />
+                </span>
+                <h3 className="text-sm sm:text-base font-bold text-white">
+                  Pre-Op Prep &amp; Medication Disclosures
+                </h3>
+              </div>
+              <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0" />
+                  <span>
+                    Pause contact lenses before final 3D biometry, follow surgery-day{' '}
+                    <strong className="text-white">fasting (NPO)</strong> instructions, arrange a{' '}
+                    <strong className="text-white">responsible adult driver</strong> home, and plan{' '}
+                    <strong className="text-white">~2–3 hours total</strong> at Ridgedale Surgery
+                    Center.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0" />
+                  <span>
+                    Tell your surgeon if you take—or have <em>ever</em> taken—prostate or urinary
+                    alpha-blockers such as{' '}
+                    <strong className="text-white">Flomax (tamsulosin)</strong>, which affect pupil
+                    dilation during surgery (do not stop without asking).
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0" />
+                  <span>
+                    Routine <strong className="text-white">blood thinners</strong> are typically
+                    continued for topical cataract surgery, subject to surgeon and PCP confirmation.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="luxury-glass-card rounded-3xl p-5 sm:p-6 border border-amber-500/25 overflow-hidden">
+              <div className="specular-top-light" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 mb-3.5">
+                <span className="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0 text-amber-300">
+                  <Icon name="ExclamationTriangleIcon" size={17} />
+                </span>
+                <h3 className="text-sm sm:text-base font-bold text-white">
+                  When to Call Immediately (Post-Op Warning Signs)
+                </h3>
+              </div>
+              <p className="text-sm text-slate-200 leading-relaxed mb-3">
+                Mild scratchiness, tearing, and light sensitivity are common in the first 24–48
+                hours.
+              </p>
+              <p className="text-sm text-slate-100 leading-relaxed mb-3">
+                Call your Marano Eye Care office right away if you notice any of the following:
+              </p>
+              <ul className="grid grid-cols-1 xs:grid-cols-2 gap-2 text-sm text-amber-100">
+                {[
+                  'Sudden drop in vision',
+                  'Worsening or severe eye pain',
+                  'Increasing redness or discharge',
+                  'Sudden new flashes or floaters',
+                ].map((flag) => (
+                  <li key={flag} className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
+                    <span className="font-medium">{flag}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
           <div className="mt-6 flex justify-center">
             <a
               href="#candidacy"
-              className="btn-premium-secondary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-center min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>Check Your Lens Candidacy</span>
               <Icon name="ArrowDownIcon" size={14} className="text-primary shrink-0" />

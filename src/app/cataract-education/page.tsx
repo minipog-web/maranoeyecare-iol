@@ -1,12 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import BookingSection from '@/app/components/BookingSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
 import CataractEducationClient from './CataractEducationClient';
+
+const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
 export const revalidate = 86400;
 
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: '5 Stages of Cataracts & Permanent IOLs | Marano Eye Care NJ',
     description:
-      'Explore the 5 stages of cataract progression and discover why biocompatible acrylic IOL replacement is a permanent, once-in-a-lifetime cure with Dr. Marano & Dr. Raouf.',
+      'Explore the 5 stages of cataract progression and discover why biocompatible acrylic IOL replacement is a permanent lens replacement with Dr. Marano & Dr. Raouf.',
     url: 'https://premium-iol.maranoeye.com/cataract-education',
     siteName: 'Marano Eye Care',
     images: [
@@ -61,8 +63,8 @@ const cataractSchemas = [
     description:
       'Detailed clinical overview of cataract pathophysiology, crystallin protein breakdown, nuclear sclerosis stages, and permanent intraocular lens replacement.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
-    lastReviewed: '2026-11-25',
-    dateModified: '2026-11-25',
+    lastReviewed: '2027-01-01',
+    dateModified: '2027-01-01',
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
@@ -135,6 +137,14 @@ const cataractSchemas = [
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Not at all. We use gentle topical numbing eye drops and light twilight relaxation, with zero needles, zero injections, and zero stitches. The ~10-minute procedure is comfortable and you head home the same morning.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What causes cataracts besides aging, and are there different types?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. While natural aging and UV light exposure are the primary drivers, cataracts also fall into three main types—Nuclear Sclerotic (gradual yellowing of the lens center), Cortical (spoke-like wedge opacities causing sun glare and night starbursts), and Posterior Subcapsular (faster-progressing haze at the back center affecting reading and bright light early). Additional risk factors include corticosteroids (oral, inhaled, or eye drops), diabetes, smoking, high nearsightedness (myopia), and prior eye trauma or surgery.',
         },
       },
     ],

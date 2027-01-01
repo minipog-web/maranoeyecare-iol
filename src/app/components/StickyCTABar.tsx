@@ -42,7 +42,8 @@ export default function StickyCTABar({
   const reviews = useGoogleReviews(initialReviews);
   const pathname = usePathname();
   const routeCity = getOfficeCityFromPathname(pathname);
-  const [visible, setVisible] = useState(true);
+  const [mobileVisible, setMobileVisible] = useState(true);
+  const [desktopVisible, setDesktopVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [office, setOffice] = useState<OfficeContext>(() =>
     getDefaultOfficeContextForCity(routeCity)
@@ -70,12 +71,18 @@ export default function StickyCTABar({
     let observer: IntersectionObserver | null = null;
     let mutationObserver: MutationObserver | null = null;
     let mutationTimeout: ReturnType<typeof setTimeout> | null = null;
-    let lastVisible = false;
+    let lastMobileVisible = true;
+    let lastDesktopVisible = false;
 
-    const updateVisibility = (nextVisible: boolean) => {
-      if (nextVisible === lastVisible) return;
-      lastVisible = nextVisible;
-      setVisible(nextVisible);
+    const updateVisibility = (nextMobile: boolean, nextDesktop: boolean) => {
+      if (nextMobile !== lastMobileVisible) {
+        lastMobileVisible = nextMobile;
+        setMobileVisible(nextMobile);
+      }
+      if (nextDesktop !== lastDesktopVisible) {
+        lastDesktopVisible = nextDesktop;
+        setDesktopVisible(nextDesktop);
+      }
     };
 
     const observeTargets = () => {
@@ -119,8 +126,7 @@ export default function StickyCTABar({
             }
           });
           isAtBookingOrFooter = intersectingElements.size > 0;
-          const mobileVisible = typeof window !== 'undefined' && window.innerWidth < 768;
-          updateVisibility(!isAtBookingOrFooter && (mobileVisible || window.scrollY > 400));
+          updateVisibility(!isAtBookingOrFooter, !isAtBookingOrFooter && window.scrollY > 400);
         },
         { rootMargin: '100px 0px 100px 0px' }
       );
@@ -146,10 +152,7 @@ export default function StickyCTABar({
 
     const handleScroll = () => {
       if (isAtBookingOrFooter) return;
-      const mobileVisible = typeof window !== 'undefined' && window.innerWidth < 768;
-      const nextVisible = !isAtBookingOrFooter && (mobileVisible || window.scrollY > 400);
-      if (nextVisible === lastVisible) return;
-      updateVisibility(nextVisible);
+      updateVisibility(!isAtBookingOrFooter, !isAtBookingOrFooter && window.scrollY > 400);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -201,13 +204,13 @@ export default function StickyCTABar({
       {/* Mobile Sticky Bottom Bar: Explicit Call Now + Book Consult */}
       <div
         className={`fixed bottom-0 left-0 right-0 z-40 md:hidden transition-[transform,opacity] duration-300 ease-out will-change-transform ${
-          visible
+          mobileVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto visible'
             : 'translate-y-full opacity-0 pointer-events-none invisible'
         }`}
         role="complementary"
         aria-label="Quick consultation actions"
-        aria-hidden={!visible}
+        aria-hidden={!mobileVisible}
       >
         <div className="h-6 bg-gradient-to-t from-background/85 to-transparent pointer-events-none" />
 
@@ -218,9 +221,9 @@ export default function StickyCTABar({
               key={`mobile-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
-              tabIndex={visible ? 0 : -1}
+              tabIndex={mobileVisible ? 0 : -1}
               onClick={handlePhoneClick}
-              className="btn-premium-secondary flex-[1.08] flex items-center justify-center gap-1.5 px-2.5 xs:px-3 py-2 min-h-[48px] rounded-full text-[13px] xs:text-[14px] font-extrabold text-center leading-tight touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-secondary flex-[1.22] flex items-center justify-center gap-1.5 px-2 xs:px-2.5 py-2 min-h-[48px] rounded-full text-[13px] xs:text-[13.5px] font-extrabold text-center leading-tight touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label={`Call Marano Eye Care ${office.phoneDisplay}`}
             >
               <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
@@ -232,9 +235,9 @@ export default function StickyCTABar({
             {/* Primary Book CTA */}
             <a
               href={fallbackHref}
-              tabIndex={visible ? 0 : -1}
+              tabIndex={mobileVisible ? 0 : -1}
               onClick={handleBookClick}
-              className="btn-premium-primary flex-[1.22] flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4 py-2 rounded-full text-[13px] xs:text-[14px] font-extrabold text-center leading-tight touch-manipulation min-h-[48px] group whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-primary flex-[1.08] flex items-center justify-center gap-1.5 px-2.5 xs:px-3.5 py-2 rounded-full text-[13px] xs:text-[13.5px] font-extrabold text-center leading-tight touch-manipulation min-h-[48px] group whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>Book Consult</span>
               <Icon
@@ -247,7 +250,7 @@ export default function StickyCTABar({
             {/* Compact Dismiss (44x44px minimum target) */}
             <button
               type="button"
-              tabIndex={visible ? 0 : -1}
+              tabIndex={mobileVisible ? 0 : -1}
               onClick={() => {
                 setDismissed(true);
                 trackEvent({
@@ -269,13 +272,13 @@ export default function StickyCTABar({
       {/* Desktop & Tablet Floating Conversion Bar */}
       <div
         className={`hidden md:block fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-[68rem] transition-[transform,opacity] duration-300 ease-out will-change-transform ${
-          visible
+          desktopVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto visible'
             : 'translate-y-8 opacity-0 pointer-events-none invisible'
         }`}
         role="complementary"
         aria-label="Schedule cataract consultation"
-        aria-hidden={!visible}
+        aria-hidden={!desktopVisible}
       >
         <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0e1017]/[0.97] border border-primary/35 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_25px_rgba(197,160,89,0.14)]">
           <div className="flex items-center gap-3 min-w-0">
@@ -306,7 +309,7 @@ export default function StickyCTABar({
                         <button
                           key={item.city}
                           type="button"
-                          tabIndex={visible ? 0 : -1}
+                          tabIndex={desktopVisible ? 0 : -1}
                           aria-pressed={active}
                           onClick={() => handleOfficeSwitch(item.city)}
                           className={`relative min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors after:content-[''] after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
@@ -349,9 +352,9 @@ export default function StickyCTABar({
               key={`desktop-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
-              tabIndex={visible ? 0 : -1}
+              tabIndex={desktopVisible ? 0 : -1}
               onClick={handlePhoneClick}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-primary/40 bg-white/[0.04] hover:bg-primary/15 hover:border-primary text-white text-sm font-bold transition-colors whitespace-nowrap min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-primary/40 bg-white/[0.04] hover:bg-primary/15 hover:border-primary text-white text-sm font-bold transition-colors whitespace-nowrap min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
               <span suppressHydrationWarning>{office.phoneDisplay}</span>
@@ -359,9 +362,9 @@ export default function StickyCTABar({
 
             <a
               href={fallbackHref}
-              tabIndex={visible ? 0 : -1}
+              tabIndex={desktopVisible ? 0 : -1}
               onClick={handleBookClick}
-              className="btn-premium-primary inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-extrabold hover:bg-accent transition-[transform,background-color] whitespace-nowrap min-h-[44px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-extrabold hover:bg-accent transition-[transform,background-color] whitespace-nowrap min-h-[44px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>Book MD Consult</span>
               <Icon
@@ -373,7 +376,7 @@ export default function StickyCTABar({
 
             <button
               type="button"
-              tabIndex={visible ? 0 : -1}
+              tabIndex={desktopVisible ? 0 : -1}
               onClick={() => {
                 setDismissed(true);
                 trackEvent({

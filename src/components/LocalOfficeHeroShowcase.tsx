@@ -121,7 +121,6 @@ export default function LocalOfficeHeroShowcase({ office, reviews }: LocalOffice
                   src="/assets/images/Marano-1777328574709.jpg"
                   alt="Matthew Marano Jr., MD"
                   fill
-                  priority
                   sizes="(max-width: 1024px) 44vw, 240px"
                   className="object-cover object-top"
                 />
@@ -140,7 +139,6 @@ export default function LocalOfficeHeroShowcase({ office, reviews }: LocalOffice
                   src="/assets/images/Raouf.jpg"
                   alt="Sherief Raouf, MD"
                   fill
-                  priority
                   sizes="(max-width: 1024px) 44vw, 240px"
                   className="object-cover object-top"
                 />
@@ -221,7 +219,7 @@ export default function LocalOfficeHeroShowcase({ office, reviews }: LocalOffice
             </span>
             <a
               href="#location-map"
-              className="inline-flex items-center gap-1 font-bold text-primary hover:underline whitespace-nowrap shrink-0 rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="inline-flex items-center min-h-[44px] gap-1 font-bold text-primary hover:underline whitespace-nowrap shrink-0 rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>View Map &amp; Hours ↓</span>
             </a>

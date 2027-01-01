@@ -48,7 +48,7 @@ export default function HeroSection({
     const syncOffice = () => {
       const nextOffice = getOfficeContext();
       setOffice(nextOffice);
-      setHeroMatch(getHeroMessageMatch(getSessionTrackingParams(), nextOffice));
+      setHeroMatch(getHeroMessageMatch(getSessionTrackingParams(), nextOffice, initialReviews));
     };
     syncOffice();
     window.addEventListener('mec-office-change', syncOffice);
@@ -57,7 +57,7 @@ export default function HeroSection({
       window.removeEventListener('mec-office-change', syncOffice);
       window.removeEventListener('mec-forwarded-number', syncOffice);
     };
-  }, []);
+  }, [initialReviews]);
 
   return (
     <section className="relative overflow-hidden pt-[calc(4.75rem+env(safe-area-inset-top,0px))] sm:pt-[calc(6.25rem+env(safe-area-inset-top,0px))] lg:pt-28 xl:pt-32 pb-10 sm:pb-16 lg:pb-20 xl:pb-24 hero-atelier-backdrop">
@@ -133,15 +133,15 @@ export default function HeroSection({
                       alt={s.alt}
                       fill
                       sizes="40px"
-                      priority
+                      loading="eager"
                       className="object-cover object-top"
                     />
                   </div>
                 ))}
               </div>
               <div className="min-w-0 flex-1 flex flex-col items-start gap-1">
-                <p className="text-[13px] font-bold text-white leading-tight truncate max-w-full">
-                  Dr. Marano &amp; Dr. Raouf, MD
+                <p className="text-[13px] font-bold text-white leading-snug max-w-full">
+                  Matthew Marano Jr., MD &amp; Sherief Raouf, MD
                 </p>
                 <GoogleReviewPill
                   initialSummary={initialReviews}

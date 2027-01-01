@@ -277,7 +277,7 @@ export default function FooterClinicalReferences() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="View Medicare.gov cataract surgery coverage (opens in new tab)"
-                    className="inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    className="relative inline-flex items-center min-h-[44px] lg:min-h-0 py-1 lg:py-0 lg:after:content-[''] lg:after:absolute lg:after:-inset-y-3 lg:after:-inset-x-1 rounded text-primary hover:underline font-semibold touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
                     [View Medicare.gov Coverage]
                   </a>
@@ -288,7 +288,7 @@ export default function FooterClinicalReferences() {
         </div>
       </div>
 
-      <p className="text-sm text-slate-200 border-t border-border/30 pt-4 mt-6 leading-relaxed">
+      <p className="text-sm text-slate-200 border-t border-border/30 pt-4 mt-6 leading-relaxed text-center max-w-4xl mx-auto">
         Simulations are for illustrative/educational purposes only. Individual patient visual
         outcomes, recovery speeds, and clinical experiences may vary. A comprehensive biometric
         consultation with Dr. Marano or Dr. Raouf is required for medical diagnosis and personalized

@@ -51,7 +51,7 @@ const OFFICES = [
 const LENS_KEY_TO_LABEL: Record<string, string> = {
   vivity: 'Clareon Vivity (EDOF)',
   panoptix: 'PanOptix Pro (Trifocal)',
-  puresee: 'TECNIS PureSee (Refractive EDOF)',
+  puresee: 'TECNIS PureSee (EDOF)',
   monofocal: 'Standard Monofocal',
 };
 
@@ -728,7 +728,7 @@ export default function HeroConsultationForm({
                   }`}
                   aria-hidden="true"
                 />
-                <span>{officeStatus.badgeText}</span>
+                <span className="leading-snug text-balance">{officeStatus.badgeText}</span>
               </div>
             )}
 
@@ -737,9 +737,10 @@ export default function HeroConsultationForm({
               type="submit"
               disabled={loading}
               aria-busy={loading}
-              className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
+              className="btn-premium-primary w-full rounded-full px-2 py-2 min-h-[52px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
             >
-              <span className="text-left">
+              <span className="w-9 h-9 shrink-0" aria-hidden="true" />
+              <span className="flex-1 text-center">
                 {loading ? 'Sending Request...' : submitLabel || 'Book My 1-on-1 MD Consult'}
               </span>
               {loading ? (
@@ -764,7 +765,15 @@ export default function HeroConsultationForm({
             </button>
 
             <p className="text-center text-[13px] text-slate-100 font-medium leading-relaxed pt-1 whitespace-normal">
-              Written Medicare check · Zero pressure · HIPAA Protected
+              Requesting a coordinator callback · HIPAA Protected ·{' '}
+              <a
+                href="https://www.maranoeyecare.com/your-privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 text-[#F6E6C4] hover:text-primary transition-colors rounded whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                Privacy Policy
+              </a>
             </p>
 
             {/* Phone-First Direct Call Option inside Hero Form for 65+ Mobile Visitors */}

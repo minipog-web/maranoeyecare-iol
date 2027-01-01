@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import CataractReviewStrip from '@/components/CataractReviewStrip';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
+import GoogleReviewPill from '@/app/components/GoogleReviewPill';
 import Icon from '@/components/ui/AppIcon';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { trackEvent } from '@/lib/gtag';
@@ -76,19 +77,21 @@ export default function CostMedicareClient({
           <div className="flex items-center pb-2.5 mb-4 sm:pb-3.5 sm:mb-10 border-b border-white/[0.08]">
             <nav
               aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] text-slate-300"
+              className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground"
             >
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 min-h-[44px] pr-1 hover:text-primary transition-colors touch-manipulation rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 hover:text-primary transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <Icon name="ArrowLeftIcon" size={13} className="shrink-0" />
                 <span>Home</span>
               </Link>
-              <span className="text-white/25" aria-hidden="true">
-                /
+              <span className="inline-flex items-center gap-2">
+                <span className="text-white/25" aria-hidden="true">
+                  /
+                </span>
+                <span className="text-[#f2d69b] font-medium">Medicare &amp; Cost Breakdown</span>
               </span>
-              <span className="text-[#f2d69b] font-medium">Medicare &amp; Cost Breakdown</span>
             </nav>
           </div>
 
@@ -97,9 +100,12 @@ export default function CostMedicareClient({
             <div className="lg:col-span-7 min-w-0">
               <div className="flex items-center gap-3 mb-3 sm:mb-4">
                 <span className="w-6 h-[1px] bg-primary shrink-0" aria-hidden="true" />
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e5c98c]">
-                  Medicare Part B Billing Guide ·{' '}
-                  {office?.city ? `${office.city}, NJ` : 'Livingston & Denville, NJ'}
+                <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-mono font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#e5c98c]">
+                  <span>Medicare Part B Billing Guide</span>
+                  <span className="hidden sm:inline" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>{office?.city ? `${office.city}, NJ` : 'Livingston & Denville, NJ'}</span>
                 </p>
               </div>
 
@@ -138,9 +144,15 @@ export default function CostMedicareClient({
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <MedicalReviewBadge compact lastUpdated="December 2026" />
-                <span className="text-xs font-mono text-slate-300">
-                  40,000+ NJ surgeries · Written quote upfront · No hidden fees
+                <MedicalReviewBadge compact />
+                <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-mono text-slate-300">
+                  <span>40,000+ NJ surgeries</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Written quote upfront</span>
+                  <span className="hidden sm:inline" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>No hidden fees</span>
                 </span>
               </div>
             </div>
@@ -165,6 +177,9 @@ export default function CostMedicareClient({
                     idPrefix="cost-hero"
                   />
                 </div>
+              </div>
+              <div className="mt-3.5 flex justify-center">
+                <GoogleReviewPill initialSummary={initialReviews} />
               </div>
             </div>
           </div>

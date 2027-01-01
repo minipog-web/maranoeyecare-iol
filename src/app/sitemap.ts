@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://premium-iol.maranoeye.com';
-  const lastModified = new Date('2026-12-24');
+  const lastModified = new Date('2027-01-01');
 
   return [
     {
@@ -52,40 +52,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/clareon-vivity`,
-      lastModified,
+      lastModified: new Date('2027-01-01'),
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [
         `${baseUrl}/assets/images/vivity_iol_real.jpg`,
         `${baseUrl}/assets/images/day_driving_pro.jpg`,
         `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
+        `${baseUrl}/assets/images/vivity_night_pro.jpg`,
       ],
     },
     {
       url: `${baseUrl}/panoptix-pro`,
-      lastModified,
+      lastModified: new Date('2027-01-01'),
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [
         `${baseUrl}/assets/images/panoptix_iol_real.jpg`,
         `${baseUrl}/assets/images/day_driving_pro.jpg`,
         `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
+        `${baseUrl}/assets/images/panoptix_night_pro_v2.jpg`,
       ],
     },
     {
       url: `${baseUrl}/tecnis-puresee`,
-      lastModified,
+      lastModified: new Date('2027-01-01'),
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [
         `${baseUrl}/assets/images/puresee_iol_real.jpg`,
         `${baseUrl}/assets/images/day_driving_pro.jpg`,
         `${baseUrl}/assets/images/sharp_day_intermediate_pro.jpg`,
+        `${baseUrl}/assets/images/vivity_night_pro.jpg`,
       ],
     },
     {
       url: `${baseUrl}/compare-premium-iols`,
-      lastModified: new Date('2026-12-21'),
+      lastModified: new Date('2027-01-01'),
       changeFrequency: 'weekly',
       priority: 0.95,
       images: [
@@ -97,7 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/cataract-surgery-cost-medicare`,
-      lastModified: new Date('2026-12-21'),
+      lastModified: new Date('2027-01-01'),
       changeFrequency: 'weekly',
       priority: 0.95,
       images: [`${baseUrl}/assets/images/vivity_hero.jpg`],

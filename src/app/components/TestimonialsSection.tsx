@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import Link from 'next/link';
 
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
@@ -137,7 +138,7 @@ const testimonials: Testimonial[] = [
     concern: 'Insurance-only coverage trade-off',
     quote:
       'Many patients choose a basic Medicare monofocal lens, then realize every text, dashboard dial, and menu now demands reading glasses. Because your natural lens is replaced only once, comparing multi-distance options upfront prevents decades of reader dependence.',
-    location: 'Illustrative Comparison • Standard Monofocal',
+    location: 'Illustrative Comparison · Standard Monofocal',
     surgeon: 'Illustrative Scenario',
     lens: 'Standard Monofocal',
     lensColor: '#64748B',
@@ -448,7 +449,7 @@ export default function TestimonialsSection({
                         {/* Stars or Illustrative Scenario Label */}
                         {t.isIllustrative ? (
                           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-200 mb-4 relative z-10">
-                            Illustrative Educational Scenario &bull; Not a Patient Review
+                            Illustrative Educational Scenario · Not a Patient Review
                           </p>
                         ) : (
                           <div
@@ -674,12 +675,12 @@ export default function TestimonialsSection({
               <span>Reserve Your Evaluation</span>
               <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
             </a>
-            <a
+            <Link
               href="/compare-premium-iols"
               className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>Compare Lens Options</span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -755,7 +756,7 @@ export default function TestimonialsSection({
                 ))}
               </div>
               <p className="mt-4 text-center text-xs text-muted-foreground">
-                Additional Essex County clinic: Newark — 306 Martin L. King Blvd ·{' '}
+                Additional Essex County clinic: Newark · 306 Martin L. King Blvd ·{' '}
                 <a
                   href="tel:9738775534"
                   suppressHydrationWarning

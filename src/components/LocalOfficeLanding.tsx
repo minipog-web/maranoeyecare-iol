@@ -1,4 +1,5 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -7,7 +8,6 @@ import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import LocalOfficeHeroActions from '@/components/LocalOfficeHeroActions';
 import LocalOfficeHeroShowcase from '@/components/LocalOfficeHeroShowcase';
 import LocalOfficeMapCard from '@/components/LocalOfficeMapCard';
-import BookingSection from '@/app/components/BookingSection';
 import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import AppImage from '@/components/ui/AppImage';
@@ -15,6 +15,8 @@ import Icon from '@/components/ui/AppIcon';
 import { GoogleGIcon } from '@/app/components/GoogleReviewPill';
 import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { SURGICAL_CENTER, type LocalOfficeData } from '@/lib/local-offices';
+
+const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
 
 interface LocalOfficeLandingProps {
   office: LocalOfficeData;
@@ -136,8 +138,8 @@ function buildLocalSchemas(office: LocalOfficeData, reviews: GoogleReviewsSummar
       url: pageUrl,
       name: office.metaTitle,
       description: office.metaDescription,
-      dateModified: '2026-12-24',
-      lastReviewed: '2026-12-24',
+      dateModified: '2027-01-01',
+      lastReviewed: '2027-01-01',
       reviewedBy: [
         { '@type': 'Physician', name: 'Matthew Marano Jr., MD' },
         { '@type': 'Physician', name: 'Sherief Raouf, MD' },
@@ -194,21 +196,24 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
               {/* Top Breadcrumb Row */}
-              <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-5">
-                <nav aria-label="Breadcrumb" className="text-xs text-slate-300">
-                  <ol className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2 pb-2.5 mb-3 sm:pb-3.5 sm:mb-6 border-b border-white/[0.06]">
+                <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-muted-foreground">
+                  <ol className="flex flex-wrap items-center gap-2">
                     <li>
                       <Link
                         href="/"
-                        className="inline-flex items-center min-h-[44px] py-1 rounded hover:text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 hover:text-primary transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                       >
-                        Home
+                        <Icon name="ArrowLeftIcon" size={13} className="shrink-0" />
+                        <span>Home</span>
                       </Link>
                     </li>
-                    <li aria-hidden="true" className="text-slate-500">
-                      /
+                    <li className="inline-flex items-center gap-2">
+                      <span aria-hidden="true" className="text-white/25">
+                        /
+                      </span>
+                      <span className="text-primary font-semibold">{office.city}, NJ</span>
                     </li>
-                    <li className="text-primary font-semibold">{office.city}, NJ</li>
                   </ol>
                 </nav>
               </div>
@@ -248,8 +253,14 @@ export default function LocalOfficeLanding({ office, reviews }: LocalOfficeLandi
                     </div>
                     <div className="luxury-glass-card rounded-2xl px-2.5 sm:px-4 py-2 sm:py-3.5 border border-primary/25">
                       <div className="specular-top-light" aria-hidden="true" />
-                      <p className="font-display text-[14.5px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums">
-                        {reviews.ratingFormatted}★
+                      <p className="font-display text-[14.5px] sm:text-2xl font-semibold text-[#FFF3D6] leading-tight tabular-nums inline-flex items-center gap-1">
+                        <span>{reviews.ratingFormatted}</span>
+                        <Icon
+                          name="StarIcon"
+                          variant="solid"
+                          size={14}
+                          className="text-primary shrink-0 sm:w-[18px] sm:h-[18px]"
+                        />
                       </p>
                       <p className="text-[12px] sm:text-xs font-medium text-slate-100 leading-snug mt-0.5">
                         {reviews.displayCount} Reviews

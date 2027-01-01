@@ -47,6 +47,8 @@ export interface HeroMessageMatch {
     | 'vivity'
     | 'panoptix'
     | 'puresee'
+    | 'multifocal'
+    | 'symptoms'
     | 'surgeon'
     | 'livingston'
     | 'denville'
@@ -833,93 +835,139 @@ function inferCityFromTerm(term: string): OfficeCity | null {
 
 export function getHeroMessageMatch(
   params: TrackingParams,
-  office: OfficeContext
+  office: OfficeContext,
+  reviews?: { ratingFormatted: string; displayCount: string }
 ): HeroMessageMatch {
-  const term = (params.utm_term || '').toLowerCase();
-  const inferredCity = inferCityFromTerm(term);
+  const rawTerm = (params.utm_term || '').toLowerCase();
+  const fallbackMeta = [params.utm_content, params.utm_campaign]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/[_-]+/g, ' ')
+    .toLowerCase();
+  const term = rawTerm.trim() ? rawTerm : fallbackMeta;
+  const inferredCity = inferCityFromTerm(term) ?? inferCityFromTerm(fallbackMeta);
   const resolvedCity = office.city ?? inferredCity;
   const cityLabel = resolvedCity
     ? `${resolvedCity.toUpperCase()}, NJ`
     : 'LIVINGSTON & DENVILLE, NJ';
 
-  if (
-    /\b(cost|price|pricing|financing|carecredit|medicare|insurance|afford|payment)\b/.test(term)
-  ) {
-    return {
-      intentTag: 'cost',
-      badgeText: `MEDICARE & UPFRONT PRICING · ${cityLabel}`,
-      heroTitleLine1: 'Medicare Covers Core Surgery.',
-      heroTitleLine2: 'Written Cost Summary Upfront.',
-      contextCallout:
-        'Medicare Part B covers standard cataract surgery; optional premium IOL upgrades include written upfront pricing and 24-mo 0% APR financing from $171/mo.',
-    };
-  }
+  const matchBucket = (candidate: string): HeroMessageMatch | null => {
+    if (!candidate) return null;
 
-  if (/\b(astigmatism|toric)\b/.test(term)) {
-    return {
-      intentTag: 'astigmatism',
-      badgeText: `TORIC IOL CORRECTION · ${cityLabel}`,
-      heroTitleLine1: 'Correct Astigmatism Once.',
-      heroTitleLine2: '$0 Toric Upgrade on Premium IOLs.',
-      contextCallout:
-        'LENSAR ALLY® 3D laser precision paired with Toric Vivity®, PanOptix® Pro, and PureSee™ lenses to correct astigmatism in one procedure.',
-    };
-  }
+    if (
+      /\b(cost|price|pricing|financing|carecredit|medicare|insurance|afford|payment)\b/.test(
+        candidate
+      )
+    ) {
+      return {
+        intentTag: 'cost',
+        badgeText: `MEDICARE & UPFRONT PRICING · ${cityLabel}`,
+        heroTitleLine1: 'Medicare Covers Core Surgery.',
+        heroTitleLine2: 'Written Cost Summary Upfront.',
+        contextCallout:
+          'Medicare Part B covers standard cataract surgery; optional premium IOL upgrades include written upfront pricing and 24-mo 0% APR financing from $171/mo.',
+      };
+    }
 
-  if (/\bvivity\b/.test(term)) {
-    return {
-      intentTag: 'vivity',
-      badgeText: `ALCON VIVITY® EDOF IOL · ${cityLabel}`,
-      heroTitleLine1: 'Vivity® Extended-Depth Vision.',
-      heroTitleLine2: 'Minimal Glare. Clear Day & Night.',
-      contextCallout:
-        'Non-diffractive X-WAVE™ optics deliver continuous distance and intermediate vision with minimal glare risk for night driving.',
-    };
-  }
+    if (/\b(astigmatism|toric)\b/.test(candidate)) {
+      return {
+        intentTag: 'astigmatism',
+        badgeText: `TORIC IOL CORRECTION · ${cityLabel}`,
+        heroTitleLine1: 'Correct Astigmatism Once.',
+        heroTitleLine2: '$0 Toric Upgrade on Premium IOLs.',
+        contextCallout:
+          'LENSAR ALLY® 3D laser precision paired with Toric Vivity®, PanOptix® Pro, and PureSee™ lenses to correct astigmatism in one procedure.',
+      };
+    }
 
-  if (/\bpanoptix\b/.test(term)) {
-    return {
-      intentTag: 'panoptix',
-      badgeText: `PANOPTIX® PRO TRIFOCAL · ${cityLabel}`,
-      heroTitleLine1: 'PanOptix® Pro Trifocal Clarity.',
-      heroTitleLine2: 'Distance, Screen & Reading Range.',
-      contextCallout:
-        'Designed for patients seeking the broadest glasses-free range—driving, dashboards, computers, and close-up reading—with 3D laser precision.',
-    };
-  }
+    if (/\bvivity\b/.test(candidate)) {
+      return {
+        intentTag: 'vivity',
+        badgeText: `ALCON VIVITY® EDOF IOL · ${cityLabel}`,
+        heroTitleLine1: 'Vivity® Extended-Depth Vision.',
+        heroTitleLine2: 'Minimal Glare. Clear Day & Night.',
+        contextCallout:
+          'Non-diffractive X-WAVE™ optics deliver continuous distance and intermediate vision with minimal glare risk for night driving.',
+      };
+    }
 
-  if (/\bpuresee\b/.test(term)) {
-    return {
-      intentTag: 'puresee',
-      badgeText: `TECNIS PURESEE™ EDOF · ${cityLabel}`,
-      heroTitleLine1: 'PureSee™ Refractive EDOF.',
-      heroTitleLine2: 'Natural Contrast, Minimal Glare.',
-      contextCallout:
-        'A purely refractive extended-depth lens engineered for smooth distance-to-intermediate clarity and monofocal-like night clarity.',
-    };
-  }
+    if (/\bpanoptix\b/.test(candidate)) {
+      return {
+        intentTag: 'panoptix',
+        badgeText: `PANOPTIX® PRO TRIFOCAL · ${cityLabel}`,
+        heroTitleLine1: 'PanOptix® Pro Trifocal Clarity.',
+        heroTitleLine2: 'Distance, Screen & Reading Range.',
+        contextCallout:
+          'Designed for patients seeking the broadest glasses-free range—driving, dashboards, computers, and close-up reading—with 3D laser precision.',
+      };
+    }
 
-  if (/\b(laser|bladeless|femto|lensar|robotic)\b/.test(term)) {
-    return {
-      intentTag: 'laser',
-      badgeText: `LENSAR ALLY® 3D LASER · ${cityLabel}`,
-      heroTitleLine1: 'Blade-Free Laser Precision.',
-      heroTitleLine2: 'A Lifetime of Clear Vision.',
-      contextCallout:
-        'Sub-micron 3D iris-registration laser precision for gentler cataract removal and exact premium lens alignment.',
-    };
-  }
+    if (/\bpuresee\b/.test(candidate)) {
+      return {
+        intentTag: 'puresee',
+        badgeText: `TECNIS PURESEE™ EDOF · ${cityLabel}`,
+        heroTitleLine1: 'PureSee™ Refractive EDOF.',
+        heroTitleLine2: 'Natural Contrast, Minimal Glare.',
+        contextCallout:
+          'A purely refractive extended-depth lens engineered for smooth distance-to-intermediate clarity and monofocal-like night clarity.',
+      };
+    }
 
-  if (/\b(marano|raouf|ophthalmologist|cataract surgeon|best cataract)\b/.test(term)) {
-    return {
-      intentTag: 'surgeon',
-      badgeText: `15X NJ TOP DOC SURGEONS · ${cityLabel}`,
-      heroTitleLine1: 'Matthew Marano Jr., MD',
-      heroTitleLine2: '& Sherief Raouf, MD.',
-      contextCallout:
-        '4.9-star rated (700+ reviews) with 40,000+ NJ procedures. Unhurried 1-on-1 consultations, Medicare-covered core surgery, and written upfront pricing.',
-    };
-  }
+    if (
+      /\b(multifocal|trifocal|edof|presbyopia|reading glasses|no glasses|glasses free|premium lens|premium iol|iol)\b/.test(
+        candidate
+      )
+    ) {
+      return {
+        intentTag: 'multifocal',
+        badgeText: `PREMIUM MULTIFOCAL & EDOF IOLS · ${cityLabel}`,
+        heroTitleLine1: 'Compare Premium Cataract Lenses.',
+        heroTitleLine2: 'Vivity®, PanOptix® Pro & PureSee™.',
+        contextCallout:
+          'Compare FDA-approved multifocal and EDOF lenses 1-on-1 with Dr. Marano or Dr. Raouf. LENSAR ALLY® 3D laser and Toric astigmatism correction included at $0 extra.',
+      };
+    }
+
+    if (
+      /\b(cloudy|blurry|glare|halos|night driving|cataract symptoms|hazy|foggy)\b/.test(candidate)
+    ) {
+      return {
+        intentTag: 'symptoms',
+        badgeText: `NIGHT CLARITY & CATARACT CARE · ${cityLabel}`,
+        heroTitleLine1: 'Clear Cloudy Vision & Glare.',
+        heroTitleLine2: '10-Minute Blade-Free Laser Surgery.',
+        contextCallout:
+          'Gentle numbing-drop outpatient cataract surgery with minimal-glare EDOF and trifocal lenses tailored to your eyes. Medicare covers core care.',
+      };
+    }
+
+    if (/\b(laser|bladeless|femto|lensar|robotic)\b/.test(candidate)) {
+      return {
+        intentTag: 'laser',
+        badgeText: `LENSAR ALLY® 3D LASER · ${cityLabel}`,
+        heroTitleLine1: 'Blade-Free Laser Precision.',
+        heroTitleLine2: 'A Lifetime of Clear Vision.',
+        contextCallout:
+          'Sub-micron 3D iris-registration laser precision for gentler cataract removal and exact premium lens alignment.',
+      };
+    }
+
+    if (/\b(marano|raouf|ophthalmologist|cataract surgeon|best cataract)\b/.test(candidate)) {
+      return {
+        intentTag: 'surgeon',
+        badgeText: `15X NJ TOP DOC SURGEONS · ${cityLabel}`,
+        heroTitleLine1: 'Matthew Marano Jr., MD',
+        heroTitleLine2: '& Sherief Raouf, MD.',
+        contextCallout: `${reviews?.ratingFormatted ?? '4.9'}-star rated (${reviews?.displayCount ?? '750+'} Google reviews) with 40,000+ NJ procedures. Unhurried 1-on-1 consultations, Medicare-covered core surgery, and written upfront pricing.`,
+      };
+    }
+
+    return null;
+  };
+
+  const matched =
+    matchBucket(rawTerm) ?? (rawTerm.trim() && fallbackMeta ? matchBucket(fallbackMeta) : null);
+  if (matched) return matched;
 
   // Always honor an explicit/selected office city before falling back to keyword city intent
   if (resolvedCity === 'Livingston') {

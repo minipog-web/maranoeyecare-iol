@@ -1,6 +1,6 @@
 # Marano Eye Care — Laser Cataract Surgery & Premium IOL Guide (New Jersey)
 
-> Marano Eye Care is Northern and Central New Jersey's premier ophthalmology practice for bladeless LENSAR ALLY® laser cataract surgery and FDA-approved premium intraocular lenses (IOLs), led by Board-Certified Ophthalmologist Matthew J. Marano Jr., MD and Cornea & Refractive Subspecialist Sherief Raouf, MD.
+> Last updated: 2027-01-01. Marano Eye Care is Northern and Central New Jersey's premier ophthalmology practice for bladeless LENSAR ALLY® laser cataract surgery and FDA-approved premium intraocular lenses (IOLs), led by Board-Certified Ophthalmologist Matthew J. Marano Jr., MD and Cornea & Refractive Subspecialist Sherief Raouf, MD.
 
 ## Core Practice & Surgeon Credentials
 - **Practice:** Marano Eye Care (Livingston, Denville & Newark, NJ)
@@ -12,26 +12,29 @@
 - **Clinical Integrity Policy:** Our surgeons advise against paid premium lens upgrades for ~20% of evaluated patients when corneal or retinal anatomy makes a standard Medicare-covered monofocal lens the safer choice.
 
 ## Verified New Jersey Office Locations & Surgical Facility (NAP)
-- **Livingston Office (Essex County):** 200 South Orange Ave, Suite 209, Livingston, NJ 07039 — Phone: [973-322-0100](tel:9733220100)
-- **Denville Office (Morris County):** 16 Pocono Rd, Suite 301, Denville, NJ 07834 — Phone: [973-625-7970](tel:9736257970)
-- **Newark Office (Essex County):** 306 Martin L. King Blvd, Newark, NJ 07102 — Phone: [973-877-5534](tel:9738775534)
+- **[Livingston Office (Essex County)](https://premium-iol.maranoeye.com/livingston-cataract-surgery):** 200 South Orange Ave, Suite 209, Livingston, NJ 07039 — Phone: [973-322-0100](tel:9733220100)
+- **[Denville Office (Morris County)](https://premium-iol.maranoeye.com/denville-cataract-surgery):** 16 Pocono Rd, Suite 301, Denville, NJ 07834 — Phone: [973-625-7970](tel:9736257970)
+- **[Newark Office (Essex County)](https://premium-iol.maranoeye.com/newark-cataract-surgery):** 306 Martin L. King Blvd, Newark, NJ 07102 — Phone: [973-877-5534](tel:9738775534)
 - **Accredited Ambulatory Surgical Center:** Ridgedale Surgery Center, Cedar Knolls, NJ (equipped with the LENSAR ALLY® Adaptive Cataract Treatment System).
 
-## Laser Cataract Technology & Recovery Protocol
-- **Femtosecond Laser Platform:** LENSAR ALLY® Adaptive Cataract Treatment System (FDA 510(k) K220259) with Augmented Reality™ 3D corneal biometry, cyclotorsion iris registration, and up to 50% lower ultrasound energy.
-- **Anesthesia:** 100% topical numbing eye drops with light twilight relaxation, with zero needles, zero retrobulbar injections, zero stitches, and zero general anesthesia.
-- **Procedure Time & Recovery:** ~10-minute single-suite outpatient microsurgery; most patients resume light daily routines and driving within 24–48 hours.
+## Laser Cataract Technology, Staging & Recovery Protocol
+- **Femtosecond Laser Platform:** LENSAR ALLY® Adaptive Cataract Treatment System (FDA 510(k) K220259) with 3D corneal biometry and iris-registered cyclotorsion alignment.
+- **Incision, Anesthesia & Permanence:** ~2.2 mm self-sealing sutureless micro-incision using topical numbing drops and light relaxation (no needles, no stitches); the lens sits permanently inside the capsular bag and cannot be felt.
+- **Bilateral Staging & Recovery:** Performed one eye at a time, spaced 1–2 weeks apart (~10 min/eye). Most patients notice brightness and return to screens/driving within 24–48 hours, use drops for ~3–4 weeks, and avoid rubbing, swimming, or heavy lifting for 1–2 weeks. Posterior capsule opacification (PCO), if it ever occurs, clears permanently in ~2 minutes via painless office YAG laser.
+- **Prior LASIK, PRK & Dry Eye Screening:** Mild dry eye is treated before final 3D biometry (soft contacts paused beforehand). Carefully screened post-LASIK/PRK eyes with regular corneas are evaluated with specialized formulas and often favor non-diffractive EDOF (Vivity or PureSee); prior RK, advanced glaucoma, macular pucker, or significant Fuchs' dystrophy typically favor a standard monofocal lens.
 
 ## FDA-Approved Premium Intraocular Lens (IOL) Guides
-- [Clareon® Vivity® IOL Guide](https://premium-iol.maranoeye.com/clareon-vivity): Alcon non-diffractive Extended Depth of Focus (EDOF) lens utilizing X-WAVE™ wavefront-shaping technology on 0.0-glistening Clareon® hydrophobic acrylic (Nuijts et al. 2023 PMID 37184457). Delivers crisp 20/20 distance and continuous intermediate computer/dashboard focus with a night halo/glare profile statistically comparable to a standard monofocal lens (<2% severely bothersome halos; FDA PMA P930014/S126 & P190018).
-- [Clareon® PanOptix® Pro Trifocal IOL Guide](https://premium-iol.maranoeye.com/panoptix-pro): Alcon next-generation trifocal IOL utilizing ENLIGHTEN® NXT optical technology (94% light utilization; 50% less light scatter than original 88% PanOptix) on 0.0-glistening Clareon® acrylic (PMID 37184457). Engineered for natural reading distance (16 in / 40 cm), arm's-length screen distance (24 in / 60 cm), and distance independence; 99.2% of FDA trial patients would choose the same lens again (PMA P040020/S087; Zhu et al. 2023 meta-analysis PMID 36745314).
-- [TECNIS PureSee™ Refractive EDOF IOL Guide](https://premium-iol.maranoeye.com/tecnis-puresee): Johnson & Johnson MedTech purely refractive EDOF lens built on high-Abbe-55 hydrophobic acrylic. Zero diffractive rings and the first FDA-approved EDOF IOL with zero clinical contrast sensitivity loss warning (FDA PMA P980040/S176).
-- [How Cataracts Form & Lens Permanence Guide](https://premium-iol.maranoeye.com/cataract-education): Clinical guide to crystallin protein breakdown, the 5 stages of nuclear sclerosis, and why medical-grade acrylic IOLs never cloud, yellow, or develop cataracts again (AAO EyeSmart®).
+- [Clareon® Vivity® IOL Guide](https://premium-iol.maranoeye.com/clareon-vivity): Alcon non-diffractive EDOF lens ($4,100/eye all-inclusive; FDA approved 2020, PMA P930014/S126 & P190018) on 0.0-glistening blue-light-filtering Clareon® acrylic. 20/20 distance, 20/20–20/25 intermediate (26 in / 66 cm), <2% severe halos. Optional ~-0.50D mini-monovision. Trade-offs: occasional readers (+1.25D–+1.50D) for tiny print and FDA mesopic (low-light) contrast labeling note.
+- [Clareon® PanOptix® Pro Trifocal IOL Guide](https://premium-iol.maranoeye.com/panoptix-pro): Alcon next-generation trifocal IOL ($4,100/eye all-inclusive; US launch May 2025; PMA P190018 & original PanOptix P040020/S087) with ENLIGHTEN® NXT optics (94% light utilization; 50% less scatter than original 88% PanOptix). Focal peaks at 16 in reading, 24 in screens, and distance; 91.6% complete glasses freedom (Zhu et al. 2023 PMID 36745314) & 99.2% would choose again. Trade-offs: mild adapting night halos (2–8 weeks), slight dim-light contrast trade-off, strict ocular health requirements.
+- [TECNIS PureSee™ Refractive EDOF IOL Guide](https://premium-iol.maranoeye.com/tecnis-puresee): Johnson & Johnson MedTech purely refractive EDOF lens ($4,100/eye all-inclusive; Model DEN00V / Toric II DET150–DET375; PMA P980040/S176) on clear UV-blocking Abbe 55 acrylic (~100% light transmission, zero diffractive rings, no FDA contrast sensitivity loss warning). Optional ~-0.50D mini-monovision. Trade-offs: light readers for tiny print, clear UV-only optic (no blue-light tint), shorter US registry history than Vivity.
+- [Compare All 4 Lenses Side-by-Side](https://premium-iol.maranoeye.com/compare-premium-iols): Full clinical comparison of Vivity, PanOptix Pro, PureSee, and standard Medicare-covered monofocal IOLs.
+- [Cataract Surgery Cost & Medicare Guide](https://premium-iol.maranoeye.com/cataract-surgery-cost-medicare): Written breakdown of Medicare Part B coverage, $4,100/eye all-inclusive premium packages, HSA/FSA eligibility, and 0% APR financing.
+- [How Cataracts Form & Lens Permanence Guide](https://premium-iol.maranoeye.com/cataract-education): Clinical guide to the 5 stages of cataracts and why acrylic IOLs never develop cataracts again (AAO EyeSmart®).
 
 ## Astigmatism, Medicare & Transparent Pricing Policy
-- **$0 Toric Astigmatism Upgrade:** Over 60% (~72%) of cataract patients present with >=0.50 D of corneal astigmatism (Ferrer-Blasco et al. 2009 PMID 19101427). Custom Toric astigmatism correction is included at **no additional upgrade fee** on all premium lenses (Clareon Vivity, PanOptix Pro, and TECNIS PureSee) at Marano Eye Care.
-- **Medicare & Commercial Insurance:** Core cataract surgery (CPT 66984), anesthesia, facility fees, and a conventional single-focus monofocal IOL are covered by Medicare Part B and major medical insurance plans (subject to standard deductible/coinsurance; CMS Medicare.gov).
-- **Financing & Pre-Tax Savings:** Written benefit verification provided before scheduling; 100% HSA/FSA eligible plus 24-month 0% APR financing (~$170/mo for premium IOL packages) via CareCredit®.
+- **$4,100/Eye All-Inclusive Premium Package:** Includes Clareon® Vivity®, PanOptix® Pro, or TECNIS PureSee™, PLUS the **LENSAR ALLY® 3D robotic laser ($0 extra)** and **custom Toric astigmatism correction ($0 extra)** — over 60% (~72%) of cataract eyes have ≥0.50 D of astigmatism (Ferrer-Blasco et al. 2009 PMID 19101427).
+- **Medicare & Commercial Insurance:** Core cataract surgery (CPT 66984), anesthesia, Ridgedale Surgery Center facility fees, and a conventional single-focus monofocal IOL are covered by Medicare Part B and major medical insurance plans (subject to deductible/coinsurance; CMS Medicare.gov).
+- **Financing & Pre-Tax Savings:** Written benefit verification provided before scheduling; 100% HSA/FSA eligible plus 24-month 0% APR financing (~$171/mo per eye for premium IOL packages; ~$66/mo for optional laser-only on standard monofocal).
 
 ## Extended Clinical Reference
 - [Full Clinical & Optical Physics Documentation](https://premium-iol.maranoeye.com/llms-full.txt)

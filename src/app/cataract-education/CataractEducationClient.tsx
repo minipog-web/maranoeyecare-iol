@@ -9,6 +9,7 @@ import LazySimulatorGate from '@/components/ui/LazySimulatorGate';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
 import { Cataract3DPreviewPlaceholder } from '@/components/ui/SimulatorPreviewPlaceholders';
 import { trackEvent } from '@/lib/gtag';
+import { openConsultModal } from '@/lib/consult-modal';
 import { updateUrlHash } from '@/lib/tracking-params';
 import { handleHorizontalTabKeyDown, renderFootnoteText, smoothScrollToElement } from '@/lib/ui';
 
@@ -194,6 +195,11 @@ const cataractFaqs = [
     answer:
       'Not at all. We use gentle topical numbing eye drops and light twilight relaxation, with zero needles, zero injections, and zero stitches. The ~10-minute procedure is comfortable and you head home the same morning.',
   },
+  {
+    question: 'What causes cataracts besides aging, and are there different types?',
+    answer:
+      'Yes. While natural aging and UV light exposure are the primary drivers, cataracts also fall into three main types—Nuclear Sclerotic (gradual yellowing of the lens center), Cortical (spoke-like wedge opacities causing sun glare and night starbursts), and Posterior Subcapsular (faster-progressing haze at the back center affecting reading and bright light early) [4]. Additional risk factors include corticosteroids (oral, inhaled, or eye drops), diabetes, smoking, high nearsightedness (myopia), and prior eye trauma or surgery.',
+  },
 ];
 
 export default function CataractEducationClient() {
@@ -258,19 +264,23 @@ export default function CataractEducationClient() {
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full bg-white/[0.04] border border-white/10 hover:text-primary transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 hover:text-primary transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <Icon name="HomeIcon" size={13} />
+              <Icon name="ArrowLeftIcon" size={13} className="shrink-0" />
               <span>Home</span>
             </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-foreground font-medium">
-              Cataract Education &amp; Lens Permanence
+            <span className="inline-flex items-center gap-2">
+              <span className="text-white/25" aria-hidden="true">
+                /
+              </span>
+              <span className="text-foreground font-medium">
+                Cataract Education &amp; Lens Permanence
+              </span>
             </span>
           </nav>
 
           <div className="max-w-4xl mx-auto text-center">
-            <div className="atelier-kicker mb-5 max-w-full">
+            <div className="atelier-kicker justify-center text-center mb-5 max-w-full">
               <Icon name="EyeIcon" size={14} className="text-primary shrink-0" />
               <span className="min-w-0 break-words">
                 Clinical Education · Ocular Anatomy &amp; Pathology
@@ -278,19 +288,19 @@ export default function CataractEducationClient() {
             </div>
 
             <div className="flex justify-center mb-5">
-              <MedicalReviewBadge compact />
+              <MedicalReviewBadge compact centered />
             </div>
 
             <h1 className="font-display text-[clamp(2.05rem,1.25rem+3.1vw,3.65rem)] font-medium text-foreground leading-[1.1] tracking-display-tight mb-6">
               How Cataracts Form &amp; Why{' '}
               <span className="font-semibold hero-display-gold block sm:inline">
-                Lens Replacement is Permanent
+                Lens Replacement Is Permanent
               </span>
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed mb-10 max-w-3xl mx-auto font-normal">
               {renderFootnoteText(
-                'A cataract isn’t a film on the surface of your eye. It’s the gradual yellowing and clumping of proteins inside your natural lens [4]. Explore all 5 progression stages in 3D below and see why a clear acrylic optic cures cataracts permanently [4, 6].'
+                'A cataract isn’t a film on the surface of your eye. It’s the gradual yellowing and clumping of proteins inside your natural lens [4]. Explore all 5 progression stages in 3D below and see why a clear acrylic optic replaces cataracts permanently [4, 6].'
               )}
             </p>
           </div>
@@ -358,22 +368,21 @@ export default function CataractEducationClient() {
 
           {/* Above-the-Fold Primary & Secondary Conversion Actions */}
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-xl mx-auto">
-            <Link
-              href="#consultation"
-              onClick={(e) => {
-                const targetEl =
-                  document.getElementById('consultation') || document.getElementById('booking');
-                if (targetEl) {
-                  e.preventDefault();
-                  smoothScrollToElement(targetEl.id);
-                  updateUrlHash(targetEl.id);
-                }
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent({
+                  action: 'cataract_education_hero_cta',
+                  category: 'Conversion',
+                  label: 'Book 1-on-1 Cataract Exam',
+                });
+                openConsultModal({ source: 'Cataract Education Hero CTA' });
               }}
               className="btn-premium-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-extrabold min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <span>Schedule Cataract Evaluation</span>
+              <span>Book 1-on-1 Cataract Exam</span>
               <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
-            </Link>
+            </button>
             <a
               href="#cataract-3d-simulator"
               onClick={(e) => {
@@ -383,7 +392,7 @@ export default function CataractEducationClient() {
               }}
               className="btn-premium-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <span>Explore 3D Eye Model</span>
+              <span>Explore 5 Stages Below</span>
               <Icon name="ArrowDownIcon" size={15} className="text-primary shrink-0" />
             </a>
           </div>
@@ -488,7 +497,13 @@ export default function CataractEducationClient() {
                             : 'bg-black/40 border border-white/[0.08] hover:border-white/30 hover:bg-white/[0.05] hover:-translate-y-0.5'
                         }`}
                       >
-                        <div className="flex items-center justify-between w-full mb-2">
+                        <div
+                          className={`flex items-center w-full mb-2 gap-2 ${
+                            isPermanentSolution
+                              ? 'justify-center sm:justify-between'
+                              : 'justify-between'
+                          }`}
+                        >
                           <span
                             className={`text-xs font-bold uppercase tracking-wider ${
                               isPermanentSolution ? 'text-primary' : 'text-slate-300'
@@ -668,7 +683,7 @@ export default function CataractEducationClient() {
                     <div>
                       <h4 className="text-sm font-bold uppercase tracking-wider text-foreground mb-2 flex items-center gap-2">
                         <Icon name="DocumentTextIcon" size={16} className="text-primary" />
-                        What Is Happening Inside The Lens
+                        What Is Happening Inside the Lens
                       </h4>
                       <p className="text-foreground text-sm sm:text-base leading-relaxed">
                         {renderFootnoteText(activeStage.description)}
@@ -734,7 +749,7 @@ export default function CataractEducationClient() {
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                             <Icon name="SparklesIcon" size={13} className="text-primary" />
-                            What The Patient Sees
+                            What the Patient Sees
                           </span>
                           <span className="text-xs text-slate-300 font-medium">Simulated View</span>
                         </div>
@@ -753,7 +768,7 @@ export default function CataractEducationClient() {
                                 </span>
                               </div>
                               <p className="text-xs text-white/90 font-medium font-mono">
-                                20/20 Optical Target • Edge Contrast
+                                20/20 Optical Target · Edge Contrast
                               </p>
                             </div>
                             <div className="text-right">
@@ -806,6 +821,88 @@ export default function CataractEducationClient() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <hr className="section-divider" aria-hidden="true" />
+
+      {/* ── 3 CLINICAL TYPES OF CATARACTS & RISK FACTORS ── */}
+      <section className="bg-section-education py-16 sm:py-24 relative overflow-x-clip">
+        <div className="relative z-10 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+          <div className="max-w-3xl mx-auto mb-10 text-center">
+            <div className="atelier-kicker mb-4">Clinical Classification</div>
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-normal sm:font-medium text-foreground">
+              The 3 Clinical Types of Cataracts &amp;{' '}
+              <span className="font-semibold hero-display-gold">Key Risk Factors</span>
+            </h2>
+            <p className="text-slate-200 text-sm sm:text-base mt-2.5 leading-relaxed">
+              {renderFootnoteText(
+                'The 5-stage model above illustrates nuclear yellowing—the most common form—yet cataracts develop in three distinct patterns inside the natural lens [4].'
+              )}
+            </p>
+          </div>
+
+          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 mb-6">
+            {[
+              {
+                badge: 'Most Common',
+                title: 'Nuclear Sclerotic',
+                accent: 'text-[#f2d69b] border-primary/30 bg-primary/10',
+                body: 'The center (nucleus) of the lens hardens and yellows gradually over years (shown in the 5-stage viewer above). Causes washed-out colors, distance haze, and frequent glasses prescription changes [4].',
+              },
+              {
+                badge: 'Edge Glare Pattern',
+                title: 'Cortical',
+                accent: 'text-sky-200 border-sky-400/30 bg-sky-500/10',
+                body: 'Spoke-like white wedge opacities form at the outer edge of the lens and extend inward. Scatters light sharply, causing daytime sun glare, oncoming headlight starbursts, and contrast loss [4].',
+              },
+              {
+                badge: 'Faster-Progressing',
+                title: 'Posterior Subcapsular (PSC)',
+                accent: 'text-amber-200 border-amber-400/30 bg-amber-500/10',
+                body: 'Clouding forms directly at the back center of the lens in the main light path. Often progresses faster, disrupts close reading and bright sunlight early, and more frequently affects diabetics, steroid users, and younger adults [4].',
+              },
+            ].map((type) => (
+              <div
+                key={type.title}
+                className="luxury-glass-card rounded-3xl p-6 border border-white/[0.09] flex flex-col justify-between overflow-hidden"
+              >
+                <div className="specular-top-light" aria-hidden="true" />
+                <div>
+                  <span
+                    className={`inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border mb-4 ${type.accent}`}
+                  >
+                    {type.badge}
+                  </span>
+                  <h3 className="font-display text-xl font-semibold text-white mb-2.5">
+                    {type.title}
+                  </h3>
+                  <p className="text-sm text-slate-200 leading-relaxed">
+                    {renderFootnoteText(type.body)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="max-w-6xl mx-auto rounded-2xl bg-white/[0.03] border border-white/[0.09] px-5 sm:px-7 py-5 flex flex-col md:flex-row md:items-center gap-4">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <Icon name="InformationCircleIcon" size={18} />
+              </span>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#e5c98c]">
+                Non-Age Risk Factors
+              </p>
+            </div>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              While aging and cumulative UV light are the primary drivers, cataracts can also be
+              accelerated by <strong className="text-white">corticosteroids</strong> (oral, inhaled,
+              or eye drops), <strong className="text-white">diabetes</strong>,{' '}
+              <strong className="text-white">smoking</strong>,{' '}
+              <strong className="text-white">high nearsightedness (myopia)</strong>, and{' '}
+              <strong className="text-white">prior eye trauma or surgery</strong>.
+            </p>
           </div>
         </div>
       </section>
@@ -1084,12 +1181,14 @@ export default function CataractEducationClient() {
                       }
                     }
                   }}
-                  className="btn-premium-primary w-full sm:w-auto group inline-flex items-center justify-center pl-6 pr-3 py-3 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-extrabold touch-manipulation min-h-[48px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="btn-premium-primary w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-primary text-[#000000] rounded-full text-sm sm:text-base font-extrabold text-center touch-manipulation min-h-[48px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <span>Book MD Consult</span>
-                  <div className="ml-3 w-6 h-6 rounded-full bg-black/10 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 shrink-0">
-                    <Icon name="ArrowRightIcon" size={14} className="text-black" />
-                  </div>
+                  <Icon
+                    name="ArrowRightIcon"
+                    size={15}
+                    className="text-black shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+                  />
                 </Link>
               </div>
             </div>

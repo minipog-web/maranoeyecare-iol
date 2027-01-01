@@ -104,7 +104,7 @@ export default function PaymentVerificationSection({
                 ))}
               </ol>
 
-              <div className="pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="pt-5 border-t border-white/[0.08] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-xs text-slate-200">
                   <Icon name="LockClosedIcon" size={15} className="text-primary shrink-0" />
                   <span>No hidden fees · Signed consent required</span>
@@ -112,7 +112,7 @@ export default function PaymentVerificationSection({
                 <button
                   type="button"
                   onClick={() => onRequestSummary('Payment Verification CTA')}
-                  className="btn-premium-primary min-h-[48px] px-6 py-3 rounded-full text-sm font-extrabold inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
+                  className="btn-premium-primary min-h-[48px] px-6 py-3 rounded-full text-sm font-extrabold text-center inline-flex items-center justify-center gap-2 w-full xl:w-auto shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
                 >
                   <span>Request My Written Cost Summary</span>
                   <Icon name="ArrowRightIcon" size={15} className="text-black shrink-0" />

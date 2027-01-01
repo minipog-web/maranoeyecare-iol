@@ -126,8 +126,7 @@ body {
 @supports (text-wrap: balance) {
   h1,
   h2,
-  h3,
-  .font-display {
+  h3 {
     text-wrap: balance;
   }
 }
@@ -610,6 +609,10 @@ h3 .font-display strong {
     letter-spacing: 0.08em !important;
   }
 
+  .atelier-kicker {
+    letter-spacing: 0.08em;
+  }
+
   .text-\[8px\]:not(sup):not(sub),
   .text-\[8\.5px\]:not(sup):not(sub),
   .text-\[9px\]:not(sup):not(sub),
@@ -620,8 +623,8 @@ h3 .font-display strong {
     line-height: 1.38 !important;
   }
 
-  .text-\[11px\]:not(sup):not(sub):not(button):not(button *):not([role='tab']):not([role='tab'] *),
-  .text-\[11\.5px\]:not(sup):not(sub):not(button):not(button *):not([role='tab']):not(
+  .text-\[11px\]:not(sup):not(sub):not(button):not(button *):not(a):not(a *):not([role='tab']):not([role='tab'] *),
+  .text-\[11\.5px\]:not(sup):not(sub):not(button):not(button *):not(a):not(a *):not([role='tab']):not(
       [role='tab'] *
     ) {
     font-size: 0.8125rem !important;
@@ -805,7 +808,7 @@ h3 .font-display strong {
    LUXURY CLINICAL BUTTON DESIGN SYSTEM (Lustrous Gold & Obsidian, AAA Legibility)
    ───────────────────────────────────────────────────────────── */
 
-.btn-premium-primary {
+:where(.btn-premium-primary) {
   border-radius: 9999px;
 }
 
@@ -948,11 +951,11 @@ a.bg-primary:not([aria-disabled='true']):active {
 
 /* Tactile arrow icon disc inside primary CTA */
 .btn-premium-primary div.rounded-full,
-.btn-premium-primary span.rounded-full,
+.btn-premium-primary span.rounded-full:not(.animate-spin):not(.h-2):not([data-badge]),
 a.bg-primary div.rounded-full,
-a.bg-primary span.rounded-full,
+a.bg-primary span.rounded-full:not(.animate-spin):not(.h-2):not([data-badge]),
 button.bg-primary div.rounded-full,
-button.bg-primary span.rounded-full {
+button.bg-primary span.rounded-full:not(.animate-spin):not(.h-2):not([data-badge]) {
   background: rgba(5, 6, 8, 0.14) !important;
   color: #050608 !important;
   border: 1px solid rgba(5, 6, 8, 0.22) !important;
@@ -966,11 +969,11 @@ button.bg-primary span.rounded-full {
 }
 
 .btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover div.rounded-full,
-.btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-full,
+.btn-premium-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-full:not(.animate-spin):not(.h-2):not([data-badge]),
 a.bg-primary:not([aria-disabled='true']):hover div.rounded-full,
-a.bg-primary:not([aria-disabled='true']):hover span.rounded-full,
+a.bg-primary:not([aria-disabled='true']):hover span.rounded-full:not(.animate-spin):not(.h-2):not([data-badge]),
 button.bg-primary:not(:disabled):not([aria-disabled='true']):hover div.rounded-full,
-button.bg-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-full {
+button.bg-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-full:not(.animate-spin):not(.h-2):not([data-badge]) {
   background: rgba(5, 6, 8, 0.22) !important;
   border-color: rgba(5, 6, 8, 0.35) !important;
   transform: scale(1.05);
@@ -986,6 +989,7 @@ button.bg-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-
   background: linear-gradient(180deg, #1b212e 0%, #10141f 100%) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
+  text-align: center !important;
   letter-spacing: 0.02em !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
   -webkit-font-smoothing: antialiased !important;
@@ -1058,15 +1062,6 @@ button.bg-primary:not(:disabled):not([aria-disabled='true']):hover span.rounded-
 /* ─────────────────────────────────────────
    GLOBAL SCROLL
 ───────────────────────────────────────── */
-
-html {
-  scroll-padding-top: 6.5rem;
-}
-@media (max-width: 640px) {
-  html {
-    scroll-padding-top: 5.5rem;
-  }
-}
 
 /* ─────────────────────────────────────────
    PREMIUM FORM FOCUS STATES

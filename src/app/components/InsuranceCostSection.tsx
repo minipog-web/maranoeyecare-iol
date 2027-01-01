@@ -32,19 +32,21 @@ const costPillars: CostPillar[] = [
       'Accredited Ridgedale Surgery Center facility care [8]',
       'Board-certified anesthesiologist & gentle twilight care [8]',
       'Standard single-focus monofocal lens (distance only) [4, 8]',
+      '1 pair of standard post-cataract eyeglasses (or contacts) under Part B [8]',
       'Full 90-day post-operative surgeon follow-up visits',
     ],
     footerNote:
-      '*Medicare & commercial plans cover the medical surgery, operating suite, and baseline lens [8].',
+      '*Medicare covers core medical care & baseline lens [8]. Post-op prescription eye drops bill via Medicare Part D / pharmacy benefits.',
     ctaLabel: 'Check My Medicare Benefits',
   },
   {
-    badge: 'Most Popular Upgrade',
+    badge: 'All-Inclusive Premium',
     badgeType: 'featured',
     title: 'Advanced Lifestyle IOLs',
     subtitle: 'Clareon Vivity · PanOptix Pro · TECNIS PureSee',
-    priceHeadline: 'The Lifetime Optical Upgrade',
-    priceSub: 'Insurance covers your surgery; you invest only in the multi-distance optic [8]',
+    priceHeadline: '$4,100 / eye (All-Inclusive)',
+    priceSub:
+      'Insurance covers your surgery; includes LENSAR ALLY® laser & custom Toric ($0 extra) [7, 8]',
     highlights: [
       'Seamless distance, dashboard, computer & reading focus [1, 2, 3]',
       'LENSAR ALLY® 3D laser mapping & micro-precise arcuate incisions included ($0 extra) [7]',
@@ -60,13 +62,13 @@ const costPillars: CostPillar[] = [
     badge: 'Flexible & Tax-Advantaged',
     badgeType: 'financing',
     title: '0% APR & Pre-Tax Savings',
-    subtitle: 'CareCredit · HSA · FSA',
+    subtitle: 'CareCredit® · HSA · FSA',
     priceHeadline: 'From ~$171 / mo per eye',
     priceSub:
-      '~$5.62/day per eye over 24 mo at 0% APR (or ~$66/mo per eye for laser with standard monofocal)',
+      '$4,100/eye (~$5.62/day) over 24 mo at 0% APR, or $1,600/eye (~$67/mo) for laser + monofocal',
     highlights: [
       '24-month 0% APR CareCredit® plans (~$5.62/day per eye for premium IOLs with laser)',
-      'Laser precision option for standard monofocal from ~$66/mo per eye (laser included with all premium IOLs)',
+      'Laser precision option for standard monofocal from ~$67/mo per eye (laser included with all premium IOLs)',
       '100% HSA & FSA eligible: save 20%–35% using pre-tax dollars',
       'Zero prepayment penalties or hidden administrative fees',
       '2-minute soft credit check with zero impact to your credit score',
@@ -240,7 +242,7 @@ export default function InsuranceCostSection({
 
         {/* Lifetime Value Ledger: One-Time IOL vs 20 Years of Glasses */}
         <MobileAccordion
-          label="Compare 20-Year Glasses Cost ($7k–$11k+) vs. One-Time IOL Upgrade"
+          label="Compare 20-Year Glasses Cost ($7.4k–$10.4k+) vs. One-Time IOL Upgrade"
           badge="Tap to view lifetime cost breakdown"
           className="mb-10 sm:mb-14"
         >
@@ -281,7 +283,7 @@ export default function InsuranceCostSection({
                         8–10 Pairs of Progressive Lenses &amp; Frames
                       </span>
                       <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                        ~$4,800 – $6,500
+                        ~$4,800–$6,500
                       </span>
                     </div>
                     <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
@@ -289,7 +291,7 @@ export default function InsuranceCostSection({
                         Reading Glasses &amp; Backup Pairs
                       </span>
                       <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                        ~$100 – $200
+                        ~$100–$200
                       </span>
                     </div>
                     <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
@@ -297,7 +299,7 @@ export default function InsuranceCostSection({
                         Prescription Sunglasses &amp; Polarized Coatings
                       </span>
                       <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                        ~$1,500 – $2,200
+                        ~$1,500–$2,200
                       </span>
                     </div>
                     <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
@@ -305,7 +307,7 @@ export default function InsuranceCostSection({
                         Biannual Refraction Exams &amp; Lens Changes
                       </span>
                       <span className="font-mono text-foreground font-semibold shrink-0 text-right">
-                        ~$1,000 – $1,500
+                        ~$1,000–$1,500
                       </span>
                     </div>
                     <div className="flex justify-between items-baseline gap-3 py-2 border-b border-white/[0.06]">
@@ -329,7 +331,7 @@ export default function InsuranceCostSection({
                     </div>
                   </div>
                   <div className="text-xl sm:text-2xl font-bold font-mono text-red-300 text-left sm:text-right shrink-0">
-                    $7,400 – $10,400+
+                    $7,400–$10,400+
                   </div>
                 </div>
               </div>
@@ -393,7 +395,7 @@ export default function InsuranceCostSection({
                       />
                       <span className="text-foreground/90">
                         <strong>0% APR financing:</strong> Spread your investment over 24 months
-                        from ~$171/mo per eye for premium IOLs (robotic laser included) or ~$66/mo
+                        from ~$171/mo per eye for premium IOLs (robotic laser included) or ~$67/mo
                         per eye for laser with standard monofocal with zero interest.
                       </span>
                     </div>

@@ -66,7 +66,7 @@ export default function Footer() {
           </div>
           <div className="rounded-2xl bg-gradient-to-b from-white/[0.035] to-white/[0.01] border border-white/[0.08] hover:border-primary/35 p-4 sm:p-5 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-1">
-              Cedar Knolls, NJ
+              Surgical Center
             </p>
             <p className="font-bold text-white">Surgical Suite</p>
             <p className="text-slate-300 mt-0.5">Ridgedale Surgery Center</p>
@@ -77,12 +77,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="my-6 py-6 border-t border-b border-border/40 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-3 text-sm text-muted-foreground">
-          <p>
-            © 2026 Marano Eye Care. Matthew Marano Jr., MD &amp; Sherief Raouf, MD. All rights
+        <div className="my-6 py-6 border-t border-b border-border/40 flex flex-col xl:flex-row items-center justify-between text-center xl:text-left gap-3 text-sm text-muted-foreground">
+          <p className="shrink-0">
+            © 2027 Marano Eye Care. Matthew Marano Jr., MD &amp; Sherief Raouf, MD. All rights
             reserved.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 md:justify-end">
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 xl:justify-end">
             <span className="py-2">Livingston · Denville · Newark, NJ</span>
             <span className="hidden sm:inline text-border">·</span>
             <a

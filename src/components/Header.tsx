@@ -201,41 +201,74 @@ export default function Header() {
         </div>
 
         {office.isPaid ? (
-          /* Paid Search Stripped Header: Mobile = Logo + Prominent Phone Only (Hero Form is right below); Desktop = Logo + Phone + 1 CTA */
-          <div className="flex items-center gap-2 sm:gap-3 xl:gap-4 shrink-0">
-            <a
-              key={office.phoneHref}
-              href={office.phoneHref}
-              suppressHydrationWarning
-              onClick={(e) => handlePhoneClick('paid-header', e)}
-              aria-label={`Call Marano Eye Care ${office.city ? `${office.city} Office ` : ''}at ${office.phoneDisplay}`}
-              className="group inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] px-3.5 py-1.5 sm:px-2.5 rounded-full border border-primary/75 bg-primary/15 sm:border-transparent sm:bg-transparent text-[13px] xs:text-[14px] sm:text-sm xl:text-base font-extrabold text-primary sm:text-foreground hover:text-primary shadow-[0_4px_16px_rgba(197,160,89,0.2)] sm:shadow-none transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+          /* Paid Search Header: Mobile (< lg) stays Logo + Prominent Phone Only; Desktop (lg+) adds 4 flat nav links */
+          <>
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-2 py-1.5 rounded-full border border-white/[0.09] bg-[#0d1019]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shrink-0"
             >
-              <span className="sm:w-8 sm:h-8 sm:rounded-full sm:bg-primary/15 flex items-center justify-center shrink-0 sm:border sm:border-primary/30 sm:group-hover:bg-primary/25 sm:group-hover:border-primary/50 transition-colors">
-                <Icon name="PhoneIcon" size={15} className="text-primary sm:w-[15px] sm:h-[15px]" />
-              </span>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary sm:hidden">
-                Call
-              </span>
-              <span
-                className="font-extrabold sm:font-bold text-white tracking-tight sm:tracking-wide"
+              {navLinks.map((link) => {
+                const isActive =
+                  link.href === pathname ||
+                  (link.href === '/#vision' && LENS_SECTION_ROUTES.includes(pathname));
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={link.href === pathname ? 'page' : undefined}
+                    onClick={(e) => handleNavClick(e, link.href, link.label)}
+                    className={`relative min-h-[44px] inline-flex items-center px-3 xl:px-4 py-1.5 text-[13px] xl:text-sm font-bold uppercase tracking-[0.08em] transition-colors duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+                      isActive
+                        ? 'text-[#FFF3D6] bg-primary/15 border border-primary/35'
+                        : 'border border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-2 sm:gap-3 xl:gap-4 shrink-0">
+              <a
+                key={office.phoneHref}
+                href={office.phoneHref}
                 suppressHydrationWarning
+                onClick={(e) => handlePhoneClick('paid-header', e)}
+                aria-label={`Call Marano Eye Care ${office.city ? `${office.city} Office ` : ''}at ${office.phoneDisplay}`}
+                className="group inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] px-3.5 py-1.5 sm:px-2.5 rounded-full border border-primary/75 bg-primary/15 sm:border-transparent sm:bg-transparent text-[13px] xs:text-[14px] sm:text-sm xl:text-base font-extrabold text-primary sm:text-foreground hover:text-primary shadow-[0_4px_16px_rgba(197,160,89,0.2)] sm:shadow-none transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
-                {office.phoneDisplay}
-              </span>
-            </a>
+                <span className="sm:w-8 sm:h-8 sm:rounded-full sm:bg-primary/15 flex items-center justify-center shrink-0 sm:border sm:border-primary/30 sm:group-hover:bg-primary/25 sm:group-hover:border-primary/50 transition-colors">
+                  <Icon
+                    name="PhoneIcon"
+                    size={15}
+                    className="text-primary sm:w-[15px] sm:h-[15px]"
+                  />
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-primary sm:hidden">
+                  Call
+                </span>
+                <span
+                  className="font-extrabold sm:font-bold text-white tracking-tight sm:tracking-wide"
+                  suppressHydrationWarning
+                >
+                  {office.phoneDisplay}
+                </span>
+              </a>
 
-            <div className="h-5 w-[1px] bg-white/[0.08] hidden sm:block" aria-hidden="true" />
+              <div className="h-5 w-[1px] bg-white/[0.08] hidden sm:block" aria-hidden="true" />
 
-            <button
-              type="button"
-              onClick={(e) => handleBookingClick(e, 'paid-desktop')}
-              className="btn-premium-primary hidden sm:inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-sm px-4 xl:px-5 py-2 font-extrabold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
-            >
-              <span className="hidden sm:inline xl:hidden">Book MD Consult</span>
-              <span className="hidden xl:inline">Book My 1-on-1 MD Consult</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={(e) => handleBookingClick(e, 'paid-desktop')}
+                className="btn-premium-primary hidden sm:inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-sm px-4 xl:px-5 py-2 font-extrabold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
+              >
+                <span className="hidden sm:inline xl:hidden">Book MD Consult</span>
+                <span className="hidden xl:inline">Book My 1-on-1 MD Consult</span>
+              </button>
+            </div>
+          </>
         ) : (
           <>
             {/* Desktop Nav: 4 flat, plain-language links for 60+ readability */}

@@ -66,7 +66,7 @@ export default function LensProfileCard({
             <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 mt-auto">
               <Link
                 href={profile.href}
-                className="btn-premium-secondary inline-flex items-center justify-between w-full px-5 py-2.5 rounded-full text-sm font-bold text-white min-h-[48px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="btn-premium-secondary inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 rounded-full text-sm font-bold text-white text-center min-h-[48px] transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
                 <span>{profile.ctaLabel}</span>
                 <Icon name="ArrowRightIcon" size={14} className={profile.accentText} />
@@ -74,9 +74,10 @@ export default function LensProfileCard({
               <button
                 type="button"
                 onClick={() => onSelectLensForConsult(profile.lensKey)}
-                className="btn-premium-primary group inline-flex items-center justify-between w-full pl-5 pr-2 py-2 rounded-full text-sm font-extrabold text-black min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="btn-premium-primary group inline-flex items-center justify-between gap-2 w-full px-2 py-2 rounded-full text-sm font-extrabold text-black min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
-                <span>Evaluate This Lens</span>
+                <span className="w-8 h-8 shrink-0" aria-hidden="true" />
+                <span className="flex-1 text-center">Evaluate This Lens</span>
                 <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
                   <Icon
                     name="ArrowRightIcon"

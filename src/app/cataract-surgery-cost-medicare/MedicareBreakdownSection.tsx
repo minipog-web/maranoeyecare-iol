@@ -192,6 +192,15 @@ export default function MedicareBreakdownSection() {
                 'Medicare Part B covers 80% of approved charges for standard non-laser cataract surgery with a baseline monofocal lens. Your annual Part B deductible—and any applicable 20% coinsurance not paid by a Medigap supplemental policy—must be met for standard cataract surgery to carry no remaining medical balance [8].'
               )}
             </p>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mt-2">
+              <strong className="text-white">
+                Prescription Eye Drops (Part D) &amp; Pre-Op Clearance:
+              </strong>{' '}
+              Post-operative prescription eye drops (antibiotic, steroid, and NSAID) are billed
+              through Medicare Part D or commercial pharmacy benefits rather than Part B surgical
+              benefits. Any required pre-op medical clearance (such as PCP labs or an EKG) bills
+              under standard medical coverage.
+            </p>
           </div>
         </div>
       </div>

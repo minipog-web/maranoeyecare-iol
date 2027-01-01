@@ -6,7 +6,9 @@ import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import MedicalReviewBadge from '@/components/seo/MedicalReviewBadge';
+import GoogleReviewPill from '@/app/components/GoogleReviewPill';
 import HeroConsultationForm from '@/app/components/HeroConsultationForm';
+import type { GoogleReviewsSummary } from '@/lib/google-reviews';
 import { trackEvent } from '@/lib/gtag';
 import { openConsultModal } from '@/lib/consult-modal';
 import { getOfficeContext, updateUrlHash, type OfficeContext } from '@/lib/tracking-params';
@@ -25,7 +27,11 @@ const HeroLensQuiz = dynamic(() => import('@/app/components/HeroLensQuiz'), {
   ),
 });
 
-export default function CompareIolsClient() {
+export default function CompareIolsClient({
+  initialReviews,
+}: {
+  initialReviews?: GoogleReviewsSummary;
+} = {}) {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [quizMounted, setQuizMounted] = useState(false);
   const [office, setOffice] = useState<OfficeContext | null>(null);
@@ -152,22 +158,27 @@ export default function CompareIolsClient() {
                 className="hover:text-primary transition-colors inline-flex items-center gap-1.5 min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-full px-3.5 py-2 bg-white/[0.04] border border-white/10 touch-manipulation"
               >
                 <Icon name="ArrowLeftIcon" size={13} className="shrink-0" />
-                <span>Marano Eye Care Home</span>
+                <span>Home</span>
               </Link>
-              <span className="text-white/20" aria-hidden="true">
-                /
+              <span className="inline-flex items-center gap-2">
+                <span className="text-white/25" aria-hidden="true">
+                  /
+                </span>
+                <span className="text-primary font-medium tracking-wide">Compare Premium IOLs</span>
               </span>
-              <span className="text-primary font-medium tracking-wide">Compare Premium IOLs</span>
             </nav>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-7 flex flex-col items-start min-w-0">
-              <div className="atelier-kicker mb-3 sm:mb-4">
+              <div className="atelier-kicker mb-3 sm:mb-4 max-w-full">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                <span>
-                  Side-by-Side Clinical Guide ·{' '}
-                  {office?.city ? `${office.city}, NJ` : 'Livingston & Denville, NJ'}
+                <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                  <span>Side-by-Side Clinical Guide</span>
+                  <span className="hidden sm:inline" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>{office?.city ? `${office.city}, NJ` : 'Livingston & Denville, NJ'}</span>
                 </span>
               </div>
 
@@ -186,19 +197,19 @@ export default function CompareIolsClient() {
               </p>
 
               {/* Mobile Primary Jump to Form + Table Anchor */}
-              <div className="flex flex-wrap items-center gap-2.5 mb-3 sm:mb-5 w-full sm:w-auto">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 mb-3 sm:mb-5 w-full sm:w-auto">
                 <a
                   href="#booking"
                   onClick={(e) => handleAnchorClick(e, 'booking', 'hero_mobile_book_cta')}
-                  className="lg:hidden btn-premium-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold min-h-[48px] flex-1 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="lg:hidden btn-premium-primary inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-5 py-3 text-[13px] sm:text-sm font-extrabold whitespace-nowrap min-h-[48px] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span>Book 1-on-1 Consult</span>
+                  <span>Book Consult</span>
                   <Icon name="ArrowDownIcon" size={14} className="text-black shrink-0" />
                 </a>
                 <a
                   href="#comparison-table"
                   onClick={(e) => handleAnchorClick(e, 'comparison-table', 'hero_table_cta')}
-                  className="btn-premium-secondary inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-5 py-3 text-sm font-semibold text-white min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="btn-premium-secondary inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-5 py-3 text-[13px] sm:text-sm font-semibold text-white whitespace-nowrap min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>4-Lens Table</span>
                   <Icon name="ArrowDownIcon" size={14} className="text-primary shrink-0" />
@@ -228,6 +239,9 @@ export default function CompareIolsClient() {
                     idPrefix="compare-hero"
                   />
                 </div>
+              </div>
+              <div className="mt-3.5 flex justify-center">
+                <GoogleReviewPill initialSummary={initialReviews} />
               </div>
             </div>
           </div>
@@ -339,8 +353,9 @@ export default function CompareIolsClient() {
           </div>
 
           <p className="mt-4 text-xs sm:text-[13px] text-slate-200 text-center">
-            *Meta-analysis of PanOptix trifocal studies reporting complete spectacle independence
-            [1]. Individual outcomes depend on corneal health, retinal status, and lifestyle goals.
+            {renderFootnoteText(
+              '*Meta-analysis of PanOptix trifocal studies reporting complete spectacle independence [1]. Individual outcomes depend on corneal health, retinal status, and lifestyle goals.'
+            )}
           </p>
 
           {/* Post-Table Conversion Strip */}
@@ -390,9 +405,9 @@ export default function CompareIolsClient() {
               In-Depth IOL Breakdown: Technology, Trade-Offs &amp; Candidacy
             </h2>
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Every intraocular lens uses distinct optical physics with clear strengths, honest
-              trade-offs, and specific eyes it serves best—confirmed by 3D LENSAR ALLY® biometry
-              during your 1-on-1 exam [7].
+              {renderFootnoteText(
+                'Every intraocular lens uses distinct optical physics with clear strengths, honest trade-offs, and specific eyes it serves best—confirmed by 3D LENSAR ALLY® biometry during your 1-on-1 exam [7].'
+              )}
             </p>
           </div>
 

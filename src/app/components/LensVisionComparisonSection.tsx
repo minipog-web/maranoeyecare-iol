@@ -1145,7 +1145,7 @@ export default function LensVisionComparisonSection({
                       data-lens={isPeekingBaseline ? 'monofocal' : activeMobileLensId}
                       className={`w-2 h-2 rounded-full shrink-0 ${styles.mobileSceneTagDot}`}
                     />
-                    <span className="truncate max-w-[110px] xs:max-w-[140px] sm:max-w-none">
+                    <span className="truncate max-w-[160px] xs:max-w-[195px] sm:max-w-none">
                       {isPeekingBaseline
                         ? 'Monofocal'
                         : lenses.find((l) => l.id === activeMobileLensId)?.name}
@@ -1481,7 +1481,7 @@ export default function LensVisionComparisonSection({
                 <span className="text-primary font-bold">Digital Toric Optics</span> Included at{' '}
                 <span className="text-primary font-bold">$0 Extra</span>
               </h4>
-              <p className="text-sm sm:text-[15px] text-white leading-relaxed font-normal text-left sm:text-center max-w-4xl mx-auto">
+              <p className="text-sm sm:text-[15px] text-white leading-relaxed font-normal text-center max-w-4xl mx-auto">
                 {renderFootnoteText(
                   'Because LENSAR ALLY® maps your iris in 3D before surgery [7], Dr. Marano and Dr. Raouf align custom Toric optics to the exact degree, included at $0 additional upgrade fee with every Clareon® Vivity®, PanOptix® Pro, and TECNIS PureSee™ lens. (Single-focus Toric monofocals carry a separate fee above standard Medicare coverage [8].)'
                 )}

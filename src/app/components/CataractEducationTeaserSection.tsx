@@ -27,7 +27,7 @@ const STAGE_PILLS = [
   { idx: 1, code: '02', label: 'Early Glare' },
   { idx: 2, code: '03', label: 'Yellowing' },
   { idx: 3, code: '04', label: 'Dense Cataract' },
-  { idx: 4, code: '05', label: 'Acrylic IOL Cure' },
+  { idx: 4, code: '05', label: 'Acrylic IOL Clarity' },
 ];
 
 export default function CataractEducationTeaserSection() {
@@ -81,7 +81,10 @@ export default function CataractEducationTeaserSection() {
                     medical-grade acrylic restores vivid clarity, and the new optic{' '}
                     <strong className="text-white font-semibold">
                       {renderFootnoteText('can never cloud or form a cataract again [4, 6].')}
-                    </strong>
+                    </strong>{' '}
+                    {renderFootnoteText(
+                      'If the thin natural membrane behind the lens ever turns hazy months or years later (Posterior Capsule Opacification), a painless 60-second in-office YAG laser clears it permanently [4].'
+                    )}
                   </p>
 
                   {/* Interactive 5-Stage Synced Control Pills */}
@@ -163,12 +166,14 @@ export default function CataractEducationTeaserSection() {
                   <Link
                     href="/cataract-education"
                     onClick={handleGuideClick}
-                    className="btn-premium-primary inline-flex items-center justify-between gap-2.5 pl-4 sm:pl-5 pr-2 py-2.5 rounded-full text-xs xs:text-sm font-extrabold min-h-[50px] touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    className="btn-premium-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-extrabold text-center sm:whitespace-nowrap min-h-[50px] touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
-                    <span>Explore Full 5-Stage Cataract Guide</span>
-                    <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
-                      <Icon name="ArrowRightIcon" size={14} className="text-black" />
-                    </span>
+                    <span>Full 5-Stage Cataract Guide</span>
+                    <Icon
+                      name="ArrowRightIcon"
+                      size={15}
+                      className="text-black shrink-0 transition-transform group-hover:translate-x-0.5"
+                    />
                   </Link>
 
                   <a
@@ -178,9 +183,9 @@ export default function CataractEducationTeaserSection() {
                       smoothScrollToElement('vision');
                       updateUrlHash('vision');
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-primary/45 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition-colors min-h-[48px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-primary/45 text-xs sm:text-sm font-bold text-center sm:whitespace-nowrap text-slate-200 hover:text-white transition-colors min-h-[50px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
-                    <span>Compare Replacement Lenses</span>
+                    <span>Compare Lenses</span>
                     <Icon name="ArrowDownIcon" size={14} className="text-primary shrink-0" />
                   </a>
                 </div>

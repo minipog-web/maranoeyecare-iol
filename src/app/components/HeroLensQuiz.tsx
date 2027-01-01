@@ -270,9 +270,10 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
               });
               onLockInLens(result, answers);
             }}
-            className="btn-premium-primary w-full rounded-full pl-5 pr-2 py-2 min-h-[54px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
+            className="btn-premium-primary w-full rounded-full px-2 py-2 min-h-[54px] flex items-center justify-between gap-2 text-sm sm:text-base font-extrabold leading-snug whitespace-normal touch-manipulation group focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
           >
-            <span className="text-left">Request a 1-on-1 {result.shortName} Consult</span>
+            <span className="w-9 h-9 shrink-0" aria-hidden="true" />
+            <span className="flex-1 text-center">Request a 1-on-1 {result.shortName} Consult</span>
             <span
               className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
               aria-hidden="true"
@@ -285,7 +286,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
             </span>
           </button>
           <p className="text-center text-xs sm:text-[13px] text-slate-200 font-medium leading-relaxed">
-            Your {result.shortName} match pre-fills automatically — no need to re-type.
+            Your {result.shortName} match pre-fills automatically—no need to re-type.
           </p>
         </div>
 

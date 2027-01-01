@@ -28,7 +28,7 @@ export const COMPARISON_ROWS: CompareRow[] = [
     vivity: '20/20 Binocular Crisp Distance Vision [2]',
     panoptix: '20/20 Binocular Crisp Distance Vision [1]',
     puresee: '20/20 Binocular Crisp Distance Vision [3]',
-    monofocal: '20/20 at one fixed focal distance [4, 8]',
+    monofocal: '20/20 at one fixed focal target (distance, near, or monovision) [4, 8]',
   },
   {
     parameter: 'Computer / Dashboard',
@@ -70,7 +70,8 @@ export const COMPARISON_ROWS: CompareRow[] = [
     vivity: 'Included at $0 extra (+ LENSAR ALLY® 3D laser included) [7]',
     panoptix: 'Included at $0 extra (+ LENSAR ALLY® 3D laser included) [7]',
     puresee: 'Included at $0 extra (+ LENSAR ALLY® 3D laser included) [7]',
-    monofocal: 'Standard sphere covered; Toric or LENSAR ALLY® laser is elective [7, 8]',
+    monofocal:
+      'Standard sphere covered; standalone Toric monofocal or LENSAR ALLY® laser is elective [7, 8]',
   },
   {
     parameter: 'Best For',
@@ -254,7 +255,7 @@ export const LENS_PROFILES: LensDetailProfile[] = [
     platformMaterial:
       'Clareon® 0.0-glistening hydrophobic acrylic (UV & blue-light filtering) · STABLEFORCE® haptics [6]',
     lightEfficiency:
-      '94% light utilization (6% scatter — 50% less scatter than original 88% PanOptix) [5]',
+      '94% light utilization (6% scatter—50% less scatter than original 88% PanOptix) [5]',
     technologyExplanation:
       'Launched in the US in May 2025, precision-etched concentric diffractive rings distribute incoming light simultaneously across three calibrated focal peaks—distance, natural arm’s-length screens (24 in / 60 cm), and close reading (16 in / 40 cm)—while capturing 94% of light energy [1, 5].',
     uniqueProperties: [
@@ -490,12 +491,12 @@ export const LENS_PROFILES: LensDetailProfile[] = [
       'Medical-grade hydrophobic acrylic (permanent, cataract-free clarity) · Medicare Part B covered [4, 8]',
     lightEfficiency: '100% of light concentrated onto one fixed focal distance [4]',
     technologyExplanation:
-      'A smooth, ring-free single-power optic that focuses 100% of incoming light onto one fixed focal plane—typically distance—establishing the clinical gold standard for maximum retinal contrast and minimal optical artifacts [4].',
+      'A smooth, ring-free single-power optic that focuses 100% of incoming light onto one fixed focal target—most commonly distance, but also near focus (popular with lifelong nearsighted readers) or monovision / mini-monovision (one eye set for distance, the other slightly closer)—establishing the clinical gold standard for maximum retinal contrast and minimal optical artifacts [4].',
     uniqueProperties: [
-      '100% of light dedicated to a single focal plane—highest possible baseline retinal contrast sensitivity [4]',
+      '100% of light dedicated to a single focal target—distance, near focus, or monovision/mini-monovision—for maximum baseline retinal contrast [4]',
       'Covered by Medicare Part B & commercial medical insurance (subject to standard deductible/coinsurance) with $0 elective optic upgrade fee [8]',
       'Recommended candidly by our surgeons for ~20% of eyes evaluated when macular, optic-nerve, or corneal findings make it the safest choice [4, 8]',
-      'Optional LENSAR ALLY® 3D robotic laser precision (~$66/mo per eye) or elective Toric astigmatism upgrade available if desired [7]',
+      'Optional standalone Toric Monofocal (for high astigmatism with a single-focus goal) or LENSAR ALLY® 3D robotic laser (~$67/mo per eye) available [7]',
     ],
     strengths: [
       {

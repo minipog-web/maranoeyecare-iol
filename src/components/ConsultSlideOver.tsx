@@ -1,12 +1,22 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import Icon from '@/components/ui/AppIcon';
-import HeroConsultationForm from '@/app/components/HeroConsultationForm';
 import { trackEvent } from '@/lib/gtag';
 import { CONSULT_MODAL_EVENT, type OpenConsultModalOptions } from '@/lib/consult-modal';
 import { getOfficeCityFromPathname } from '@/lib/tracking-params';
+
+const HeroConsultationForm = dynamic(() => import('@/app/components/HeroConsultationForm'), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-[360px] flex flex-col items-center justify-center text-center py-10">
+      <div className="w-9 h-9 rounded-full border-2 border-primary/25 border-t-primary animate-spin mb-3" />
+      <p className="text-sm font-medium text-slate-200">Loading consultation form…</p>
+    </div>
+  ),
+});
 
 export default function ConsultSlideOver() {
   const pathname = usePathname();

@@ -95,7 +95,7 @@ export default function NonCoveredUpgradesSection() {
 
                     <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs sm:text-sm">
                       {upgrade.includedItems.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
+                        <li key={item} className="flex items-start gap-2 sm:last:odd:col-span-2">
                           <Icon
                             name="CheckIcon"
                             size={15}
@@ -146,6 +146,27 @@ export default function NonCoveredUpgradesSection() {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Standalone Toric Monofocal (Astigmatism-Only Option) */}
+        <div className="rounded-2xl bg-white/[0.03] border border-white/[0.12] p-5 sm:p-6 flex items-start gap-3.5 mb-6 sm:mb-8">
+          <div className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0 text-sky-300 mt-0.5">
+            <Icon name="ScaleIcon" size={20} />
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-display text-base sm:text-lg font-semibold text-white leading-snug mb-1">
+              Standalone Toric Monofocal (Astigmatism-Only Option)
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-4xl">
+              Patients with significant corneal astigmatism who prefer a single-focus lens—or have
+              macular or retinal conditions where EDOF/Trifocal optics are not advised—may elect a
+              standalone <strong className="text-white">Toric Monofocal IOL</strong> to sharpen
+              single-focus distance vision (reading glasses are still needed for close work). Exact
+              pricing is itemized in your written quote before scheduling. Custom Toric correction
+              remains included at <strong className="text-[#f2d69b]">$0 extra</strong> inside all
+              premium EDOF and Trifocal packages.
+            </p>
+          </div>
         </div>
 
         {/* Crucial Reassurance Banner */}

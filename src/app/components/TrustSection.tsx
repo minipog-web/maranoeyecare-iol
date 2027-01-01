@@ -12,7 +12,7 @@ const maranoAwards = [
     icon: 'TrophyIcon',
   },
   {
-    value: '2024 - 2026',
+    value: '2024–2026',
     label: 'Castle Connolly Top Doc',
     sublabel: 'National recognition',
     icon: 'AcademicCapIcon',
@@ -286,7 +286,7 @@ export default function TrustSection() {
               </div>
 
               {/* Credential badge docked below portrait on tablet/laptop, floating on xl+ */}
-              <div className="mt-4 mx-auto max-w-xs sm:max-w-sm xl:max-w-none xl:mt-0 xl:absolute xl:-bottom-6 xl:-right-10 xl:w-52 glass-card-bright rounded-3xl p-4 sm:p-5 shadow-2xl z-40">
+              <div className="mt-4 mx-auto max-w-xs sm:max-w-sm xl:max-w-none xl:mt-0 xl:absolute xl:-bottom-6 xl:-left-10 xl:w-52 glass-card-bright rounded-3xl p-4 sm:p-5 shadow-2xl z-40">
                 <div className="flex items-center gap-2 mb-2 xl:mb-3">
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                     <Icon name="SparklesIcon" size={12} className="text-primary" />
@@ -326,7 +326,7 @@ export default function TrustSection() {
 
               <MobileAccordion
                 label="View Dr. Raouf's Fellowship Training & Research"
-                badge="Harvard Medical School · 12+ Peer-Reviewed Papers"
+                badge="UIC Cornea Fellowship · 12+ Peer-Reviewed Papers"
               >
                 <div className="space-y-6 sm:space-y-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-x-8 sm:gap-y-6">
@@ -372,7 +372,7 @@ export default function TrustSection() {
                           'Subspecialist in Corneal Cross-Linking (CXL), LASIK, PRK & Ocular Surface Disease',
                           'Author of 12+ peer-reviewed scientific publications in leading ophthalmology journals',
                           'Active Member, American Academy of Ophthalmology (AAO) & ASCRS',
-                          'Serving patients across Livingston & Denville, NJ',
+                          'Serving patients across Livingston, Denville & Newark, NJ',
                         ]?.map((item) => (
                           <li
                             key={item}

@@ -137,7 +137,7 @@ export default function FooterTopBar() {
       {/* Row 2: Full-Width Uncrowded Navigation Strip */}
       <nav
         aria-label="Footer Navigation"
-        className="flex flex-wrap items-center justify-center lg:justify-between gap-x-4 gap-y-1.5 pt-4 border-t border-white/[0.06]"
+        className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 pt-4 border-t border-white/[0.06]"
       >
         {FOOTER_LINKS.map((link) => (
           <Link

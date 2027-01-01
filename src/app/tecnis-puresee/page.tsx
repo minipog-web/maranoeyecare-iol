@@ -1,15 +1,21 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import BookingSection from '@/app/components/BookingSection';
-import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
+import { LENS_PAGE_CONFIGS } from '@/lib/lens-pages-data';
 import PureSeePageClient from './PureSeePageClient';
 
+const BookingSection = dynamic(() => import('@/app/components/BookingSection'));
+
 export const revalidate = 86400;
+
+const pureseeConfig = LENS_PAGE_CONFIGS.puresee;
+const pureseeSchemaData = pureseeConfig.seoSchema;
+const pureseeFaqs = pureseeConfig.faqs.items;
 
 export const metadata: Metadata = {
   title: 'TECNIS PureSee EDOF Lens NJ: Outcomes & Cost | Marano Eye',
@@ -23,6 +29,16 @@ export const metadata: Metadata = {
     'tecnis puresee night driving',
     'zero contrast warning iol',
     'marano eye care puresee',
+  ],
+  authors: [
+    {
+      name: 'Matthew Marano Jr., MD',
+      url: 'https://www.maranoeyecare.com/provider/matthew-j-marano-jr-md',
+    },
+    {
+      name: 'Sherief Raouf, MD',
+      url: 'https://www.maranoeyecare.com/provider/sherief-raouf-md',
+    },
   ],
   alternates: {
     canonical: '/tecnis-puresee',
@@ -43,6 +59,12 @@ export const metadata: Metadata = {
     ],
     locale: 'en_US',
     type: 'article',
+    publishedTime: '2026-01-15T00:00:00Z',
+    modifiedTime: '2027-01-01T00:00:00Z',
+    authors: [
+      'https://www.maranoeyecare.com/provider/matthew-j-marano-jr-md',
+      'https://www.maranoeyecare.com/provider/sherief-raouf-md',
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -50,6 +72,10 @@ export const metadata: Metadata = {
     description:
       'Purely refractive EDOF optics with Abbe 55 clarity, zero diffractive rings & $0 Toric upgrade at Marano Eye Care NJ.',
     images: ['/assets/images/puresee_iol_real.jpg'],
+  },
+  other: {
+    'article:modified_time': '2027-01-01T00:00:00Z',
+    'llm-summary': pureseeSchemaData.llmSummary,
   },
 };
 
@@ -59,16 +85,33 @@ const pureseeSchemas = [
     '@type': 'MedicalWebPage',
     '@id': 'https://premium-iol.maranoeye.com/tecnis-puresee#webpage',
     url: 'https://premium-iol.maranoeye.com/tecnis-puresee',
+    inLanguage: 'en-US',
     name: 'TECNIS PureSee IOL Clinical Guide & Outcomes | Marano Eye Care NJ',
     description:
-      'Detailed clinical overview of the Johnson & Johnson TECNIS PureSee refractive extended depth of focus intraocular lens, optical physics, contrast sensitivity, and 3-way comparisons.',
+      'Detailed clinical overview of the Johnson & Johnson TECNIS PureSee refractive extended depth of focus intraocular lens, optical physics, contrast sensitivity, risks, prior LASIK screening, and 3-way comparisons.',
     isPartOf: { '@id': 'https://premium-iol.maranoeye.com/#website' },
-    lastReviewed: '2026-12-24',
-    dateModified: '2026-12-24',
+    publisher: { '@id': 'https://premium-iol.maranoeye.com/#medical-business' },
+    datePublished: pureseeSchemaData.datePublished,
+    dateModified: '2027-01-01',
+    lastReviewed: '2027-01-01',
+    author: [
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
+      { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
+    ],
     reviewedBy: [
       { '@id': 'https://premium-iol.maranoeye.com/#dr-marano' },
       { '@id': 'https://premium-iol.maranoeye.com/#dr-raouf' },
     ],
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: 'https://premium-iol.maranoeye.com/assets/images/puresee_iol_real.jpg',
+    },
+    citation: pureseeSchemaData.citations,
+    mentions: pureseeSchemaData.mentions,
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '[data-speakable="summary"]', '[data-speakable="scorecard"]'],
+    },
     medicalAudience: {
       '@type': 'MedicalAudience',
       audienceType: 'Cataract Patients, Presbyopia Patients, Night Drivers, Computer Professionals',
@@ -76,9 +119,22 @@ const pureseeSchemas = [
     about: {
       '@type': 'MedicalDevice',
       name: 'TECNIS PureSee Refractive Extended Depth of Focus IOL',
-      manufacturer: 'Johnson & Johnson MedTech',
+      identifier: pureseeSchemaData.fdaPma,
+      manufacturer: { '@type': 'Organization', name: pureseeSchemaData.manufacturer },
       description:
         'Purely refractive extended depth of focus intraocular lens providing uninterrupted continuous vision from distance to intermediate with ~100% light utilization and zero FDA contrast sensitivity loss warning.',
+    },
+    mainEntity: {
+      '@type': 'Offer',
+      name: 'TECNIS PureSee Premium Lens Package',
+      description:
+        'All-inclusive per-eye elective package including LENSAR ALLY 3D robotic laser and custom Toric II astigmatism correction at $0 extra fee.',
+      price: '4100',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      areaServed: { '@type': 'State', name: 'New Jersey' },
+      url: 'https://premium-iol.maranoeye.com/tecnis-puresee',
+      seller: { '@id': 'https://premium-iol.maranoeye.com/#medical-business' },
     },
   },
   {
@@ -94,6 +150,12 @@ const pureseeSchemas = [
       {
         '@type': 'ListItem',
         position: 2,
+        name: 'Compare Premium IOLs',
+        item: 'https://premium-iol.maranoeye.com/compare-premium-iols',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
         name: 'TECNIS PureSee IOL Guide',
         item: 'https://premium-iol.maranoeye.com/tecnis-puresee',
       },
@@ -103,80 +165,14 @@ const pureseeSchemas = [
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     '@id': 'https://premium-iol.maranoeye.com/tecnis-puresee#faq',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What makes TECNIS PureSee different from other EDOF lenses?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Older extended-focus lenses relied on diffractive rings that scatter light. TECNIS PureSee uses smooth, continuous surface refraction to transmit ~100% of incoming light, making it the only FDA-approved EDOF lens in our lineup with no FDA contrast sensitivity loss warning.',
-        },
+    mainEntity: pureseeFaqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.schemaAnswer,
       },
-      {
-        '@type': 'Question',
-        name: 'How does TECNIS PureSee compare to Clareon Vivity?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Both are non-diffractive EDOF lenses priced at $4,100 per eye at Marano Eye Care with $0 extra Toric astigmatism upgrade. PureSee uses purely refractive optics with Abbe 55 material (~100% light transmission and no FDA contrast loss warning), while Vivity uses Alcon’s X-WAVE™ plateau on the 0.0-glistening Clareon® platform. Your surgeon recommends the best match based on your night-driving needs, pupil size, and corneal optics.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How does night driving feel with TECNIS PureSee?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Because PureSee has zero diffractive rings, its night glare and halo profile matches a standard single-focus monofocal lens, giving you crisp confidence against oncoming headlights and rainy highways.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Will I still need reading glasses with TECNIS PureSee?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'PureSee delivers sharp 20/20 distance clarity, continuous 20/20–20/25 focus across dashboards and desktop monitors, and reliable near vision for phones and menus. Lightweight readers may occasionally be used for tiny print or prolonged novel reading in low light.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Does TECNIS PureSee correct astigmatism at no extra Toric fee?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. Dr. Matthew Marano Jr. and Dr. Sherief Raouf pair the TECNIS PureSee Toric II IOL with LENSAR ALLY® 3D laser iris registration for exact rotational stability, included at $0 extra upgrade fee.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is Abbe 55, and why does it improve contrast?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The Abbe number measures how cleanly a lens focuses colors without rainbow fringing (chromatic aberration). PureSee’s proprietary Abbe 55 biomaterial preserves crisp edge contrast and vivid color fidelity in both bright sunlight and dimmed restaurants.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can a cataract return, or will the TECNIS PureSee lens ever cloud?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Never. Your clouded biological lens is permanently replaced with high-purity hydrophobic acrylic that never yellows, ages, or develops a cataract again, locking in stable optical clarity for life.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What does Medicare cover, and what is out of pocket?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Medicare Part B and commercial plans cover your core cataract surgery, surgical center facility fee, and anesthesia. Your elective TECNIS PureSee package is $4,100 per eye and includes both the LENSAR ALLY® 3D robotic laser and custom Toric astigmatism correction at $0 extra fee, with 100% HSA/FSA eligibility, 24-month 0% APR financing (~$171/mo per eye), and a written benefit breakdown before surgery.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How fast is recovery after TECNIS PureSee laser surgery?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Performed in ~10 minutes under gentle numbing eye drops at Ridgedale Surgery Center (zero needles, zero stitches), most patients drive and return to screens within 24 to 48 hours.',
-        },
-      },
-    ],
+    })),
   },
 ];
 
@@ -196,16 +192,8 @@ export default async function TecnisPureSeePage() {
       <div className="min-h-[100dvh] bg-background text-foreground" suppressHydrationWarning>
         <Header />
 
-        <HeroSection
-          initialReviews={reviews}
-          heroTitleLine1="TECNIS PureSee™ EDOF Lens"
-          heroTitleLine2="Zero Diffractive Rings · Pure Refractive Clarity"
-          heroDesc="~100% light transmission · no FDA contrast warning · $4,100/eye · $0 Toric upgrade"
-        />
-
         <main id="main-content" className="overflow-x-clip">
-          {/* Client Interactive Body Content */}
-          <PureSeePageClient />
+          <PureSeePageClient initialReviews={reviews} />
 
           {/* Hub-and-Spoke Internal Link Mesh */}
           <RelatedClinicalGuides currentSlug="tecnis-puresee" />

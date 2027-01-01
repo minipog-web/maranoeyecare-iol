@@ -79,7 +79,7 @@ const ROWS: MatrixRow[] = [
       vivity: { text: 'Crisp HD Clarity [2]', tone: 'emerald' },
       panoptix: { text: 'Crisp HD Clarity [1]', tone: 'emerald' },
       puresee: { text: 'Crisp HD Clarity [3]', tone: 'emerald' },
-      monofocal: { text: 'Crisp Single Focus [4]', tone: 'emerald' },
+      monofocal: { text: 'Crisp Single Focus (Dist., Near, or Monovision) [4]', tone: 'emerald' },
     },
   },
   {
@@ -110,6 +110,16 @@ const ROWS: MatrixRow[] = [
       panoptix: { text: 'Mild Halos (Temporary) [1]', tone: 'gold' },
       puresee: { text: 'No Rings · Max Contrast [3]', tone: 'sky' },
       monofocal: { text: 'Minimal Glare [4]', tone: 'emerald' },
+    },
+  },
+  {
+    label: 'Low-Light Contrast',
+    sublabel: 'Dim rooms, dusk & rain',
+    values: {
+      vivity: { text: 'Monofocal-Like (FDA Mesopic Note) [2]', tone: 'gold' },
+      panoptix: { text: 'Strong (94% Light · Slight Dim Trade-Off) [1, 5]', tone: 'purple' },
+      puresee: { text: 'Uncompromised · No FDA Warning [3]', tone: 'sky' },
+      monofocal: { text: 'Highest Baseline Contrast [4]', tone: 'emerald' },
     },
   },
   {
@@ -182,10 +192,10 @@ export default function LensComparisonMatrix() {
 
         {/* Desktop 5-Column Architectural Matrix */}
         <div className="hidden lg:block overflow-x-auto">
-          <table className="w-full border-collapse text-left">
+          <table className="w-full table-fixed border-collapse text-left">
             <thead>
               <tr className="border-b border-white/[0.08]">
-                <th scope="col" className="py-4 px-4 xl:px-5 w-[18%] align-bottom">
+                <th scope="col" className="py-4 px-3 xl:px-4 w-[16%] align-bottom">
                   <span className="text-xs font-bold uppercase tracking-[0.1em] text-slate-200">
                     Visual Feature
                   </span>
@@ -194,13 +204,13 @@ export default function LensComparisonMatrix() {
                   <th
                     key={col.key}
                     scope="col"
-                    className={`py-4 px-3 xl:px-3.5 w-[20.5%] align-bottom border-l border-white/[0.06] ${
+                    className={`py-4 px-2.5 xl:px-3 w-[21%] align-bottom border-l border-white/[0.06] ${
                       col.key === 'vivity' ? 'bg-primary/[0.04]' : ''
                     }`}
                   >
                     {col.badge && (
                       <span
-                        className={`inline-block whitespace-normal xl:whitespace-nowrap text-xs font-bold uppercase tracking-[0.04em] px-2.5 py-0.5 rounded-full border mb-2 ${col.headerBg} ${col.accentClass}`}
+                        className={`inline-block whitespace-normal text-[11px] xl:text-xs font-bold uppercase tracking-[0.04em] px-2.5 py-0.5 rounded-full border mb-2 ${col.headerBg} ${col.accentClass}`}
                       >
                         {col.badge}
                       </span>
@@ -216,7 +226,7 @@ export default function LensComparisonMatrix() {
             <tbody className="divide-y divide-white/[0.06]">
               {ROWS.map((row) => (
                 <tr key={row.label} className="hover:bg-white/[0.02] transition-colors">
-                  <th scope="row" className="py-3.5 px-4 xl:px-5 align-middle">
+                  <th scope="row" className="py-3.5 px-3 xl:px-4 align-middle">
                     <span className="block text-sm font-bold text-white leading-snug">
                       {row.label}
                     </span>
@@ -229,12 +239,12 @@ export default function LensComparisonMatrix() {
                     return (
                       <td
                         key={`${row.label}-${col.key}`}
-                        className={`py-3.5 px-2.5 xl:px-3.5 align-middle border-l border-white/[0.06] ${
+                        className={`py-3.5 px-2.5 xl:px-3 align-middle border-l border-white/[0.06] ${
                           col.key === 'vivity' ? 'bg-primary/[0.04]' : ''
                         }`}
                       >
                         <span
-                          className={`inline-flex items-center whitespace-normal xl:whitespace-nowrap px-2.5 py-1.5 rounded-lg border text-xs xl:text-[13px] font-semibold leading-snug ${getToneClasses(cell.tone)}`}
+                          className={`inline-flex items-center whitespace-normal px-2.5 py-1.5 rounded-lg border text-xs xl:text-[13px] font-semibold leading-snug ${getToneClasses(cell.tone)}`}
                         >
                           {renderFootnoteText(cell.text)}
                         </span>
@@ -246,13 +256,13 @@ export default function LensComparisonMatrix() {
             </tbody>
             <tfoot>
               <tr className="border-t border-white/[0.08] bg-white/[0.02]">
-                <td className="py-4 px-4 xl:px-5 text-xs text-slate-200 leading-snug">
+                <td className="py-4 px-3 xl:px-4 text-xs text-slate-200 leading-snug">
                   *Standard Medicare Part B deductible &amp; coinsurance apply.
                 </td>
                 {COLUMNS.map((col) => (
                   <td
                     key={`cta-${col.key}`}
-                    className={`py-4 px-2.5 xl:px-3.5 border-l border-white/[0.06] ${
+                    className={`py-4 px-2.5 xl:px-3 border-l border-white/[0.06] ${
                       col.key === 'vivity' ? 'bg-primary/[0.04]' : ''
                     }`}
                   >
@@ -266,7 +276,7 @@ export default function LensComparisonMatrix() {
                             label: `Matrix CTA: ${col.name}`,
                           })
                         }
-                        className="w-full min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold text-center whitespace-normal xl:whitespace-nowrap transition-colors active:scale-[0.98] flex items-center justify-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none bg-primary/15 hover:bg-primary hover:text-[#000000] border border-primary/45 text-[#F5E4C3]"
+                        className="w-full min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold text-center whitespace-normal transition-colors active:scale-[0.98] flex items-center justify-center gap-1.5 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none bg-primary/15 hover:bg-primary hover:text-[#000000] border border-primary/45 text-[#F5E4C3]"
                       >
                         <span>{col.ctaLabel}</span>
                         <Icon name="ArrowRightIcon" size={13} className="shrink-0" />

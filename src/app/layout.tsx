@@ -468,6 +468,7 @@ gtag('consent', 'default', {
         <link rel="dns-prefetch" href="https://www.googleadservices.com" />
         <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://cdn.callrail.com" />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         {/* Single-path tracking: direct gtag.js below owns GA4, Google Ads, Enhanced Conversions, and GFN swaps.
@@ -485,7 +486,7 @@ gtag('consent', 'default', {
     var rawQ = u.search.slice(1).replace(/\\?/g, '&');
     var rp = new URLSearchParams(rawQ);
     var cp = new URLSearchParams();
-    var singleRe = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword)$/i;
+    var singleRe = /^(gclid|gbraid|wbraid|utm_[a-z_]+|keyword|loc_phys|loc_int)$/i;
     rp.forEach(function(v, k) {
       var tk = k.trim();
       if (!tk) return;

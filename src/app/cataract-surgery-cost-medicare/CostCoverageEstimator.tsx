@@ -65,7 +65,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
     if (addRoboticLaser) {
       return {
         label: 'Robotic Laser-Assisted Surgery (with Standard Monofocal Lens)',
-        headline: 'From ~$66 / month',
+        headline: 'From ~$67 / month',
         sub: '24-month 0% APR CareCredit® laser-only option. Adds computer-guided 3D robotic femtosecond laser precision to your Medicare-covered single-focus monofocal lens [7, 8].',
         items: [
           'LENSAR ALLY® 3D femtosecond laser capsulotomy & pre-softening [7]',
@@ -271,7 +271,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                         Add Robotic Laser
                       </span>
                       <span className="block text-xs text-[#f2d69b] mt-0.5">
-                        Out-of-Pocket (~$66/mo per eye)
+                        Out-of-Pocket (~$67/mo per eye)
                       </span>
                     </button>
                   </div>
@@ -336,7 +336,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                   Core Cataract Surgery (Always Covered When Medically Necessary)
                 </p>
                 <p className="text-xs sm:text-[13.5px] text-slate-200 leading-relaxed mb-3">
-                  {renderFootnoteText(activePlan.summary, { withoutLink: true })}
+                  {renderFootnoteText(activePlan.summary)}
                 </p>
                 <div className="flex flex-wrap gap-2 text-xs text-emerald-200">
                   {[
@@ -385,7 +385,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
 
                 <p className="text-sm font-semibold text-white mb-1">{outOfPocket.label}</p>
                 <p className="text-xs sm:text-[13.5px] text-slate-200 leading-relaxed mb-4">
-                  {renderFootnoteText(outOfPocket.sub, { withoutLink: true })}
+                  {renderFootnoteText(outOfPocket.sub)}
                 </p>
 
                 <ul className="space-y-2 text-xs sm:text-[13px] mb-4">
@@ -399,7 +399,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                         }`}
                       />
                       <span className="text-slate-100 leading-snug">
-                        {renderFootnoteText(item, { withoutLink: true })}
+                        {renderFootnoteText(item)}
                       </span>
                     </li>
                   ))}
@@ -414,7 +414,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
               </div>
 
               {/* Action Footer */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-1">
                 <p className="text-xs text-slate-300 leading-snug max-w-sm">
                   Illustrative bill-split preview only. Exact dollar amounts verified in writing
                   before scheduling.
@@ -422,7 +422,7 @@ export default function CostCoverageEstimator({ onRequestBreakdown }: CostCovera
                 <button
                   type="button"
                   onClick={handleSubmitClick}
-                  className="btn-premium-primary min-h-[50px] px-6 py-3 rounded-full text-sm font-extrabold inline-flex items-center justify-center gap-2 shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
+                  className="btn-premium-primary min-h-[50px] px-6 py-3 rounded-full text-sm font-extrabold text-center inline-flex items-center justify-center gap-2 w-full xl:w-auto shrink-0 touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
                 >
                   <span>Get My Written Line-by-Line Cost Breakdown</span>
                   <Icon name="ArrowRightIcon" size={16} className="text-black shrink-0" />
