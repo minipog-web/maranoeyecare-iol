@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import BookingSection from '@/app/components/BookingSection';
+import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
@@ -154,6 +155,13 @@ export default async function ComparePremiumIolsPage() {
 
       <div className="min-h-[100dvh] bg-background text-foreground" suppressHydrationWarning>
         <Header />
+
+        <HeroSection
+          initialReviews={reviews}
+          heroTitleLine1="Compare Premium IOLs"
+          heroTitleLine2="Vivity vs PanOptix Pro vs PureSee"
+          heroDesc="Side-by-side clinical matrix & 60-second lens quiz · $4,100/eye · $0 Toric upgrade · 1-on-1 surgeon guidance"
+        />
 
         <main id="main-content" className="overflow-x-clip">
           <CompareIolsClient />

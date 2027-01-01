@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import BookingSection from '@/app/components/BookingSection';
+import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
@@ -122,6 +123,13 @@ export default async function CataractSurgeryCostMedicarePage() {
 
       <div className="min-h-[100dvh] bg-background text-foreground" suppressHydrationWarning>
         <Header />
+
+        <HeroSection
+          initialReviews={reviews}
+          heroTitleLine1="Cataract Surgery Cost & Medicare"
+          heroTitleLine2="$1,600 Laser · $4,100 Premium IOL · 0% Financing"
+          heroDesc="Itemized Medicare Part B coverage vs. out-of-pocket premium lens fees · written cost summary upfront"
+        />
 
         <main id="main-content" className="overflow-x-clip">
           <CostMedicareClient initialReviews={reviews} />

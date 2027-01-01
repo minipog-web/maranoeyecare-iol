@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import BookingSection from '@/app/components/BookingSection';
+import HeroSection from '@/app/components/HeroSection';
 import StickyCTABar from '@/app/components/StickyCTABar';
 import RelatedClinicalGuides from '@/components/seo/RelatedClinicalGuides';
 import { fetchGoogleReviewsSummary } from '@/lib/google-reviews-server';
@@ -194,6 +195,13 @@ export default async function TecnisPureSeePage() {
 
       <div className="min-h-[100dvh] bg-background text-foreground" suppressHydrationWarning>
         <Header />
+
+        <HeroSection
+          initialReviews={reviews}
+          heroTitleLine1="TECNIS PureSee™ EDOF Lens"
+          heroTitleLine2="Zero Diffractive Rings · Pure Refractive Clarity"
+          heroDesc="~100% light transmission · no FDA contrast warning · $4,100/eye · $0 Toric upgrade"
+        />
 
         <main id="main-content" className="overflow-x-clip">
           {/* Client Interactive Body Content */}

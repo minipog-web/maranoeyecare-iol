@@ -42,7 +42,9 @@ export default function StickyCTABar({
   const reviews = useGoogleReviews(initialReviews);
   const pathname = usePathname();
   const routeCity = getOfficeCityFromPathname(pathname);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  );
   const [dismissed, setDismissed] = useState(false);
   const [office, setOffice] = useState<OfficeContext>(() =>
     getDefaultOfficeContextForCity(routeCity)
@@ -119,7 +121,8 @@ export default function StickyCTABar({
             }
           });
           isAtBookingOrFooter = intersectingElements.size > 0;
-          updateVisibility(window.scrollY > 400 && !isAtBookingOrFooter);
+          const mobileVisible = typeof window !== 'undefined' && window.innerWidth < 768;
+          updateVisibility(!isAtBookingOrFooter && (mobileVisible || window.scrollY > 400));
         },
         { rootMargin: '100px 0px 100px 0px' }
       );
@@ -145,7 +148,8 @@ export default function StickyCTABar({
 
     const handleScroll = () => {
       if (isAtBookingOrFooter) return;
-      const nextVisible = window.scrollY > 400 && !isAtBookingOrFooter;
+      const mobileVisible = typeof window !== 'undefined' && window.innerWidth < 768;
+      const nextVisible = !isAtBookingOrFooter && (mobileVisible || window.scrollY > 400);
       if (nextVisible === lastVisible) return;
       updateVisibility(nextVisible);
     };
