@@ -42,9 +42,7 @@ export default function StickyCTABar({
   const reviews = useGoogleReviews(initialReviews);
   const pathname = usePathname();
   const routeCity = getOfficeCityFromPathname(pathname);
-  const [visible, setVisible] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth < 768
-  );
+  const [visible, setVisible] = useState(true);
   const [dismissed, setDismissed] = useState(false);
   const [office, setOffice] = useState<OfficeContext>(() =>
     getDefaultOfficeContextForCity(routeCity)
