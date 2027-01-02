@@ -898,7 +898,7 @@ export function getHeroMessageMatch(
         heroTitleLine1: 'PanOptix® Pro Trifocal Clarity.',
         heroTitleLine2: 'Distance, Screen & Reading Range.',
         contextCallout:
-          'Designed for patients seeking the broadest glasses-free range—driving, dashboards, computers, and close-up reading—with 3D laser precision.',
+          'Designed for patients seeking our broadest range of vision—driving, dashboards, computers, and close-up reading—with 3D laser precision. Some patients still use light readers for fine print.',
       };
     }
 

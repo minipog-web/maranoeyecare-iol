@@ -201,6 +201,11 @@ export const LIVINGSTON_OFFICE: LocalOfficeData = {
       answer:
         'Yes. Although your Livingston consultation and follow-up visits are straightforward, you will need a responsible adult to drive you home from Ridgedale Surgery Center on surgery day because of the relaxing numbing drops and light sedation used during your 10-minute procedure.',
     },
+    {
+      question: 'Researching cataract surgery for a parent or loved one?',
+      answer:
+        'Adult children and family members are welcome to join the Livingston consultation, ask questions about Medicare coverage and lens options, and review the written quote before scheduling. Call (973) 322-0100 to book an evaluation together.',
+    },
   ],
   bookingHeadline: 'Book My Livingston Evaluation',
   bookingUrgencyTitle: 'Livingston 1-on-1 Surgeon Exam',
@@ -335,6 +340,11 @@ export const DENVILLE_OFFICE: LocalOfficeData = {
       answer:
         'We regularly care for patients from Morristown, Rockaway, Parsippany, Randolph, Mountain Lakes, Boonton, and Whippany. You can drive yourself to most consultations, though on surgery day you will need a responsible adult to drive you home from Ridgedale Surgery Center in Cedar Knolls.',
     },
+    {
+      question: 'Helping Mom or Dad choose a cataract lens?',
+      answer:
+        'Family members are encouraged to join your parent’s Denville consultation so everyone can hear the surgeon’s recommendation firsthand, compare standard Medicare-covered and premium options, and review the written cost breakdown with no pressure. Call (973) 625-7970 to schedule together.',
+    },
   ],
   bookingHeadline: 'Book My Denville Evaluation',
   bookingUrgencyTitle: 'Denville 1-on-1 Surgeon Exam',
@@ -468,6 +478,11 @@ export const NEWARK_OFFICE: LocalOfficeData = {
       question: 'Do I need someone to drive me on surgery day?',
       answer:
         'Yes. Although your Newark consultations and follow-up visits are straightforward, you will need a responsible adult to drive you home from Ridgedale Surgery Center in Cedar Knolls on surgery day because of the relaxing numbing drops and light sedation used during your 10-minute procedure.',
+    },
+    {
+      question: 'Researching cataract surgery for a parent?',
+      answer:
+        'Adult children and caregivers are welcome to attend the Newark consultation, ask questions about Medicare coverage and recovery, and receive a clear written quote before choosing a lens. Call (973) 877-5534 to schedule together.',
     },
   ],
   bookingHeadline: 'Book My Newark Evaluation',

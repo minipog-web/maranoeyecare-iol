@@ -210,7 +210,7 @@ export const LENS_PROFILES: LensDetailProfile[] = [
     ],
     considerAlternatives: [
       {
-        scenario: 'Maximum glasses-free reading for books, recipes & tiny labels (16 in)',
+        scenario: 'Maximum near reading range for books, recipes & tiny labels (16 in)',
         recommendedLensKey: 'panoptix',
         recommendedLensName: 'Clareon® PanOptix® Pro',
         reason:
@@ -243,7 +243,7 @@ export const LENS_PROFILES: LensDetailProfile[] = [
   {
     id: 'avid-reader',
     lensKey: 'panoptix',
-    persona: 'Avid Reader / Max Glasses Freedom',
+    persona: 'Avid Reader / Broadest Near Range',
     lensName: 'Clareon® PanOptix® Pro',
     manufacturer: 'Alcon',
     lensType: 'Trifocal Diffractive IOL',
@@ -266,7 +266,7 @@ export const LENS_PROFILES: LensDetailProfile[] = [
     ],
     strengths: [
       {
-        lead: 'Unmatched Near-to-Far Glasses Freedom',
+        lead: 'Broadest Near-to-Far Range',
         detail:
           'Read books, restaurant menus, smartphones, smartwatches, and fine labels without reaching for reading glasses [1].',
       },
@@ -561,7 +561,7 @@ export const LENS_PROFILES: LensDetailProfile[] = [
     considerAlternatives: [
       {
         scenario:
-          'Healthy eyes wanting glasses-free driving + dashboards/computers with minimal night glare',
+          'Healthy eyes wanting reduced glasses dependence for driving + dashboards/computers with minimal night glare',
         recommendedLensKey: 'vivity',
         recommendedLensName: 'Clareon® Vivity®',
         reason:
@@ -625,9 +625,9 @@ export const COMPARE_FAQS = [
   {
     question: 'What is the main difference between Vivity, PanOptix Pro, and PureSee?',
     schemaAnswer:
-      'Clareon Vivity and TECNIS PureSee are extended depth of focus (EDOF) lenses prioritized for sharp distance, computer/dashboard clarity, and minimal night glare with occasional light readers for tiny print. PanOptix Pro is a trifocal lens designed to maximize glasses-free near reading (16 in / 40 cm) alongside distance and intermediate vision, with mild temporary headlight rings during a 2–8 week neuroadaptation period.',
+      'Clareon Vivity and TECNIS PureSee are extended depth of focus (EDOF) lenses prioritized for sharp distance, computer/dashboard clarity, and minimal night glare with occasional light readers for tiny print. PanOptix Pro is a trifocal lens designed to maximize near reading range (16 in / 40 cm) alongside distance and intermediate vision, with mild temporary headlight rings during a 2–8 week neuroadaptation period. Individual visual outcomes vary.',
     answer:
-      'Clareon® Vivity® and TECNIS PureSee™ are ring-free EDOF lenses built for distance, computer/dashboard vision, and minimal night glare [2, 3]. PanOptix® Pro is a trifocal designed for maximum glasses-free reading of fine print (16 in / 40 cm) with mild temporary headlight rings during neuroadaptation [1, 5].',
+      'Clareon® Vivity® and TECNIS PureSee™ are ring-free EDOF lenses built for distance, computer/dashboard vision, and minimal night glare [2, 3]. PanOptix® Pro is a trifocal designed for maximum near reading of fine print (16 in / 40 cm) with mild temporary headlight rings during neuroadaptation [1, 5]. Individual results vary, and some patients still use light readers for certain tasks.',
   },
   {
     question: 'Why does Marano Eye Care recommend standard monofocal lenses for ~20% of eyes?',

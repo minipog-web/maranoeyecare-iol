@@ -1868,16 +1868,16 @@ export const LENS_PAGE_CONFIGS: Record<LensPageKey, LensPageConfig> = {
         {
           question: 'Will I still need reading glasses after Clareon Vivity surgery?',
           answer:
-            'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free [2]. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in low light [2].',
+            'Most Vivity patients drive, play golf, cook, work on laptops, and check texts with reduced dependence on glasses [2]. Because Vivity prioritizes night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in low light [2].',
           schemaAnswer:
-            'Most Vivity patients drive, play golf, cook, work on laptops, and check texts completely glasses-free. Because Vivity prioritizes pristine night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in low light.',
+            'Most Vivity patients drive, play golf, cook, work on laptops, and check texts with reduced dependence on glasses. Because Vivity prioritizes night contrast over extreme close magnification, lightweight readers (+1.25D to +1.50D) are occasionally used for tiny pill labels or prolonged novel reading in low light.',
         },
         {
           question: 'How does Vivity compare to the PanOptix Pro trifocal lens?',
           answer:
-            'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts [1, 5]. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for crystal-clear night driving comfort [2].',
+            'PanOptix Pro uses trifocal optics to maximize near reading range for fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts [1, 5]. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for clear night driving comfort [2].',
           schemaAnswer:
-            'PanOptix Pro uses trifocal optics to maximize glasses-free reading of fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for crystal-clear night driving comfort.',
+            'PanOptix Pro uses trifocal optics to maximize near reading range for fine print (16 in / 40 cm), paired with mild temporary headlight rings as your brain adapts. Vivity eliminates diffractive rings altogether, trading tiny-print magnification for clear night driving comfort.',
         },
         {
           question: 'Can Clareon Vivity correct my corneal astigmatism?',

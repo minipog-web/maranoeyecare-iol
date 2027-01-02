@@ -232,7 +232,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
       {
         label: 'Essential: I want maximum freedom from reading glasses',
         shortLabel: 'Essential: maximum reading freedom',
-        sublabel: 'Trifocal focus from 16 in to the horizon (91.6% glasses-free) [1]',
+        sublabel: 'Trifocal focus from 16 in to distance (91.6% spectacle independence*) [1]',
         icon: 'DevicePhoneMobileIcon',
         next: 'result:panoptix',
       },
@@ -317,7 +317,7 @@ export const HERO_QUIZ_QUESTIONS: Record<string, QuizQuestion> = {
         next: 'result:vivity',
       },
       {
-        label: 'Confident night driving, but glasses-free reading still wins',
+        label: 'Confident night driving, but maximum reading range still wins',
         shortLabel: 'Reading without glasses still wins',
         sublabel: 'Clareon® PanOptix® Pro: 94% light utilization & full near range [1, 5]',
         icon: 'BookOpenIcon',

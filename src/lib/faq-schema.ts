@@ -60,6 +60,14 @@ export const HOME_FAQ_SCHEMA = {
     },
     {
       '@type': 'Question',
+      name: 'Can I attend the consultation if I am researching for a parent?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Adult children and family members are welcome to join the consultation in Livingston, Denville, or Newark, review the 3D scans with the surgeon, compare Medicare-covered and premium lens options side by side, and take home a written quote with no pressure to decide that day.',
+      },
+    },
+    {
+      '@type': 'Question',
       name: 'How fast is recovery, and when can I drive or play golf?',
       acceptedAnswer: {
         '@type': 'Answer',

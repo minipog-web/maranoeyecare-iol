@@ -101,6 +101,16 @@ const allFAQs: FAQItem[] = [
       'Laser microsurgery in Cedar Knolls; all consults and follow-ups at your local NJ office.',
   },
   {
+    id: 'researching-for-parent',
+    question: 'Can I attend the consultation if I am researching for a parent?',
+    category: 'Surgeons & Facilities',
+    icon: 'UsersIcon',
+    answer:
+      'Yes. Adult children and family members are welcome to join the consultation in Livingston, Denville, or Newark, review the 3D scans with the surgeon, compare Medicare-covered and premium lens options side by side, and take home a written quote with no pressure to decide that day.',
+    takeaway:
+      'Family members are encouraged to join, ask questions, and review a written quote together.',
+  },
+  {
     id: 'recovery-timeline',
     question: 'How fast is recovery, and when can I drive or play golf?',
     category: 'Procedure & Recovery',

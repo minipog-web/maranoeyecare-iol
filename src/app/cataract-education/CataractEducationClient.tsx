@@ -58,7 +58,7 @@ const progressionStages: ProgressionStage[] = [
     visualSymptoms: [
       'Vivid, true-to-life color saturation',
       'Crisp high-contrast edge definition',
-      'Zero halos or glare around night lights',
+      'Clear, crisp night vision without haze',
       'Effortless adaptation in bright sunlight',
     ],
     patientImpact: 'Optimal, uninterrupted clarity across all daily tasks.',

@@ -179,7 +179,7 @@ export const NON_COVERED_UPGRADES: NonCoveredUpgrade[] = [
     title: 'Premium Multifocal / EDOF Package (Laser Included)',
     subtitle: 'Clareon® PanOptix® Pro · Clareon® Vivity® · TECNIS PureSee™ + LENSAR ALLY® Laser',
     description:
-      'Replaces the baseline single-focus lens with an advanced multifocal, trifocal, or extended-depth-of-focus (EDOF) optic engineered for glasses-free daily clarity [1, 2, 3]. At Marano Eye Care, we exclusively perform Premium Multifocal procedures with the LENSAR ALLY® 3D Robotic Femtosecond Laser—so robotic laser precision is fully included in the package price ($0 extra laser fee) [7].',
+      'Replaces the baseline single-focus lens with an advanced multifocal, trifocal, or extended-depth-of-focus (EDOF) optic designed to reduce dependence on glasses for daily tasks [1, 2, 3]. Individual results vary; some patients still use light readers for tiny print. At Marano Eye Care, we exclusively perform Premium Multifocal procedures with the LENSAR ALLY® 3D Robotic Femtosecond Laser—so robotic laser precision is fully included in the package price ($0 extra laser fee) [7].',
     includedItems: [
       'LENSAR ALLY® 3D Robotic Femtosecond Laser precision included ($0 extra laser fee) [7]',
       'Choice of Clareon® PanOptix® Pro, Clareon® Vivity®, or TECNIS PureSee™ [1, 2, 3]',
