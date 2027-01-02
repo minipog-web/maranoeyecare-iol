@@ -215,12 +215,12 @@ export default async function HomePage() {
         <Header />
         <main id="main-content" className="overflow-x-clip">
           <HeroSection initialReviews={reviews} />
+          <InteractiveMediaHubSection />
           <TrustSection />
           <CertificationLogos />
           <TestimonialsSection initialReviews={reviews} />
           <InsuranceCostSection initialReviews={reviews} />
           <CataractEducationTeaserSection />
-          <InteractiveMediaHubSection />
           <hr className="section-divider" aria-hidden="true" />
           <LensarAllySection />
           <RecoveryTimelineSection />

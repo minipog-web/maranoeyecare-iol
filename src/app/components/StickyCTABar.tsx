@@ -269,94 +269,138 @@ export default function StickyCTABar({
         </div>
       </div>
 
-      {/* Desktop & Tablet Floating Conversion Bar */}
+      {/* Desktop & Tablet Floating Single-Line Conversion Pill */}
       <div
-        className={`hidden md:block print:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2.5rem)] max-w-[68rem] transition-[transform,opacity] duration-300 ease-out ${
-          desktopVisible
-            ? 'translate-y-0 opacity-100 pointer-events-auto visible'
-            : 'translate-y-8 opacity-0 pointer-events-none invisible'
+        className={`hidden md:flex justify-center print:hidden fixed bottom-5 inset-x-4 z-40 pointer-events-none transition-[transform,opacity] duration-300 ease-out ${
+          desktopVisible ? 'translate-y-0 opacity-100 visible' : 'translate-y-8 opacity-0 invisible'
         }`}
         role="complementary"
         aria-label="Schedule cataract consultation"
         aria-hidden={!desktopVisible}
       >
-        <div className="flex items-center justify-between gap-4 px-5 py-3 rounded-full bg-[#0e1017]/[0.97] border border-primary/35 shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_25px_rgba(197,160,89,0.14)]">
-          <div className="flex items-center gap-3 min-w-0">
-            <span
-              className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                officeStatus.isOpen
-                  ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]'
-                  : 'bg-primary shadow-[0_0_8px_rgba(197,160,89,0.85)]'
-              }`}
-              aria-hidden="true"
-            />
-            <div className="min-w-0 overflow-hidden">
-              <div className="flex items-center gap-2">
-                <p className="text-sm font-bold text-white truncate">
-                  {officeStatus.shortStatus || 'Your Natural Lens Is Replaced Once'}
-                </p>
-                {!routeCity && (
-                  <div
-                    role="group"
-                    aria-label="Select NJ office"
-                    className="hidden xl:inline-flex items-center gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/10"
+        <div
+          className={`sticky-cta-pill inline-flex max-w-full items-center flex-nowrap gap-2.5 xl:gap-3.5 py-1.5 pr-1.5 rounded-full ${
+            routeCity ? 'pl-4' : 'pl-3.5 lg:pl-1.5'
+          } ${desktopVisible ? 'pointer-events-auto' : 'pointer-events-none'}`}
+        >
+          {/* Left Functional Anchor: Office Switcher (homepage/general) or Live Status (city pages) */}
+          {!routeCity ? (
+            <div
+              role="group"
+              aria-label="Select NJ office"
+              className="hidden lg:inline-flex items-center h-11 p-1 gap-0.5 rounded-full bg-white/[0.04] border border-white/[0.09] shrink-0"
+            >
+              {STICKY_OFFICES.filter(
+                (item) => office.city === 'Newark' || item.city !== 'Newark'
+              ).map((item) => {
+                const active = (office.city || 'Livingston') === item.city;
+                return (
+                  <button
+                    key={item.city}
+                    type="button"
+                    tabIndex={desktopVisible ? 0 : -1}
+                    aria-pressed={active}
+                    title={active && officeStatus.badgeText ? officeStatus.badgeText : undefined}
+                    onClick={() => handleOfficeSwitch(item.city)}
+                    className={`relative inline-flex items-center gap-1.5 h-9 px-2.5 xl:px-3.5 rounded-full text-xs font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-200 after:content-[''] after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      active
+                        ? 'bg-gradient-to-b from-[#d4af62]/25 to-[#c5a059]/10 text-[#FFF5DC] border border-primary/45 shadow-[inset_0_1px_0_rgba(255,245,218,0.28)]'
+                        : 'text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent'
+                    }`}
                   >
-                    {STICKY_OFFICES.filter(
-                      (item) => office.city === 'Newark' || item.city !== 'Newark'
-                    ).map((item) => {
-                      const active = (office.city || 'Livingston') === item.city;
-                      return (
-                        <button
-                          key={item.city}
-                          type="button"
-                          tabIndex={desktopVisible ? 0 : -1}
-                          aria-pressed={active}
-                          onClick={() => handleOfficeSwitch(item.city)}
-                          className={`relative min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors after:content-[''] after:absolute after:-inset-y-1 after:inset-x-0 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                            active
-                              ? 'bg-primary/25 text-[#FFF3D6] border border-primary/50'
-                              : 'text-slate-300 hover:text-white border border-transparent'
-                          }`}
-                        >
-                          {item.city}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-              <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-slate-200 whitespace-nowrap tabular-nums">
-                <GoogleGIcon className="w-3 h-3 shrink-0" />
-                <strong className="font-bold text-white">{reviews.ratingFormatted}</strong>
-                <Icon
-                  name="StarIcon"
-                  variant="solid"
-                  size={11}
-                  className="text-primary shrink-0 -ml-0.5 -mt-[1px]"
-                />
-                <span className="text-slate-200 font-medium">
-                  ({reviews.displayCount} <span className="hidden lg:inline">Google </span>Reviews)
-                </span>
-                <span className="hidden lg:inline text-white/25" aria-hidden="true">
-                  ·
-                </span>
-                <span className="hidden lg:inline whitespace-nowrap text-slate-200">
-                  Medicare Accepted
-                </span>
-              </p>
+                    {active && (
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          officeStatus.isOpen
+                            ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]'
+                            : 'bg-primary shadow-[0_0_6px_rgba(197,160,89,0.85)]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{item.city}</span>
+                  </button>
+                );
+              })}
             </div>
+          ) : (
+            <div
+              className="hidden lg:inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+              title={officeStatus.badgeText || undefined}
+            >
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  officeStatus.isOpen
+                    ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
+                    : 'bg-primary shadow-[0_0_8px_rgba(197,160,89,0.85)]'
+                }`}
+                aria-hidden="true"
+              />
+              <span className="text-[13px] font-semibold text-white">
+                {officeStatus.shortStatus || `${routeCity}, NJ`}
+              </span>
+            </div>
+          )}
+
+          <span className="hidden lg:block w-px h-5 bg-white/[0.12] shrink-0" aria-hidden="true" />
+
+          {/* Single-Line Trust Proof: Live Google Reviews + Medicare Accepted */}
+          <div className="flex items-center gap-2.5 xl:gap-3 whitespace-nowrap tabular-nums shrink-0">
+            <span
+              className="inline-flex items-center gap-1.5 text-[13px] leading-none text-slate-100 shrink-0"
+              title={`Rated ${reviews.ratingFormatted} out of 5 stars across ${reviews.displayCount} Google reviews`}
+            >
+              <span className="w-[18px] h-[18px] rounded-full bg-white/[0.08] border border-white/[0.14] inline-flex items-center justify-center shrink-0">
+                <GoogleGIcon className="w-[11px] h-[11px] shrink-0" />
+              </span>
+              <strong className="font-extrabold text-white tracking-tight">
+                {reviews.ratingFormatted}
+              </strong>
+              <Icon
+                name="StarIcon"
+                variant="solid"
+                size={12}
+                className="text-primary shrink-0 -ml-0.5 -mt-[1px]"
+              />
+              <span className="text-slate-200 font-medium">
+                ({reviews.displayCount}
+                <span className="hidden xl:inline"> Google</span>
+                <span
+                  className={office.city === 'Newark' ? 'hidden xl:inline' : 'hidden lg:inline'}
+                >
+                  {' '}
+                  Reviews
+                </span>
+                )
+              </span>
+            </span>
+
+            <span className="w-px h-3.5 bg-white/[0.14] shrink-0" aria-hidden="true" />
+
+            <span className="inline-flex items-center gap-1.5 text-[13px] leading-none font-semibold text-slate-100 shrink-0">
+              <Icon
+                name="ShieldCheckIcon"
+                size={14}
+                className="text-emerald-400 shrink-0"
+                aria-hidden="true"
+              />
+              <span>Medicare Accepted</span>
+            </span>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Right Conversion Actions (All 44px height, concentric with outer capsule) */}
+          <div className="flex items-center gap-1.5 lg:gap-2 shrink-0 ml-0.5">
             <a
               key={`desktop-sticky-${office.phoneHref}`}
               href={office.phoneHref}
               suppressHydrationWarning
               tabIndex={desktopVisible ? 0 : -1}
               onClick={handlePhoneClick}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-primary/40 bg-white/[0.04] hover:bg-primary/15 hover:border-primary text-white text-sm font-bold transition-colors whitespace-nowrap min-h-[44px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              title={officeStatus.badgeText || undefined}
+              aria-label={`Call Marano Eye Care ${office.city ? `${office.city} Office ` : ''}at ${office.phoneDisplay}${officeStatus.shortStatus ? ` — ${officeStatus.shortStatus}` : ''}`}
+              className="inline-flex items-center justify-center gap-2 h-11 px-3.5 xl:px-4 rounded-full border border-primary/35 bg-white/[0.04] hover:bg-primary/15 hover:border-primary/75 text-white text-[13.5px] font-bold transition-[background-color,border-color,color] whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
-              <Icon name="PhoneIcon" size={15} className="text-primary shrink-0" />
+              <Icon name="PhoneIcon" size={14} className="text-primary shrink-0" />
               <span suppressHydrationWarning>{office.phoneDisplay}</span>
             </a>
 
@@ -364,12 +408,12 @@ export default function StickyCTABar({
               href={fallbackHref}
               tabIndex={desktopVisible ? 0 : -1}
               onClick={handleBookClick}
-              className="btn-premium-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-[#000000] rounded-full text-sm font-extrabold hover:bg-accent transition-[transform,background-color] whitespace-nowrap min-h-[44px] group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="btn-premium-primary inline-flex items-center justify-center gap-1.5 h-11 px-4 xl:px-5 bg-primary text-[#000000] rounded-full text-[13.5px] font-extrabold hover:bg-accent transition-[transform,background-color] whitespace-nowrap group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <span>Book MD Consult</span>
               <Icon
                 name="ArrowRightIcon"
-                size={15}
+                size={14}
                 className="text-black shrink-0 transition-transform group-hover:translate-x-0.5"
               />
             </a>
@@ -385,7 +429,7 @@ export default function StickyCTABar({
                   label: 'Dismiss Sticky Bar (Desktop)',
                 });
               }}
-              className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full text-muted-foreground/75 hover:text-white hover:bg-white/10 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full text-slate-300/80 hover:text-white hover:bg-white/[0.08] transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label="Dismiss consultation bar"
             >
               <Icon name="XMarkIcon" size={16} />

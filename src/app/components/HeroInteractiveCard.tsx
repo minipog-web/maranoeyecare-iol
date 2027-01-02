@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
+import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import HeroConsultationForm from '@/app/components/HeroConsultationForm';
+import { HERO_SURGEONS, type HeroOpticalLens } from '@/lib/hero-data';
 import {
   formatQuizSummaryNote,
   parseSelectLensEventDetail,
@@ -34,7 +36,15 @@ const preloadHeroLensQuiz = () => {
 
 type HeroView = 'booking' | 'quiz';
 
-export default function HeroInteractiveCard() {
+interface HeroInteractiveCardProps {
+  showcaseLens?: HeroOpticalLens | null;
+  onClearShowcaseLens?: () => void;
+}
+
+export default function HeroInteractiveCard({
+  showcaseLens = null,
+  onClearShowcaseLens,
+}: HeroInteractiveCardProps) {
   const [activeTab, setActiveTab] = useState<HeroView>('booking');
   const [hasOpenedQuiz, setHasOpenedQuiz] = useState(false);
   const [office, setOffice] = useState<OfficeContext>({
@@ -78,6 +88,15 @@ export default function HeroInteractiveCard() {
     switchTab(nextTab, 'keyboard');
     document.getElementById(nextTab === 'quiz' ? 'tab-hero-quiz' : 'tab-hero-booking')?.focus();
   };
+
+  // When a visitor actively selects a lens from the Swiss Optical Showcase, sync it cleanly to the consultation form
+  useEffect(() => {
+    if (!showcaseLens) return;
+    setMatchedLens(null);
+    setMatchedLensKey(showcaseLens.key);
+    setMatchedAnswers([]);
+    setQuizSummaryNote('');
+  }, [showcaseLens]);
 
   useEffect(() => {
     const syncOffice = () => {
@@ -195,6 +214,8 @@ export default function HeroInteractiveCard() {
     });
   };
 
+  const activePersonalizedShortName = matchedLens?.shortName ?? showcaseLens?.shortName ?? null;
+
   return (
     <div id="hero-quiz" className="relative scroll-mt-24 sm:scroll-mt-28">
       {/* Whisper-Soft Radial Key-Light (GPU-safe across desktop & mobile, zero filter:blur) */}
@@ -222,16 +243,34 @@ export default function HeroInteractiveCard() {
             aria-hidden="true"
           />
 
-          {/* Micro-Instrument Atelier Header */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2.5 sm:mb-3 px-0.5">
-            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-[#F6E6C4]">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
-                aria-hidden="true"
-              />
-              <span>1-on-1 Surgeon Consult</span>
-            </span>
-            <span className="text-xs font-semibold text-slate-300 whitespace-nowrap">
+          {/* Micro-Instrument Atelier Header with Live Surgeon Face-Strip */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mb-2.5 sm:mb-3 px-0.5">
+            <div className="inline-flex items-center gap-2 min-w-0">
+              <div className="hidden lg:flex -space-x-1.5 shrink-0" aria-hidden="true">
+                {HERO_SURGEONS.map((s) => (
+                  <span
+                    key={s.alt}
+                    className="relative w-7 h-7 rounded-full overflow-hidden border border-primary/80 ring-2 ring-[#111624] bg-slate-900"
+                  >
+                    <AppImage
+                      src={s.src}
+                      alt=""
+                      fill
+                      sizes="28px"
+                      className="object-cover object-top"
+                    />
+                  </span>
+                ))}
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.06em] text-[#F6E6C4]">
+                <span
+                  className="lg:hidden w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(197,160,89,0.9)] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>1-on-1 MD Consult</span>
+              </span>
+            </div>
+            <span className="text-xs sm:text-[13px] font-semibold text-slate-200 whitespace-nowrap">
               {office.city ? `${office.city} Office · NJ` : 'Livingston · Denville, NJ'}
             </span>
           </div>
@@ -240,7 +279,7 @@ export default function HeroInteractiveCard() {
           <div
             role="tablist"
             aria-label="Choose between direct consultation request or 60-second lens quiz"
-            className="relative z-10 grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#070910] border border-white/[0.09] shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)] mb-3 sm:mb-4"
+            className="relative z-10 grid grid-cols-2 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-[#070910] border border-white/[0.11] shadow-[inset_0_2px_6px_rgba(0,0,0,0.8)] mb-3 sm:mb-4"
           >
             <button
               type="button"
@@ -251,24 +290,45 @@ export default function HeroInteractiveCard() {
               tabIndex={activeTab === 'booking' ? 0 : -1}
               onKeyDown={handleTabKeyDown}
               onClick={() => switchTab('booking', 'tab_click')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13px] sm:text-sm font-bold text-center leading-none whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl text-left transition-[transform,border-color,background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.985] min-h-[52px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none ${
                 activeTab === 'booking'
-                  ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
+                  ? 'bg-gradient-to-b from-[#25304a] to-[#171e30] text-white border border-primary/65 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.28)]'
+                  : 'bg-white/[0.03] text-slate-200 hover:text-white hover:bg-white/[0.07] border border-white/[0.12] hover:border-primary/45'
               }`}
             >
-              <Icon
-                name="CalendarDaysIcon"
-                size={15}
-                className={`shrink-0 ${activeTab === 'booking' ? 'text-primary' : 'text-slate-400'}`}
-              />
-              <span>Book Consult</span>
-              {matchedLensKey && activeTab !== 'booking' && (
+              <span
+                className={`hidden sm:flex w-7 h-7 rounded-lg items-center justify-center shrink-0 border transition-colors ${
+                  activeTab === 'booking'
+                    ? 'bg-primary/20 border-primary/50 text-primary'
+                    : 'bg-white/[0.05] border-white/15 text-slate-200'
+                }`}
+                aria-hidden="true"
+              >
+                <Icon name="CalendarDaysIcon" size={15} />
+              </span>
+              <span className="min-w-0 text-center sm:text-left">
+                <span className="flex items-center justify-center sm:justify-start gap-1 text-[13px] sm:text-sm font-extrabold leading-tight whitespace-nowrap">
+                  <Icon
+                    name="CalendarDaysIcon"
+                    size={14}
+                    className={`sm:hidden shrink-0 ${activeTab === 'booking' ? 'text-primary' : 'text-slate-300'}`}
+                  />
+                  <span>Book Consult</span>
+                  {matchedLensKey && activeTab !== 'booking' && (
+                    <span
+                      className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
                 <span
-                  className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] shrink-0"
-                  aria-hidden="true"
-                />
-              )}
+                  className={`block text-xs font-semibold leading-tight mt-0.5 whitespace-nowrap ${
+                    activeTab === 'booking' ? 'text-[#F6E6C4]' : 'text-slate-200'
+                  }`}
+                >
+                  Direct MD Exam
+                </span>
+              </span>
             </button>
 
             <button
@@ -283,18 +343,31 @@ export default function HeroInteractiveCard() {
               onTouchStart={preloadHeroLensQuiz}
               onFocus={preloadHeroLensQuiz}
               onClick={() => switchTab('quiz', 'tab_click')}
-              className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-[13px] sm:text-sm font-bold text-center leading-none whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[44px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`relative flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl text-left transition-[transform,border-color,background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.985] min-h-[52px] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#070910] focus-visible:outline-none ${
                 activeTab === 'quiz'
-                  ? 'bg-gradient-to-b from-[#242d44] to-[#161c2c] text-white border border-primary/55 shadow-[0_6px_18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,243,214,0.26)]'
-                  : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
+                  ? 'bg-gradient-to-b from-[#2c2516] to-[#1a160d] text-white border border-primary shadow-[0_6px_20px_rgba(197,160,89,0.22),inset_0_1px_0_rgba(255,243,214,0.32)]'
+                  : 'bg-gradient-to-b from-primary/[0.16] to-primary/[0.07] text-[#FFF5DC] hover:from-primary/[0.24] hover:to-primary/[0.12] border border-primary/55 hover:border-primary shadow-[inset_0_1px_0_rgba(255,243,214,0.22),0_4px_14px_rgba(197,160,89,0.14)]'
               }`}
             >
-              <Icon
-                name="SparklesIcon"
-                size={15}
-                className={`shrink-0 ${activeTab === 'quiz' ? 'text-primary' : 'text-slate-400'}`}
-              />
-              <span>60s Lens Quiz</span>
+              <span
+                className={`hidden sm:flex w-7 h-7 rounded-lg items-center justify-center shrink-0 border transition-colors ${
+                  activeTab === 'quiz'
+                    ? 'bg-primary text-[#050608] border-primary'
+                    : 'bg-primary/20 border-primary/55 text-primary'
+                }`}
+                aria-hidden="true"
+              >
+                <Icon name="SparklesIcon" size={15} />
+              </span>
+              <span className="min-w-0 text-center sm:text-left">
+                <span className="flex items-center justify-center sm:justify-start gap-1 text-[13px] sm:text-sm font-extrabold leading-tight whitespace-nowrap">
+                  <Icon name="SparklesIcon" size={14} className="sm:hidden text-primary shrink-0" />
+                  <span>60s Lens Quiz</span>
+                </span>
+                <span className="block text-xs font-semibold leading-tight mt-0.5 text-[#F6E6C4] whitespace-nowrap">
+                  Find Your Match
+                </span>
+              </span>
             </button>
           </div>
 
@@ -320,14 +393,21 @@ export default function HeroInteractiveCard() {
               externalQuizNote={quizSummaryNote}
               matchedAnswers={matchedAnswers}
               heading={
-                matchedLens ? `Request Your 1-on-1 ${matchedLens.shortName} Consult` : undefined
+                activePersonalizedShortName
+                  ? `Request Your 1-on-1 ${activePersonalizedShortName} Consult`
+                  : undefined
               }
-              submitLabel={matchedLens ? `Request My ${matchedLens.shortName} Consult` : undefined}
+              submitLabel={
+                activePersonalizedShortName
+                  ? `Request My ${activePersonalizedShortName} Consult`
+                  : undefined
+              }
               onClearLens={() => {
                 setMatchedLens(null);
                 setMatchedLensKey(null);
                 setMatchedAnswers([]);
                 setQuizSummaryNote('');
+                onClearShowcaseLens?.();
               }}
             />
           </div>

@@ -151,7 +151,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         <p className="font-display text-lg font-semibold text-white">
           Matching Your Optical Profile...
         </p>
-        <p className="text-xs text-slate-300 mt-1">
+        <p className="text-sm text-slate-200 mt-1">
           Comparing Vivity, PanOptix Pro &amp; TECNIS PureSee
         </p>
       </div>
@@ -209,9 +209,9 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
             {result.highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2 text-sm text-slate-200 leading-relaxed"
+                className="flex items-start gap-2 text-sm text-slate-100 leading-relaxed"
               >
-                <Icon name="CheckCircleIcon" size={14} className="text-primary shrink-0 mt-0.5" />
+                <Icon name="CheckCircleIcon" size={15} className="text-primary shrink-0 mt-1" />
                 <span>{renderFootnoteText(item)}</span>
               </li>
             ))}
@@ -291,7 +291,7 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         </div>
 
         <div className="flex items-center justify-between text-xs pt-0.5">
-          <span className="text-slate-300/90">1-on-1 surgeon biometry · HIPAA Protected</span>
+          <span className="text-slate-200">1-on-1 surgeon biometry · HIPAA Protected</span>
           <Link
             href={result.href}
             className="text-primary hover:underline font-semibold inline-flex items-center gap-1 min-h-[44px] px-2 rounded-lg touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -374,8 +374,8 @@ export default function HeroLensQuiz({ onLockInLens }: HeroLensQuizProps) {
         className="w-full h-1.5 rounded-full bg-[#090c14] border border-white/[0.06] overflow-hidden mb-3 sm:mb-4"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#C9A052] via-[#E5C585] to-[#F6E2B3] rounded-full transition-[width] duration-300"
-          style={{ width: `${progressPercent}%` }}
+          className="h-full w-full bg-gradient-to-r from-[#C9A052] via-[#E5C585] to-[#F6E2B3] rounded-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          style={{ transform: `scaleX(${progressPercent / 100})` }}
         />
       </div>
 

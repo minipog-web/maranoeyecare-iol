@@ -193,13 +193,15 @@ export default function Header() {
   const desktopNav = (
     <nav
       aria-label="Primary Navigation"
-      className="hidden lg:flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 py-1.5 rounded-full border border-white/[0.09] bg-[#0d1019]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shrink-0"
+      data-scrolled={scrolled ? 'true' : 'false'}
+      className="header-nav-pill hidden lg:flex items-center gap-0.5 2xl:gap-1 p-1 xl:px-1.5 2xl:px-1.5 rounded-full shrink-0"
     >
       {navLinks.map((link) => {
         const isActive =
           link.href === pathname || (link.hasDropdown && LENS_SECTION_ROUTES.includes(pathname));
 
         if (link.hasDropdown) {
+          const isMenuOpen = dropdownOpen && !dropdownDismissed;
           return (
             <div
               key={link.href}
@@ -227,10 +229,12 @@ export default function Header() {
               }}
             >
               <div
-                className={`inline-flex items-center rounded-full border transition-colors duration-200 ${
+                className={`inline-flex items-center rounded-full ${
                   isActive
-                    ? 'text-[#FFF3D6] bg-primary/15 border-primary/35'
-                    : 'border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
+                    ? 'header-nav-item-active'
+                    : isMenuOpen
+                      ? 'header-nav-item header-nav-item-open'
+                      : 'header-nav-item'
                 }`}
               >
                 <Link
@@ -238,7 +242,7 @@ export default function Header() {
                   href={link.href}
                   aria-current={link.href === pathname ? 'page' : undefined}
                   onClick={(e) => handleNavClick(e, link.href, link.label)}
-                  className="relative min-h-[44px] inline-flex items-center pl-2.5 xl:pl-3 2xl:pl-4 pr-1 py-1.5 text-[12px] xl:text-[13px] font-bold uppercase tracking-[0.04em] xl:tracking-[0.06em] rounded-l-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="relative min-h-[44px] inline-flex items-center pl-2 xl:pl-3 2xl:pl-4 pr-0.5 py-1.5 text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] 2xl:tracking-[0.07em] rounded-l-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <span>{link.label}</span>
                 </Link>
@@ -247,9 +251,9 @@ export default function Header() {
                   aria-label="Toggle Lens Options menu"
                   aria-haspopup="menu"
                   aria-controls="lens-options-menu"
-                  aria-expanded={dropdownOpen && !dropdownDismissed}
+                  aria-expanded={isMenuOpen}
                   onClick={() => {
-                    if (dropdownOpen && !dropdownDismissed) {
+                    if (isMenuOpen) {
                       setDropdownDismissed(true);
                       setDropdownOpen(false);
                     } else {
@@ -257,13 +261,13 @@ export default function Header() {
                       setDropdownOpen(true);
                     }
                   }}
-                  className="relative min-h-[44px] inline-flex items-center justify-center pl-0.5 pr-2 xl:pr-2.5 py-1.5 rounded-r-full text-primary/90 hover:text-primary transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                  className="relative min-h-[44px] inline-flex items-center justify-center pl-0.5 pr-1.5 xl:pr-2.5 2xl:pr-3 py-1.5 rounded-r-full text-primary/90 hover:text-[#F6E6C4] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <Icon
                     name="ChevronDownIcon"
                     size={13}
                     className={`transition-transform duration-200 ${
-                      dropdownOpen && !dropdownDismissed ? 'rotate-180' : 'group-hover:rotate-180'
+                      isMenuOpen ? 'rotate-180' : 'group-hover:rotate-180'
                     }`}
                   />
                 </button>
@@ -272,7 +276,7 @@ export default function Header() {
               <div
                 id="lens-options-menu"
                 role="menu"
-                className={`transition-[opacity,transform,visibility] duration-200 absolute left-0 top-full pt-2 w-72 z-50 ${
+                className={`transition-[opacity,transform,visibility] duration-200 absolute left-0 top-full pt-2.5 w-72 z-50 ${
                   dropdownDismissed
                     ? 'invisible opacity-0 pointer-events-none translate-y-1'
                     : dropdownOpen
@@ -280,7 +284,7 @@ export default function Header() {
                       : 'invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0'
                 }`}
               >
-                <div className="rounded-2xl border border-white/10 bg-[#0b0d13]/[0.98] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
+                <div className="header-nav-dropdown rounded-2xl p-2 space-y-0.5">
                   {lensGuideLinks.map((sublink) => (
                     <Link
                       key={sublink.href}
@@ -288,14 +292,14 @@ export default function Header() {
                       role="menuitem"
                       aria-current={pathname === sublink.href ? 'page' : undefined}
                       onClick={(e) => handleNavClick(e, sublink.href, sublink.label)}
-                      className={`block px-3 py-2.5 rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      className={`block px-3.5 py-2.5 rounded-xl border transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                         pathname === sublink.href
-                          ? 'bg-primary/15 text-primary'
-                          : 'text-white hover:bg-white/[0.06] hover:text-primary'
+                          ? 'bg-primary/15 border-primary/35 text-[#FFF5DC]'
+                          : 'border-transparent text-white hover:bg-white/[0.06] hover:border-white/[0.08] hover:text-[#F6E6C4]'
                       }`}
                     >
                       <span className="block text-sm font-bold tracking-wide">{sublink.label}</span>
-                      <span className="block text-xs text-slate-200 mt-0.5">
+                      <span className="block text-xs text-slate-200/90 mt-0.5">
                         {sublink.sublabel}
                       </span>
                     </Link>
@@ -312,10 +316,8 @@ export default function Header() {
             href={link.href}
             aria-current={link.href === pathname ? 'page' : undefined}
             onClick={(e) => handleNavClick(e, link.href, link.label)}
-            className={`relative min-h-[44px] inline-flex items-center px-2.5 xl:px-3 2xl:px-4 py-1.5 text-[12px] xl:text-[13px] font-bold uppercase tracking-[0.04em] xl:tracking-[0.06em] transition-colors duration-200 rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
-              isActive
-                ? 'text-[#FFF3D6] bg-primary/15 border border-primary/35'
-                : 'border border-transparent text-slate-100 hover:text-primary hover:bg-white/[0.06]'
+            className={`relative min-h-[44px] inline-flex items-center px-2 xl:px-3 2xl:px-4 py-1.5 text-[11px] xl:text-[12px] 2xl:text-[13px] font-semibold uppercase tracking-[0.03em] xl:tracking-[0.05em] 2xl:tracking-[0.07em] rounded-full whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none ${
+              isActive ? 'header-nav-item-active' : 'header-nav-item'
             }`}
           >
             {link.label}
@@ -335,7 +337,7 @@ export default function Header() {
     >
       <div
         data-header-bar
-        className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-12 h-16 sm:h-20 flex items-center justify-between gap-2 lg:gap-3 xl:gap-6"
+        className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-4 xl:px-6 2xl:px-12 h-16 sm:h-20 flex items-center justify-between gap-2 lg:gap-2 xl:gap-3 2xl:gap-6"
       >
         <div className="flex items-center gap-3 shrink-0">
           <Link
@@ -358,8 +360,8 @@ export default function Header() {
               priority
               className={
                 office.isPaid
-                  ? 'w-[126px] xs:w-[140px] sm:w-[150px] lg:w-[140px] xl:w-[175px] 2xl:w-[195px] h-auto shrink-0'
-                  : 'w-[104px] xs:w-[130px] sm:w-[150px] lg:w-[140px] xl:w-[175px] 2xl:w-[210px] h-auto shrink-0'
+                  ? 'w-[126px] xs:w-[140px] sm:w-[150px] lg:w-[128px] xl:w-[148px] 2xl:w-[195px] h-auto shrink-0'
+                  : 'w-[104px] xs:w-[130px] sm:w-[150px] lg:w-[128px] xl:w-[148px] 2xl:w-[210px] h-auto shrink-0'
               }
             />
           </Link>
@@ -370,20 +372,20 @@ export default function Header() {
           <>
             {desktopNav}
 
-            <div className="flex items-center gap-2 sm:gap-3 xl:gap-4 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 2xl:gap-4 shrink-0">
               <a
                 key={office.phoneHref}
                 href={office.phoneHref}
                 suppressHydrationWarning
                 onClick={(e) => handlePhoneClick('paid-header', e)}
                 aria-label={`Call Marano Eye Care ${office.city ? `${office.city} Office ` : ''}at ${office.phoneDisplay}`}
-                className="group inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] px-3.5 py-1.5 sm:px-2.5 rounded-full border border-primary/75 bg-primary/15 sm:border-transparent sm:bg-transparent text-[13px] xs:text-[14px] sm:text-sm xl:text-base font-extrabold text-primary sm:text-foreground hover:text-primary shadow-[0_4px_16px_rgba(197,160,89,0.2)] sm:shadow-none transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                className="group inline-flex items-center gap-1.5 2xl:gap-2 min-h-[44px] px-3 py-1.5 sm:px-1.5 2xl:px-2.5 rounded-full border border-primary/75 bg-primary/15 sm:border-transparent sm:bg-transparent text-[13px] xs:text-[14px] sm:text-xs xl:text-sm 2xl:text-base font-extrabold text-primary sm:text-foreground hover:text-primary shadow-[0_4px_16px_rgba(197,160,89,0.2)] sm:shadow-none transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap tabular-nums focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
-                <span className="sm:w-8 sm:h-8 sm:rounded-full sm:bg-primary/15 flex items-center justify-center shrink-0 sm:border sm:border-primary/30 sm:group-hover:bg-primary/25 sm:group-hover:border-primary/50 transition-colors">
+                <span className="sm:w-7 sm:h-7 2xl:w-8 2xl:h-8 sm:rounded-full sm:bg-primary/15 flex items-center justify-center shrink-0 sm:border sm:border-primary/30 sm:group-hover:bg-primary/25 sm:group-hover:border-primary/50 transition-colors">
                   <Icon
                     name="PhoneIcon"
                     size={15}
-                    className="text-primary sm:w-[15px] sm:h-[15px]"
+                    className="text-primary sm:w-[14px] sm:h-[14px] 2xl:w-[15px] 2xl:h-[15px]"
                   />
                 </span>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-primary sm:hidden">
@@ -402,10 +404,10 @@ export default function Header() {
               <button
                 type="button"
                 onClick={(e) => handleBookingClick(e, 'paid-desktop')}
-                className="btn-premium-primary hidden sm:inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-sm px-4 xl:px-5 py-2 font-extrabold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
+                className="btn-premium-primary hidden sm:inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs xl:text-[13px] 2xl:text-sm px-3 xl:px-4 2xl:px-5 py-2 font-extrabold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
               >
-                <span className="hidden sm:inline xl:hidden">Book MD Consult</span>
-                <span className="hidden xl:inline">Book My 1-on-1 MD Consult</span>
+                <span className="hidden sm:inline 2xl:hidden">Book MD Consult</span>
+                <span className="hidden 2xl:inline">Book My 1-on-1 MD Consult</span>
               </button>
             </div>
           </>
@@ -415,20 +417,24 @@ export default function Header() {
             {desktopNav}
 
             {/* CTA: Always visible Google Forwarding phone + Book Evaluation pill */}
-            <div className="hidden sm:flex items-center gap-2.5 lg:gap-3 xl:gap-4 shrink-0">
+            <div className="hidden sm:flex items-center gap-2 xl:gap-2.5 2xl:gap-4 shrink-0">
               <a
                 key={office.phoneHref}
                 href={office.phoneHref}
                 suppressHydrationWarning
                 onClick={(e) => handlePhoneClick('desktop', e)}
                 aria-label={`Call Marano Eye Care ${office.city ? `${office.city} Office ` : ''}at ${office.phoneDisplay}`}
-                className="group inline-flex items-center gap-2 min-h-[44px] px-1.5 text-sm xl:text-base font-bold text-foreground hover:text-primary transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                className="group inline-flex items-center gap-1.5 2xl:gap-2 min-h-[44px] px-1 2xl:px-1.5 text-xs xl:text-sm 2xl:text-base font-bold text-foreground hover:text-primary transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98] touch-manipulation whitespace-nowrap rounded-full focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
               >
-                <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0 border border-primary/30 group-hover:bg-primary/25 group-hover:border-primary/50 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300">
-                  <Icon name="PhoneIcon" size={15} className="text-primary" />
+                <div className="w-7 h-7 2xl:w-8 2xl:h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0 border border-primary/30 group-hover:bg-primary/25 group-hover:border-primary/50 transition-[transform,opacity,color,background-color,border-color,box-shadow] duration-300">
+                  <Icon
+                    name="PhoneIcon"
+                    size={14}
+                    className="text-primary 2xl:w-[15px] 2xl:h-[15px]"
+                  />
                 </div>
                 <span
-                  className="inline font-bold text-white text-xs sm:text-sm xl:text-base tracking-wide"
+                  className="inline font-bold text-white text-xs xl:text-sm 2xl:text-base tracking-wide"
                   suppressHydrationWarning
                 >
                   {office.phoneDisplay}
@@ -440,7 +446,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={(e) => handleBookingClick(e, 'desktop')}
-                className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs sm:text-sm font-bold px-3.5 lg:px-4 py-2.5 xl:px-6 xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
+                className="btn-premium-primary inline-flex items-center justify-center min-h-[44px] rounded-full whitespace-nowrap text-xs xl:text-[13px] 2xl:text-sm font-bold px-3 xl:px-4 2xl:px-6 py-2 2xl:py-2.5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none shrink-0 touch-manipulation"
               >
                 Book MD Consult
               </button>

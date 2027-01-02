@@ -861,7 +861,7 @@ export function getHeroMessageMatch(
     ) {
       return {
         intentTag: 'cost',
-        badgeText: `MEDICARE & UPFRONT PRICING · ${cityLabel}`,
+        badgeText: `MEDICARE & PRICING · ${cityLabel}`,
         heroTitleLine1: 'Medicare Covers Core Surgery.',
         heroTitleLine2: 'Written Cost Summary Upfront.',
         contextCallout:
@@ -872,7 +872,7 @@ export function getHeroMessageMatch(
     if (/\b(astigmatism|toric)\b/.test(candidate)) {
       return {
         intentTag: 'astigmatism',
-        badgeText: `TORIC IOL CORRECTION · ${cityLabel}`,
+        badgeText: `TORIC ASTIGMATISM · ${cityLabel}`,
         heroTitleLine1: 'Correct Astigmatism Once.',
         heroTitleLine2: '$0 Toric Upgrade on Premium IOLs.',
         contextCallout:
@@ -883,7 +883,7 @@ export function getHeroMessageMatch(
     if (/\bvivity\b/.test(candidate)) {
       return {
         intentTag: 'vivity',
-        badgeText: `ALCON VIVITY® EDOF IOL · ${cityLabel}`,
+        badgeText: `VIVITY® EDOF LENS · ${cityLabel}`,
         heroTitleLine1: 'Vivity® Extended-Depth Vision.',
         heroTitleLine2: 'Minimal Glare. Clear Day & Night.',
         contextCallout:
@@ -894,7 +894,7 @@ export function getHeroMessageMatch(
     if (/\bpanoptix\b/.test(candidate)) {
       return {
         intentTag: 'panoptix',
-        badgeText: `PANOPTIX® PRO TRIFOCAL · ${cityLabel}`,
+        badgeText: `PANOPTIX® PRO · ${cityLabel}`,
         heroTitleLine1: 'PanOptix® Pro Trifocal Clarity.',
         heroTitleLine2: 'Distance, Screen & Reading Range.',
         contextCallout:
@@ -905,7 +905,7 @@ export function getHeroMessageMatch(
     if (/\bpuresee\b/.test(candidate)) {
       return {
         intentTag: 'puresee',
-        badgeText: `TECNIS PURESEE™ EDOF · ${cityLabel}`,
+        badgeText: `PURESEE™ EDOF · ${cityLabel}`,
         heroTitleLine1: 'PureSee™ Refractive EDOF.',
         heroTitleLine2: 'Natural Contrast, Minimal Glare.',
         contextCallout:
@@ -920,7 +920,7 @@ export function getHeroMessageMatch(
     ) {
       return {
         intentTag: 'multifocal',
-        badgeText: `PREMIUM MULTIFOCAL & EDOF IOLS · ${cityLabel}`,
+        badgeText: `PREMIUM LENSES · ${cityLabel}`,
         heroTitleLine1: 'Compare Premium Cataract Lenses.',
         heroTitleLine2: 'Vivity®, PanOptix® Pro & PureSee™.',
         contextCallout:
@@ -933,7 +933,7 @@ export function getHeroMessageMatch(
     ) {
       return {
         intentTag: 'symptoms',
-        badgeText: `NIGHT CLARITY & CATARACT CARE · ${cityLabel}`,
+        badgeText: `NIGHT CLARITY · ${cityLabel}`,
         heroTitleLine1: 'Clear Cloudy Vision & Glare.',
         heroTitleLine2: '10-Minute Blade-Free Laser Surgery.',
         contextCallout:
@@ -944,7 +944,7 @@ export function getHeroMessageMatch(
     if (/\b(laser|bladeless|femto|lensar|robotic)\b/.test(candidate)) {
       return {
         intentTag: 'laser',
-        badgeText: `LENSAR ALLY® 3D LASER · ${cityLabel}`,
+        badgeText: `LENSAR® 3D LASER · ${cityLabel}`,
         heroTitleLine1: 'Blade-Free Laser Precision.',
         heroTitleLine2: 'A Lifetime of Clear Vision.',
         contextCallout:
@@ -955,7 +955,7 @@ export function getHeroMessageMatch(
     if (/\b(marano|raouf|ophthalmologist|cataract surgeon|best cataract)\b/.test(candidate)) {
       return {
         intentTag: 'surgeon',
-        badgeText: `15X NJ TOP DOC SURGEONS · ${cityLabel}`,
+        badgeText: `15× NJ TOP DOCS · ${cityLabel}`,
         heroTitleLine1: 'Matthew Marano Jr., MD',
         heroTitleLine2: '& Sherief Raouf, MD.',
         contextCallout: `${reviews?.ratingFormatted ?? '4.9'}-star rated (${reviews?.displayCount ?? '750+'} Google reviews) with 40,000+ NJ procedures. Unhurried 1-on-1 consultations, Medicare-covered core surgery, and written upfront pricing.`,
@@ -973,7 +973,7 @@ export function getHeroMessageMatch(
   if (resolvedCity === 'Livingston') {
     return {
       intentTag: 'livingston',
-      badgeText: 'LASER CATARACT SURGERY · LIVINGSTON, NJ',
+      badgeText: '40,000+ SURGERIES · LIVINGSTON, NJ',
       heroTitleLine1: 'Cataract Surgery in Livingston.',
       heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
@@ -982,7 +982,7 @@ export function getHeroMessageMatch(
   if (resolvedCity === 'Denville') {
     return {
       intentTag: 'denville',
-      badgeText: 'LASER CATARACT SURGERY · DENVILLE, NJ',
+      badgeText: '40,000+ SURGERIES · DENVILLE, NJ',
       heroTitleLine1: 'Cataract Surgery in Denville.',
       heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
@@ -991,7 +991,7 @@ export function getHeroMessageMatch(
   if (resolvedCity === 'Newark') {
     return {
       intentTag: 'newark',
-      badgeText: 'LASER CATARACT SURGERY · NEWARK, NJ',
+      badgeText: '40,000+ SURGERIES · NEWARK, NJ',
       heroTitleLine1: 'Cataract Surgery in Newark.',
       heroTitleLine2: 'A Lifetime of Clear Vision.',
     };
@@ -999,6 +999,6 @@ export function getHeroMessageMatch(
 
   return {
     intentTag: 'default',
-    badgeText: `LASER CATARACT SURGERY · ${cityLabel}`,
+    badgeText: `40,000+ SURGERIES · ${cityLabel}`,
   };
 }

@@ -48,6 +48,8 @@ const OFFICES = [
   },
 ];
 
+const EMPTY_MATCHED_ANSWERS: string[] = [];
+
 const LENS_KEY_TO_LABEL: Record<string, string> = {
   vivity: 'Clareon Vivity (EDOF)',
   panoptix: 'PanOptix Pro (Trifocal)',
@@ -94,7 +96,7 @@ export default function HeroConsultationForm({
   inModal = false,
   externalLensKey = null,
   externalQuizNote = '',
-  matchedAnswers = [],
+  matchedAnswers = EMPTY_MATCHED_ANSWERS,
   onClearLens,
   defaultCity,
   heading,
@@ -221,25 +223,36 @@ export default function HeroConsultationForm({
     };
   }, [defaultCity, externalLensKey]);
 
+  const matchedAnswersKey = matchedAnswers.join('\u0000');
+
   useEffect(() => {
     if (externalLensKey && LENS_KEY_TO_LABEL[externalLensKey]) {
-      setForm((prev) => ({ ...prev, lens: LENS_KEY_TO_LABEL[externalLensKey] }));
-      setQuizResult(externalLensKey);
-      if (externalQuizNote || matchedAnswers.length > 0) {
-        setQuizNote(externalQuizNote);
-        setQuizAnswers(matchedAnswers);
+      const nextLensLabel = LENS_KEY_TO_LABEL[externalLensKey];
+      setForm((prev) => (prev.lens === nextLensLabel ? prev : { ...prev, lens: nextLensLabel }));
+      setQuizResult((prev) => (prev === externalLensKey ? prev : externalLensKey));
+
+      let nextNote = '';
+      let nextAnswers: string[] = EMPTY_MATCHED_ANSWERS;
+
+      if (externalQuizNote || matchedAnswersKey.length > 0) {
+        nextNote = externalQuizNote;
+        nextAnswers = matchedAnswersKey ? matchedAnswersKey.split('\u0000') : EMPTY_MATCHED_ANSWERS;
       } else {
         const stored = readStoredQuizSelection();
         if (stored.lensKey === externalLensKey) {
-          setQuizNote(stored.quizNote);
-          setQuizAnswers(stored.answers);
-        } else {
-          setQuizNote('');
-          setQuizAnswers([]);
+          nextNote = stored.quizNote;
+          nextAnswers = stored.answers;
         }
       }
+
+      setQuizNote((prev) => (prev === nextNote ? prev : nextNote));
+      setQuizAnswers((prev) =>
+        prev.length === nextAnswers.length && prev.every((item, i) => item === nextAnswers[i])
+          ? prev
+          : nextAnswers
+      );
     }
-  }, [externalLensKey, externalQuizNote, matchedAnswers]);
+  }, [externalLensKey, externalQuizNote, matchedAnswersKey]);
 
   const formatPhone = (val: string): string => {
     if (val.startsWith('+')) return val.replace(/[^\d+\s()-]/g, '').slice(0, 25);
@@ -499,8 +512,7 @@ export default function HeroConsultationForm({
                   : 'text-[13px] sm:text-sm text-slate-200 mt-0.5'
               }
             >
-              {subheading ||
-                'Unhurried exam with Dr. Marano or Dr. Raouf · Written cost summary upfront'}
+              {subheading || 'Unhurried 1-on-1 exam · Personalized lens & cost plan'}
             </p>
           </div>
 
@@ -687,7 +699,7 @@ export default function HeroConsultationForm({
                         applyStoredGoogleForwardingNumbers();
                         if (errors.location) setErrors((prev) => ({ ...prev, location: '' }));
                       }}
-                      className={`min-h-[48px] sm:min-h-[44px] px-2.5 py-2 rounded-xl border text-[13.5px] sm:text-[13px] font-bold flex items-center justify-center gap-2 transition-colors touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                      className={`min-h-[48px] sm:min-h-[44px] px-2.5 py-2 rounded-xl border text-[13.5px] sm:text-[13px] font-bold flex items-center justify-center gap-2 transition-[transform,background-color,border-color,color,box-shadow] duration-200 active:scale-[0.985] touch-manipulation focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none ${
                         selected
                           ? 'bg-gradient-to-b from-primary/25 to-primary/10 border-primary text-white shadow-[inset_0_1px_0_rgba(255,243,214,0.25),0_4px_14px_rgba(197,160,89,0.2)]'
                           : 'bg-slate-900/80 border-white/25 text-slate-100 hover:border-primary/50'
@@ -719,7 +731,7 @@ export default function HeroConsultationForm({
 
             {/* Live Office Callback Status Indicator */}
             {!hideStatusBadge && officeStatus.badgeText && (
-              <div className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-[13px] font-semibold text-slate-200 text-center">
+              <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs sm:text-[13px] font-semibold text-slate-100 text-center">
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
                     officeStatus.isOpen
@@ -765,12 +777,12 @@ export default function HeroConsultationForm({
             </button>
 
             <p className="text-center text-[13px] text-slate-100 font-medium leading-relaxed pt-1 whitespace-normal">
-              Requesting a coordinator callback · HIPAA Protected ·{' '}
+              Coordinator callback · HIPAA Protected ·{' '}
               <a
                 href="https://www.maranoeyecare.com/your-privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-2 text-[#F6E6C4] hover:text-primary transition-colors rounded whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="underline underline-offset-2 text-[#F6E6C4] hover:text-primary transition-colors rounded whitespace-nowrap focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0e17] focus-visible:outline-none"
               >
                 Privacy Policy
               </a>
